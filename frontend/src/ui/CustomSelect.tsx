@@ -61,7 +61,7 @@ export default function CustomSelect<T = string>({
               leaveTo="opacity-0"
               afterLeave={() => setQuery("")}
             >
-              <Listbox.Options className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-lg bg-gray-800 py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+              <Listbox.Options className="absolute z-10 mt-1 max-h-96 w-full overflow-auto rounded-lg bg-gray-800 py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
                 <div className="sticky -top-1 z-11 bg-gray-800 p-2 border-b border-gray-700">
                   <input
                     type="text"
