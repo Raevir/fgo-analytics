@@ -91,7 +91,7 @@ const NoblePhantasmsForm: React.FC<NoblePhantasmsFormProps> = ({
       <div className="flex justify-end mb-4">
         <button
           onClick={addNoblePhantasm}
-          className="flex items-center px-3 py-2 bg-emerald-700 rounded-lg hover:bg-emerald-600 text-sm"
+          className="flex items-center px-3 py-2 z-8 bg-emerald-700 rounded-lg hover:bg-emerald-600 text-sm cursor-pointer"
         >
           <PlusIcon className="h-4 w-4 mr-1" strokeWidth={2} />
           Add Noble Phantasm
@@ -108,7 +108,7 @@ const NoblePhantasmsForm: React.FC<NoblePhantasmsFormProps> = ({
           <div className="flex justify-end items-center mb-3">
             <button
               onClick={() => removeNoblePhantasm(index)}
-              className="px-3 py-2 bg-rose-800 hover:bg-rose-700 rounded-lg text-sm"
+              className="px-3 py-2 z-8 bg-rose-800 hover:bg-rose-700 rounded-lg text-sm"
             >
               ✕ Remove Noble Phantasm
             </button>
@@ -162,13 +162,14 @@ const NoblePhantasmsForm: React.FC<NoblePhantasmsFormProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm mb-1">English Description</label>
-              <input
+              <textarea
                 value={np.description_en || ""}
                 onChange={(e) => updateField(index, "description_en", e.target.value)}
                 className={`
                   px-3 py-2 w-full rounded-lg bg-gray-700 border focus:outline-none focus:ring-2 focus:ring-gold
                   ${errors[`np_description_en_${index}`] ? 'border-red-500' : 'border-gray-600'}
                 `}
+                rows={2}
               />
               {errors[`np_description_en_${index}`] && (
                 <span className="text-red-400 text-sm">
@@ -179,13 +180,14 @@ const NoblePhantasmsForm: React.FC<NoblePhantasmsFormProps> = ({
 
             <div>
               <label className="block text-sm mb-1">Japanese Description</label>
-              <input
+              <textarea
                 value={np.description_jp || ""}
                 onChange={(e) => updateField(index, "description_jp", e.target.value)}
                 className={`
                   px-3 py-2 w-full rounded-lg bg-gray-700 border focus:outline-none focus:ring-2 focus:ring-gold
                   ${errors[`np_description_jp_${index}`] ? 'border-red-500' : 'border-gray-600'}
                 `}
+                rows={2}
               />
               {errors[`np_description_jp_${index}`] && (
                 <span className="text-red-400 text-sm">
