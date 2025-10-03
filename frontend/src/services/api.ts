@@ -72,7 +72,7 @@ export class ServantAPI {
 
   // Get all traits with joint use count
   static async getTraitsUseCount(junction: string): Promise<APIResponse<Trait[]>> {
-    return apiCall(api.get(`/traits/${junction}`));
+    return apiCall(api.get(`/traits/usage/${junction}`));
   }
 
   // Get all icons
@@ -83,6 +83,33 @@ export class ServantAPI {
   // Get all append skills
   static async getAppendSkills(): Promise<APIResponse<AppendSkill[]>> {
     return apiCall(api.get('/append_skills'));
+  }
+}
+
+export class TraitAPI {
+  // Get all traits
+  static async getTraits(): Promise<APIResponse<Trait[]>> {
+    return apiCall(api.get('/traits'));
+  }
+
+  // Get trait by ID
+  static async getTraitById(id: number): Promise<APIResponse<Trait>> {
+    return apiCall(api.get(`/traits/${id}`));
+  }
+
+  // Create new trait
+  static async createTrait(trait: Partial<Trait>): Promise<APIResponse<Trait>> {
+    return apiCall(api.post('/traits', trait));
+  }
+
+  // Update trait
+  static async updateTrait(id: number, trait: Partial<Trait>): Promise<APIResponse<Trait>> {
+    return apiCall(api.patch(`/traits/${id}`, trait));
+  }
+
+  // Delete trait
+  static async deleteTrait(id: number): Promise<void> {
+    await apiCall(api.delete(`/traits/${id}`));
   }
 }
 

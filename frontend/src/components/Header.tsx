@@ -1,9 +1,11 @@
 import React from 'react';
 import { GlobeAltIcon } from '@heroicons/react/24/outline';
+import { Link, useLocation } from 'react-router-dom';
 import { useLocale } from '../context/LocaleContext';
 
 const Header: React.FC = () => {
   const { locale, toggleLocale } = useLocale();
+  const location = useLocation();
 
   return (
     <header className="bg-gray-800 border-b border-gray-700 shadow-lg">
@@ -23,28 +25,38 @@ const Header: React.FC = () => {
             </div>
           </div>
 
+          {/* Navigation */}
+          <nav className="hidden md:flex items-center space-x-6">
+            <Link
+              to="/"
+              className={`transition-colors duration-200 ${location.pathname === '/'
+                ? 'text-gold font-semibold'
+                : 'text-gray-300 hover:text-gold'
+                }`}
+            >
+              Servants
+            </Link>
+            <Link
+              to="/traits"
+              className={`transition-colors duration-200 ${location.pathname === '/traits'
+                ? 'text-gold font-semibold'
+                : 'text-gray-300 hover:text-gold'
+                }`}
+            >
+              Traits
+            </Link>
+          </nav>
+
           {/* Language Switch */}
           <div className="flex items-center space-x-6">
             <button
               onClick={toggleLocale}
-              className="flex items-center space-x-2 text-gray-300 transition-colors duration-200"
+              className="flex items-center space-x-2 text-gray-300 hover:text-gold transition-colors duration-200"
             >
               <GlobeAltIcon className="w-5 h-5" />
               <span>{locale === 'en' ? 'English' : '日本語'}</span>
             </button>
           </div>
-
-          {/* <nav className="hidden md:flex items-center space-x-6">
-            <a href="#" className="text-gray-300 hover:text-gold transition-colors duration-200">
-              Servants
-            </a>
-            <a href="#" className="text-gray-300 hover:text-gold transition-colors duration-200">
-              Analytics
-            </a>
-            <a href="#" className="text-gray-300 hover:text-gold transition-colors duration-200">
-              Settings
-            </a>
-          </nav> */}
         </div>
       </div>
     </header>

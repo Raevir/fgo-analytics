@@ -20,7 +20,7 @@ export class TraitService {
           name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
           description_en: row.description_en,
           description_jp: row.description_jp,
-          description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
+          description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
           type: row.type,
           target: row.target,
           created_at: row.created_at
@@ -117,7 +117,7 @@ export class TraitService {
           name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
           description_en: row.description_en,
           description_jp: row.description_jp,
-          description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
+          description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
           type: row.type,
           target: row.target,
           usage_count: row.usage_count,
@@ -194,7 +194,7 @@ export class TraitService {
           name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
           description_en: row.description_en,
           description_jp: row.description_jp,
-          description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
+          description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
           type: row.type,
           target: row.target,
           applies_to: row.target,
@@ -233,6 +233,186 @@ export class TraitService {
             return;
           }
           resolve();
+        });
+      });
+    });
+  }
+
+  // Create new trait
+  async createTrait(traitData: Partial<Trait>): Promise<Trait> {
+    return new Promise((resolve, reject) => {
+      const query = `
+        INSERT INTO traits (name_en, name_jp, name_jp_furigana, description_en, description_jp, description_jp_furigana, type, target)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      `;
+
+      const params = [
+        traitData.name_en,
+        traitData.name_jp || null,
+        traitData.name_jp_furigana ? JSON.stringify(traitData.name_jp_furigana) : null,
+        traitData.description_en || null,
+        traitData.description_jp || null,
+        traitData.description_jp_furigana ? JSON.stringify(traitData.description_jp_furigana) : null,
+        traitData.type || 'NEUTRAL',
+        traitData.target || 'SELF'
+      ];
+
+      db.run(query, params, function (err) {
+        if (err) {
+          reject(err);
+          return;
+        }
+
+        // Get the created trait
+        db.get('SELECT * FROM traits WHERE id = ?', [this.lastID], (err, row: any) => {
+          if (err) {
+            reject(err);
+            return;
+          }
+
+          resolve({
+            id: row.id,
+            name_en: row.name_en,
+            name_jp: row.name_jp,
+            name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
+            description_en: row.description_en,
+            description_jp: row.description_jp,
+            description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
+            type: row.type,
+            target: row.target,
+            created_at: row.created_at
+          });
+        });
+      });
+    });
+  }
+
+  // Update trait
+  async updateTrait(id: number, traitData: Partial<Trait>): Promise<Trait> {
+    return new Promise((resolve, reject) => {
+      const updateFields = [];
+      const params = [];
+
+      if (traitData.name_en !== undefined) {
+        updateFields.push('name_en = ?');
+        params.push(traitData.name_en);
+      }
+      if (traitData.name_jp !== undefined) {
+        updateFields.push('name_jp = ?');
+        params.push(traitData.name_jp);
+      }
+      if (traitData.name_jp_furigana !== undefined) {
+        updateFields.push('name_jp_furigana = ?');
+        params.push(traitData.name_jp_furigana ? JSON.stringify(traitData.name_jp_furigana) : null);
+      }
+      if (traitData.description_en !== undefined) {
+        updateFields.push('description_en = ?');
+        params.push(traitData.description_en);
+      }
+      if (traitData.description_jp !== undefined) {
+        updateFields.push('description_jp = ?');
+        params.push(traitData.description_jp);
+      }
+      if (traitData.description_jp_furigana !== undefined) {
+        updateFields.push('description_jp_furigana = ?');
+        params.push(traitData.description_jp_furigana ? JSON.stringify(traitData.description_jp_furigana) : null);
+      }
+      if (traitData.type !== undefined) {
+        updateFields.push('type = ?');
+        params.push(traitData.type);
+      }
+      if (traitData.target !== undefined) {
+        updateFields.push('target = ?');
+        params.push(traitData.target);
+      }
+
+      if (updateFields.length === 0) {
+        reject(new Error('No fields to update'));
+        return;
+      }
+
+      params.push(id);
+      const query = `UPDATE traits SET ${updateFields.join(', ')} WHERE id = ?`;
+
+      db.run(query, params, function (err) {
+        if (err) {
+          reject(err);
+          return;
+        }
+
+        // Get the updated trait
+        db.get('SELECT * FROM traits WHERE id = ?', [id], (err, row: any) => {
+          if (err) {
+            reject(err);
+            return;
+          }
+
+          if (!row) {
+            reject(new Error('Trait not found'));
+            return;
+          }
+
+          resolve({
+            id: row.id,
+            name_en: row.name_en,
+            name_jp: row.name_jp,
+            name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
+            description_en: row.description_en,
+            description_jp: row.description_jp,
+            description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
+            type: row.type,
+            target: row.target,
+            created_at: row.created_at
+          });
+        });
+      });
+    });
+  }
+
+  // Delete trait
+  async deleteTrait(id: number): Promise<void> {
+    return new Promise((resolve, reject) => {
+      db.run('DELETE FROM traits WHERE id = ?', [id], function (err) {
+        if (err) {
+          reject(err);
+          return;
+        }
+
+        if (this.changes === 0) {
+          reject(new Error('Trait not found'));
+          return;
+        }
+
+        resolve();
+      });
+    });
+  }
+
+  // Get trait by ID
+  async getTraitById(id: number): Promise<Trait> {
+    return new Promise((resolve, reject) => {
+      db.get('SELECT * FROM traits WHERE id = ?', [id], (err, row: any) => {
+        if (err) {
+          reject(err);
+          return;
+        }
+
+        if (!row) {
+          reject(new Error('Trait not found'));
+          return;
+        }
+
+        resolve({
+          id: row.id,
+          name_en: row.name_en,
+          name_jp: row.name_jp,
+          name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
+          description_en: row.description_en,
+          description_jp: row.description_jp,
+          description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
+          type: row.type,
+          target: row.target,
+          created_at: row.created_at
         });
       });
     });
