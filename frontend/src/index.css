@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-platinum: oklch(0.9307 0.0013 106.43);
+  --color-maize: oklch(0.9276 0.1503 102.76);
+  --color-safety-orange: oklch(0.6906 0.1548 52.7);
+  --color-gold: oklch(0.8868 0.182186 95.3305);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #2d2d2d;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #555; 
+  border-radius: 4px;
+  border: 2px solid #2d2d2d;
+}
