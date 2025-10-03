@@ -138,7 +138,7 @@ export default function TraitSelect({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.14 }}
-            className="max-h-60 overflow-auto rounded-lg bg-gray-800 py-1 shadow-xl ring-1 ring-black ring-opacity-5 border border-gray-600"
+            className="overflow-auto max-h-96 rounded-lg bg-gray-800 py-1 shadow-xl ring-1 ring-black ring-opacity-5 border border-gray-600"
             style={{
               position: 'absolute',
               top: portalStyle.top,

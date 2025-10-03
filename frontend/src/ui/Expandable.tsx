@@ -51,7 +51,8 @@ export default function Expandable({
           opacity: isExpanded ? 1 : 0,
         }}
         transition={{ duration: 0.3, ease: 'easeInOut' }}
-        style={{ overflow: 'hidden' }}
+        style={{ overflow: 'visible' }}
+        className="px-1"
       >
         {children}
       </motion.div>
