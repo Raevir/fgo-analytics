@@ -110,7 +110,7 @@ const traits = [
     ],
     description_en: null,
     description_jp: null,
-    description_jp_furigana: null,  
+    description_jp_furigana: null,
     type: 'ALIGNMENT',
     target: 'SELF'
   },
@@ -123,7 +123,7 @@ const traits = [
     ],
     description_en: null,
     description_jp: null,
-    description_jp_furigana: null,  
+    description_jp_furigana: null,
     type: 'ALIGNMENT',
     target: 'SELF'
   },
@@ -136,7 +136,7 @@ const traits = [
     ],
     description_en: null,
     description_jp: null,
-    description_jp_furigana: null,  
+    description_jp_furigana: null,
     type: 'ALIGNMENT',
     target: 'SELF'
   },
@@ -456,6 +456,676 @@ const traits = [
     type: 'NEUTRAL',
     target: 'SELF'
   },
+  {
+    name_en: "Amazoness",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Animal Characteristics Servant",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Argo-Related",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Artificial Demon",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Automata",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Beautiful Boy",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Caenis",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Child Servant",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Consort Yu",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Defender",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Demi-Servant",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Demon Beast",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Demon God Pillar",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Demonic",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Demonic Beast Servant",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Divine Spirit",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Divinity",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Dragon Slayer",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Earth or Sky",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Existence Outside the Domain",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Fairy Tale Servant",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Fate/stay night Servant",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Feminine Looking",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Genji",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Ghost",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Giant",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Goddess Servant",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Greek Mythology Male",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Group Servant",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Hominidae Servant",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Human",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Illya",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Immune to Pigify",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "King",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: "A trait categorized by the game for a type of ruler of a country, kingdom or empire regardless of gender.",
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Levitating Servant",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Living Human",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Loved One",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Mechanical",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Moon",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Mount Liang",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Nobunaga",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Non-Animal",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Obstacle Maker",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Oni",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Pseudo-Servant",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Roman",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Saber Class Servant",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Sakura Series",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Serpent",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Servant",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Servant with Sky Attribute",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Seven Knights Servant",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Shadow Servant",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Shinsengumi",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Shuten Dōji",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Skeleton",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Soldier",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Spaceflight-able Servant",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Summer Mode Servant",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Super Large",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: "Super Giant (NA). A trait categorized by the game for a type of taller than Giant trait.",
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Threat to Humanity",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Unknown Gender",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Valkyrie",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Weak to Enuma Elish",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Werebeast",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Wild Beast",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  },
+  {
+    name_en: "Zombie",
+    name_jp: null,
+    name_jp_furigana: null,
+    description_en: null,
+    description_jp: null,
+    description_jp_furigana: null,
+    type: "NEUTRAL",
+    target: "SELF"
+  }
 ];
 
 // Sample craft essences data
