@@ -122,16 +122,24 @@ const Servants: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-36">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-2xl font-bold text-white mb-2">Servant Collection</h2>
-          <p className="text-gray-400">
-            {totalServants} servants found • Page {pagination.page} of {totalPages}
-          </p>
+      {/* Page Header */}
+      <div className="bg-gray-900 border border-gray-700 rounded-lg p-6 shadow-lg">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold text-white mb-2">Servant Collection</h1>
+          </div>
+          <div className="text-right">
+            <div className="text-2xl font-bold text-gold">{totalServants}</div>
+            <div className="text-sm text-gray-400">Total Sevants</div>
+          </div>
         </div>
+      </div>
+
+      <div
+        className="flex justify-end"
+      >
         <button
-          className="px-4 py-2 bg-gold text-gray-900 font-semibold rounded-lg hover:bg-yellow-400 transition-colors duration-200 mt-4 sm:mt-0"
+          className="px-4 py-2 flex justify-end bg-gold text-gray-900 font-semibold rounded-lg hover:bg-yellow-400 transition-colors duration-200 mt-4 sm:mt-0"
           onClick={() => setEditedServant(undefined)}
         >
           Add New Servant
