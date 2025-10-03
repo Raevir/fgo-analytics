@@ -110,7 +110,7 @@ export class ServantController {
         return;
       }
 
-      const servant = await this.servantService.createServant(servantData);
+      const servant = await this.servantService.createOrUpdateServant(null, servantData);
       
       res.status(201).json({
         success: true,
