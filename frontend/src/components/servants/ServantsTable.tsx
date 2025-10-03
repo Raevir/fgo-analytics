@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import { Servant } from '@shared/types';
-import { PencilIcon, TrashIcon } from '@heroicons/react/24/outline';
+import { PencilIcon, TrashIcon, ChevronUpIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
 import { LocalizedName } from '../../utils/localeUtils';
 import { BorderWrapper } from '../../ui/BorderWrapper';
 import { HoverTooltip } from '../../ui/HoverTooltip';
@@ -8,7 +8,8 @@ import { HoverCard } from '../../ui/HoverCard';
 import { BondCrystal } from '../../ui/BondCrystal';
 import { getBondProgressPercentage } from '../../utils/bond';
 import { useLocale } from '../../context/LocaleContext';
-import { SERVANT_CLASSES } from '@shared/constants/classes';
+import { SERVANT_CLASSES, SERVANT_CLASS_LIST } from '@shared/constants/classes';
+import CustomSelect, { SelectOption } from '../../ui/CustomSelect';
 import TraitBox from '../../ui/TraitBox';
 
 interface ServantsTableProps {
@@ -17,8 +18,62 @@ interface ServantsTableProps {
   deleteServant: (id: number) => Promise<void>;
 }
 
+type SortField = 'name' | 'class' | 'rarity' | 'level' | 'bond_level' | 'bond_exp';
+type SortDirection = 'asc' | 'desc' | null;
+
+interface SortState {
+  field: SortField | null;
+  direction: SortDirection;
+}
+
+interface FilterState {
+  name: string;
+  class: string | null;
+  rarity: number | null;
+  level: string;
+  bond_level: string;
+  bond_exp: string;
+}
+
 const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServant, deleteServant }) => {
   const { locale } = useLocale();
+
+  // Sorting state
+  const [sortState, setSortState] = useState<SortState>({ field: null, direction: null });
+
+  // Filtering state
+  const [filters, setFilters] = useState<FilterState>({
+    name: '',
+    class: '',
+    rarity: 0,
+    level: '',
+    bond_level: '',
+    bond_exp: ''
+  });
+
+  const servantClassOptions: SelectOption[] = [
+    {
+      key: "",
+      name: "All Classes",
+      icon: "/media/icons/class/all.webp"
+    },
+    ...SERVANT_CLASS_LIST.map(cls => ({
+      key: cls.key,
+      name: cls.name,
+      icon: cls.icon
+    }))
+  ];
+
+  const servantRarityOptions: SelectOption<number>[] = [
+    {
+      key: 0,
+      name: "All Rarities"
+    },
+    ...[5, 4, 3, 2, 1].map(r => ({
+      key: r,
+      name: `${r} ${'★'.repeat(r)}`
+    }))
+  ]
 
   const confirmServantDelete = (servant: Servant) => {
     if (window.confirm(`Are you sure you want to delete ${servant.name_en}?`)) {
@@ -26,42 +81,257 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
     }
   };
 
+  // Handle sorting
+  const handleSort = (field: SortField) => {
+    setSortState(prev => {
+      if (prev.field === field) {
+        // Cycle through: asc -> desc -> null
+        if (prev.direction === 'asc') return { field, direction: 'desc' };
+        if (prev.direction === 'desc') return { field: null, direction: null };
+        return { field, direction: 'asc' };
+      }
+      return { field, direction: 'asc' };
+    });
+  };
+
+  // Handle filter changes
+  const handleFilterChange = (field: keyof FilterState, value: string | number | null) => {
+    setFilters(prev => ({ ...prev, [field]: value }));
+  };
+
+  // Get sort icon
+  const getSortIcon = (field: SortField) => {
+    if (sortState.field !== field) {
+      return <ChevronUpIcon className="w-4 h-4 text-gray-500 opacity-50" />;
+    }
+    if (sortState.direction === 'asc') {
+      return <ChevronUpIcon className="w-4 h-4 text-gold" />;
+    }
+    if (sortState.direction === 'desc') {
+      return <ChevronDownIcon className="w-4 h-4 text-gold" />;
+    }
+    return <ChevronUpIcon className="w-4 h-4 text-gray-500 opacity-50" />;
+  };
+
+  // Filter and sort servants
+  const filteredAndSortedServants = useMemo(() => {
+    let filtered = servants.filter(servant => {
+      // Name filter
+      if (filters.name && !servant.name_en.toLowerCase().includes(filters.name.toLowerCase()) &&
+        !(servant.name_jp?.toLowerCase().includes(filters.name.toLowerCase()))) {
+        return false;
+      }
+
+      // Class filter
+      if (filters.class && servant.class !== filters.class) {
+        return false;
+      }
+
+      // Rarity filter
+      if (filters.rarity && servant.rarity !== filters.rarity) {
+        return false;
+      }
+
+      // Level filter
+      if (filters.level) {
+        const level = parseInt(filters.level);
+        if (isNaN(level) || servant.level !== level) {
+          return false;
+        }
+      }
+
+      // Bond level filter
+      if (filters.bond_level) {
+        const bondLevel = parseInt(filters.bond_level);
+        if (isNaN(bondLevel) || servant.bond_level !== bondLevel) {
+          return false;
+        }
+      }
+
+      // Bond exp filter
+      if (filters.bond_exp) {
+        const bondExp = parseInt(filters.bond_exp);
+        if (isNaN(bondExp) || servant.bond_exp !== bondExp) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+
+    // Sort servants
+    if (sortState.field && sortState.direction) {
+      filtered.sort((a, b) => {
+        let aValue: any, bValue: any;
+
+        switch (sortState.field) {
+          case 'name':
+            aValue = a.name_en.toLowerCase();
+            bValue = b.name_en.toLowerCase();
+            break;
+          case 'class':
+            aValue = a.class;
+            bValue = b.class;
+            break;
+          case 'rarity':
+            aValue = a.rarity;
+            bValue = b.rarity;
+            break;
+          case 'level':
+            aValue = a.level;
+            bValue = b.level;
+            break;
+          case 'bond_level':
+            aValue = a.bond_level;
+            bValue = b.bond_level;
+            break;
+          case 'bond_exp':
+            aValue = a.bond_exp;
+            bValue = b.bond_exp;
+            break;
+          default:
+            return 0;
+        }
+
+        if (aValue < bValue) return sortState.direction === 'asc' ? -1 : 1;
+        if (aValue > bValue) return sortState.direction === 'asc' ? 1 : -1;
+        return 0;
+      });
+    }
+
+    return filtered;
+  }, [servants, filters, sortState]);
+
   return (
     <div className="bg-gray-900 border border-gray-700 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300">
       <table className="w-full border border-gray-700 rounded-lg">
         <thead className="bg-gray-700 sticky -top-0.5 z-50">
+          {/* Header row with sortable columns */}
           <tr>
-            <th className="px-4 py-3 text-center text-xs font-medium text-gray-300 uppercase tracking-wider">
-              Servant
+            <th className="px-4 py-3 text-center text-base font-medium text-gray-300 tracking-wider">
+              <button
+                onClick={() => handleSort('name')}
+                className="flex items-center justify-center uppercase gap-1 hover:text-gold transition-colors"
+              >
+                Servant
+                {getSortIcon('name')}
+              </button>
             </th>
-            <th className="px-4 py-3 text-center text-xs font-medium text-gray-300 uppercase tracking-wider">
-              Class
+            <th className="px-4 py-3 text-center text-base font-medium text-gray-300 tracking-wider">
+              <button
+                onClick={() => handleSort('class')}
+                className="flex items-center justify-center uppercase gap-1 hover:text-gold transition-colors"
+              >
+                Class
+                {getSortIcon('class')}
+              </button>
             </th>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
-              Rarity
+            <th className="px-4 py-3 text-left text-base font-medium text-gray-300 tracking-wider">
+              <button
+                onClick={() => handleSort('rarity')}
+                className="flex items-center uppercase gap-1 hover:text-gold transition-colors"
+              >
+                Rarity
+                {getSortIcon('rarity')}
+              </button>
             </th>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
-              Level
+            <th className="px-4 py-3 text-left text-base font-medium text-gray-300 tracking-wider">
+              <button
+                onClick={() => handleSort('level')}
+                className="flex items-center uppercase gap-1 hover:text-gold transition-colors"
+              >
+                Level
+                {getSortIcon('level')}
+              </button>
             </th>
-            <th className="px-4 py-3 text-center text-xs font-medium text-gray-300 uppercase tracking-wider">
-              Bond
+            <th className="px-4 py-3 text-center text-base font-medium text-gray-300 tracking-wider">
+              <button
+                onClick={() => handleSort('bond_level')}
+                className="flex items-center justify-center uppercase gap-1 hover:text-gold transition-colors"
+              >
+                Bond
+                {getSortIcon('bond_level')}
+              </button>
             </th>
-            <th className="px-4 py-3 text-center text-xs font-medium text-gray-300 uppercase tracking-wider">
+            <th className="px-4 py-3 text-center text-base font-medium text-gray-300 uppercase tracking-wider">
               Cards
             </th>
-            <th className="px-4 py-3 text-center text-xs font-medium text-gray-300 uppercase tracking-wider">
+            <th className="px-4 py-3 text-center text-base font-medium text-gray-300 uppercase tracking-wider">
               Skills
             </th>
-            <th className="px-4 py-3 text-center text-xs font-medium text-gray-300 uppercase tracking-wider">
+            <th className="px-4 py-3 text-center text-base font-medium text-gray-300 uppercase tracking-wider">
               NP
             </th>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+            <th className="px-4 py-3 text-left text-base font-medium text-gray-300 uppercase tracking-wider">
               Actions
+            </th>
+          </tr>
+
+          {/* Filter row */}
+          <tr className="bg-gray-600">
+            <th className="px-2 py-2">
+              <input
+                type="text"
+                placeholder="Filter by name..."
+                value={filters.name}
+                onChange={(e) => handleFilterChange('name', e.target.value)}
+                className="w-full h-12 px-2 py-1 text-sm bg-gray-700 border border-gray-500 rounded text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-gold"
+              />
+            </th>
+            <th className="px-2 py-2">
+              <CustomSelect
+                value={filters.class}
+                onChange={(val) => handleFilterChange('class', val)}
+                options={servantClassOptions}
+                placeholder="Select a class"
+              />
+            </th>
+            <th className="px-2 py-2">
+              <CustomSelect<number>
+                value={filters.rarity}
+                onChange={(val) => handleFilterChange('rarity', val)}
+                options={servantRarityOptions}
+                placeholder="Select rarity"
+              />
+            </th>
+            <th className="px-2 py-2">
+              <input
+                type="number"
+                placeholder="Level"
+                value={filters.level}
+                onChange={(e) => handleFilterChange('level', e.target.value)}
+                className="w-full h-12 px-2 py-1 text-sm bg-gray-700 border border-gray-500 rounded text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-gold"
+                min="1"
+                max="120"
+              />
+            </th>
+            <th className="px-2 py-2">
+              <input
+                type="number"
+                placeholder="Bond Level"
+                value={filters.bond_level}
+                onChange={(e) => handleFilterChange('bond_level', e.target.value)}
+                className="w-full h-12 px-2 py-1 text-sm bg-gray-700 border border-gray-500 rounded text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-gold"
+                min="0"
+                max="15"
+              />
+            </th>
+            <th className="px-2 py-2">
+              {/* Empty cell for Cards column */}
+            </th>
+            <th className="px-2 py-2">
+              {/* Empty cell for Skills column */}
+            </th>
+            <th className="px-2 py-2">
+              {/* Empty cell for NP column */}
+            </th>
+            <th className="px-2 py-2">
+              {/* Empty cell for Actions column */}
             </th>
           </tr>
         </thead>
         <tbody>
-          {servants.map((servant) => (
+          {filteredAndSortedServants.map((servant) => (
             <React.Fragment key={servant.id}>
               {/* 1st Row coherent with <th>  */}
               <tr className="border-b-1 border-gray-800">
@@ -164,8 +434,8 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
                       progress={getBondProgressPercentage(servant.bond_level, servant.bond_exp)}
                     />
 
-                    {/* Progress bar for levels 11-14 */}
-                    {servant.bond_level >= 11 && servant.bond_level < 15 && (
+                    {/* Progress bar for bond experience */}
+                    {servant.bond_exp != 0 ? (
                       <div className="flex-1 max-w-xs">
                         <div className="text-xs text-white mb-1 drop-shadow-md">
                           {servant.bond_exp.toLocaleString()} EXP
@@ -179,10 +449,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
                           />
                         </div>
                       </div>
-                    )}
-
-                    {/* Max bond indicator */}
-                    {servant.bond_exp === 0 && (
+                    ) : (
                       <span className="font-bold text-sm drop-shadow-lg bg-gradient-to-r from-amber-600 to-amber-400 bg-clip-text text-transparent">
                         MAX
                       </span>
