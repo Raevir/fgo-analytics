@@ -9,7 +9,6 @@ const Traits: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const { showToast } = useContext(ToastContext);
 
-  // Load traits on component mount
   useEffect(() => {
     loadTraits();
   }, []);
@@ -92,7 +91,6 @@ const Traits: React.FC = () => {
         </div>
       </div>
 
-      {/* Traits Table */}
       <TraitsTable
         traits={traits}
         createTrait={createTrait}
