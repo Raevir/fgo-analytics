@@ -1,4 +1,4 @@
-export const VALID_JUNCTIONS = ['servant', 'craft_essence', 'skill', 'noble_phantasm']
+export const VALID_JUNCTIONS = ['servant', 'craft_essence', 'skill', 'noble_phantasm', 'all_traits'] as readonly string[]
 
 export enum TraitType {
   BUFF = "BUFF",
