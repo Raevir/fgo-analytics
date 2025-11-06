@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Servant } from '@shared/types';
+import { Servant, ServantFilterState } from '@shared/types';
 import { PencilIcon, TrashIcon, ChevronUpIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
 import { LocalizedName } from '../../utils/localeUtils';
 import { BorderWrapper } from '../../ui/BorderWrapper';
@@ -16,6 +16,8 @@ interface ServantsTableProps {
   servants: Servant[];
   setEditedServant: (servant: Servant) => void;
   deleteServant: (id: number) => Promise<void>;
+  filters: ServantFilterState;
+  setFilters: React.Dispatch<React.SetStateAction<ServantFilterState>>;
 }
 
 type SortField = 'name' | 'class' | 'rarity' | 'level' | 'bond_level' | 'bond_exp';
@@ -26,30 +28,17 @@ interface SortState {
   direction: SortDirection;
 }
 
-interface FilterState {
-  name: string;
-  class: string | null;
-  rarity: number | null;
-  level: string;
-  bond_level: string;
-  bond_exp: string;
-}
-
-const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServant, deleteServant }) => {
+const ServantsTable: React.FC<ServantsTableProps> = ({
+  servants,
+  setEditedServant,
+  deleteServant,
+  filters,
+  setFilters
+}) => {
   const { locale } = useLocale();
 
   // Sorting state
   const [sortState, setSortState] = useState<SortState>({ field: null, direction: null });
-
-  // Filtering state
-  const [filters, setFilters] = useState<FilterState>({
-    name: '',
-    class: '',
-    rarity: 0,
-    level: '',
-    bond_level: '',
-    bond_exp: ''
-  });
 
   const servantClassOptions: SelectOption[] = [
     {
@@ -95,7 +84,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
   };
 
   // Handle filter changes
-  const handleFilterChange = (field: keyof FilterState, value: string | number | null) => {
+  const handleFilterChange = (field: keyof ServantFilterState, value: string | number | null) => {
     setFilters(prev => ({ ...prev, [field]: value }));
   };
 
@@ -114,54 +103,9 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
   };
 
   // Filter and sort servants
-  const filteredAndSortedServants = useMemo(() => {
-    let filtered = servants.filter(servant => {
-      // Name filter
-      if (filters.name && !servant.name_en.toLowerCase().includes(filters.name.toLowerCase()) &&
-        !(servant.name_jp?.toLowerCase().includes(filters.name.toLowerCase()))) {
-        return false;
-      }
-
-      // Class filter
-      if (filters.class && servant.class !== filters.class) {
-        return false;
-      }
-
-      // Rarity filter
-      if (filters.rarity && servant.rarity !== filters.rarity) {
-        return false;
-      }
-
-      // Level filter
-      if (filters.level) {
-        const level = parseInt(filters.level);
-        if (isNaN(level) || servant.level !== level) {
-          return false;
-        }
-      }
-
-      // Bond level filter
-      if (filters.bond_level) {
-        const bondLevel = parseInt(filters.bond_level);
-        if (isNaN(bondLevel) || servant.bond_level !== bondLevel) {
-          return false;
-        }
-      }
-
-      // Bond exp filter
-      if (filters.bond_exp) {
-        const bondExp = parseInt(filters.bond_exp);
-        if (isNaN(bondExp) || servant.bond_exp !== bondExp) {
-          return false;
-        }
-      }
-
-      return true;
-    });
-
-    // Sort servants
+  const sortedServants = useMemo(() => {
     if (sortState.field && sortState.direction) {
-      filtered.sort((a, b) => {
+      const sorted = servants.sort((a, b) => {
         let aValue: any, bValue: any;
 
         switch (sortState.field) {
@@ -195,11 +139,14 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
 
         if (aValue < bValue) return sortState.direction === 'asc' ? -1 : 1;
         if (aValue > bValue) return sortState.direction === 'asc' ? 1 : -1;
+
         return 0;
       });
-    }
 
-    return filtered;
+      return sorted;
+    } else {
+      return servants
+    }
   }, [servants, filters, sortState]);
 
   return (
@@ -253,9 +200,9 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
                 {getSortIcon('bond_level')}
               </button>
             </th>
-            <th className="px-4 py-3 text-center text-base font-medium text-gray-300 uppercase tracking-wider">
+            {/* <th className="px-4 py-3 text-center text-base font-medium text-gray-300 uppercase tracking-wider">
               Cards
-            </th>
+            </th> */}
             <th className="px-4 py-3 text-center text-base font-medium text-gray-300 uppercase tracking-wider">
               Skills
             </th>
@@ -316,9 +263,9 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
                 max="15"
               />
             </th>
-            <th className="px-2 py-2">
-              {/* Empty cell for Cards column */}
-            </th>
+            {/* <th className="px-2 py-2">
+              Empty cell for Cards column
+            </th> */}
             <th className="px-2 py-2">
               {/* Empty cell for Skills column */}
             </th>
@@ -331,7 +278,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
           </tr>
         </thead>
         <tbody>
-          {filteredAndSortedServants.map((servant) => (
+          {sortedServants.map((servant) => (
             <React.Fragment key={servant.id}>
               {/* 1st Row coherent with <th>  */}
               <tr className="border-b-1 border-gray-800">
@@ -347,6 +294,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
                             <img
                               src={servant.icon_url}
                               alt={servant.name_en}
+                              loading="lazy"
                               className="w-full h-full object-cover rounded-xl"
                             />
                           ) : null}
@@ -360,6 +308,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
                             <img
                               src={servant.portrait_url}
                               alt={servant.name_en}
+                              loading="lazy"
                               className="w-full h-full object-cover"
                             />
                           </BorderWrapper>
@@ -403,6 +352,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
                     <img
                       src={servant.is_grand ? SERVANT_CLASSES[servant.class].grandIcon : SERVANT_CLASSES[servant.class].icon}
                       alt={servant.class}
+                      loading="lazy"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -459,8 +409,8 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
 
                 {/* TODO */}
                 {/* Command Card Column */}
-                <td className="px-4 py-3">
-                  {/* <div className='flex items-center'>
+                {/* <td className="px-4 py-3">
+                  <div className='flex items-center'>
                     {Array.from({ length: 5 }, (_, i) => (
                       <div
                         key={i}
@@ -469,12 +419,13 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
                         <img
                           src={"/media/icons/np/Arts.webp"}
                           alt={`CC_ICON_${i}`}
+                          loading="lazy"
                           className="w-full h-full object-cover"
                         />
                       </div>
                     ))}
-                  </div> */}
-                </td>
+                  </div>
+                </td> */}
 
                 {/* Skills Column */}
                 <td className="px-4 py-3">
@@ -497,6 +448,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
                                     <img
                                       src={skill.icon_url}
                                       alt="SKILL_ICON"
+                                      loading="lazy"
                                       className="w-full h-full object-cover"
                                     />
                                     {skill.level !== 0 && (
@@ -532,11 +484,8 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
                                           </div>
                                         ) : undefined
                                       }
-                                      cardOverlay={
-                                        <div className={`
-                                          absolute top-2 right-2 transform -translate-y-1/4 z-10
-                                          text-2xl font-bold text-white
-                                        `}>
+                                      topRightContent={
+                                        <div className="text-2xl font-bold text-white">
                                           CD: {skill.cooldown}
                                         </div>
                                       }
@@ -562,6 +511,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
                               <img
                                 src={appendSkill.icon_url}
                                 alt={`APPEND_${appendSkill.position}`}
+                                loading="lazy"
                                 className={`
                                   w-full h-full object-cover
                                   ${appendSkill.level === 0 && "saturate-0 opacity-25"}
@@ -619,6 +569,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
                             <img
                               src={np.icon_url}
                               alt="NP_ICON"
+                              loading="lazy"
                               className="w-full h-full object-cover"
                             />
                           </div>
@@ -669,77 +620,13 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
               <tr className='border-b-1 border-gray-600'>
                 <td className='px-4 py-3' colSpan={8}>
                   <div className="flex flex-wrap items-center">
-                    {/* Passive Skills */}
-                    <div className="w-1/2 p-2">
-                      {servant.skills && servant.skills
-                        .filter((s) => s.position === 0)
-                        .map((skill) => (
-                          <HoverTooltip
-                            key={skill.id}
-                            trigger={
-                              <div className="relative w-15 h-15 overflow-hidden flex items-center justify-center hover:scale-110 rounded transition duration-300">
-                                <img
-                                  src={skill.icon_url}
-                                  alt="SKILL_ICON"
-                                  className="w-full h-full object-cover"
-                                />
-                                {skill.level !== 0 && (
-                                  <div className={`
-                                    absolute bottom-1 left-1 cursor-default transform -translate-x-1/4 translate-y-1/4 z-10
-                                    text-lg font-bold [-webkit-text-stroke:1px_black] [text-shadow:0_0_3px_#000,0_0_3px_#000,0_0_3px_#000,0_0_3px_#000,0_0_3px_#000,0_0_3px_#000,0_0_3px_#000]
-                                    ${skill.upgrade === 1 ? "text-maize" : skill.upgrade === 2 ? "text-safety-orange" : "text-platinum"} 
-                                  `}>
-                                    {skill.level}
-                                  </div>
-                                )}
-                              </div>
-                            }
-                            tooltip={
-                              <BorderWrapper className="bg-gradient-to-tr from-blue-500 to-sky-500 rounded z-10">
-                                <HoverCard
-                                  text_en={skill.name_en}
-                                  text_jp={skill.name_jp}
-                                  text_jp_furigana={skill.name_jp_furigana}
-                                  text_2_en={skill.description_en}
-                                  text_2_jp={skill.description_jp}
-                                  text_2_jp_furigana={skill.description_jp_furigana}
-                                  imageURL={skill.icon_url}
-                                  traits={skill.traits}
-                                  imageOverlay={
-                                    skill.level !== 0 ? (
-                                      <div className={`
-                                        absolute bottom-2 left-2 transform -translate-x-1/4 translate-y-1/4 z-10
-                                        text-2xl font-bold [-webkit-text-stroke:1px_black] [text-shadow:0_0_3px_#000,0_0_3px_#000,0_0_3px_#000,0_0_3px_#000,0_0_3px_#000,0_0_3px_#000,0_0_3px_#000]
-                                        ${skill.upgrade === 1 ? "text-maize" : skill.upgrade === 2 ? "text-safety-orange" : "text-platinum"} 
-                                      `}>
-                                        {skill.level}
-                                      </div>
-                                    ) : undefined
-                                  }
-                                  cardOverlay={
-                                    <div className={`
-                                      absolute top-2 right-2 transform -translate-y-1/4 z-10
-                                      text-2xl font-bold text-white
-                                    `}>
-                                      CD: {skill.cooldown}
-                                    </div>
-                                  }
-                                />
-                              </BorderWrapper>
-                            }
-                          />
-                        ))
-                      }
-                    </div>
-
                     {/* Servant Traits */}
-                    {servant.traits && servant.traits.length > 0 && (
-                      <div className="w-1/2 p-2">
+                    <div className="w-3/4 p-2">
+                      {servant.traits && servant.traits.length > 0 && (
                         <div className="flex flex-wrap gap-1">
                           {servant.traits.map((trait, index) => (
                             <div key={index} className="relative group">
                               <HoverTooltip
-                                key={index}
                                 trigger={
                                   <TraitBox
                                     trait={trait}
@@ -764,8 +651,70 @@ const ServantsTable: React.FC<ServantsTableProps> = ({ servants, setEditedServan
                             </div>
                           ))}
                         </div>
-                      </div>
-                    )}
+                      )}
+                    </div>
+
+                    {/* Passive Skills */}
+                    <div className="w-1/4 p-2">
+                      {servant.skills && (
+                        <div className="flex flex-wrap gap-3">
+                          {servant.skills.filter((s) => s.position === 0).map((skill) => (
+                            <HoverTooltip
+                              key={skill.id}
+                              trigger={
+                                <div className="relative w-15 h-15 overflow-hidden flex items-center justify-center hover:scale-110 rounded transition duration-300">
+                                  <img
+                                    src={skill.icon_url}
+                                    alt="SKILL_ICON"
+                                    loading="lazy"
+                                    className="w-full h-full object-cover"
+                                  />
+                                  {skill.level !== 0 && (
+                                    <div className={`
+                                      absolute bottom-1 left-1 cursor-default transform -translate-x-1/4 translate-y-1/4 z-10
+                                      text-lg font-bold [-webkit-text-stroke:1px_black] [text-shadow:0_0_3px_#000,0_0_3px_#000,0_0_3px_#000,0_0_3px_#000,0_0_3px_#000,0_0_3px_#000,0_0_3px_#000]
+                                      ${skill.upgrade === 1 ? "text-maize" : skill.upgrade === 2 ? "text-safety-orange" : "text-platinum"} 
+                                    `}>
+                                      {skill.level}
+                                    </div>
+                                  )}
+                                </div>
+                              }
+                              tooltip={
+                                <BorderWrapper className="bg-gradient-to-tr from-blue-500 to-sky-500 rounded z-10">
+                                  <HoverCard
+                                    text_en={skill.name_en}
+                                    text_jp={skill.name_jp}
+                                    text_jp_furigana={skill.name_jp_furigana}
+                                    text_2_en={skill.description_en}
+                                    text_2_jp={skill.description_jp}
+                                    text_2_jp_furigana={skill.description_jp_furigana}
+                                    imageURL={skill.icon_url}
+                                    traits={skill.traits}
+                                    imageOverlay={
+                                      skill.level !== 0 ? (
+                                        <div className={`
+                                          absolute bottom-2 left-2 transform -translate-x-1/4 translate-y-1/4 z-10
+                                          text-2xl font-bold [-webkit-text-stroke:1px_black] [text-shadow:0_0_3px_#000,0_0_3px_#000,0_0_3px_#000,0_0_3px_#000,0_0_3px_#000,0_0_3px_#000,0_0_3px_#000]
+                                          ${skill.upgrade === 1 ? "text-maize" : skill.upgrade === 2 ? "text-safety-orange" : "text-platinum"} 
+                                        `}>
+                                          {skill.level}
+                                        </div>
+                                      ) : undefined
+                                    }
+                                    topRightContent={
+                                      <div className="text-2xl font-bold text-white">
+                                        CD: {skill.cooldown}
+                                      </div>
+                                    }
+                                  />
+                                </BorderWrapper>
+                              }
+                            />
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </td>
               </tr>
