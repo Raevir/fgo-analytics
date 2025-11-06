@@ -41,8 +41,10 @@ export class TraitController {
         return;
       }
 
-      const traits = await this.traitService.getTraitsUseCount(junction);
-
+      const traits = junction === 'all_traits' 
+        ? await this.traitService.getTraits() 
+        : await this.traitService.getTraitsUseCount(junction);
+   
       res.json({
         success: true,
         data: traits
