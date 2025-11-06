@@ -10,7 +10,6 @@
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
   },
   "dependencies": {
-    "@headlessui/react": "^1.7.19",
     "@heroicons/react": "^2.0.18",
     "axios": "^1.12.0",
     "motion": "^12.23.18",
