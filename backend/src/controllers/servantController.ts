@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { ServantService } from '../services/servantService';
-import { ServantFilters, Servant } from '../types';
+import { Servant } from '../types';
 
 export class ServantController {
   private servantService: ServantService;
@@ -10,26 +10,13 @@ export class ServantController {
   }
 
   // Get all servants with filtering and pagination
-  async getServants(req: Request, res: Response): Promise<void> {
+  async getServants(_req: Request, res: Response): Promise<void> {
     try {
-      const page = parseInt(req.query.page as string) || 1;
-      const limit = parseInt(req.query.limit as string) || 50;
-      
-      const filters: ServantFilters = {
-        class: req.query.class as string,
-        rarity: req.query.rarity ? parseInt(req.query.rarity as string) : undefined,
-        min_level: req.query.min_level ? parseInt(req.query.min_level as string) : undefined,
-        max_level: req.query.max_level ? parseInt(req.query.max_level as string) : undefined,
-        traits: req.query.traits ? (req.query.traits as string).split(',') : undefined,
-        search: req.query.search as string
-      };
-
-      const result = await this.servantService.getServants(filters, { page, limit });
+      const result = await this.servantService.getServants();
       
       res.json({
         success: true,
-        data: result.data,
-        pagination: result.pagination
+        data: result,
       });
     } catch (error) {
       console.error('Error getting servants:', error);
