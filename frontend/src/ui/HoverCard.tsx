@@ -12,7 +12,7 @@ export const HoverCard: React.FC<{
   imageURL?: string;
   traits?: Trait[];
   imageOverlay?: React.ReactNode | undefined;
-  cardOverlay?: React.ReactNode | undefined;
+  topRightContent?: React.ReactNode | undefined;
 }> = ({
   text_en,
   text_jp,
@@ -23,7 +23,7 @@ export const HoverCard: React.FC<{
   imageURL,
   traits,
   imageOverlay,
-  cardOverlay
+  topRightContent
 }) => {
     return (
       <div className='bg-gray-900'>
@@ -34,12 +34,14 @@ export const HoverCard: React.FC<{
               <img
                 src={imageURL}
                 alt="NP_ICON"
+                loading="lazy"
                 className="w-full h-full rounded-md object-cover border border-gray-700"
               />
               {imageOverlay}
             </div>
           )}
-          <div>
+
+          <div className="flex-1">
             <p className="text-lg font-semibold mb-1">{text_en}</p>
             <LocalizedName
               text_jp={text_jp}
@@ -47,8 +49,15 @@ export const HoverCard: React.FC<{
               locale={'jp'}
             />
           </div>
-        </div>
 
+          {topRightContent && (
+            <div className="shrink-0 ml-2">
+              {topRightContent}
+            </div>
+          )}
+        </div>
+        
+        {/* Additional Text Content Section */}
         {text_2_en && (
           <div className="flex p-2">
             <div>
@@ -61,8 +70,6 @@ export const HoverCard: React.FC<{
             </div>
           </div>
         )}
-
-        {cardOverlay}
 
         {/* Traits Section */}
         {traits && traits.length > 0 && (
