@@ -2,8 +2,6 @@ import axios from 'axios';
 import { apiCall } from '../utils/api_error';
 import {
   Servant,
-  ServantFilters,
-  PaginatedResponse,
   Trait,
   APIResponse,
   AppendSkill
@@ -19,25 +17,8 @@ const api = axios.create({
 });
 
 export class ServantAPI {
-  static async getServants(
-    filters: ServantFilters = {},
-    pagination: { page: number; limit: number } = { page: 1, limit: 50 }
-  ): Promise<PaginatedResponse<Servant>> {
-    const params = new URLSearchParams();
-
-    // Add filters
-    if (filters.class) params.append('class', filters.class);
-    if (filters.rarity) params.append('rarity', filters.rarity.toString());
-    if (filters.min_level) params.append('min_level', filters.min_level.toString());
-    if (filters.max_level) params.append('max_level', filters.max_level.toString());
-    if (filters.traits) params.append('traits', filters.traits.join(','));
-    if (filters.search) params.append('search', filters.search);
-
-    // Add pagination
-    params.append('page', pagination.page.toString());
-    params.append('limit', pagination.limit.toString());
-
-    return apiCall(api.get(`/servants?${params.toString()}`));
+  static async getServants(): Promise<APIResponse<Servant[]>> {
+    return apiCall(api.get('/servants'));
   }
 
   // Get servant by ID
@@ -66,7 +47,7 @@ export class ServantAPI {
   }
 
   // Get all traits
-  static async getTraits(): Promise<Trait[]> {
+  static async getTraits(): Promise<APIResponse<Trait[]>> {
     return apiCall(api.get('/traits'));
   }
 
