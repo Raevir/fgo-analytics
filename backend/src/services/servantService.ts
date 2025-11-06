@@ -1,9 +1,6 @@
 import db from '../database/connection';
 import {
-  Servant,
-  ServantFilters,
-  PaginationOptions,
-  PaginatedResponse,
+  Servant
 } from '@shared/types'
 import { ServantClass } from '@shared/constants/classes';
 import { TraitService } from './traitService';
@@ -24,63 +21,19 @@ export class ServantService {
     this.appendSkillService = new AppendSkillService();
   }
 
-  async getServants(
-    filters: ServantFilters = {},
-    pagination: PaginationOptions = { page: 1, limit: 2000 }
-  ): Promise<PaginatedResponse<Servant>> {
+  async getServants(): Promise<Servant[]> {
     return new Promise((resolve, reject) => {
       let whereClause = 'WHERE 1=1';
       const params: any[] = [];
 
-      // Apply filters
-      if (filters.class) {
-        whereClause += ' AND s.class = ?';
-        params.push(filters.class);
-      }
-
-      if (filters.rarity) {
-        whereClause += ' AND s.rarity = ?';
-        params.push(filters.rarity);
-      }
-
-      if (filters.min_level) {
-        whereClause += ' AND s.level >= ?';
-        params.push(filters.min_level);
-      }
-
-      if (filters.max_level) {
-        whereClause += ' AND s.level <= ?';
-        params.push(filters.max_level);
-      }
-
-      if (filters.min_bond_level) {
-        whereClause += ' AND s.bond_level >= ?';
-        params.push(filters.min_bond_level);
-      }
-
-      if (filters.max_bond_level) {
-        whereClause += ' AND s.bond_level <= ?';
-        params.push(filters.max_bond_level);
-      }
-
-      if (filters.search) {
-        whereClause += ' AND (s.name_en LIKE ? OR s.name_jp LIKE ? OR s.class LIKE ? OR s.external_id LIKE ?)';
-        const searchTerm = `%${filters.search}%`;
-        params.push(searchTerm, searchTerm, searchTerm, searchTerm);
-      }
-
       // Get total count
       const countQuery = `SELECT COUNT(*) as total FROM servants s ${whereClause}`;
 
-      db.get(countQuery, params, async (err, result: any) => {
+      db.get(countQuery, params, async (err) => {
         if (err) {
           reject(err);
           return;
         }
-
-        const total = result.total;
-        const totalPages = Math.ceil(total / pagination.limit);
-        const offset = (pagination.page - 1) * pagination.limit;
 
         try {
           // Get basic servant data
@@ -89,29 +42,15 @@ export class ServantService {
             FROM servants s
             ${whereClause}
             ORDER BY s.rarity DESC, s.level DESC, s.name_en ASC
-            LIMIT ? OFFSET ?
           `;
 
           const servantsRows: any[] = await new Promise((resolve, reject) => {
-            db.all(servantsQuery, [...params, pagination.limit, offset], (err, rows) => {
+            db.all(servantsQuery, [...params], (err, rows) => {
               if (err) reject(err);
               else resolve(rows);
             });
           });
-
-          if (servantsRows.length === 0) {
-            resolve({
-              data: [],
-              pagination: {
-                page: pagination.page,
-                limit: pagination.limit,
-                total,
-                total_pages: totalPages
-              }
-            });
-            return;
-          }
-
+          
           const servantIds = servantsRows.map(row => row.id);
 
           // Get related traits, noble phantasms, skills
@@ -123,7 +62,7 @@ export class ServantService {
           ]);
 
           // Combine everything
-          const servants: Servant[] = servantsRows.map(row => ({
+          resolve(servantsRows.map(row => ({
             id: row.id,
             external_id: row.external_id,
             name_en: row.name_en,
@@ -143,17 +82,7 @@ export class ServantService {
             append_skills: appendSkillsByServantId[row.id] || [],
             noble_phantasms: noblePhantasmsByServantId[row.id] || [],
             traits: traitsByServantId[row.id] || []
-          }));
-
-          resolve({
-            data: servants,
-            pagination: {
-              page: pagination.page,
-              limit: pagination.limit,
-              total,
-              total_pages: totalPages
-            }
-          });
+          })));
 
         } catch (error) {
           reject(error);
