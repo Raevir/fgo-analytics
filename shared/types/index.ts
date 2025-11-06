@@ -29,18 +29,19 @@ export interface Servant {
   traits?: Trait[];
   bond_craft_essence: CraftEssence;
 }
-export interface ServantFilters {
-  class?: string;
-  rarity?: number;
-  min_level?: number;
-  max_level?: number;
-  min_bond_level?: number;
-  max_bond_level?: number;
-  search?: string;
-  traits?: string[];
-}
 export interface ServantResponse extends APIResponse {
   data: Servant;
+}
+export interface ServantFilterState {
+  name: string;
+  class: string | null;
+  rarity: number | null;
+  level: string;
+  bond_level: string;
+  all_traits: Trait[];
+  servant_traits: Trait[];
+  skill_traits: Trait[];
+  np_traits: Trait[];
 }
 
 
@@ -134,21 +135,6 @@ export interface NoblePhantasm {
   icon_url?: string;
   created_at?: string;
   traits?: Trait[];
-}
-
-
-export interface PaginationOptions {
-  page: number;
-  limit: number;
-}
-export interface PaginatedResponse<T> {
-  data: T[];
-  pagination: {
-    page: number;
-    limit: number;
-    total: number;
-    total_pages: number;
-  };
 }
 
 
