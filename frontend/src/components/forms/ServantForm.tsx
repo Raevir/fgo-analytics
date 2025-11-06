@@ -372,7 +372,7 @@ const ServantForm: React.FC<ServantFormProps> = ({
                     </span>
                   )}
                 </div>
-                
+
                 {/* Icon select*/}
                 <div>
                   <label className="block text-sm mb-1">Icon</label>
@@ -406,6 +406,7 @@ const ServantForm: React.FC<ServantFormProps> = ({
                   selectedTraits={form.traits || []}
                   traitSelect={traitSelect}
                   traitRemove={traitRemove}
+                  useApplyTo={true}
                   placeholder="Search traits..."
                   className="mb-4"
                 />
@@ -437,7 +438,7 @@ const ServantForm: React.FC<ServantFormProps> = ({
               skillIcons={skillIcons}
             />
           </Expandable>
-          
+
           {/* Append Skills */}
           <Expandable
             label="Append Skills"
