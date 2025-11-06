@@ -1,10 +1,24 @@
-import React, { useState, useEffect, useContext } from 'react';
-import { Servant, ServantFilters } from '@shared/types';
+import React, { useState, useEffect, useContext, useMemo } from 'react';
+import { Servant, ServantFilterState } from '@shared/types';
 import { ServantAPI } from '../../services/api';
-import ServantFiltersComponent from './ServantFilters';
+import ServantsTableFilters from './ServantsTableFilters';
 import ServantsTable from './ServantsTable';
 import ServantForm from '../forms/ServantForm'
 import { ToastContext } from '../ToastProvider';
+import { Trait } from '@shared/types';
+import { PlusIcon, FunnelIcon } from '@heroicons/react/24/outline';
+
+const clearFilterState = {
+  name: '',
+  class: '',
+  rarity: 0,
+  level: '',
+  bond_level: '', 
+  all_traits: [],
+  servant_traits: [],
+  skill_traits: [],
+  np_traits: []
+};
 
 const Servants: React.FC = () => {
   const { showToast } = useContext(ToastContext);
@@ -12,40 +26,30 @@ const Servants: React.FC = () => {
   const [servants, setServants] = useState<Servant[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [filters, setFilters] = useState<ServantFilters>({});
-  const [pagination, setPagination] = useState({ page: 1, limit: 20 });
-  const [totalPages, setTotalPages] = useState(1);
   const [totalServants, setTotalServants] = useState(0);
   const [editedServant, setEditedServant] = useState<Servant | null | undefined>(null);
 
+  // Filtering state
+  const [filters, setFilters] = useState<ServantFilterState>(clearFilterState);
+
   useEffect(() => {
     loadServants();
-  }, [filters, pagination]);
+  }, []);
 
   const loadServants = async () => {
     try {
       setLoading(true);
       setError(null);
 
-      const response = await ServantAPI.getServants(filters, pagination);
+      const response = await ServantAPI.getServants();
       setServants(response.data);
-      setTotalPages(response.pagination.total_pages);
-      setTotalServants(response.pagination.total);
+      setTotalServants(response.data.length);
     } catch (err) {
       setError('Failed to load servants. Please try again.');
       console.error('Error loading servants:', err);
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleFiltersChange = (newFilters: ServantFilters) => {
-    setFilters(newFilters);
-    setPagination({ ...pagination, page: 1 }); // Reset to first page when filters change
-  };
-
-  const handlePageChange = (newPage: number) => {
-    setPagination({ ...pagination, page: newPage });
   };
 
   const handleFormSave = async (servant: Partial<Servant>, isUpdate: boolean) => {
@@ -95,6 +99,93 @@ const Servants: React.FC = () => {
     }
   };
 
+  const handleFilterTraitSelect = (field: keyof ServantFilterState, trait: Trait) => {
+    setFilters(prev => ({
+      ...prev,
+      [field]: [...(prev[field] as Trait[] || []), trait]
+    }));
+  };
+
+  const handleFilterTraitRemove = (field: keyof ServantFilterState, traitId: number) => {
+    setFilters(prev => ({
+      ...prev,
+      [field]: (prev[field] as Trait[]).filter(t => t.id !== traitId)
+    }));
+  };
+
+  const servantHasAnyOfTheseTraits = (s: Servant, traitList: Trait[]): boolean => {
+    return (
+      (traitList.length > 0 && (
+        ((s.traits || []).some(t => traitList.some(sel => sel.id === t.id))) ||
+        ((s.skills || []).some(skill => (skill.traits || []).some(t => traitList.some(sel => sel.id === t.id)))) ||
+        ((s.noble_phantasms || []).some(np => (np.traits || []).some(t => traitList.some(sel => sel.id === t.id))))
+      )) || false
+    );
+  }
+
+  const servantHasAllTraits = (traitsArr: Trait[] = [], selected: Trait[]): boolean => {
+    return selected.every(sel => traitsArr.some(t => t.id === sel.id));
+  }
+
+  const filteredServants = useMemo(() => {
+    let filtered = servants;
+
+    if (filters.all_traits.length > 0) {
+      filtered = filtered.filter(s => servantHasAnyOfTheseTraits(s, filters.all_traits));
+    }
+
+    if (filters.servant_traits.length > 0) {
+      filtered = filtered.filter(s => servantHasAllTraits(s.traits || [], filters.servant_traits));
+    }
+
+    if (filters.skill_traits.length > 0) {
+      filtered = filtered.filter(s =>
+        (s.skills || []).some(skill => servantHasAllTraits(skill.traits || [], filters.skill_traits))
+      );
+    }
+
+    if (filters.np_traits.length > 0) {
+      filtered = filtered.filter(s =>
+        (s.noble_phantasms || []).some(np => servantHasAllTraits(np.traits || [], filters.np_traits))
+      );
+    }
+
+
+    filtered = filtered.filter(servant => {
+      if (filters.name && !servant.name_en.toLowerCase().includes(filters.name.toLowerCase()) &&
+        !(servant.name_jp?.toLowerCase().includes(filters.name.toLowerCase()))) {
+        return false;
+      }
+
+      if (filters.class && servant.class !== filters.class) {
+        return false;
+      }
+
+      if (filters.rarity && servant.rarity !== filters.rarity) {
+        return false;
+      }
+
+      if (filters.level) {
+        const level = parseInt(filters.level);
+        if (isNaN(level) || servant.level !== level) {
+          return false;
+        }
+      }
+
+      if (filters.bond_level) {
+        const bondLevel = parseInt(filters.bond_level);
+        if (isNaN(bondLevel) || servant.bond_level !== bondLevel) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+
+    return filtered;
+
+  }, [servants, filters]);
+
   if (loading && servants.length === 0) {
     return (
       <div className="flex items-center justify-center min-h-64">
@@ -135,28 +226,37 @@ const Servants: React.FC = () => {
         </div>
       </div>
 
-      <div
-        className="flex justify-end"
-      >
+      <ServantsTableFilters
+        filters={filters}
+        setTrait={handleFilterTraitSelect}
+        removeTrait={handleFilterTraitRemove}
+      />
+
+      {/* Acction Buttons */}
+      <div className="flex justify-between">
         <button
-          className="px-4 py-2 flex justify-end bg-gold text-gray-900 font-semibold rounded-lg hover:bg-yellow-400 transition-colors duration-200 mt-4 sm:mt-0"
+          className="px-3 py-2 flex items-center bg-gold text-gray-900 font-semibold rounded-lg hover:bg-yellow-400 transition-colors duration-200 mt-4 sm:mt-0"
+          onClick={() => setFilters(clearFilterState)}
+        >
+          <FunnelIcon className="h-5 w-5 mr-1" />
+          Clear Filters
+        </button>
+
+        <button
+          className="px-3 py-2 flex items-center bg-gold text-gray-900 font-semibold rounded-lg hover:bg-yellow-400 transition-colors duration-200 mt-4 sm:mt-0"
           onClick={() => setEditedServant(undefined)}
         >
+          <PlusIcon className="h-5 w-5 mr-1" />
           Add New Servant
         </button>
       </div>
 
-      {/* Filters */}
-      <ServantFiltersComponent
-        filters={filters}
-        onFiltersChange={handleFiltersChange}
-      />
-
-      {/* Table */}
       <ServantsTable
-        servants={servants}
+        servants={filteredServants}
         setEditedServant={setEditedServant}
         deleteServant={handleServantDelete}
+        filters={filters}
+        setFilters={setFilters}
       />
 
       {/* Empty state */}
@@ -164,34 +264,6 @@ const Servants: React.FC = () => {
         <div className="text-center py-12">
           <div className="text-gray-400 text-lg mb-2">No servants found</div>
           <p className="text-gray-500">Try adjusting your filters or add some servants to get started.</p>
-        </div>
-      )}
-
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="flex items-center justify-between">
-          <div className="text-sm text-gray-400">
-            Showing {((pagination.page - 1) * pagination.limit) + 1} to {Math.min(pagination.page * pagination.limit, totalServants)} of {totalServants} results
-          </div>
-          <div className="flex space-x-2">
-            <button
-              onClick={() => handlePageChange(pagination.page - 1)}
-              disabled={pagination.page === 1}
-              className="px-4 py-2 bg-gray-600 text-white font-semibold rounded-lg hover:bg-gray-500 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Previous
-            </button>
-            <span className="px-3 py-2 text-gray-400">
-              Page {pagination.page} of {totalPages}
-            </span>
-            <button
-              onClick={() => handlePageChange(pagination.page + 1)}
-              disabled={pagination.page === totalPages}
-              className="px-4 py-2 bg-gray-600 text-white font-semibold rounded-lg hover:bg-gray-500 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Next
-            </button>
-          </div>
         </div>
       )}
 
