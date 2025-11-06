@@ -15,18 +15,26 @@ export default function Expandable({
   className = '',
   label = 'Expandable',
   headerClassName = '',
-  defaultExpanded
+  defaultExpanded = false,
 }: ExpandableProps) {
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
 
+  const toggleExpand = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsExpanded(prev => !prev);
+  };
+
   return (
-    <div className={`
-      w-full p-1 ${className} 
-      border-slate-900 rounded-lg
-    `}>
+    <div
+      className={`
+        w-full p-1 ${className}
+        border-slate-900 rounded-lg
+      `}
+      onClick={(e) => e.stopPropagation()}
+    >
       {/* Clickable header row */}
       <div
-        onClick={() => setIsExpanded(!isExpanded)}
+        onClick={toggleExpand}
         className={`
           sticky flex items-center justify-between w-full p-4 mb-2
           cursor-pointer bg-slate-900 border border-slate-700 transition-colors
@@ -51,11 +59,12 @@ export default function Expandable({
           opacity: isExpanded ? 1 : 0,
         }}
         transition={{ duration: 0.3, ease: 'easeInOut' }}
-        style={{ overflow: 'visible' }}
+        style={{ overflow: 'hidden' }}
         className="px-1"
+        onClick={(e) => e.stopPropagation()}
       >
         {children}
       </motion.div>
     </div>
   );
-};
+}
