@@ -5,9 +5,11 @@ frontend/node_modules/
 
 # Database files (SQLite)
 backend/database/
+backend/src/database/json_data
 *.db
 *.db-shm
 *.db-wal
+
 
 # User uploaded files
 backend/public/uploads/
@@ -36,6 +38,7 @@ yarn-error.log*
 .idea/
 
 # OS generated files
+.backup
 .DS_Store
 .DS_Store?
 ._*
