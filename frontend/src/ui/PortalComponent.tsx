@@ -59,11 +59,11 @@ export default function usePortalComponent({
     const handleScroll = () => updatePortalPosition();
 
     window.addEventListener('resize', handleResize);
-    window.addEventListener('scroll', handleScroll, true);
+    window.addEventListener('scroll', handleScroll);
 
     return () => {
       window.removeEventListener('resize', handleResize);
-      window.removeEventListener('scroll', handleScroll, true);
+      window.removeEventListener('scroll', handleScroll);
     };
   }, [isPortalOpen, updatePortalPosition]);
 
