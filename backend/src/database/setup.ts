@@ -1,8 +1,10 @@
 import sqlite3 from 'sqlite3';
 import path from 'path';
 import fs from 'fs';
+import { config } from 'dotenv';
 
-const dbPath = path.join(__dirname, '../../database/fgo_analytics.db');
+config({ path: '.env.local' });
+const dbPath = process.env.DB_PATH || path.join(__dirname, '../../../database/fgo_analytics.db');
 const dbDir = path.dirname(dbPath);
 
 // Ensure database directory exists
@@ -41,9 +43,9 @@ db.serialize(() => {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name_en TEXT NOT NULL UNIQUE,
       name_jp TEXT UNIQUE,
-            description_en TEXT,
+      description_en TEXT,
       description_jp TEXT,
-            type TEXT NOT NULL DEFAULT 'NEUTRAL',
+      type TEXT NOT NULL DEFAULT 'NEUTRAL',
       target TEXT NOT NULL DEFAULT 'SELF',
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
       UNIQUE(name_en, type, target)
@@ -63,9 +65,9 @@ db.serialize(() => {
       external_id INTEGER NOT NULL UNIQUE,
       name_en TEXT NOT NULL,
       name_jp TEXT,
-            description_en TEXT,
+      description_en TEXT,
       description_jp TEXT,
-            rarity INTEGER NOT NULL,
+      rarity INTEGER NOT NULL,
       level INTEGER DEFAULT 1,
       icon_url TEXT,
       portrait_url TEXT,
@@ -86,7 +88,7 @@ db.serialize(() => {
       external_id INTEGER NOT NULL UNIQUE,
       name_en TEXT NOT NULL,
       name_jp TEXT,
-            class TEXT NOT NULL,
+      class TEXT NOT NULL,
       is_grand BOOLEAN DEFAULT 0,
       rarity INTEGER NOT NULL,
       bond_level INTEGER DEFAULT 0,
@@ -113,9 +115,9 @@ db.serialize(() => {
       servant_id INTEGER NOT NULL,
       name_en TEXT NOT NULL,
       name_jp TEXT,
-            description_en TEXT,
+      description_en TEXT,
       description_jp TEXT,
-            position INTEGER,
+      position INTEGER,
       cooldown INTEGER,
       level INTEGER DEFAULT 1,
       upgrade INTEGER DEFAULT 0,
@@ -137,9 +139,9 @@ db.serialize(() => {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name_en TEXT NOT NULL,
       name_jp TEXT,
-            description_en TEXT,
+      description_en TEXT,
       description_jp TEXT,
-            position INTEGER,
+      position INTEGER,
       icon_url TEXT,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )
@@ -158,9 +160,9 @@ db.serialize(() => {
       servant_id INTEGER NOT NULL,
       name_en TEXT NOT NULL,
       name_jp TEXT,
-            description_en TEXT,
+      description_en TEXT,
       description_jp TEXT,
-            level INTEGER DEFAULT 1,
+      level INTEGER DEFAULT 1,
       upgrade INTEGER DEFAULT 0,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
       FOREIGN KEY (servant_id) REFERENCES servants(id) ON DELETE CASCADE
