@@ -1,13 +1,18 @@
 import db from '../database/connection';
 import {
-  Servant
-} from '@shared/types'
+  PaginatedData,
+  Servant,
+  ServantFilterRequest,
+  ServantWithBondFilter,
+  BondFilterResult
+} from '@shared/types';
 import { ServantClass } from '@shared/constants/classes';
+import { BOND_20_CONDITIONS } from '../../../shared/constants/bonds'
 import { TraitService } from './traitService';
 import { NoblePhantasmService } from './noblePhantasmService';
 import { SkillService } from './skillService';
 import { AppendSkillService } from './appendSkillService';
-
+import { ServantFilterService } from './filterService';
 export class ServantService {
   private traitService: TraitService;
   private noblePhantasmService: NoblePhantasmService;
@@ -21,36 +26,127 @@ export class ServantService {
     this.appendSkillService = new AppendSkillService();
   }
 
-  async getServants(): Promise<Servant[]> {
+  async getServants(filters: ServantFilterRequest): Promise<PaginatedData<Servant[]>> {
     return new Promise((resolve, reject) => {
-      let whereClause = 'WHERE 1=1';
-      const params: any[] = [];
+      const { wheres: baseWhere, params: baseParams, page, limit, offset } = ServantFilterService.handleBase(filters);
+      const { wheres: traitWheres, params: traitParams, joins: traitJoins, } = ServantFilterService.handleTraits(filters);
+      let whereClause = baseWhere;
+      const params = [...baseParams, ...traitParams];
 
-      // Get total count
-      const countQuery = `SELECT COUNT(*) as total FROM servants s ${whereClause}`;
+      if (traitWheres.length > 0) {
+        whereClause += ' AND (' + traitWheres.join(' AND ') + ')';
+      }
 
-      db.get(countQuery, params, async (err) => {
+      const joinsClause = [...new Set(traitJoins)].join(' ');
+
+      const countQuery = `SELECT COUNT(*) AS total FROM servants s ${joinsClause} ${whereClause}`
+
+      db.get(countQuery, params, (countErr, countResult: any) => {
+        if (countErr) {
+          console.log(countErr);
+          reject(countErr);
+          return;
+        }
+
+        const total = countResult.total || 50;
+        const totalPages = Math.ceil(total / limit);
+
+        const servantsQuery = `
+          SELECT s.* 
+          FROM servants s
+          ${joinsClause}
+          ${whereClause}
+          ORDER BY s.rarity DESC, s.level DESC, s.name_en ASC
+          LIMIT ? OFFSET ?
+        `;
+
+        db.all(servantsQuery, [...params, limit, offset], async (err, servantsRows: any[]) => {
+          if (err) {
+            console.log(err);
+            reject(err);
+            return;
+          }
+
+          try {
+            const servantIds = servantsRows.map(row => row.id);
+
+            // Get related traits, noble phantasms, skills
+            const [traitsByServantId, noblePhantasmsByServantId, skillsByServantId, appendSkillsByServantId] = await Promise.all([
+              this.traitService.getTraitsByServantIds(servantIds),
+              this.noblePhantasmService.getNoblePhantasmsByServantIds(servantIds),
+              this.skillService.getSkillsByServantIds(servantIds),
+              this.skillService.getAppendSkillsByServantIds(servantIds)
+            ]);
+
+            // Combine everything
+            const servants = servantsRows.map(row => ({
+              id: row.id,
+              external_id: row.external_id,
+              name_en: row.name_en,
+              name_jp: row.name_jp,
+              class: row.class,
+              is_grand: row.is_grand,
+              rarity: row.rarity,
+              bond_level: row.bond_level,
+              bond_exp: row.bond_exp,
+              bond_craft_essence: row.bond_craft_essence,
+              level: row.level,
+              icon_url: row.icon_url,
+              portrait_url: row.portrait_url,
+              created_at: row.created_at,
+              skills: skillsByServantId[row.id] || [],
+              append_skills: appendSkillsByServantId[row.id] || [],
+              noble_phantasms: noblePhantasmsByServantId[row.id] || [],
+              traits: traitsByServantId[row.id] || []
+            }));
+
+            resolve({
+              data: servants,
+              pagination: {
+                page,
+                limit,
+                total,
+                total_pages: totalPages
+              }
+            });
+          } catch (error) {
+            console.log(error);
+            reject(error);
+          }
+        });
+      });
+    });
+  }
+
+  async getServantsBondFilter(filters: ServantFilterRequest): Promise<PaginatedData<Servant[]>> {
+    return new Promise((resolve, reject) => {
+      const { wheres: baseWhere, params: baseParams } = ServantFilterService.handleBase(filters);
+      const { wheres: traitWheres, params: traitParams, joins: traitJoins, } = ServantFilterService.handleTraits(filters);
+
+      let whereClause = baseWhere;
+      const params = [...baseParams, ...traitParams];
+      if (traitWheres.length > 0) {
+        whereClause += ' AND (' + traitWheres.join(' AND ') + ')';
+      }
+
+      const joinsClause = [...new Set(traitJoins)].join(' ');
+
+      const servantsQuery = `
+        SELECT DISTINCT s.* 
+        FROM servants s
+        ${joinsClause}
+        ${whereClause}
+        ORDER BY s.rarity DESC, s.level DESC, s.name_en ASC
+      `;
+
+      db.all(servantsQuery, [...params], async (err, servantsRows: any[]) => {
         if (err) {
+          console.log(err);
           reject(err);
           return;
         }
 
         try {
-          // Get basic servant data
-          const servantsQuery = `
-            SELECT s.* 
-            FROM servants s
-            ${whereClause}
-            ORDER BY s.rarity DESC, s.level DESC, s.name_en ASC
-          `;
-
-          const servantsRows: any[] = await new Promise((resolve, reject) => {
-            db.all(servantsQuery, [...params], (err, rows) => {
-              if (err) reject(err);
-              else resolve(rows);
-            });
-          });
-          
           const servantIds = servantsRows.map(row => row.id);
 
           // Get related traits, noble phantasms, skills
@@ -62,28 +158,76 @@ export class ServantService {
           ]);
 
           // Combine everything
-          resolve(servantsRows.map(row => ({
-            id: row.id,
-            external_id: row.external_id,
-            name_en: row.name_en,
-            name_jp: row.name_jp,
-                        class: row.class,
-            is_grand: row.is_grand,
-            rarity: row.rarity,
-            bond_level: row.bond_level,
-            bond_exp: row.bond_exp,
-            bond_craft_essence: row.bond_craft_essence,
-            level: row.level,
-            icon_url: row.icon_url,
-            portrait_url: row.portrait_url,
-            created_at: row.created_at,
-            skills: skillsByServantId[row.id] || [],
-            append_skills: appendSkillsByServantId[row.id] || [],
-            noble_phantasms: noblePhantasmsByServantId[row.id] || [],
-            traits: traitsByServantId[row.id] || []
-          })));
+          const servantsWithBondCheck: ServantWithBondFilter[] = servantsRows.map(row => {
+            const bondCheck: BondFilterResult = { total_true: 0 };
 
+            BOND_20_CONDITIONS.forEach(condition => {
+              const fieldConditions: boolean[] = [];
+
+              for (const [field, values] of Object.entries(condition.conditions)) {
+                const operator = condition.operators[field] || 'OR';
+                switch (field) {
+                  case 'traits':
+                    const traits = traitsByServantId[row.id] || [];
+                    const traitNames = traits.map(t => t.name_en);
+                    fieldConditions.push(operator === 'AND'
+                      ? values.every(value => traitNames.includes(value))
+                      : values.some(value => traitNames.includes(value)));
+
+                    break;
+
+                  case 'classes':
+                    fieldConditions.push(operator === 'AND'
+                      ? values.every(value => row.class === value)
+                      : values.some(value => row.class === value));
+
+                    break;
+                }
+              }
+
+              // 'AND' for different fields
+              bondCheck[condition.key] = fieldConditions.every(check => check)
+            });
+
+            // Calculate total_true
+            bondCheck.total_true = BOND_20_CONDITIONS
+              .map(condition => bondCheck[condition.key])
+              .filter(Boolean).length;
+
+            return {
+              id: row.id,
+              external_id: row.external_id,
+              name_en: row.name_en,
+              name_jp: row.name_jp,
+              class: row.class,
+              is_grand: row.is_grand,
+              rarity: row.rarity,
+              bond_level: row.bond_level,
+              bond_exp: row.bond_exp,
+              bond_craft_essence: row.bond_craft_essence,
+              level: row.level,
+              icon_url: row.icon_url,
+              portrait_url: row.portrait_url,
+              created_at: row.created_at,
+              skills: skillsByServantId[row.id] || [],
+              append_skills: appendSkillsByServantId[row.id] || [],
+              noble_phantasms: noblePhantasmsByServantId[row.id] || [],
+              traits: traitsByServantId[row.id] || [],
+              bond_check: bondCheck
+            };
+          });
+
+          resolve({
+            data: servantsWithBondCheck,
+            pagination: {
+              page: 1,
+              limit: servantsWithBondCheck.length,
+              total: servantsWithBondCheck.length,
+              total_pages: 1
+            }
+          });
         } catch (error) {
+          console.log(error);
           reject(error);
         }
       });
@@ -124,7 +268,7 @@ export class ServantService {
           external_id: row.external_id,
           name_en: row.name_en,
           name_jp: row.name_jp,
-                    class: row.class,
+          class: row.class,
           is_grand: row.is_grand,
           rarity: row.rarity,
           bond_level: row.bond_level,
@@ -167,7 +311,7 @@ export class ServantService {
       servant.external_id ?? null,
       servant.name_en ?? "",
       servant.name_jp ?? "",
-            servant.class ?? null,
+      servant.class ?? null,
       servant.is_grand ?? 0,
       servant.rarity ?? null,
       servant.bond_level ?? null,
@@ -223,7 +367,7 @@ export class ServantService {
               external_id: "external_id",
               name_en: "name_en",
               name_jp: "name_jp",
-                            class: "class",
+              class: "class",
               is_grand: "is_grand",
               rarity: "rarity",
               bond_level: "bond_level",
@@ -237,11 +381,7 @@ export class ServantService {
             for (const [key, value] of Object.entries(data)) {
               if (fieldMap[key] && value !== undefined) {
                 updateFields.push(`${fieldMap[key]} = ?`);
-                if (key.includes("furigana")) {
-                  updateValues.push(JSON.stringify(value));
-                } else {
-                  updateValues.push(value);
-                }
+                updateValues.push(value);
               }
             }
 

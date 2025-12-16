@@ -13,7 +13,7 @@ export interface Servant {
   external_id: number;
   name_en: string;
   name_jp?: string;
-    class: ServantClass;
+  class: ServantClass;
   is_grand: boolean;
   rarity: number;
   bond_level: number;
@@ -28,31 +28,77 @@ export interface Servant {
   traits?: Trait[];
   bond_craft_essence: CraftEssence;
 }
+
 export interface ServantResponse extends APIResponse {
   data: Servant;
 }
-export interface ServantFilterState {
+
+export interface Bond20Condition {
+  key: string;
   name: string;
-  class: string | null;
-  rarity: number | null;
-  level: string;
-  bond_level: string;
+  icon_url: string;
+  conditions: Record<string, string[]>;
+  operators: Record<string, 'AND' | 'OR'>;
+}
+
+export interface BondFilterResult {
+  [key: string]: boolean | number;
+  total_true: number,
+}
+
+export interface ServantWithBondFilter extends Servant {
+  bond_check: BondFilterResult;
+}
+
+export interface ServantFilterState {
+  name?: string;
+  class: string[];
+  rarity: number[];
+  level_from?: number | string;
+  level_to?: number | string;
+  bond_level?: number | string;
+  bond_exp_full?: boolean;
   all_traits: Trait[];
   servant_traits: Trait[];
   skill_traits: Trait[];
   np_traits: Trait[];
+  limit: number;
 }
 
+export interface ServantFilterRequest {
+  name?: string;
+  class: string[];
+  rarity: number[];
+  level_from?: number;
+  level_to?: number;
+  bond_level?: number;
+  bond_exp_full?: boolean;
+  all_traits: number[];
+  servant_traits: number[];
+  skill_traits: number[];
+  np_traits: number[];
+  limit: number;
+  page?: number;
+}
 
+export interface PaginationMetadata {
+  page: number;
+  limit: number;
+  total: number;
+  total_pages: number;
+}
+
+export interface PaginatedData<T = any> {
+  data: T;
+  pagination: PaginationMetadata;
+}
 
 export interface Trait {
   id: number;
   name_en: string;
   name_jp?: string;
-  name_jp_furigana?: KanjiReading[];
   description_en?: string;
   description_jp?: string;
-  description_jp_furigana?: KanjiReading[];
   type: TraitType;
   target: TraitTarget;
   applies_to?: string;
@@ -66,10 +112,8 @@ export interface CraftEssence {
   external_id: string;
   name_en: string;
   name_jp?: string;
-  name_jp_furigana?: KanjiReading[];
   description_en?: string;
   description_jp?: string;
-  description_jp_furigana?: KanjiReading[];
   rarity: number;
   level: number;
   icon_url?: string;
@@ -92,10 +136,8 @@ export interface Skill {
   servant_id?: number;
   name_en: string;
   name_jp?: string;
-  name_jp_furigana?: KanjiReading[];
   description_en?: string;
   description_jp?: string;
-  description_jp_furigana?: KanjiReading[];
   position: number;
   cooldown: number;
   level: number;
@@ -108,10 +150,8 @@ export interface AppendSkill {
   id?: number;
   name_en: string;
   name_jp?: string;
-  name_jp_furigana?: KanjiReading[];
   description_en?: string;
   description_jp?: string;
-  description_jp_furigana?: KanjiReading[];
   position: number;
   level?: number;
   icon_url?: string;
@@ -125,10 +165,8 @@ export interface NoblePhantasm {
   servant_id?: number;
   name_en: string;
   name_jp?: string;
-  name_jp_furigana?: KanjiReading[];
   description_en?: string;
   description_jp?: string;
-  description_jp_furigana?: KanjiReading[];
   level: number;
   upgrade: number;
   icon_url?: string;
@@ -136,6 +174,7 @@ export interface NoblePhantasm {
   traits?: Trait[];
 }
 
+export type DictEntries = Array<[string, { reading: string; meaning?: string }]>;
 
 export interface KanjiReading {
   kanji: string,

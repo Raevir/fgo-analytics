@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { ServantService } from '../services/servantService';
-import { Servant } from '../types';
+import { Servant, ServantFilterRequest } from '@shared/types';
 
 export class ServantController {
   private servantService: ServantService;
@@ -9,11 +9,13 @@ export class ServantController {
     this.servantService = new ServantService();
   }
 
-  // Get all servants with filtering and pagination
-  async getServants(_req: Request, res: Response): Promise<void> {
+  // Get servants with filtering
+  async getServants(req: Request, res: Response): Promise<void> {
     try {
-      const result = await this.servantService.getServants();
-      
+      const servantFilters: ServantFilterRequest = req.body;
+
+      const result = await this.servantService.getServants(servantFilters);
+
       res.json({
         success: true,
         data: result,
@@ -23,6 +25,27 @@ export class ServantController {
       res.status(500).json({
         success: false,
         message: 'Internal server error',
+        error: error instanceof Error ? error.message : 'Unknown error'
+      });
+    }
+  }
+
+  // Get servants with bond filters
+  async getServantsBondFilter(req: Request, res: Response) {
+    try {
+      const filters: ServantFilterRequest = req.body;
+
+      const result = await this.servantService.getServantsBondFilter(filters);
+
+      res.json({
+        success: true,
+        data: result
+      });
+    } catch (error) {
+      console.error('Error checking bond conditions:', error);
+      res.status(500).json({
+        message: 'Failed to check bond conditions',
+        success: false,
         error: error instanceof Error ? error.message : 'Unknown error'
       });
     }

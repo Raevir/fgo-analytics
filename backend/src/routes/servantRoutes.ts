@@ -4,14 +4,17 @@ import { ServantController } from '../controllers/servantController';
 const router = Router();
 const servantController = new ServantController();
 
-// GET /api/servants - Get all servants with filtering and pagination
-router.get('/', servantController.getServants.bind(servantController));
+// POST /api/servants - Get all servants with filtering
+router.post('/', servantController.getServants.bind(servantController));
+
+// POST /api/servants/bond-filter - Get servants with bond filters
+router.post('/bond-filter', servantController.getServantsBondFilter.bind(servantController));
+
+// POST /api/servants/create - Create new servant
+router.post('/create', servantController.createServant.bind(servantController));
 
 // GET /api/servants/:id - Get servant by ID
 router.get('/:id', servantController.getServantById.bind(servantController));
-
-// POST /api/servants - Create new servant
-router.post('/', servantController.createServant.bind(servantController));
 
 // PATCH /api/servants/:id - Update servant
 router.patch('/:id', servantController.updateServant.bind(servantController));
