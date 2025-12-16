@@ -1,0 +1,2978 @@
+{
+  "新規": {
+    "reading": "しん|き",
+    "meaning": "new"
+  },
+  "追加": {
+    "reading": "つい|か",
+    "meaning": "addition"
+  },
+  "新しい": {
+    "reading": "あたら|し|い",
+    "meaning": "new"
+  },
+  "該": {
+    "reading": "がい",
+    "meaning": "matter in question"
+  },
+  "当": {
+    "reading": "とう",
+    "meaning": "the said ..."
+  },
+  "礼": {
+    "reading": "れい",
+    "meaning": "etiquette"
+  },
+  "装": {
+    "reading": "そう",
+    "meaning": "clothing"
+  },
+  "絆": {
+    "reading": "きずな",
+    "meaning": "bond"
+  },
+  "童話": {
+    "reading": "どう|わ",
+    "meaning": "fairy tale"
+  },
+  "動物": {
+    "reading": "どう|ぶつ",
+    "meaning": "animal"
+  },
+  "男性": {
+    "reading": "だん|せい",
+    "meaning": "man"
+  },
+  "生命": {
+    "reading": "せい|めい",
+    "meaning": "existence"
+  },
+  "領": {
+    "reading": "りょう",
+    "meaning": "territory"
+  },
+  "域外": {
+    "reading": "いき|がい",
+    "meaning": "outside the area"
+  },
+  "機械": {
+    "reading": "き|かい",
+    "meaning": "machine"
+  },
+  "超巨大": {
+    "reading": "ちょう|きょ|だい",
+    "meaning": "super large"
+  },
+  "以外": {
+    "reading": "い|がい",
+    "meaning": "excluding"
+  },
+  "ヒト科": {
+    "reading": "ひ|と|か",
+    "meaning": "Hominidae"
+  },
+  "科": {
+    "reading": "か",
+    "meaning": "section"
+  },
+  "型": {
+    "reading": "かた",
+    "meaning": "type"
+  },
+  "顔": {
+    "reading": "かお",
+    "meaning": "face"
+  },
+  "夏": {
+    "reading": "なつ",
+    "meaning": "summer"
+  },
+  "国": {
+    "reading": "くに",
+    "meaning": "country"
+  },
+  "ある間に": {
+    "reading": "ある|ま|に",
+    "meaning": "while there is"
+  },
+  "いだく": {
+    "reading": "いだく",
+    "meaning": "to embrace; to harbor"
+  },
+  "いまは": {
+    "reading": "いま|は",
+    "meaning": "now"
+  },
+  "かくして": {
+    "reading": "かく|し|て",
+    "meaning": "thus"
+  },
+  "かざす": {
+    "reading": "かざす",
+    "meaning": "to hold up; to display"
+  },
+  "が": {
+    "reading": "が",
+    "meaning": "subject particle"
+  },
+  "きみ": {
+    "reading": "きみ",
+    "meaning": "you"
+  },
+  "こそ": {
+    "reading": "こそ",
+    "meaning": "indeed"
+  },
+  "された": {
+    "reading": "さ|れ|た",
+    "meaning": "was promised"
+  },
+  "すでに": {
+    "reading": "すでに",
+    "meaning": "already"
+  },
+  "すべき": {
+    "reading": "す|べき",
+    "meaning": "should be done; ought to be broken"
+  },
+  "すべて": {
+    "reading": "すべて",
+    "meaning": "all"
+  },
+  "せよ": {
+    "reading": "せ|よ",
+    "meaning": "do/make (imperative)"
+  },
+  "その": {
+    "reading": "そ|の",
+    "meaning": "that; its"
+  },
+  "ため": {
+    "reading": "ため",
+    "meaning": "for"
+  },
+  "たる": {
+    "reading": "たる",
+    "meaning": "being; which is"
+  },
+  "で": {
+    "reading": "で",
+    "meaning": "with; by"
+  },
+  "と共に": {
+    "reading": "と|とも|に",
+    "meaning": "together with"
+  },
+  "な": {
+    "reading": "な",
+    "meaning": "(adjectival particle)"
+  },
+  "なき": {
+    "reading": "な|き",
+    "meaning": "without/lacking"
+  },
+  "なり": {
+    "reading": "なり",
+    "meaning": "is (classical copula)"
+  },
+  "なりし": {
+    "reading": "なり|し",
+    "meaning": "that became; which was"
+  },
+  "なる": {
+    "reading": "なる",
+    "meaning": "being/to be"
+  },
+  "に": {
+    "reading": "に",
+    "meaning": "to"
+  },
+  "にて": {
+    "reading": "にて",
+    "meaning": "by means of"
+  },
+  "の": {
+    "reading": "の",
+    "meaning": "of"
+  },
+  "の如く": {
+    "reading": "の|ごと|く",
+    "meaning": "as if"
+  },
+  "は": {
+    "reading": "は",
+    "meaning": "topic particle"
+  },
+  "はや": {
+    "reading": "はや",
+    "meaning": "already; indeed"
+  },
+  "へ": {
+    "reading": "へ",
+    "meaning": "to/towards"
+  },
+  "もの": {
+    "reading": "もの",
+    "meaning": "one who"
+  },
+  "やけど": {
+    "reading": "やけど",
+    "meaning": "burn"
+  },
+  "よ": {
+    "reading": "よ",
+    "meaning": "O'"
+  },
+  "ような": {
+    "reading": "よう|な",
+    "meaning": "like; similar to"
+  },
+  "わが": {
+    "reading": "わが",
+    "meaning": "my"
+  },
+  "を": {
+    "reading": "を",
+    "meaning": "(direct object marker)"
+  },
+  "を持つ": {
+    "reading": "を|も|つ",
+    "meaning": "to have"
+  },
+  "を除く": {
+    "reading": "を|のぞく",
+    "meaning": "excluding"
+  },
+  "アップ": {
+    "reading": "あ|っ|ぷ",
+    "meaning": "up/increase"
+  },
+  "アーツ": {
+    "reading": "アーツ",
+    "meaning": "Arts"
+  },
+  "オーバーチャージ": {
+    "reading": "オーバーチャージ",
+    "meaning": "Overcharge"
+  },
+  "ガッツ": {
+    "reading": "ガッツ",
+    "meaning": "Guts"
+  },
+  "クイック": {
+    "reading": "く|い|っ|く",
+    "meaning": "Quick"
+  },
+  "クイック性能アップ": {
+    "reading": "クイック|せい|のう|アップ",
+    "meaning": "Quick performance Up"
+  },
+  "クリ": {
+    "reading": "くり",
+    "meaning": "crit"
+  },
+  "クリ威力": {
+    "reading": "クリ|い|りょく",
+    "meaning": "crit power"
+  },
+  "クリ威力アップ": {
+    "reading": "クリ|い|りょく|アップ",
+    "meaning": "Critical damage up"
+  },
+  "サーヴァント": {
+    "reading": "サーヴァント",
+    "meaning": "Servant"
+  },
+  "スタ": {
+    "reading": "すた",
+    "meaning": "Stun"
+  },
+  "スター": {
+    "reading": "すたー",
+    "meaning": "Critical Stars"
+  },
+  "スター獲得": {
+    "reading": "スター|かく|とく",
+    "meaning": "star gain"
+  },
+  "ターン": {
+    "reading": "たーん",
+    "meaning": "turn"
+  },
+  "デメリット": {
+    "reading": "デメリット",
+    "meaning": "Demerit"
+  },
+  "ドーセット": {
+    "reading": "ドーセット",
+    "meaning": "Dorset"
+  },
+  "ナイトフィーバー": {
+    "reading": "ナイトフィーバー",
+    "meaning": "Night Fever"
+  },
+  "バスター": {
+    "reading": "ば|す|た|ー",
+    "meaning": "Buster"
+  },
+  "ミリミリ": {
+    "reading": "ミリミリ",
+    "meaning": "Mili-Mili"
+  },
+  "一万": {
+    "reading": "いち|まん",
+    "meaning": "ten thousand"
+  },
+  "一文字": {
+    "reading": "いち|もん|じ",
+    "meaning": "straight line"
+  },
+  "一陣": {
+    "reading": "いち|じん",
+    "meaning": "formation"
+  },
+  "万地": {
+    "reading": "ばん|ち",
+    "meaning": "myriad lands"
+  },
+  "万雷": {
+    "reading": "ばん|らい",
+    "meaning": "thunderous"
+  },
+  "三連": {
+    "reading": "さん|れん",
+    "meaning": "triple-linked"
+  },
+  "不帯剣": {
+    "reading": "ふ|たい|けん",
+    "meaning": "not carrying a sword"
+  },
+  "不死": {
+    "reading": "ふ|し",
+    "meaning": "immortality; undying"
+  },
+  "不滅": {
+    "reading": "ふ|めつ",
+    "meaning": "immortal; undying"
+  },
+  "不老不死": {
+    "reading": "ふ|ろう|ふ|し",
+    "meaning": "immortality"
+  },
+  "不能": {
+    "reading": "ふ|のう",
+    "meaning": "impossible"
+  },
+  "不要なる": {
+    "reading": "ふ|よう|な|る",
+    "meaning": "obsolete"
+  },
+  "不還": {
+    "reading": "ふ|かん",
+    "meaning": "non-returnable"
+  },
+  "世": {
+    "reading": "よ",
+    "meaning": "world"
+  },
+  "世界": {
+    "reading": "せ|かい",
+    "meaning": "world"
+  },
+  "中": {
+    "reading": "なか",
+    "meaning": "inside"
+  },
+  "乙女": {
+    "reading": "おと|め",
+    "meaning": "maiden; young girl"
+  },
+  "九大": {
+    "reading": "きゅう|だい",
+    "meaning": "Nine Great"
+  },
+  "九頭竜": {
+    "reading": "く|ず|りゅう",
+    "meaning": "Nine-headed Dragon"
+  },
+  "五兵": {
+    "reading": "ご|へい",
+    "meaning": "five soldiers"
+  },
+  "五行山": {
+    "reading": "ご|ぎょう|さん",
+    "meaning": "Five Elements Mountain"
+  },
+  "人": {
+    "reading": "ひと",
+    "meaning": "person; human"
+  },
+  "人属性": {
+    "reading": "じん|ぞくせい",
+    "meaning": "Human attribute"
+  },
+  "人類": {
+    "reading": "じん|るい",
+    "meaning": "humanity"
+  },
+  "生きる": {
+    "reading": "い|きる",
+    "meaning": "to live"
+  },
+  "脅威": {
+    "reading": "きょう|い",
+    "meaning": "threat"
+  },
+  "今": {
+    "reading": "いま",
+    "meaning": "now"
+  },
+  "付与": {
+    "reading": "ふ|よ",
+    "meaning": "inflict"
+  },
+  "伊吹": {
+    "reading": "い|ぶき",
+    "meaning": "Ibuki"
+  },
+  "使い": {
+    "reading": "つかい",
+    "meaning": "user"
+  },
+  "信力": {
+    "reading": "しん|りょく",
+    "meaning": "power of faith"
+  },
+  "個": {
+    "reading": "こ",
+    "meaning": "piece"
+  },
+  "倍化して": {
+    "reading": "ばいか|して",
+    "meaning": "doubling and"
+  },
+  "偉業": {
+    "reading": "い|ぎょう",
+    "meaning": "great achievement; exploit"
+  },
+  "偽": {
+    "reading": "にせ",
+    "meaning": "imitation"
+  },
+  "偽り": {
+    "reading": "いつわり",
+    "meaning": "falsehood"
+  },
+  "僣薬": {
+    "reading": "せん|やく",
+    "meaning": "emulated medicine"
+  },
+  "元素": {
+    "reading": "げん|そ",
+    "meaning": "element"
+  },
+  "光": {
+    "reading": "ひかり",
+    "meaning": "light"
+  },
+  "光輪": {
+    "reading": "こう|りん",
+    "meaning": "halo"
+  },
+  "入陣": {
+    "reading": "にゅう|じん",
+    "meaning": "entering battle"
+  },
+  "全体": {
+    "reading": "ぜん|たい",
+    "meaning": "all"
+  },
+  "八野": {
+    "reading": "や|の",
+    "meaning": "Eight Fields"
+  },
+  "兮": {
+    "reading": "けい",
+    "meaning": "(exclamatory particle)"
+  },
+  "円": {
+    "reading": "えん",
+    "meaning": "round"
+  },
+  "卓": {
+    "reading": "たく",
+    "meaning": "table"
+  },
+  "騎士": {
+    "reading": "き|し",
+    "meaning": "knight"
+  },
+  "写し記す": {
+    "reading": "うつし|しるす",
+    "meaning": "to transcribe"
+  },
+  "冥府": {
+    "reading": "めい|ふ",
+    "meaning": "underworld"
+  },
+  "冥鏡": {
+    "reading": "めい|きょう",
+    "meaning": "nether mirror"
+  },
+  "凡智": {
+    "reading": "ぼん|ち",
+    "meaning": "ordinary wisdom"
+  },
+  "刃": {
+    "reading": "やいば",
+    "meaning": "blade"
+  },
+  "刻": {
+    "reading": "こく",
+    "meaning": "moment"
+  },
+  "剣": {
+    "reading": "けん",
+    "meaning": "sword"
+  },
+  "創りし": {
+    "reading": "つく|り|し",
+    "meaning": "created (modifying)"
+  },
+  "劇場": {
+    "reading": "げき|じょう",
+    "meaning": "theater"
+  },
+  "力": {
+    "reading": "ちから",
+    "meaning": "force"
+  },
+  "力抜山": {
+    "reading": "りき|ばつ|ざん",
+    "meaning": "strength to pluck up mountains"
+  },
+  "効果": {
+    "reading": "こう|か",
+    "meaning": "effect"
+  },
+  "動土": {
+    "reading": "どう|ど",
+    "meaning": "moving earth; breaking ground (a taboo act)"
+  },
+  "勝利": {
+    "reading": "しょう|り",
+    "meaning": "victory"
+  },
+  "匕首": {
+    "reading": "ひ|しゅ",
+    "meaning": "dagger"
+  },
+  "十一式": {
+    "reading": "じゅう|いち|しき",
+    "meaning": "Eleven Styles"
+  },
+  "十二": {
+    "reading": "じゅう|に",
+    "meaning": "twelve"
+  },
+  "十面埋伏": {
+    "reading": "じゅう|めん|まい|ふく",
+    "meaning": "ambushed from ten sides"
+  },
+  "千式": {
+    "reading": "せん|しき",
+    "meaning": "Thousand Forms"
+  },
+  "南総": {
+    "reading": "なん|そう",
+    "meaning": "Nansō (Southern Awa)"
+  },
+  "単体": {
+    "reading": "たん|たい",
+    "meaning": "single target"
+  },
+  "即死": {
+    "reading": "そく|し",
+    "meaning": "instant death"
+  },
+  "受けた": {
+    "reading": "うけ|た",
+    "meaning": "received"
+  },
+  "口寄せ": {
+    "reading": "くち|よせ",
+    "meaning": "summoning"
+  },
+  "叫び": {
+    "reading": "さけ|び",
+    "meaning": "cries"
+  },
+  "叫べ": {
+    "reading": "さけべ",
+    "meaning": "shout!; roar!"
+  },
+  "叫べ立てよ": {
+    "reading": "さけべ|たて|よ",
+    "meaning": "Roar forth!; Shout out!"
+  },
+  "号砲": {
+    "reading": "ごう|ほう",
+    "meaning": "signal cannon"
+  },
+  "名": {
+    "reading": "な",
+    "meaning": "name"
+  },
+  "告げよ": {
+    "reading": "つ|げ|よ",
+    "meaning": "state (imperative)"
+  },
+  "告密": {
+    "reading": "こく|みつ",
+    "meaning": "accusation"
+  },
+  "呪い": {
+    "reading": "のろ|い",
+    "meaning": "curse"
+  },
+  "呪血": {
+    "reading": "じゅ|けつ",
+    "meaning": "cursed blood"
+  },
+  "味方": {
+    "reading": "み|かた",
+    "meaning": "ally; party"
+  },
+  "命": {
+    "reading": "いのち",
+    "meaning": "life"
+  },
+  "咆哮": {
+    "reading": "ほう|こう",
+    "meaning": "roar; howl"
+  },
+  "唯識": {
+    "reading": "ゆい|しき",
+    "meaning": "consciousness-only (Vijñapti-mātratā)"
+  },
+  "善": {
+    "reading": "ぜん",
+    "meaning": "Good alignment"
+  },
+  "喰らえ": {
+    "reading": "く|らえ",
+    "meaning": "Devour!"
+  },
+  "嘆歌": {
+    "reading": "たん|か",
+    "meaning": "lament song"
+  },
+  "四詩歌": {
+    "reading": "し|し|か",
+    "meaning": "Four Poems"
+  },
+  "回": {
+    "reading": "かい",
+    "meaning": "time"
+  },
+  "回復": {
+    "reading": "かい|ふく",
+    "meaning": "recovery"
+  },
+  "回復量": {
+    "reading": "かい|ふく|りょう",
+    "meaning": "recovery amount"
+  },
+  "回避": {
+    "reading": "かい|ひ",
+    "meaning": "evasion"
+  },
+  "在りし世": {
+    "reading": "あり|し|よ",
+    "meaning": "the world that was; ancient world"
+  },
+  "地属性": {
+    "reading": "ち|ぞく|せい",
+    "meaning": "Earth attribute"
+  },
+  "地獄": {
+    "reading": "じ|ごく",
+    "meaning": "hell"
+  },
+  "城": {
+    "reading": "じょう",
+    "meaning": "castle"
+  },
+  "境界": {
+    "reading": "きょう|かい",
+    "meaning": "border; boundary"
+  },
+  "増加": {
+    "reading": "ぞうか",
+    "meaning": "increase"
+  },
+  "夏休み": {
+    "reading": "なつ|やす|み",
+    "meaning": "summer vacation"
+  },
+  "夜闇": {
+    "reading": "よ|やみ",
+    "meaning": "dead of night"
+  },
+  "夢": {
+    "reading": "ゆめ",
+    "meaning": "dream"
+  },
+  "大明神": {
+    "reading": "だい|みょう|じん",
+    "meaning": "Great Bright God"
+  },
+  "大江山": {
+    "reading": "おお|え|やま",
+    "meaning": "Mount Ōe"
+  },
+  "大降臨": {
+    "reading": "だい|こう|りん",
+    "meaning": "Grand Advent"
+  },
+  "天": {
+    "reading": "てん",
+    "meaning": "sky"
+  },
+  "天使": {
+    "reading": "てん|し",
+    "meaning": "angel"
+  },
+  "天廻る": {
+    "reading": "てん|めぐる",
+    "meaning": "traversing the heavens"
+  },
+  "天理": {
+    "reading": "てん|り",
+    "meaning": "rule of heaven"
+  },
+  "天空": {
+    "reading": "てん|くう",
+    "meaning": "sky"
+  },
+  "天網": {
+    "reading": "てん|もう",
+    "meaning": "heaven's vengeance"
+  },
+  "太歳": {
+    "reading": "たい|さい",
+    "meaning": "Grand Duke Jupiter (Taisui)"
+  },
+  "女": {
+    "reading": "おんな",
+    "meaning": "female"
+  },
+  "女性": {
+    "reading": "おんな",
+    "meaning": "woman"
+  },
+  "妄想": {
+    "reading": "もう|そう",
+    "meaning": "delusion"
+  },
+  "妖精": {
+    "reading": "よう|せい",
+    "meaning": "fae"
+  },
+  "帝国": {
+    "reading": "てい|こく",
+    "meaning": "empire"
+  },
+  "始末剣": {
+    "reading": "し|まつ|けん",
+    "meaning": "Settlement Sword"
+  },
+  "姫": {
+    "reading": "ひめ",
+    "meaning": "princess"
+  },
+  "威力": {
+    "reading": "い|りょく",
+    "meaning": "power"
+  },
+  "娘": {
+    "reading": "むすめ",
+    "meaning": "daughter"
+  },
+  "子供達": {
+    "reading": "こ|ども|たち",
+    "meaning": "children"
+  },
+  "宇宙": {
+    "reading": "う|ちゅう",
+    "meaning": "universe; space"
+  },
+  "守護者": {
+    "reading": "しゅ|ご|しゃ",
+    "meaning": "guardian"
+  },
+  "宝具": {
+    "reading": "ほう|ぐ",
+    "meaning": "Noble Phantasm"
+  },
+  "宝具威": {
+    "reading": "ほう|ぐ|い|りょく|あっぷ",
+    "meaning": "Noble Phantasm damage up"
+  },
+  "宝典": {
+    "reading": "ほう|てん",
+    "meaning": "thesaurus"
+  },
+  "宮": {
+    "reading": "きゅう",
+    "meaning": "palace"
+  },
+  "宵闇": {
+    "reading": "よい|やみ",
+    "meaning": "dusk; evening darkness"
+  },
+  "宿願": {
+    "reading": "しゅく|がん",
+    "meaning": "long-cherished wish"
+  },
+  "密やかなる": {
+    "reading": "ひそやか|なる",
+    "meaning": "secret; private; hushed"
+  },
+  "対": {
+    "reading": "たい",
+    "meaning": "anti-"
+  },
+  "封印": {
+    "reading": "ふう|いん",
+    "meaning": "seal"
+  },
+  "射殺す": {
+    "reading": "い|ころ|す",
+    "meaning": "shoot and kill"
+  },
+  "少女": {
+    "reading": "しょう|じょ",
+    "meaning": "young girl"
+  },
+  "尸解": {
+    "reading": "し|かい",
+    "meaning": "release from the corpse (Taoist immortality)"
+  },
+  "届け": {
+    "reading": "とどけ",
+    "meaning": "deliver (imperative)"
+  },
+  "屠る": {
+    "reading": "ほふ|る",
+    "meaning": "to slay"
+  },
+  "崇禎帝": {
+    "reading": "すう|てい|てい",
+    "meaning": "Chongzhen Emperor"
+  },
+  "巡り": {
+    "reading": "めぐ|り",
+    "meaning": "tour"
+  },
+  "巡る": {
+    "reading": "めぐ|る",
+    "meaning": "traveling"
+  },
+  "左端": {
+    "reading": "ひだり|はし",
+    "meaning": "leftmost"
+  },
+  "巨人": {
+    "reading": "きょ|じん",
+    "meaning": "giant"
+  },
+  "巻き起こせ": {
+    "reading": "ま|き|お|こ|せ",
+    "meaning": "stir up"
+  },
+  "希望": {
+    "reading": "き|ぼう",
+    "meaning": "hope"
+  },
+  "幻像": {
+    "reading": "げん|ぞう",
+    "meaning": "illusion"
+  },
+  "幻奏": {
+    "reading": "げん|そう",
+    "meaning": "illusory melody"
+  },
+  "幻想": {
+    "reading": "げん|そう",
+    "meaning": "phantom"
+  },
+  "式": {
+    "reading": "しき",
+    "meaning": "type"
+  },
+  "弓": {
+    "reading": "ゆみ",
+    "meaning": "bow"
+  },
+  "弱体": {
+    "reading": "じゃく|たい",
+    "meaning": "debuff"
+  },
+  "無効": {
+    "reading": "む|こう",
+    "meaning": "immunity"
+  },
+  "強力": {
+    "reading": "きょう|りょく",
+    "meaning": "powerful"
+  },
+  "強力な攻撃": {
+    "reading": "きょう|りょく|な|こうげき",
+    "meaning": "powerful attack"
+  },
+  "強化": {
+    "reading": "きょう|か",
+    "meaning": "buff / enhancement"
+  },
+  "弾丸": {
+    "reading": "だん|がん",
+    "meaning": "bullet"
+  },
+  "影": {
+    "reading": "かげ",
+    "meaning": "shadow"
+  },
+  "待機状態": {
+    "reading": "たい|き|じょうたい",
+    "meaning": "waiting status"
+  },
+  "徒手": {
+    "reading": "と|しゅ",
+    "meaning": "empty-handed"
+  },
+  "御伽噺": {
+    "reading": "お|とぎ|ばなし",
+    "meaning": "fairy tale / nursery tale"
+  },
+  "御珠": {
+    "reading": "み|たま",
+    "meaning": "divine pearl; sacred gem"
+  },
+  "御馳走": {
+    "reading": "ご|ち|そう",
+    "meaning": "feast; treat"
+  },
+  "微睡む": {
+    "reading": "まどろ|む",
+    "meaning": "to doze"
+  },
+  "微笑": {
+    "reading": "び|しょう",
+    "meaning": "smile"
+  },
+  "心を": {
+    "reading": "こころ|を",
+    "meaning": "heart (object)"
+  },
+  "心臓": {
+    "reading": "しん|ぞう",
+    "meaning": "heart"
+  },
+  "心音": {
+    "reading": "しん|おん",
+    "meaning": "heartbeat"
+  },
+  "必滅": {
+    "reading": "ひつ|めつ",
+    "meaning": "certain destruction"
+  },
+  "忘れえぬ": {
+    "reading": "わす|れ|え|ぬ",
+    "meaning": "unforgettable"
+  },
+  "応じた": {
+    "reading": "おう|じた",
+    "meaning": "according to"
+  },
+  "性能": {
+    "reading": "せい|のう",
+    "meaning": "performance"
+  },
+  "恋見てせざる": {
+    "reading": "こい|み|て|せ|ざる",
+    "meaning": "knowing what is love and refusing to love"
+  },
+  "恥辱": {
+    "reading": "ち|じょく",
+    "meaning": "shame"
+  },
+  "悪": {
+    "reading": "あく",
+    "meaning": "Evil alignment"
+  },
+  "悪魔": {
+    "reading": "あく|ま",
+    "meaning": "demon"
+  },
+  "悲しき": {
+    "reading": "かなしき",
+    "meaning": "tragic"
+  },
+  "悲歌": {
+    "reading": "ひ|か",
+    "meaning": "grief song"
+  },
+  "愛": {
+    "reading": "あい",
+    "meaning": "love"
+  },
+  "愛無きなり": {
+    "reading": "あい|な|き|な|り",
+    "meaning": "is loveless"
+  },
+  "憐れみたまえ": {
+    "reading": "あわ|れみ|たまえ",
+    "meaning": "have mercy on me"
+  },
+  "憤怒": {
+    "reading": "ふん|ぬ",
+    "meaning": "fury; rage"
+  },
+  "憤炎": {
+    "reading": "ふん|えん",
+    "meaning": "raging flames"
+  },
+  "我": {
+    "reading": "われ",
+    "meaning": "I"
+  },
+  "戴冠式": {
+    "reading": "たい|かん|しき",
+    "meaning": "coronation ceremony"
+  },
+  "手まねく": {
+    "reading": "て|まねく",
+    "meaning": "beckon; invite (with a hand)"
+  },
+  "打神鞭": {
+    "reading": "だ|しん|べん",
+    "meaning": "Gods-Smiting Whip"
+  },
+  "承る": {
+    "reading": "うけたまわ|る",
+    "meaning": "to accept; to undertake"
+  },
+  "抱き融す": {
+    "reading": "だき|とかす",
+    "meaning": "to embrace and melt; to absorb; to ingurgitate"
+  },
+  "担う": {
+    "reading": "になう",
+    "meaning": "to bear; to carry"
+  },
+  "招く": {
+    "reading": "まね|く",
+    "meaning": "to beckon; to invite"
+  },
+  "接ぐ": {
+    "reading": "つ|ぐ",
+    "meaning": "to inherit"
+  },
+  "摘め": {
+    "reading": "つめ",
+    "meaning": "pick (imperative)"
+  },
+  "擲禍": {
+    "reading": "てき|か",
+    "meaning": "misfortune fulfiller"
+  },
+  "攻撃": {
+    "reading": "こう|げき",
+    "meaning": "attack"
+  },
+  "攻撃力": {
+    "reading": "こう|げき|りょく",
+    "meaning": "attack power"
+  },
+  "攻撃力アップ": {
+    "reading": "こうげき|りょく|アップ",
+    "meaning": "attack power up"
+  },
+  "放たれし": {
+    "reading": "はな|たれ|し",
+    "meaning": "released"
+  },
+  "故国": {
+    "reading": "こ|こく",
+    "meaning": "homeland; native country"
+  },
+  "教本": {
+    "reading": "きょう|ほん",
+    "meaning": "textbook"
+  },
+  "敵": {
+    "reading": "てき",
+    "meaning": "enemy"
+  },
+  "斬罪": {
+    "reading": "ざん|ざい",
+    "meaning": "execution; beheading"
+  },
+  "旅団": {
+    "reading": "りょ|だん",
+    "meaning": "brigade"
+  },
+  "旗": {
+    "reading": "はた",
+    "meaning": "banner; flag"
+  },
+  "日輪": {
+    "reading": "にち|りん",
+    "meaning": "sun"
+  },
+  "明星": {
+    "reading": "みょう|じょう",
+    "meaning": "Venus; morning star"
+  },
+  "星": {
+    "reading": "ほし",
+    "meaning": "star"
+  },
+  "是なるは": {
+    "reading": "これ|なる|は",
+    "meaning": "This is"
+  },
+  "昼寝": {
+    "reading": "ひる|ね",
+    "meaning": "nap"
+  },
+  "時": {
+    "reading": "とき",
+    "meaning": "time"
+  },
+  "曲": {
+    "reading": "きょく",
+    "meaning": "song"
+  },
+  "最果て": {
+    "reading": "さい|はて",
+    "meaning": "the furthest end"
+  },
+  "最終": {
+    "reading": "さい|しゅう",
+    "meaning": "final"
+  },
+  "月": {
+    "reading": "つき",
+    "meaning": "moon"
+  },
+  "来たれり": {
+    "reading": "き|たれり",
+    "meaning": "has come (classical)"
+  },
+  "果てよ": {
+    "reading": "はて|よ",
+    "meaning": "perish!"
+  },
+  "架ける": {
+    "reading": "かけ|る",
+    "meaning": "to cast/build"
+  },
+  "枷鎖": {
+    "reading": "か|さ",
+    "meaning": "shackles"
+  },
+  "森": {
+    "reading": "もり",
+    "meaning": "forest"
+  },
+  "棺": {
+    "reading": "ひつぎ",
+    "meaning": "coffin"
+  },
+  "極点": {
+    "reading": "きょく|てん",
+    "meaning": "extremity"
+  },
+  "極聖": {
+    "reading": "きょく|せい",
+    "meaning": "ultimate hallow"
+  },
+  "楽しく": {
+    "reading": "たの|しく",
+    "meaning": "happily; enjoyably"
+  },
+  "槌": {
+    "reading": "つち",
+    "meaning": "mallet"
+  },
+  "槍": {
+    "reading": "やり",
+    "meaning": "spear"
+  },
+  "檻": {
+    "reading": "おり",
+    "meaning": "cage"
+  },
+  "歌": {
+    "reading": "うた",
+    "meaning": "song"
+  },
+  "歓喜": {
+    "reading": "かん|き",
+    "meaning": "joy"
+  },
+  "此処": {
+    "reading": "こ|こ",
+    "meaning": "here"
+  },
+  "死": {
+    "reading": "し",
+    "meaning": "dead; to die"
+  },
+  "死せず": {
+    "reading": "し|せ|ず",
+    "meaning": "does not die"
+  },
+  "死九": {
+    "reading": "し|きゅう",
+    "meaning": "deadly nine"
+  },
+  "死損ね": {
+    "reading": "し|そこ|ね",
+    "meaning": "failed to die"
+  },
+  "死翔": {
+    "reading": "し|しょう",
+    "meaning": "soaring death"
+  },
+  "死輝": {
+    "reading": "し|き",
+    "meaning": "death's radiance; shining death"
+  },
+  "毒": {
+    "reading": "どく",
+    "meaning": "Poison"
+  },
+  "毒身": {
+    "reading": "どく|しん",
+    "meaning": "poison body"
+  },
+  "比翼": {
+    "reading": "ひ|よく",
+    "meaning": "pair of wings; side-by-side"
+  },
+  "毘天": {
+    "reading": "び|てん",
+    "meaning": "Bishamonten (epithet)"
+  },
+  "気蓋世": {
+    "reading": "き|がい|せい",
+    "meaning": "spirit to overshadow the world"
+  },
+  "水天": {
+    "reading": "すい|てん",
+    "meaning": "Watery Heavens"
+  },
+  "水辺": {
+    "reading": "みず|べ",
+    "meaning": "waterside"
+  },
+  "永久に": {
+    "reading": "えい|きゅう|に",
+    "meaning": "eternally"
+  },
+  "永久機関": {
+    "reading": "えい|きゅう|き|かん",
+    "meaning": "perpetual motion machine"
+  },
+  "汝": {
+    "reading": "なんじ",
+    "meaning": "thou"
+  },
+  "沿岸": {
+    "reading": "えん|がん",
+    "meaning": "coast; shore"
+  },
+  "波濤": {
+    "reading": "は|とう",
+    "meaning": "surge of waves"
+  },
+  "流星": {
+    "reading": "りゅう|せい",
+    "meaning": "shooting star"
+  },
+  "流離": {
+    "reading": "りゅう|り",
+    "meaning": "exiled; wandering"
+  },
+  "海賊": {
+    "reading": "かい|ぞく",
+    "meaning": "pirate"
+  },
+  "消える": {
+    "reading": "き|える",
+    "meaning": "disappears"
+  },
+  "混沌": {
+    "reading": "こん|とん",
+    "meaning": "chaos; chaotic"
+  },
+  "減少": {
+    "reading": "げん|しょう",
+    "meaning": "decrease"
+  },
+  "源流闘争": {
+    "reading": "げん|りゅう|とう|そう",
+    "meaning": "Primal Conflict"
+  },
+  "準男爵": {
+    "reading": "じゅん|だん|しゃく",
+    "meaning": "baronet"
+  },
+  "溢るる": {
+    "reading": "あふ|るる",
+    "meaning": "overflowing"
+  },
+  "溺れる": {
+    "reading": "おぼ|れる",
+    "meaning": "to drown; to be immersed"
+  },
+  "滝": {
+    "reading": "たき",
+    "meaning": "waterfall"
+  },
+  "火流錘": {
+    "reading": "か|りゅう|すい",
+    "meaning": "fiery plummet"
+  },
+  "火炎天主": {
+    "reading": "か|えん|てん|しゅ",
+    "meaning": "Heavenly Lord of the Flame"
+  },
+  "火生": {
+    "reading": "か|しょう",
+    "meaning": "born from fire; fire-born"
+  },
+  "灼き尽くす": {
+    "reading": "やき|つくす",
+    "meaning": "to burn completely; to scorch and consume"
+  },
+  "灼熱": {
+    "reading": "しゃく|ねつ",
+    "meaning": "scorching heat"
+  },
+  "炎": {
+    "reading": "ほのお",
+    "meaning": "flame"
+  },
+  "炎上": {
+    "reading": "えん|じょう",
+    "meaning": "burning / blaze"
+  },
+  "炎門": {
+    "reading": "えん|もん",
+    "meaning": "flame gate"
+  },
+  "為": {
+    "reading": "ため",
+    "meaning": "sake / purpose"
+  },
+  "無垢": {
+    "reading": "む|く",
+    "meaning": "innocence/purity"
+  },
+  "無影": {
+    "reading": "む|えい",
+    "meaning": "shadowless"
+  },
+  "無敵貫通": {
+    "reading": "む|てき|かん|つう",
+    "meaning": "invincibility pierce"
+  },
+  "無視": {
+    "reading": "む|し",
+    "meaning": "disregard"
+  },
+  "焼却": {
+    "reading": "しょう|きゃく",
+    "meaning": "incineration"
+  },
+  "燦々": {
+    "reading": "さん|さん",
+    "meaning": "brilliantly"
+  },
+  "燦彩": {
+    "reading": "さん|さい",
+    "meaning": "brilliant colors"
+  },
+  "爆弾": {
+    "reading": "ばく|だん",
+    "meaning": "bomb"
+  },
+  "物語": {
+    "reading": "もの|がたり",
+    "meaning": "story"
+  },
+  "特上": {
+    "reading": "とく|じょう",
+    "meaning": "special grade"
+  },
+  "特性": {
+    "reading": "とく|せい",
+    "meaning": "trait/alignment"
+  },
+  "犯罪": {
+    "reading": "はん|ざい",
+    "meaning": "crime"
+  },
+  "狂宴": {
+    "reading": "きょう|えん",
+    "meaning": "revelry"
+  },
+  "狼": {
+    "reading": "おおかみ",
+    "meaning": "wolf"
+  },
+  "猛り狂う": {
+    "reading": "たけり|くるう",
+    "meaning": "to rage wildly; to go berserk"
+  },
+  "猛襲撃": {
+    "reading": "もう|しゅう|げき",
+    "meaning": "Ferocious Assault"
+  },
+  "獣": {
+    "reading": "じゅう",
+    "meaning": "beast"
+  },
+  "獲得": {
+    "reading": "かく|とく",
+    "meaning": "gain"
+  },
+  "王": {
+    "reading": "おう",
+    "meaning": "King"
+  },
+  "冠": {
+    "reading": "かん",
+    "meaning": "crown"
+  },
+  "王勇": {
+    "reading": "おう|ゆう",
+    "meaning": "king's heroics"
+  },
+  "理想": {
+    "reading": "り|そう",
+    "meaning": "ideal"
+  },
+  "理想郷": {
+    "reading": "り|そう|きょう",
+    "meaning": "utopia; ideal land"
+  },
+  "発動": {
+    "reading": "はつ|どう",
+    "meaning": "activate"
+  },
+  "白き": {
+    "reading": "しろ|き",
+    "meaning": "white (classical adjectival form)"
+  },
+  "白亜": {
+    "reading": "はく|あ",
+    "meaning": "Cretaceous"
+  },
+  "百頭": {
+    "reading": "ひゃく|とう",
+    "meaning": "hundred heads"
+  },
+  "皆": {
+    "reading": "みな",
+    "meaning": "everyone"
+  },
+  "直死": {
+    "reading": "ちょく|し",
+    "meaning": "direct death"
+  },
+  "真円": {
+    "reading": "しん|えん",
+    "meaning": "true circle; true round"
+  },
+  "瞠怒": {
+    "reading": "どう|ど",
+    "meaning": "glaring rage"
+  },
+  "知らず": {
+    "reading": "しら|ず",
+    "meaning": "not knowing; without knowing"
+  },
+  "砕けよ": {
+    "reading": "くだ|け|よ",
+    "meaning": "Crumble!"
+  },
+  "破り": {
+    "reading": "やぶ|り",
+    "meaning": "breaking; defeating"
+  },
+  "破戒": {
+    "reading": "は|かい",
+    "meaning": "rule-breaking; breaking a precept"
+  },
+  "確率": {
+    "reading": "かく|りつ",
+    "meaning": "probability; chance"
+  },
+  "示せ": {
+    "reading": "しめ|せ",
+    "meaning": "exemplify"
+  },
+  "祈り": {
+    "reading": "いのり",
+    "meaning": "prayer"
+  },
+  "祝福": {
+    "reading": "しゅく|ふく",
+    "meaning": "blessing"
+  },
+  "神": {
+    "reading": "かみ",
+    "meaning": "god"
+  },
+  "神威": {
+    "reading": "かむ|い",
+    "meaning": "divine might"
+  },
+  "神性": {
+    "reading": "しん|せい",
+    "meaning": "Divinity"
+  },
+  "神聖": {
+    "reading": "しん|せい",
+    "meaning": "divine; holy"
+  },
+  "禁断": {
+    "reading": "きん|だん",
+    "meaning": "forbidden"
+  },
+  "禍音星": {
+    "reading": "か|おん|せい",
+    "meaning": "calamitous star"
+  },
+  "秘剣": {
+    "reading": "ひ|けん",
+    "meaning": "hidden sword; secret sword"
+  },
+  "秩序": {
+    "reading": "ちつ|じょ",
+    "meaning": "Lawful alignment"
+  },
+  "竜": {
+    "reading": "りゅう",
+    "meaning": "dragon"
+  },
+  "竜息": {
+    "reading": "りゅう|そく",
+    "meaning": "dragon's breath"
+  },
+  "符": {
+    "reading": "ふ",
+    "meaning": "charm; spell; talisman"
+  },
+  "粛正": {
+    "reading": "しゅく|せい",
+    "meaning": "purge"
+  },
+  "約束": {
+    "reading": "やく|そく",
+    "meaning": "promise"
+  },
+  "納刀体勢": {
+    "reading": "のう|とう|たい|せい",
+    "meaning": "sword sheathing stance"
+  },
+  "紡ぐ": {
+    "reading": "つむ|ぐ",
+    "meaning": "to spin"
+  },
+  "紡糸": {
+    "reading": "ぼう|し",
+    "meaning": "spun thread"
+  },
+  "終": {
+    "reading": "しゅう",
+    "meaning": "end"
+  },
+  "終局": {
+    "reading": "しゅう|きょく",
+    "meaning": "end; final stage"
+  },
+  "終局的": {
+    "reading": "しゅう|きょく|てき",
+    "meaning": "ultimate"
+  },
+  "終末": {
+    "reading": "しゅう|まつ",
+    "meaning": "end"
+  },
+  "経": {
+    "reading": "けい",
+    "meaning": "manual"
+  },
+  "絢爛": {
+    "reading": "けん|らん",
+    "meaning": "dazzling"
+  },
+  "緑": {
+    "reading": "みどり",
+    "meaning": "green"
+  },
+  "縲絏": {
+    "reading": "るい|せつ",
+    "meaning": "bonds; fetters"
+  },
+  "罪": {
+    "reading": "つみ",
+    "meaning": "sin; crime"
+  },
+  "羅生門": {
+    "reading": "ら|しょう|もん",
+    "meaning": "Rashomon (a specific gate)"
+  },
+  "羅織": {
+    "reading": "ら|しょく",
+    "meaning": "fabrication"
+  },
+  "美しき": {
+    "reading": "うつく|しき",
+    "meaning": "beautiful (classical)"
+  },
+  "羽扇": {
+    "reading": "う|せん",
+    "meaning": "Feather Fan"
+  },
+  "者": {
+    "reading": "もの",
+    "meaning": "person"
+  },
+  "耐性": {
+    "reading": "たいせい",
+    "meaning": "resistance"
+  },
+  "聖人": {
+    "reading": "せい|じん",
+    "meaning": "saint"
+  },
+  "聖剣": {
+    "reading": "せい|けん",
+    "meaning": "holy sword"
+  },
+  "聖夜": {
+    "reading": "せい|や",
+    "meaning": "Christmas Eve; holy night"
+  },
+  "聖夜祭": {
+    "reading": "せい|や|さい",
+    "meaning": "Holy Night Festival"
+  },
+  "聖妃": {
+    "reading": "せい|ひ",
+    "meaning": "holy queen"
+  },
+  "聖杯": {
+    "reading": "せい|はい",
+    "meaning": "Holy Grail"
+  },
+  "自身": {
+    "reading": "じ|しん",
+    "meaning": "own self"
+  },
+  "至高": {
+    "reading": "し|こう",
+    "meaning": "supreme"
+  },
+  "色": {
+    "reading": "いろ",
+    "meaning": "color"
+  },
+  "英雄": {
+    "reading": "えい|ゆう",
+    "meaning": "hero"
+  },
+  "荒れ狂う": {
+    "reading": "あれ|くるう",
+    "meaning": "to run wild"
+  },
+  "菩提": {
+    "reading": "ぼ|だい",
+    "meaning": "enlightenment"
+  },
+  "落": {
+    "reading": "らく",
+    "meaning": "fall"
+  },
+  "葬送曲": {
+    "reading": "そう|そう|きょく",
+    "meaning": "funeral march"
+  },
+  "蒼天": {
+    "reading": "そう|てん",
+    "meaning": "Azure Sky"
+  },
+  "薔薇": {
+    "reading": "ばら",
+    "meaning": "rose"
+  },
+  "蘭丸": {
+    "reading": "らん|まる",
+    "meaning": "Ranmaru"
+  },
+  "蘭陵王": {
+    "reading": "らん|りょう|おう",
+    "meaning": "Prince Lanling"
+  },
+  "虚妄": {
+    "reading": "きょ|もう",
+    "meaning": "falsehood"
+  },
+  "虹": {
+    "reading": "にじ",
+    "meaning": "rainbow"
+  },
+  "融解": {
+    "reading": "ゆう|かい",
+    "meaning": "liquefaction"
+  },
+  "裁き": {
+    "reading": "さば|き",
+    "meaning": "judgment"
+  },
+  "裂き断つ": {
+    "reading": "さき|たつ",
+    "meaning": "cleave and cut; tear apart"
+  },
+  "覇道剣": {
+    "reading": "は|どう|けん",
+    "meaning": "tyrannical blade"
+  },
+  "角": {
+    "reading": "つの",
+    "meaning": "horn"
+  },
+  "解除": {
+    "reading": "かい|じょ",
+    "meaning": "remove; cancel"
+  },
+  "記録": {
+    "reading": "き|ろく",
+    "meaning": "record"
+  },
+  "詠み手": {
+    "reading": "よ|み|て",
+    "meaning": "composer/reciter"
+  },
+  "誓い": {
+    "reading": "ちか|い",
+    "meaning": "oath"
+  },
+  "誘う": {
+    "reading": "さそ|う",
+    "meaning": "to lead"
+  },
+  "誠": {
+    "reading": "まこと",
+    "meaning": "sincerity"
+  },
+  "誰か": {
+    "reading": "だれ|か",
+    "meaning": "someone"
+  },
+  "諸国": {
+    "reading": "しょ|こく",
+    "meaning": "various provinces"
+  },
+  "謎かけ": {
+    "reading": "なぞ|かけ",
+    "meaning": "riddle; enigma"
+  },
+  "謡": {
+    "reading": "うた",
+    "meaning": "song; tale"
+  },
+  "護法": {
+    "reading": "ご|ほう",
+    "meaning": "Dharma Protector"
+  },
+  "讃え": {
+    "reading": "たた|え",
+    "meaning": "praise! / extol! / sing out!"
+  },
+  "豊穣": {
+    "reading": "ほう|じょう",
+    "meaning": "abundance"
+  },
+  "貫通": {
+    "reading": "かん|つう",
+    "meaning": "pierce"
+  },
+  "赤": {
+    "reading": "あか",
+    "meaning": "red"
+  },
+  "超える": {
+    "reading": "こ|える",
+    "meaning": "to go beyond; to cross"
+  },
+  "超強力": {
+    "reading": "ちょう|きょう|りょく",
+    "meaning": "super powerful"
+  },
+  "超重": {
+    "reading": "ちょう|じゅう",
+    "meaning": "ultra-heavy"
+  },
+  "蹴り穿つ": {
+    "reading": "けり|うがつ",
+    "meaning": "kick-piercing"
+  },
+  "車輪": {
+    "reading": "しゃ|りん",
+    "meaning": "wheel"
+  },
+  "軍神": {
+    "reading": "ぐん|しん",
+    "meaning": "war god"
+  },
+  "転身": {
+    "reading": "てん|しん",
+    "meaning": "transformation; changing one's body"
+  },
+  "転輪": {
+    "reading": "てん|りん",
+    "meaning": "Chakra"
+  },
+  "輝ける": {
+    "reading": "かがやけ|る",
+    "meaning": "shining"
+  },
+  "辿り着けぬ": {
+    "reading": "たどり|つけ|ぬ",
+    "meaning": "unreachable; cannot reach"
+  },
+  "返す": {
+    "reading": "かえす",
+    "meaning": "return"
+  },
+  "迷宮": {
+    "reading": "めい|きゅう",
+    "meaning": "labyrinth"
+  },
+  "逃れ得ぬ": {
+    "reading": "のがれ|え|ぬ",
+    "meaning": "inescapable"
+  },
+  "通ずる": {
+    "reading": "つう|ずる",
+    "meaning": "lead to"
+  },
+  "連環馬": {
+    "reading": "れん|かん|ば",
+    "meaning": "Chain-Linked Horses"
+  },
+  "連続拳": {
+    "reading": "れん|ぞく|けん",
+    "meaning": "combo punch"
+  },
+  "遊戯": {
+    "reading": "ゆう|ぎ",
+    "meaning": "game; play"
+  },
+  "遍く": {
+    "reading": "あまね|く",
+    "meaning": "all over"
+  },
+  "過ぎし": {
+    "reading": "すぎ|し",
+    "meaning": "that has passed; past"
+  },
+  "道": {
+    "reading": "みち",
+    "meaning": "path; road"
+  },
+  "遥か": {
+    "reading": "はる|か",
+    "meaning": "far off; distant"
+  },
+  "遥かなる": {
+    "reading": "はるか|なる",
+    "meaning": "far-away; distant"
+  },
+  "選ばれた": {
+    "reading": "えら|ばれた",
+    "meaning": "chosen"
+  },
+  "都市": {
+    "reading": "と|し",
+    "meaning": "city"
+  },
+  "酒池肉林": {
+    "reading": "しゅ|ち|にく|りん",
+    "meaning": "pond of sake and forest of meat (extreme luxury)"
+  },
+  "里見": {
+    "reading": "さと|み",
+    "meaning": "Satomi (family name)"
+  },
+  "重光": {
+    "reading": "じゅう|こう",
+    "meaning": "profound brilliance"
+  },
+  "重機動": {
+    "reading": "じゅう|き|どう",
+    "meaning": "heavy mobile"
+  },
+  "重複しない": {
+    "reading": "じゅうふく|し|ない",
+    "meaning": "does not stack"
+  },
+  "金星神": {
+    "reading": "きん|せい|しん",
+    "meaning": "Venusian God"
+  },
+  "銃神": {
+    "reading": "じゅう|しん",
+    "meaning": "Rifle God"
+  },
+  "鋼鉄": {
+    "reading": "こう|てつ",
+    "meaning": "steel"
+  },
+  "鎮石": {
+    "reading": "しず|いし",
+    "meaning": "Pacifying Stone"
+  },
+  "鏖殺": {
+    "reading": "おう|さつ",
+    "meaning": "massacre"
+  },
+  "門": {
+    "reading": "もん",
+    "meaning": "gate"
+  },
+  "閃く": {
+    "reading": "ひらめ|く",
+    "meaning": "to flash; to gleam"
+  },
+  "閃耀": {
+    "reading": "せん|よう",
+    "meaning": "flash; glitter; sparkle"
+  },
+  "閉ざされた": {
+    "reading": "とざさ|れ|た",
+    "meaning": "sealed"
+  },
+  "開け": {
+    "reading": "あ|け",
+    "meaning": "open (imperative)"
+  },
+  "開演": {
+    "reading": "かい|えん",
+    "meaning": "curtain rise"
+  },
+  "闇": {
+    "reading": "やみ",
+    "meaning": "darkness"
+  },
+  "闇天蝕射": {
+    "reading": "あん|てん|しょく|しゃ",
+    "meaning": "Dark Sky Eclipse Shot"
+  },
+  "防御": {
+    "reading": "ぼう|ぎょ",
+    "meaning": "Defense"
+  },
+  "防御力": {
+    "reading": "ぼう|ぎょ|りょく",
+    "meaning": "defense power"
+  },
+  "降臨": {
+    "reading": "こう|りん",
+    "meaning": "advent"
+  },
+  "陣": {
+    "reading": "じん",
+    "meaning": "Formation"
+  },
+  "除く": {
+    "reading": "のぞ|く",
+    "meaning": "to exclude"
+  },
+  "陽の眼": {
+    "reading": "ひ|の|め",
+    "meaning": "sunny eyes"
+  },
+  "集いて": {
+    "reading": "つどい|て",
+    "meaning": "gather and; assembling"
+  },
+  "集う": {
+    "reading": "つど|う",
+    "meaning": "to gather"
+  },
+  "雪": {
+    "reading": "ゆき",
+    "meaning": "snow"
+  },
+  "雷天": {
+    "reading": "らい|てん",
+    "meaning": "heavenly thunder"
+  },
+  "雷樹": {
+    "reading": "らい|じゅ",
+    "meaning": "lightning tree"
+  },
+  "霊薬": {
+    "reading": "れい|やく",
+    "meaning": "elixir"
+  },
+  "霊衣": {
+    "reading": "れい|い",
+    "meaning": "spiritual garment"
+  },
+  "青": {
+    "reading": "あお",
+    "meaning": "blue"
+  },
+  "響け": {
+    "reading": "ひびけ",
+    "meaning": "resound (imperative)"
+  },
+  "頭上": {
+    "reading": "とう|じょう",
+    "meaning": "on the head; overhead"
+  },
+  "駆ける": {
+    "reading": "か|ける",
+    "meaning": "races"
+  },
+  "騎兵": {
+    "reading": "き|へい",
+    "meaning": "cavalry; horse soldiers"
+  },
+  "驚くべき": {
+    "reading": "おどろく|べき",
+    "meaning": "astonishing; to be astonished by"
+  },
+  "鬼殺": {
+    "reading": "き|さつ",
+    "meaning": "oni-slaying"
+  },
+  "魁": {
+    "reading": "さきがけ",
+    "meaning": "charge"
+  },
+  "魅了": {
+    "reading": "み|りょう",
+    "meaning": "charm"
+  },
+  "魔境": {
+    "reading": "ま|きょう",
+    "meaning": "magical realm; demon realm"
+  },
+  "魔嬢": {
+    "reading": "ま|じょう",
+    "meaning": "demoness"
+  },
+  "魔王尊大": {
+    "reading": "ま|おう|そん|だい",
+    "meaning": "Noble Demon King"
+  },
+  "魔界": {
+    "reading": "ま|かい",
+    "meaning": "demonic realm"
+  },
+  "魔眼": {
+    "reading": "ま|がん",
+    "meaning": "mystic eyes"
+  },
+  "鮮血": {
+    "reading": "せん|けつ",
+    "meaning": "fresh blood"
+  },
+  "鶴翼": {
+    "reading": "かく|よく",
+    "meaning": "crane wings"
+  },
+  "黄天": {
+    "reading": "こう|てん",
+    "meaning": "Yellow Sky"
+  },
+  "黄金": {
+    "reading": "おう|ごん",
+    "meaning": "golden; gold"
+  },
+  "黒": {
+    "reading": "くろ",
+    "meaning": "black"
+  },
+  "鼓動": {
+    "reading": "こ|どう",
+    "meaning": "heartbeat/pulsation"
+  },
+  "龍飛剣": {
+    "reading": "りゅう|ひ|けん",
+    "meaning": "Dragonflight Blade"
+  },
+  "：": {
+    "reading": "：",
+    "meaning": "colon"
+  },
+  "～": {
+    "reading": "",
+    "meaning": "to"
+  },
+  "青ざめ": {
+    "reading": "あおざめ",
+    "meaning": "to become pale"
+  },
+  "舞踏": {
+    "reading": "ぶとう",
+    "meaning": "dance (esp. Western style)"
+  },
+  "気配": {
+    "reading": "けはい",
+    "meaning": "indication"
+  },
+  "遮断": {
+    "reading": "しゃだん",
+    "meaning": "isolation"
+  },
+  "単独": {
+    "reading": "たんどく",
+    "meaning": "sole"
+  },
+  "行動": {
+    "reading": "こうどう",
+    "meaning": "action"
+  },
+  "怪力": {
+    "reading": "かいりき",
+    "meaning": "superhuman strength"
+  },
+  "恐慌": {
+    "reading": "きょうこう",
+    "meaning": "panic"
+  },
+  "声": {
+    "reading": "こえ",
+    "meaning": "voice"
+  },
+  "自己": {
+    "reading": "じこ",
+    "meaning": "self"
+  },
+  "変容": {
+    "reading": "へんよう",
+    "meaning": "change in appearance"
+  },
+  "集団": {
+    "reading": "しゅうだん",
+    "meaning": "group"
+  },
+  "戦闘": {
+    "reading": "せんとう",
+    "meaning": "battle"
+  },
+  "戦": {
+    "reading": "いくさ",
+    "meaning": "war"
+  },
+  "語らい": {
+    "reading": "かたらい",
+    "meaning": "talk"
+  },
+  "抑制": {
+    "reading": "よくせい",
+    "meaning": "control"
+  },
+  "十": {
+    "reading": "じゅう",
+    "meaning": "ten"
+  },
+  "歩": {
+    "reading": "ぽ",
+    "meaning": "step"
+  },
+  "殺": {
+    "reading": "ころせ",
+    "meaning": "murder"
+  },
+  "一人": {
+    "reading": "ひとり",
+    "meaning": "one person"
+  },
+  "傍若無人": {
+    "reading": "ぼう|じゃく|ぶ|じん",
+    "meaning": "behaving outrageously as though there were no one around"
+  },
+  "人斬り": {
+    "reading": "ひときり",
+    "meaning": "assassination"
+  },
+  "彦斎": {
+    "reading": "げんさい",
+    "meaning": null
+  },
+  "抜刀": {
+    "reading": "ばっとう",
+    "meaning": "drawing a sword"
+  },
+  "無二": {
+    "reading": "むに",
+    "meaning": "peerless"
+  },
+  "蝮蛇": {
+    "reading": "ふくじゃ",
+    "meaning": null
+  },
+  "眼": {
+    "reading": "め",
+    "meaning": "eye"
+  },
+  "魔力": {
+    "reading": "まりょく",
+    "meaning": "magical powers"
+  },
+  "天下": {
+    "reading": "てんか",
+    "meaning": "the whole world"
+  },
+  "万世": {
+    "reading": "ばんせい",
+    "meaning": "all ages"
+  },
+  "陰陽道": {
+    "reading": "おんみょうどう",
+    "meaning": "Onmyōdō"
+  },
+  "法": {
+    "reading": "ほう",
+    "meaning": "law"
+  },
+  "六韜": {
+    "reading": "りくとう",
+    "meaning": null
+  },
+  "兵法": {
+    "reading": "へいほう",
+    "meaning": "art of war"
+  },
+  "陣地": {
+    "reading": "じんち",
+    "meaning": "encampment"
+  },
+  "作成": {
+    "reading": "さくせい",
+    "meaning": "making (a report, plan, contract, etc.)"
+  },
+  "殺戮": {
+    "reading": "さつりく",
+    "meaning": "slaughter"
+  },
+  "技巧": {
+    "reading": "ぎこう",
+    "meaning": "technique"
+  },
+  "騎乗": {
+    "reading": "きじょう",
+    "meaning": "riding (on horseback)"
+  },
+  "顕現": {
+    "reading": "けんげん",
+    "meaning": "manifestation"
+  },
+  "変化": {
+    "reading": "へんか",
+    "meaning": "change"
+  },
+  "神変": {
+    "reading": "しんぺん",
+    "meaning": "miracle"
+  },
+  "生": {
+    "reading": "なま",
+    "meaning": "raw"
+  },
+  "銃": {
+    "reading": "じゅう",
+    "meaning": "gun"
+  },
+  "陽": {
+    "reading": "よう",
+    "meaning": "day"
+  },
+  "落ちる": {
+    "reading": "おちる",
+    "meaning": "to fall"
+  },
+  "耽溺": {
+    "reading": "たんでき",
+    "meaning": "indulgence (in alcohol, women, etc.)"
+  },
+  "芳": {
+    "reading": "よし",
+    "meaning": "aromatic (roasted beans, roasted tea, etc.)"
+  },
+  "甘": {
+    "reading": "あま",
+    "meaning": "sweet-tasting"
+  },
+  "呪術": {
+    "reading": "じゅじゅつ",
+    "meaning": "magic"
+  },
+  "巫": {
+    "reading": "みこ",
+    "meaning": "medium"
+  },
+  "呪": {
+    "reading": "のろい",
+    "meaning": "spell"
+  },
+  "甲賀流": {
+    "reading": "こうが",
+    "meaning": null
+  },
+  "心眼": {
+    "reading": "しんがん",
+    "meaning": "the mind's eye"
+  },
+  "撃剣": {
+    "reading": "げきけん",
+    "meaning": "fencing"
+  },
+  "矯捷": {
+    "reading": "矯捷",
+    "meaning": null
+  },
+  "隼": {
+    "reading": "はやぶさ",
+    "meaning": "falcon (esp. the peregrine falcon, Falco peregrinus)"
+  },
+  "如し": {
+    "reading": "ごとし",
+    "meaning": "like"
+  },
+  "無辜": {
+    "reading": "むこ",
+    "meaning": "innocent"
+  },
+  "怪物": {
+    "reading": "かいぶつ",
+    "meaning": "monster"
+  },
+  "呼び声": {
+    "reading": "よびごえ",
+    "meaning": "call"
+  },
+  "赫き": {
+    "reading": "かがや|き",
+    "meaning": "brightness"
+  },
+  "仮面": {
+    "reading": "かめん",
+    "meaning": "mask"
+  },
+  "直": {
+    "reading": "ちょく",
+    "meaning": "price"
+  },
+  "雨": {
+    "reading": "あめ",
+    "meaning": "rain"
+  },
+  "出遭う": {
+    "reading": "であう",
+    "meaning": "to meet (by chance)"
+  },
+  "陰陽": {
+    "reading": "おんみょう",
+    "meaning": "cosmic dual forces"
+  },
+  "魚": {
+    "reading": "さかな",
+    "meaning": "fish"
+  },
+  "透": {
+    "reading": "とう",
+    "meaning": "transparent"
+  },
+  "化": {
+    "reading": "か",
+    "meaning": "change to ..."
+  },
+  "宗和": {
+    "reading": "そうわ",
+    "meaning": "Sōwa school of tea ceremony"
+  },
+  "心得": {
+    "reading": "こころえ",
+    "meaning": "knowledge"
+  },
+  "原初": {
+    "reading": "げんしょ",
+    "meaning": "origin"
+  },
+  "海": {
+    "reading": "うみ",
+    "meaning": "sea"
+  },
+  "真夏": {
+    "reading": "まなつ",
+    "meaning": "middle of summer"
+  },
+  "吸血": {
+    "reading": "きゅうけつ",
+    "meaning": "bloodsucking"
+  },
+  "銀": {
+    "reading": "ぎん",
+    "meaning": "silver (Ag)"
+  },
+  "鈴": {
+    "reading": "すず",
+    "meaning": "bell (often globular)"
+  },
+  "如き": {
+    "reading": "ごとき",
+    "meaning": "like"
+  },
+  "女神": {
+    "reading": "めがみ",
+    "meaning": "goddess"
+  },
+  "核": {
+    "reading": "かく",
+    "meaning": "stone (of a fruit)"
+  },
+  "焦": {
+    "reading": "こげ",
+    "meaning": "focus"
+  },
+  "骨": {
+    "reading": "こつ",
+    "meaning": "bone"
+  },
+  "牡丹": {
+    "reading": "ぼたん",
+    "meaning": "tree peony (Paeonia suffruticosa)"
+  },
+  "女中": {
+    "reading": "じょちゅう",
+    "meaning": "maidservant"
+  },
+  "英主": {
+    "reading": "えいしゅ",
+    "meaning": "great ruler"
+  },
+  "女帝": {
+    "reading": "じょてい",
+    "meaning": "empress"
+  },
+  "燕青": {
+    "reading": "えんせい",
+    "meaning": null
+  },
+  "拳": {
+    "reading": "こぶし",
+    "meaning": "fist"
+  },
+  "大剣": {
+    "reading": "たいけん",
+    "meaning": "large sword"
+  },
+  "天魔": {
+    "reading": "てんま",
+    "meaning": "demon of the sixth heaven in the realm of desire who tries to prevent people from doing good"
+  },
+  "失墜": {
+    "reading": "しっつい",
+    "meaning": "abasement"
+  },
+  "黄": {
+    "reading": "き",
+    "meaning": "yellow"
+  },
+  "百合": {
+    "reading": "ゆり",
+    "meaning": "lily (Lilium spp.)"
+  },
+  "花": {
+    "reading": "はな",
+    "meaning": "flower"
+  },
+  "咲く": {
+    "reading": "さ|く",
+    "meaning": "to bloom"
+  },
+  "豪華": {
+    "reading": "ごうか",
+    "meaning": "extravagant"
+  },
+  "無明": {
+    "reading": "む|みょう",
+    "meaning": "avidya (ignorance)"
+  },
+  "三": {
+    "reading": "さん",
+    "meaning": "three"
+  },
+  "段": {
+    "reading": "だん",
+    "meaning": "step"
+  },
+  "突き": {
+    "reading": "つき",
+    "meaning": "thrust"
+  },
+  "虹霓": {
+    "reading": "こうげい",
+    "meaning": "rainbow"
+  },
+  "我が": {
+    "reading": "わが",
+    "meaning": "my"
+  },
+  "麗しき": {
+    "reading": "うるわ|しき",
+    "meaning": null
+  },
+  "父": {
+    "reading": "ちち",
+    "meaning": "father"
+  },
+  "叛逆": {
+    "reading": "はん|ぎゃく",
+    "meaning": "treason"
+  },
+  "馳せる": {
+    "reading": "はせる",
+    "meaning": "to run"
+  },
+  "終幕": {
+    "reading": "しゅう|まく",
+    "meaning": "end"
+  },
+  "羅刹": {
+    "reading": "ら|せつ",
+    "meaning": "rakshasa"
+  },
+  "穿つ": {
+    "reading": "うが|つ",
+    "meaning": "to drill"
+  },
+  "縛鎖": {
+    "reading": "ばく|くさり",
+    "meaning": "tying up"
+  },
+  "全": {
+    "reading": "ぜん",
+    "meaning": "all"
+  },
+  "断": {
+    "reading": "だん",
+    "meaning": "decision"
+  },
+  "過重": {
+    "reading": "か|じゅう",
+    "meaning": "overweight"
+  },
+  "湖": {
+    "reading": "みずうみ",
+    "meaning": "lake"
+  },
+  "摂れ": {
+    "reading": "と|れ",
+    "meaning": "to have"
+  },
+  "銀色": {
+    "reading": "ぎん|いろ",
+    "meaning": "silver"
+  },
+  "腕": {
+    "reading": "うで",
+    "meaning": "arm"
+  },
+  "竜巻": {
+    "reading": "たつまき",
+    "meaning": "tornado"
+  },
+  "魔": {
+    "reading": "ま",
+    "meaning": "demon"
+  },
+  "嬢": {
+    "reading": "じょう",
+    "meaning": "unmarried woman"
+  },
+  "鬼": {
+    "reading": "おに",
+    "meaning": "ogre"
+  },
+  "天上": {
+    "reading": "てん|じょう",
+    "meaning": "the heavens"
+  },
+  "引き裂き": {
+    "reading": "ひ|き|さ|き",
+    "meaning": "to tear up"
+  },
+  "煌々": {
+    "reading": "こう|こう",
+    "meaning": "brilliant"
+  },
+  "船": {
+    "reading": "ふね",
+    "meaning": "ship"
+  },
+  "無限": {
+    "reading": "む|げん",
+    "meaning": "infinity"
+  },
+  "製": {
+    "reading": "せい",
+    "meaning": "make"
+  },
+  "天地": {
+    "reading": "てん|ち",
+    "meaning": "heaven and earth"
+  },
+  "乖離": {
+    "reading": "かい|り",
+    "meaning": "divergence"
+  },
+  "開闢": {
+    "reading": "かい|びゃく",
+    "meaning": "beginning of the world"
+  },
+  "訴状": {
+    "reading": "そ|じょう",
+    "meaning": "petition"
+  },
+  "矢文": {
+    "reading": "や|ぶみ",
+    "meaning": "letter affixed to an arrow"
+  },
+  "視線": {
+    "reading": "し|せん",
+    "meaning": "one's line of sight"
+  },
+  "一条": {
+    "reading": "いち|じょう",
+    "meaning": "one line"
+  },
+  "五": {
+    "reading": "ご",
+    "meaning": "five"
+  },
+  "石": {
+    "reading": "いし",
+    "meaning": "stone"
+  },
+  "破壊神": {
+    "reading": "は|かい|しん",
+    "meaning": null
+  },
+  "手": {
+    "reading": "て",
+    "meaning": "hand"
+  },
+  "翳": {
+    "reading": "かげ",
+    "meaning": "shade"
+  },
+  "財宝": {
+    "reading": "ざい|ほう",
+    "meaning": "treasure"
+  },
+  "壊": {
+    "reading": "こわ",
+    "meaning": "to be broken"
+  },
+  "音": {
+    "reading": "おと",
+    "meaning": "sound"
+  },
+  "霹靂": {
+    "reading": "へき|れき",
+    "meaning": "thunder"
+  },
+  "痛哭": {
+    "reading": "つう|こく",
+    "meaning": "lamentation"
+  },
+  "幻": {
+    "reading": "まぼろし",
+    "meaning": "phantom"
+  },
+  "奏": {
+    "reading": "そう",
+    "meaning": "report to the emperor"
+  },
+  "八幡": {
+    "reading": "はちまん",
+    "meaning": "Hachiman (god of war)"
+  },
+  "祈願": {
+    "reading": "きがん",
+    "meaning": "prayer (for something)"
+  },
+  "大妖": {
+    "reading": "たいよう",
+    "meaning": "great demon"
+  },
+  "射": {
+    "reading": "しゃ",
+    "meaning": "archery"
+  },
+  "貫": {
+    "reading": "ぬき",
+    "meaning": "kan (obs. unit of weight, approx. 3.75 kg, 8.3 lb)"
+  },
+  "真言": {
+    "reading": "しん|ごん",
+    "meaning": "mantra"
+  },
+  "聖観世音菩薩": {
+    "reading": "しょう|かん|ぜ|おん|ぼ|さつ",
+    "meaning": "Aryavalokitesvara"
+  },
+  "蠍": {
+    "reading": "さそり",
+    "meaning": "scorpion (Scorpiones spp.)"
+  },
+  "一": {
+    "reading": "いち",
+    "meaning": "one"
+  },
+  "二つ": {
+    "reading": "ふた|つ",
+    "meaning": "two"
+  },
+  "玉": {
+    "reading": "たま",
+    "meaning": "ball"
+  },
+  "撃ちて": {
+    "reading": "う|ちて",
+    "meaning": "shooter"
+  },
+  "候": {
+    "reading": "そうろう",
+    "meaning": "season"
+  },
+  "刺し": {
+    "reading": "さし",
+    "meaning": "grain thief"
+  },
+  "棘": {
+    "reading": "とげ",
+    "meaning": "thorn"
+  },
+  "五百羅漢": {
+    "reading": "ご|ひゃく|ら|かん",
+    "meaning": null
+  },
+  "補陀落": {
+    "reading": "ふ|だ|らく",
+    "meaning": null
+  },
+  "渡海": {
+    "reading": "と|かい",
+    "meaning": "crossing the sea"
+  },
+  "穿ち": {
+    "reading": "うが|ち",
+    "meaning": "reading too much into things"
+  },
+  "朱": {
+    "reading": "しゅ",
+    "meaning": "red"
+  },
+  "不": {
+    "reading": "ふ",
+    "meaning": "un-"
+  },
+  "毀": {
+    "reading": "こわ",
+    "meaning": "to be broken"
+  },
+  "極": {
+    "reading": "きょく",
+    "meaning": "pole"
+  },
+  "破魔": {
+    "reading": "は|ま",
+    "meaning": "exorcism"
+  },
+  "紅薔薇": {
+    "reading": "べに|ばら",
+    "meaning": null
+  },
+  "黄薔薇": {
+    "reading": "き|ばら",
+    "meaning": "yellow"
+  },
+  "無敗": {
+    "reading": "むはい",
+    "meaning": "undefeated"
+  },
+  "紫紺草": {
+    "reading": "し|こん|そう",
+    "meaning": "gromwell"
+  },
+  "无二": {
+    "reading": "无二",
+    "meaning": null
+  },
+  "打": {
+    "reading": "うち",
+    "meaning": "dozen"
+  },
+  "優雅": {
+    "reading": "ゆう|が",
+    "meaning": "elegant"
+  },
+  "歌え": {
+    "reading": "うた|え",
+    "meaning": null
+  },
+  "聖誕": {
+    "reading": "せい|たん",
+    "meaning": "Christmas"
+  },
+  "抱擁": {
+    "reading": "ほう|よう",
+    "meaning": "embrace"
+  },
+  "地": {
+    "reading": "ち",
+    "meaning": "earth"
+  },
+  "飛": {
+    "reading": "ひ",
+    "meaning": "rook"
+  },
+  "爽": {
+    "reading": "そう",
+    "meaning": "fresh"
+  },
+  "霊": {
+    "reading": "れい",
+    "meaning": "soul"
+  },
+  "火": {
+    "reading": "ひ",
+    "meaning": "fire"
+  },
+  "尖槍": {
+    "reading": "尖槍",
+    "meaning": null
+  },
+  "霊峰": {
+    "reading": "れい|ほう",
+    "meaning": "sacred mountain"
+  },
+  "踏": {
+    "reading": "ふみ",
+    "meaning": "railway crossing"
+  },
+  "抱く": {
+    "reading": "いだく",
+    "meaning": "to hold in one's arms (e.g. a baby)"
+  },
+  "鞴": {
+    "reading": "ふいご",
+    "meaning": "(pair of) bellows"
+  },
+  "騎": {
+    "reading": "き",
+    "meaning": "counter for horsemen"
+  },
+  "英": {
+    "reading": "えい",
+    "meaning": "United Kingdom"
+  },
+  "手綱": {
+    "reading": "た|づな",
+    "meaning": "reins"
+  },
+  "女王": {
+    "reading": "じょ|おう",
+    "meaning": "queen"
+  },
+  "復讐": {
+    "reading": "ふく|しゅう",
+    "meaning": "revenge"
+  },
+  "守護": {
+    "reading": "しゅ|ご",
+    "meaning": "protection"
+  },
+  "壇ノ浦": {
+    "reading": "だん|の|うら",
+    "meaning": "Battle of Dan-no-ura (final battle of the Genpei War; 1185)"
+  },
+  "八艘跳": {
+    "reading": "はっ|そう|とび",
+    "meaning": "leap up from the initial charge in order to surprise the opponent"
+  },
+  "始まり": {
+    "reading": "はじ|まり",
+    "meaning": "origin"
+  },
+  "蹂躙": {
+    "reading": "じゅう|りん",
+    "meaning": "trampling down"
+  },
+  "制覇": {
+    "reading": "せい|は",
+    "meaning": "conquest"
+  },
+  "栄光": {
+    "reading": "えい|こう",
+    "meaning": "glory"
+  },
+  "哀しき": {
+    "reading": "かなしき",
+    "meaning": null
+  },
+  "連理": {
+    "reading": "れん|り",
+    "meaning": "trees with entwined branches"
+  },
+  "幻馬": {
+    "reading": "げん|ま",
+    "meaning": null
+  },
+  "新天地": {
+    "reading": "しん|てん|ち",
+    "meaning": "new land"
+  },
+  "探索": {
+    "reading": "たん|さく",
+    "meaning": "search"
+  },
+  "航": {
+    "reading": "こう",
+    "meaning": "aviation"
+  },
+  "駆": {
+    "reading": "か",
+    "meaning": "to run"
+  },
+  "如く": {
+    "reading": "ごと|く",
+    "meaning": "like"
+  }
+}
