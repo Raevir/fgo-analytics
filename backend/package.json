@@ -6,22 +6,14 @@
   "scripts": {
     "dev": "ts-node-dev --respawn --transpile-only index.ts",
     "build": "tsc",
-    "start": "node dist/index.js",
+    "start": "node dist/backend/index.js",
     "db:setup": "ts-node src/database/setup.ts",
     "db:seed": "ts-node src/database/seed.ts"
   },
-  "keywords": [
-    "fgo",
-    "analytics",
-    "gaming",
-    "api"
-  ],
-  "author": "Team",
-  "license": "MIT",
   "dependencies": {
     "compression": "^1.8.1",
     "cors": "^2.8.5",
-"dotenv": "^17.2.3",
+    "dotenv": "^17.2.3",
     "express": "^4.18.2",
     "helmet": "^7.1.0",
     "multer": "^1.4.5-lts.1",
