@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Servant, ServantFilterState } from '@shared/types';
+import { Servant } from '@shared/types';
 import { PencilIcon, TrashIcon, ChevronUpIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
 import { LocalizedName } from '../../utils/localeUtils';
 import { BorderWrapper } from '../../ui/BorderWrapper';
@@ -8,16 +8,13 @@ import { HoverCard } from '../../ui/HoverCard';
 import { BondCrystal } from '../../ui/BondCrystal';
 import { getBondProgressPercentage } from '../../utils/bond';
 import { useLocale } from '../../context/LocaleContext';
-import { SERVANT_CLASSES, SERVANT_CLASS_LIST } from '@shared/constants/classes';
-import CustomSelect, { SelectOption } from '../../ui/CustomSelect';
+import { SERVANT_CLASSES } from '@shared/constants/classes';
 import TraitBox from '../../ui/TraitBox';
 
 interface ServantsTableProps {
   servants: Servant[];
   setEditedServant: (servant: Servant) => void;
   deleteServant: (id: number) => Promise<void>;
-  filters: ServantFilterState;
-  setFilters: React.Dispatch<React.SetStateAction<ServantFilterState>>;
 }
 
 type SortField = 'name' | 'class' | 'rarity' | 'level' | 'bond_level' | 'bond_exp';
@@ -32,37 +29,10 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
   servants,
   setEditedServant,
   deleteServant,
-  filters,
-  setFilters
 }) => {
   const { locale } = useLocale();
 
-  // Sorting state
   const [sortState, setSortState] = useState<SortState>({ field: null, direction: null });
-
-  const servantClassOptions: SelectOption[] = [
-    {
-      key: "",
-      name: "All Classes",
-      icon: "/media/icons/class/all.webp"
-    },
-    ...SERVANT_CLASS_LIST.map(cls => ({
-      key: cls.key,
-      name: cls.name,
-      icon: cls.icon
-    }))
-  ];
-
-  const servantRarityOptions: SelectOption<number>[] = [
-    {
-      key: 0,
-      name: "All Rarities"
-    },
-    ...[5, 4, 3, 2, 1].map(r => ({
-      key: r,
-      name: `${r} ${'★'.repeat(r)}`
-    }))
-  ]
 
   const confirmServantDelete = (servant: Servant) => {
     if (window.confirm(`Are you sure you want to delete ${servant.name_en}?`)) {
@@ -70,11 +40,9 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
     }
   };
 
-  // Handle sorting
   const handleSort = (field: SortField) => {
     setSortState(prev => {
       if (prev.field === field) {
-        // Cycle through: asc -> desc -> null
         if (prev.direction === 'asc') return { field, direction: 'desc' };
         if (prev.direction === 'desc') return { field: null, direction: null };
         return { field, direction: 'asc' };
@@ -83,12 +51,6 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
     });
   };
 
-  // Handle filter changes
-  const handleFilterChange = (field: keyof ServantFilterState, value: string | number | null) => {
-    setFilters(prev => ({ ...prev, [field]: value }));
-  };
-
-  // Get sort icon
   const getSortIcon = (field: SortField) => {
     if (sortState.field !== field) {
       return <ChevronUpIcon className="w-4 h-4 text-gray-500 opacity-50" />;
@@ -102,7 +64,6 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
     return <ChevronUpIcon className="w-4 h-4 text-gray-500 opacity-50" />;
   };
 
-  // Filter and sort servants
   const sortedServants = useMemo(() => {
     if (sortState.field && sortState.direction) {
       const sorted = servants.sort((a, b) => {
@@ -147,7 +108,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
     } else {
       return servants
     }
-  }, [servants, filters, sortState]);
+  }, [servants, sortState]);
 
   return (
     <div className="bg-gray-900 border border-gray-700 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300">
@@ -214,68 +175,6 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
             </th>
           </tr>
 
-          {/* Filter row */}
-          <tr className="bg-gray-600">
-            <th className="px-2 py-2">
-              <input
-                type="text"
-                placeholder="Filter by name..."
-                value={filters.name}
-                onChange={(e) => handleFilterChange('name', e.target.value)}
-                className="w-full h-12 px-2 py-1 text-sm bg-gray-700 border border-gray-500 rounded text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-gold"
-              />
-            </th>
-            <th className="px-2 py-2">
-              <CustomSelect
-                value={filters.class}
-                onChange={(val) => handleFilterChange('class', val)}
-                options={servantClassOptions}
-                placeholder="Select a class"
-              />
-            </th>
-            <th className="px-2 py-2">
-              <CustomSelect<number>
-                value={filters.rarity}
-                onChange={(val) => handleFilterChange('rarity', val)}
-                options={servantRarityOptions}
-                placeholder="Select rarity"
-              />
-            </th>
-            <th className="px-2 py-2">
-              <input
-                type="number"
-                placeholder="Level"
-                value={filters.level}
-                onChange={(e) => handleFilterChange('level', e.target.value)}
-                className="w-full h-12 px-2 py-1 text-sm bg-gray-700 border border-gray-500 rounded text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-gold"
-                min="1"
-                max="120"
-              />
-            </th>
-            <th className="px-2 py-2">
-              <input
-                type="number"
-                placeholder="Bond Level"
-                value={filters.bond_level}
-                onChange={(e) => handleFilterChange('bond_level', e.target.value)}
-                className="w-full h-12 px-2 py-1 text-sm bg-gray-700 border border-gray-500 rounded text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-gold"
-                min="0"
-                max="15"
-              />
-            </th>
-            {/* <th className="px-2 py-2">
-              Empty cell for Cards column
-            </th> */}
-            <th className="px-2 py-2">
-              {/* Empty cell for Skills column */}
-            </th>
-            <th className="px-2 py-2">
-              {/* Empty cell for NP column */}
-            </th>
-            <th className="px-2 py-2">
-              {/* Empty cell for Actions column */}
-            </th>
-          </tr>
         </thead>
         <tbody>
           {sortedServants.map((servant) => (
@@ -314,6 +213,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                           </BorderWrapper>
                         )
                       }
+                      tooltipClassName='w-96 h-144'
                     />
                     {/* Servant Name */}
                     <div>
@@ -322,7 +222,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                           <LocalizedName
                             text_en={servant.name_en}
                             text_jp={servant.name_jp}
-                                                        locale={locale}
+                            locale={locale}
                           />
                         }
                         tooltip={
@@ -332,7 +232,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                             <HoverCard
                               text_en={servant.name_en}
                               text_jp={servant.name_jp}
-                                                          />
+                            />
                           </BorderWrapper>
                         }
                       />
@@ -441,6 +341,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                             {skillsAtPos.map((skill) => (
                               <HoverTooltip
                                 key={skill.id}
+                                mode='click'
                                 trigger={
                                   <div className="relative w-11 h-11 overflow-hidden flex items-center justify-center hover:scale-110 rounded transition duration-300">
                                     <img
@@ -465,9 +366,9 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                                     <HoverCard
                                       text_en={skill.name_en}
                                       text_jp={skill.name_jp}
-                                                                            text_2_en={skill.description_en}
+                                      text_2_en={skill.description_en}
                                       text_2_jp={skill.description_jp}
-                                                                            imageURL={skill.icon_url}
+                                      imageURL={skill.icon_url}
                                       traits={skill.traits}
                                       imageOverlay={
                                         skill.level !== 0 ? (
@@ -502,6 +403,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                       {servant.append_skills?.slice().sort((a, b) => a.position - b.position).map((appendSkill) => (
                         <HoverTooltip
                           key={appendSkill.id}
+                          mode='click'
                           trigger={
                             <div className="relative w-8 h-8 overflow-hidden flex items-center justify-center hover:scale-105 rounded transition duration-300">
                               <img
@@ -528,9 +430,9 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                               <HoverCard
                                 text_en={appendSkill.name_en}
                                 text_jp={appendSkill.name_jp}
-                                                                text_2_en={appendSkill.description_en}
+                                text_2_en={appendSkill.description_en}
                                 text_2_jp={appendSkill.description_jp}
-                                                                imageURL={appendSkill.icon_url}
+                                imageURL={appendSkill.icon_url}
                                 imageOverlay={
                                   appendSkill.level !== 0 ? (
                                     <div className={`
@@ -558,6 +460,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                       className="flex items-center space-x-3"
                     >
                       <HoverTooltip
+                        mode='click'
                         trigger={
                           <div className="w-20 h-20 rounded-lg overflow-hidden flex items-center justify-center hover:scale-110 transition duration-300">
                             <img
@@ -575,9 +478,9 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                             <HoverCard
                               text_en={np.name_en}
                               text_jp={np.name_jp}
-                                                            text_2_en={np.description_en}
+                              text_2_en={np.description_en}
                               text_2_jp={np.description_jp}
-                                                            imageURL={np.icon_url}
+                              imageURL={np.icon_url}
                               traits={np.traits}
                             />
                           </BorderWrapper>
@@ -632,9 +535,9 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                                     <HoverCard
                                       text_en={trait.name_en}
                                       text_jp={trait.name_jp}
-                                                                            text_2_en={trait.description_en}
+                                      text_2_en={trait.description_en}
                                       text_2_jp={trait.description_jp}
-                                                                          />
+                                    />
                                   </BorderWrapper>
                                 }
                               />
@@ -651,6 +554,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                           {servant.skills.filter((s) => s.position === 0).map((skill) => (
                             <HoverTooltip
                               key={skill.id}
+                              mode='click'
                               trigger={
                                 <div className="relative w-15 h-15 overflow-hidden flex items-center justify-center hover:scale-110 rounded transition duration-300">
                                   <img
@@ -675,10 +579,8 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                                   <HoverCard
                                     text_en={skill.name_en}
                                     text_jp={skill.name_jp}
-                                    text_jp_furigana={skill.name_jp_furigana}
                                     text_2_en={skill.description_en}
                                     text_2_jp={skill.description_jp}
-                                    text_2_jp_furigana={skill.description_jp_furigana}
                                     imageURL={skill.icon_url}
                                     traits={skill.traits}
                                     imageOverlay={
@@ -691,11 +593,6 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                                           {skill.level}
                                         </div>
                                       ) : undefined
-                                    }
-                                    topRightContent={
-                                      <div className="text-2xl font-bold text-white">
-                                        CD: {skill.cooldown}
-                                      </div>
                                     }
                                   />
                                 </BorderWrapper>
