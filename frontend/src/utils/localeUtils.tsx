@@ -1,49 +1,116 @@
-import { KanjiReading } from "@shared/types";
+import React, { useMemo } from 'react';
+import { useLocale } from '../context/LocaleContext';
+import { DictEntries } from '@shared/types';
+
+const renderTextWithBreaks = (text: string): JSX.Element[] => {
+  return text.split('\n').map((line, index) => (
+    <React.Fragment key={index}>
+      {line}
+      {index < text.split('\n').length - 1 && <br />}
+    </React.Fragment>
+  ));
+};
 
 export const applyFurigana = (
-  characters: string,
-  furiganaData: KanjiReading[]
+  text: string,
+  entries: DictEntries
 ): JSX.Element => {
-  let output: JSX.Element[] = [];
-  let cursor = 0;
-  furiganaData.map((item, index) => {
-    const { kanji, reading } = item;
-    if (cursor < characters.indexOf(kanji, cursor)) {
-      const plainText = characters.slice(cursor, characters.indexOf(kanji, cursor));
-      output.push(<span key={`plain-${index}`}>{plainText}</span>);
-      cursor += plainText.length;
+  const isKana = (s: string) => /^(?:[\u3040-\u309F\u30A0-\u30FF\uFF66-\uFF9D\u30FC])+$/u.test(s);
+
+  const renderLine = (line: string, lineKey: string) => {
+    const output: JSX.Element[] = [];
+    let indexInLine = 0;
+
+    while (indexInLine < line.length) {
+      let matched = false;
+
+      for (const [term, info] of entries) {
+        if (line.startsWith(term, indexInLine)) {
+          const termCodepoints = Array.from(term);
+          const readingParts = info.reading.includes('|')
+            ? info.reading.split('|')
+            : null;
+
+          if (isKana(term)) {
+            output.push(<span key={`${lineKey}-plain-${indexInLine}`}>{term}</span>);
+          } else if (readingParts && readingParts.length === termCodepoints.length) {
+            termCodepoints.forEach((char, idx) => {
+              if (isKana(char)) {
+                output.push(
+                  <span key={`${lineKey}-plain-${indexInLine}-${idx}`}>{char}</span>
+                );
+              } else {
+                output.push(
+                  <span className="mx-0.5" key={`${lineKey}-ruby-${indexInLine}-${idx}`}>
+                    <ruby title={info.meaning || undefined}>
+                      {char}
+                      <rt className="mb-0.5 text-base text-current opacity-70">{readingParts[idx]}</rt>
+                    </ruby>
+                  </span>
+                );
+              }
+            });
+          } else {
+            output.push(
+              <span className="mx-0.5" key={`${lineKey}-ruby-${indexInLine}`}>
+                <ruby title={info.meaning || undefined}>
+                  {term}
+                  <rt className="mb-0.5 text-base text-current opacity-70">
+                    {info.reading}
+                  </rt>
+                </ruby>
+              </span>
+            );
+          }
+
+          indexInLine += term.length;
+          matched = true;
+          break;
+        }
+      }
+
+      if (!matched) {
+        const start = indexInLine;
+        indexInLine += 1;
+        while (indexInLine < line.length) {
+          let foundNext = false;
+          for (const [term] of entries) {
+            if (line.startsWith(term, indexInLine)) {
+              foundNext = true;
+              break;
+            }
+          }
+          if (foundNext) break;
+          indexInLine += 1;
+        }
+        output.push(<span key={`${lineKey}-plain-${start}`}>{line.slice(start, indexInLine)}</span>);
+      }
     }
 
-    output.push(
-      <span className="mx-0.5" key={`kanji-${index}`}>
-        <ruby>
-          {kanji}
-          <rt className="mb-0.5 text-base text-current opacity-70">
-            {reading}
-          </rt>
-        </ruby>
-      </span>
-    );
+    return output;
+  };
 
-    cursor += kanji.length;
+  const lines = text.split('\n');
+  const lineElements: JSX.Element[] = [];
+  lines.forEach((line, lineIndex) => {
+    lineElements.push(<span key={`line-${lineIndex}`}>{renderLine(line, `l-${lineIndex}`)}</span>);
+    if (lineIndex < lines.length - 1) {
+      lineElements.push(<br key={`br-${lineIndex}`} />);
+    }
   });
 
-  if (cursor < characters.length) {
-    output.push(<span key="rest">{characters.slice(cursor)}</span>);
-  }
-
-  return <div className="text-lg" style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.8), -2px -2px 4px rgba(0,0,0,0.8), 2px -2px 4px rgba(0,0,0,0.8), -2px 2px 4px rgba(0,0,0,0.8)' }}>{output}</div>;
+  return <div className="text-lg">{lineElements}</div>;
 };
 
 export const LocalizedName: React.FC<{
   text_en?: string;
   text_jp?: string;
-    locale: 'en' | 'jp';
+  locale: 'en' | 'jp';
   className?: string;
 }> = ({
   text_en,
   text_jp,
-    locale,
+  locale,
   className = ''
 }) => {
   const { sortedDictEntries } = useLocale();
@@ -53,15 +120,36 @@ export const LocalizedName: React.FC<{
 
     if (sortedDictEntries) {
       return (
-        <div className={`text-lg ${className}`} style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.8), -2px -2px 4px rgba(0,0,0,0.8), 2px -2px 4px rgba(0,0,0,0.8), -2px 2px 4px rgba(0,0,0,0.8)' }}>
-          {text_jp}
+        <div
+          style={{
+            fontFamily: 'sans-serif, "Hiragino Kaku Gothic Pro", "ヒラギノ角ゴ Pro W3", "Meiryo", "メイリオ", "Osaka", "MS PGothic", arial, helvetica, sans-serif'
+          }}
+          className={`${className}`}
+        >
+          {applyFurigana(text_jp, sortedDictEntries)}
         </div>
       );
     }
 
     return (
-      <div className={`${className}`} style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.8), -2px -2px 4px rgba(0,0,0,0.8), 2px -2px 4px rgba(0,0,0,0.8), -2px 2px 4px rgba(0,0,0,0.8)' }}>
-        {text_en ? text_en : ""}
+      <div className={`text-lg ${className}`}>
+        {renderTextWithBreaks(text_jp)}
       </div>
     );
-  };
+  }, [locale, text_jp, sortedDictEntries, className]);
+
+  const enContent = useMemo(() => {
+    if (locale !== 'en') return null;
+    return (
+      <div className={`${className}`}>
+        {text_en ? renderTextWithBreaks(text_en) : ""}
+      </div>
+    );
+  }, [locale, text_en, className]);
+
+  return (
+    <div style={{ minHeight: '1em' }}>
+      {jpContent || enContent || '⚠️NO CONTENT⚠️'}
+    </div>
+  )
+};

@@ -4,7 +4,9 @@ type Locale = 'en' | 'jp';
 
 interface LocaleContextType {
   locale: Locale;
+  translate: boolean;
   toggleLocale: () => void
+  toggleTranslate: () => void
   readingDict?: Record<string, { reading: string; meaning?: string }>
   sortedDictEntries?: Array<[string, { reading: string; meaning?: string }]>
 }
@@ -13,6 +15,7 @@ const LocaleContext = createContext<LocaleContextType | undefined>(undefined);
 
 export const LocaleProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [locale, setLocale] = useState<Locale>('en');
+  const [translate, setTranslate] = useState(false);
   const [readingDict, setReadingDict] = useState<Record<string, { reading: string; meaning?: string }> | undefined>(undefined);
 
   // Pre-sort dictionary entries once when dict loads (longest match first)
@@ -28,18 +31,36 @@ export const LocaleProvider: React.FC<{ children: ReactNode }> = ({ children }) 
   }, []);
 
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
+    const handleKeyDownLocale = (event: KeyboardEvent) => {
       if (event.key === 'F1' && !event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey) {
         event.preventDefault();
         toggleLocale();
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', handleKeyDownLocale);
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('keydown', handleKeyDownLocale);
     };
   }, [toggleLocale]);
+
+  const toggleTranslate = useCallback(() => {
+    setTranslate(prev => !prev);
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDownTranslate = (event: KeyboardEvent) => {
+      if (event.key === 'F2' && !event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey) {
+        event.preventDefault();
+        toggleTranslate();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDownTranslate);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDownTranslate);
+    };
+  }, [toggleTranslate]);
 
   // Load the dictionary
   useEffect(() => {
@@ -51,7 +72,7 @@ export const LocaleProvider: React.FC<{ children: ReactNode }> = ({ children }) 
         const data = await res.json();
         if (isActive) setReadingDict(data);
       } catch (e) {
-        // ignore failures; feature is optional
+        console.error("Could not load the dictionary: ", e);
       }
     };
     load();
@@ -61,7 +82,9 @@ export const LocaleProvider: React.FC<{ children: ReactNode }> = ({ children }) 
 
   const value = useMemo(() => ({
     locale,
+    translate,
     toggleLocale,
+    toggleTranslate,
     readingDict,
     sortedDictEntries,
   }), [locale, toggleLocale, readingDict, sortedDictEntries]);
