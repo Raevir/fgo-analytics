@@ -3,16 +3,15 @@ node_modules/
 backend/node_modules/
 frontend/node_modules/
 
+# Script files
+__pycache__
+backend/scripts/htmls
+
 # Database files (SQLite)
 backend/database/
-backend/src/database/json_data
 *.db
 *.db-shm
 *.db-wal
-
-
-# User uploaded files
-backend/public/uploads/
 
 # Build outputs
 dist/
