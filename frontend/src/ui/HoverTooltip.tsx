@@ -1,11 +1,14 @@
-import React, { useLayoutEffect, useRef, useState, useCallback } from "react";
+import React, { useLayoutEffect, useRef, useCallback } from "react";
+import usePortalComponent from "./PortalComponent";
 
 interface HoverTooltipProps {
   trigger: React.ReactNode;
   tooltip: React.ReactNode;
   className?: string;
   tooltipClassName?: string;
-  orientation?: "vertical" | "horizontal"
+  orientation?: "vertical" | "horizontal";
+  mode?: "click" | "hover";
+  margin?: number;
 }
 
 export const HoverTooltip: React.FC<HoverTooltipProps> = ({
@@ -13,145 +16,151 @@ export const HoverTooltip: React.FC<HoverTooltipProps> = ({
   tooltip,
   className = '',
   tooltipClassName = '',
-  orientation = 'vertical'
+  orientation = 'vertical',
+  mode = 'hover',
+  margin = 8
 }) => {
-  const tooltipRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLDivElement>(null);
-  const [side, setSide] = useState<'bottom' | 'top' | 'right' | 'left'>(() => {
-    return orientation === 'horizontal' ? 'right' : 'bottom';
+
+  const {
+    isPortalOpen,
+    openPortal,
+    closePortal,
+    setPortalStyle,
+    PortalComponent,
+    portalRef
+  } = usePortalComponent({
+    className: `
+      max-w-96 ${tooltipClassName}
+    `,
+    zIndex: 50
   });
-  const [transform, setTransform] = useState(() =>
-    (side === 'right' || side === 'left') ? 'translateY(-50%)' : 'translateX(-50%)'
-  );
-  const [isHovered, setIsHovered] = useState(false);
 
   const calculatePosition = useCallback(() => {
-    const el = tooltipRef.current;
-    if (!el) return;
+    const portalEl = portalRef.current;
+    if (!portalEl) return;
 
     const triggerEl = triggerRef.current;
     if (!triggerEl) return;
 
-    const elRect = el.getBoundingClientRect();
-    const elWidth = elRect.width;
-    const elHeight = elRect.height;
+    const portalRect = portalEl.getBoundingClientRect();
+    const portalWidth = portalRect.width;
+    const portalHeight = portalRect.height;
 
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
+    const viewScrollX = window.scrollX;
+    const viewScrollY = window.scrollY;
+    const viewWidth = document.documentElement.clientWidth;
+    const viewHeight = document.documentElement.clientHeight;
+
     const triggerRect = triggerEl.getBoundingClientRect();
+    const triggerTop = triggerRect.top;
+    const triggerLeft = triggerRect.left;
+    const triggerWidth = triggerRect.width;
+    const triggerHeight = triggerRect.height;
+    
+    let portalTop = triggerTop;
+    let portalLeft = triggerLeft;
 
-    if (orientation === 'horizontal') {
-      const spaceRight = vw - triggerRect.right;
-      const spaceLeft = triggerRect.left;
+    if (orientation == 'vertical') {
+      // VERTICAL POSITIONING
+      const spaceTop = triggerTop - margin;
+      const spaceBottom = viewHeight - triggerTop - triggerHeight - margin; 
 
-      let nextSide: 'right' | 'left';
-      if (spaceRight >= elWidth) {
-        nextSide = 'right';
-      } else if (spaceLeft > spaceRight) {
-        nextSide = 'left';
+      const fitsBottom = portalHeight <= spaceBottom;
+      const fitsTop = portalHeight <= spaceTop;
+
+      if (fitsBottom) {
+        portalTop += triggerHeight + margin;
+      } else if (fitsTop) {
+        portalTop -= portalHeight + margin;
       } else {
-        nextSide = 'right';
+        if (spaceTop <= spaceBottom) {
+          portalTop += triggerHeight + margin;
+        } else {
+          portalTop -= portalHeight + margin;
+        }
       }
-      
-      if (side !== nextSide && (side !== 'right' && side !== 'left')) {
-        setSide(nextSide);
-        return;
-      } else if (side !== nextSide && (side === 'right' || side === 'left')) {
-        setSide(nextSide);
-        return;
-      }
-    } else {
-      const spaceBottom = vh - triggerRect.bottom;
-      const spaceTop = triggerRect.top;
 
-      let nextSide: 'bottom' | 'top';
-      if (spaceBottom >= elHeight) {
-        nextSide = 'bottom';
-      } else if (spaceTop > spaceBottom) {
-        nextSide = 'top';
+      // HORIZONTAL ALIGNMENT
+      portalLeft -= (portalWidth - triggerWidth) / 2;
+      if (portalLeft < 0) {
+        portalLeft = 0;
+      } else if (portalLeft + portalWidth > viewWidth) { 
+        portalLeft = viewWidth - portalWidth;
+      }
+    } else if (orientation == 'horizontal') {
+      // HORIZONTAL ALIGNMENT
+      const spaceLeft = triggerLeft;
+      const spaceRight = viewWidth - triggerLeft - triggerWidth; 
+
+      const fitsLeft = portalWidth <= spaceLeft;
+      const fitsRight = portalWidth <= spaceRight;
+
+      if (fitsRight) {
+        portalLeft += triggerWidth + margin;
+      } else if (fitsLeft) {
+        portalLeft -= portalWidth + margin;
       } else {
-        nextSide = 'bottom';
+        if (spaceLeft <= spaceRight) {
+          portalLeft += triggerWidth + margin;
+        } else {
+          portalLeft -= portalWidth + margin;
+        }
       }
 
-      if (side !== nextSide && (side !== 'top' && side !== 'bottom')) {
-        setSide(nextSide);
-        return;
-      } else if (side !== nextSide && (side === 'top' || side === 'bottom')) {
-        setSide(nextSide);
-        return;
+      // VERTICAL POSITIONING
+      portalTop -= (portalHeight - triggerHeight) / 2;
+      if (portalTop < 0) {
+        portalTop = 0;
+      } else if (portalTop + portalHeight > viewHeight) { 
+        portalTop = viewHeight - portalHeight;
       }
     }
 
-    if (side === 'right' || side === 'left') {
-      el.style.transform = 'translateY(-50%)';
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      let newTransform = 'translateY(-50%)';
-      if (rect.bottom > vh) {
-        const overflow = rect.bottom - vh;
-        newTransform = `translateY(calc(-50% - ${overflow}px))`;
-      } else if (rect.top < 0) {
-        const underflow = rect.top;
-        newTransform = `translateY(calc(-50% - ${underflow}px))`;
-      }
-      setTransform(newTransform);
-    } else {
-      el.style.transform = 'translateX(-50%)';
-      const rect = el.getBoundingClientRect();
-      const vw = window.innerWidth;
-      let newTransform = 'translateX(-50%)';
-      if (rect.right > vw) {
-        const overflow = rect.right - vw;
-        newTransform = `translateX(calc(-50% - ${overflow}px))`;
-      } else if (rect.left < 0) {
-        const underflow = rect.left;
-        newTransform = `translateX(calc(-50% - ${underflow}px))`;
-      }
-      setTransform(newTransform);
-    }
-  }, [orientation, side]);
+    setPortalStyle({
+      top: portalTop + viewScrollY,
+      left: portalLeft + viewScrollX
+    });
+  }, [orientation, portalRef]);
 
   useLayoutEffect(() => {
-    if (isHovered) {
+    if (isPortalOpen) {
       calculatePosition();
-    } else {
-      setTransform((side === 'right' || side === 'left') ? 'translateY(-50%)' : 'translateX(-50%)');
     }
-  }, [isHovered, calculatePosition, side]);
-
-  useLayoutEffect(() => {
-    if (isHovered) {
-      window.addEventListener('resize', calculatePosition);
-      return () => window.removeEventListener('resize', calculatePosition);
-    }
-  }, [isHovered, calculatePosition]);
+  }, [isPortalOpen, calculatePosition]);
 
   return (
-    <div className={`relative inline-block ${className}`}>
-      <div
-        ref={triggerRef}
-        className="inline-block"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-      >
-        {trigger}
+    <>
+      <div className={`inline-block ${className}`}>
+        <div
+          ref={triggerRef}
+          className="inline-block"
+          {...(mode === 'click'
+            ? { onClick: () => openPortal() }
+            : {
+              onMouseEnter: () => openPortal(),
+              onMouseLeave: () => {
+                setTimeout(() => closePortal(), 100);
+              }
+            }
+          )}
+        >
+          {trigger}
+        </div>
       </div>
 
-      <div
-        ref={tooltipRef}
-        className={`
-          absolute z-50 w-max max-w-96
-          ${side === 'right' ? 'left-full top-1/2 ml-2' : ''}
-          ${side === 'left' ? 'right-full top-1/2 mr-2' : ''}
-          ${side === 'bottom' ? 'left-1/2 top-full mt-2' : ''}
-          ${side === 'top' ? 'left-1/2 bottom-full mb-2' : ''}
-          ${isHovered ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}
-          ${tooltipClassName}
-        `}
-        style={{ transform }}
-      >
-        {tooltip}
-      </div>
-    </div>
-  );  
+      <PortalComponent>
+        <div
+          {...(mode === 'hover' ? {
+            onMouseEnter: () => openPortal(),
+            onMouseLeave: () => {
+              setTimeout(() => closePortal(), 100);
+            }
+          } : {})}
+        >
+          {tooltip}
+        </div>
+      </PortalComponent>
+    </>
+  );
 };
