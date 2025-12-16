@@ -11,20 +11,37 @@ export default defineConfig({
     },
   },
   server: {
-    port: 5173,
+    port: 40001,
     proxy: {
       '/api': {
-        target: 'http://localhost:3000',
+        target: 'http://localhost:40000',
         changeOrigin: true,
         secure: false,
       },
       '/media': {
-        target: 'http://localhost:3000',
+        target: 'http://localhost:40000',
         changeOrigin: true,
         secure: false,
       }
     }
   },
+  preview: {
+    port: 40001,
+    strictPort: true,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:40000',
+        changeOrigin: true,
+        secure: false,
+      },
+      '/media': {
+        target: 'http://localhost:40000',
+        changeOrigin: true,
+        secure: false,
+      }
+    }
+  }
+  ,
   build: {
     outDir: 'dist',
     sourcemap: true,

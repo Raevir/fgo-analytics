@@ -8,7 +8,7 @@ import routes from './src/routes'
 import { Request, Response } from 'express';
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 40000;
 
 // Middleware
 app.use(helmet()); // Security headers

@@ -47,6 +47,6 @@ echo 1. Open a terminal in the backend folder and run: npm run dev
 echo 2. Open another terminal in the frontend folder and run: npm run dev
 echo.
 echo The application will be available at:
-echo - Frontend: http://localhost:5173
-echo - Backend API: http://localhost:3000
+echo - Frontend: http://localhost:40001
+echo - Backend API: http://localhost:40000
 echo.
