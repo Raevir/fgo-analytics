@@ -1,0 +1,2270 @@
+[
+  {
+    "servant_external_id": 230,
+    "name_en": "Eternal Lament\nThe Cursed-Blooded Immortal's Song of Grief",
+    "name_jp": "エターナル・ラメント\n呪血尸解嘆歌",
+    "description_en": "Removes own debuffs. (Activates first)(Activates first)This effect activates first before dealing damage. Removes own buffs. [Demerit] (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage that ignores defense buffs to all enemies. Inflicts Curse with 2000 damage for 5 turns to them.\nIncreases own Buster performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の 弱体解除\n強化解除【デメリット】\n バスター性能アップ (1T/OC:50〜100%)\n+敵全体に強力な 防御無視攻撃\n 呪いを付与 (5T/2000)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 360,
+    "name_en": "Fylgja Valkyrie\nLast Assault - Heavenly Spears Halo",
+    "name_jp": "フュルギア・ワルキューレ\n最終攻撃・天槍光輪",
+    "description_en": "Deals damage to all enemies. 40% Chance to Instant-Kill Demonic enemies. To always succeed Instant-Kill, requires other Servant's support. Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% vs. Demonic Instant-Kill Rate 40% Kill Chance 40% 32% 20% 8% 4% 2% 0.4% vs. Demonic Instant-Kill Rate 40% + Sōya High School Uniform Lv.10 Kill Chance 60% 48% 30% 12% 6% 3% 0.6%\nDeals extra damage to enemies with Earth Attribute.",
+    "description_jp": "敵全体に強力な地属性 特攻攻撃 (OC:150〜200%)\n魔性に 即死を付与 (確率30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 453,
+    "name_en": "Battō - Kamui\nSword-Unsheathing - Might of Heaven",
+    "name_jp": "ばっとう・かむい\n抜刀・神威",
+    "description_en": "Increases own attack by 30% for 1 turn if self has Sword Sheathing Stance status. (Activates first)(Activates first)This effect activates first before dealing damage. Ignores Invincibility for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Ignores Defense for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy. Deals 150% extra damage against Divinity enemies. Deals 150% extra damage against Divinity enemies. Tooltip for 25px|link= Deals 150% extra damage against Divinity enemies.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages.\nIncreases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "納刀体勢の時、自身の 攻撃力アップ (1T/30%)\n+自身の 宝具威力アップ (1T/OC:10〜30%)\n 無敵貫通を付与 (1T)\n 防御無視を付与 (1T)\n+敵単体に超強力な神性 特攻攻撃 (150%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 304,
+    "name_en": "Rikutō Sanryaku - Maō Sondai Usen\nSix Secret Teachings and Three Strategies - Noble Demon King's Great Feather Fan",
+    "name_jp": "りくとうさんりゃく・まおうそんだいうせん\n六韜三略・魔王尊大羽扇",
+    "description_en": "Deals damage to all enemies. Removes their Defensive Buffs Defensive Buffs Defense Up / Damage Cut Card Resistance Up Damage Resistance Up Critical Damage Resistance Up NP Damage Resistance Up Evasion Lethal Damage Evasion Invincibility Anti-Purge Defense Change Defense Class Disadvantage Instant-Kill Resistance Up Damage Absorption.\nIncreases own Quick performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の クイック性能アップ (1T/OC:10〜30%)\n+敵全体に強力な攻撃\n防御 強化解除 ",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 314,
+    "name_en": "Iz Tula Seven Drive\nSpiritual Garment of Profound Brilliance - Type 79 Misfortune Fulfiller Grand Shrine",
+    "name_jp": "イズトゥーラ・セブンドライブ\n霊裳重光・79式擲禍大社",
+    "description_en": "Increases own attack by 20% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies. Reduces their NP gauge by 1.\nCharges party's NP gauge.",
+    "description_jp": "自身の 攻撃力アップ (1T/20%)\n+敵全体に強力な攻撃\n チャージ減少 (確率100%)\n+味方全体の NPチャージ (OC:10〜30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 45,
+    "name_en": "Mata Hari\nThe Girl Who Has Sunny Eyes",
+    "name_jp": "マタ・ハリ\n陽の眼を持つ女",
+    "description_en": "Chance to Charm all enemies for 1 turn.\nReduces all enemies' attack for 1 turn.Reduces their defense for 1 turn.",
+    "description_jp": "敵全体に 魅了を付与 (1T/LV:確率40〜60%)\n 攻撃力ダウン (1T/OC:20〜40%)\n 防御力ダウン (1T/OC:20〜40%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 361,
+    "name_en": "Fylgja Valkyrie\nLast Assault - Heavenly Spears Halo",
+    "name_jp": "フュルギア・ワルキューレ\n最終攻撃・天槍光輪",
+    "description_en": "Deals damage to all enemies. 40% Chance to Instant-Kill Demonic enemies. To always succeed Instant-Kill, requires other Servant's support. Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% vs. Demonic Instant-Kill Rate 40% Kill Chance 40% 32% 20% 8% 4% 2% 0.4% vs. Demonic Instant-Kill Rate 40% + Sōya High School Uniform Lv.10 Kill Chance 60% 48% 30% 12% 6% 3% 0.6%\nDeals extra damage to enemies with Earth Attribute.",
+    "description_jp": "敵全体に強力な地属性 特攻攻撃 (OC:150〜200%)\n魔性に 即死を付与 (確率30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 133,
+    "name_en": "Gáe Bolg Alternative\nSoaring Spear of Kick-Piercing Death",
+    "name_jp": "ゲイ・ボルク・オルタナティブ\n蹴り穿つ死翔の槍",
+    "description_en": "Deals damage to all enemies.\nChance to Instant-Kill them. At OC 5 & Using Sōya High School Uniform Lv.10, Instant-Kill always succeeds against Mob Enemies that have 100% Death Rate (Basically Bronze Rarity) Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% OC 1 + Sōya High School Uniform Lv.10 Kill Chance 45% 36% 22.5% 9% 4.5% 2.25% 0.45% OC 2 + Sōya High School Uniform Lv.10 Kill Chance 60% 48% 30% 12% 6% 3% 0.6% OC 3 + Sōya High School Uniform Lv.10 Kill Chance 75% 60% 37.5% 15% 7.5% 3.75% 0.75% OC 4 + Sōya High School Uniform Lv.10 Kill Chance 90% 72% 45% 18% 9% 4.5% 0.9% OC 5 + Sōya High School Uniform Lv.10 Kill Chance 105% 84% 52.5% 21% 10.5% 5.25% 1.05%",
+    "description_jp": "敵全体に強力な攻撃\n 即死を付与 (OC:確率30〜70%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 359,
+    "name_en": "Fylgja Valkyrie\nLast Assault - Heavenly Spears Halo",
+    "name_jp": "フュルギア・ワルキューレ\n最終攻撃・天槍光輪",
+    "description_en": "Deals damage to all enemies. 40% Chance to Instant-Kill Demonic enemies. To always succeed Instant-Kill, requires other Servant's support. Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% vs. Demonic Instant-Kill Rate 40% Kill Chance 40% 32% 20% 8% 4% 2% 0.4% vs. Demonic Instant-Kill Rate 40% + Sōya High School Uniform Lv.10 Kill Chance 60% 48% 30% 12% 6% 3% 0.6%\nDeals extra damage to enemies with Earth Attribute.",
+    "description_jp": "敵全体に強力な地属性 特攻攻撃 (OC:150〜200%)\n魔性に 即死を付与 (確率30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 47,
+    "name_en": "Nine Lives\nSlaying the Hundred Heads",
+    "name_jp": "ナインライブズ\n射殺す百頭",
+    "description_en": "Deals damage to one enemy.\nReduces their defense for 3 turns.",
+    "description_jp": "敵単体に超強力な攻撃\n 防御力ダウン (3T/OC:10〜30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 48,
+    "name_en": "Knight of Owner\nA Knight Does Not Die with Empty Hands",
+    "name_jp": "ナイト・オブ・オーナー\n騎士は徒手にて死せず",
+    "description_en": "Deals damage to all enemies.\nIncreases own attack for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の 攻撃力アップ (3T/OC:10〜30%)\n+敵全体に強力な攻撃",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 49,
+    "name_en": "God Force\nThe Five Soldiers of the War God",
+    "name_jp": "ゴッドフォース\n軍神五兵",
+    "description_en": "Deals damage that ignores defense buffs to one enemy.\nChance to Stun them.",
+    "description_jp": "敵単体に超強力な 防御無視攻撃\n スタンを付与 (1T/OC:確率30〜70%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 56,
+    "name_en": "Tenshin Kashō Zanmai\nSamadhi Through Transforming Flames",
+    "name_jp": "てんしんかしょうざんまい\n転身火生三昧",
+    "description_en": "Deals damage to all enemies.\nChance to Stun them for 1 turn.Inflicts Burn for 10 turns to them.",
+    "description_jp": "敵全体に強力な攻撃\n スタンを付与 (1T/OC:確率50〜80%)\n やけどを付与 (10T/OC:500〜900)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 57,
+    "name_en": "Bloodbath Crown\nBloodstained Coronation",
+    "name_jp": "ブラッドバス・クラウン\n血塗れの戴冠式",
+    "description_en": "Deals damage to all enemies. 500% Chance to deal 1000 damage to self. [Demerit]\nIncreases own attack for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の 攻撃力アップ (1T/OC:30〜50%)\n+敵全体に強力な攻撃\n+自身のHP減少(1000)【デメリット】",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 116,
+    "name_en": "Rashōmon Daiengi\nGreat Grudge of Rashōmon",
+    "name_jp": "らしょうもんだいえんぎ\n羅生門大怨起",
+    "description_en": "Deals damage to one enemy. Removes their buffs.\nReduces their defense for 3 turns.",
+    "description_jp": "敵単体に超強力な攻撃\n 強化解除\n 防御力ダウン (3T/OC:10〜30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 162,
+    "name_en": "Kenran Makai Nichirinjō\nDazzling Castle of the Sun in the Demonic Realm",
+    "name_jp": "けんらんまかいにちりんじょう\n絢爛魔界日輪城",
+    "description_en": "Deals damage to all enemies. Reduces their critical attack chance by 20% for 3 turns.\nInflicts Burn for 5 turns to them.",
+    "description_jp": "敵全体に強力な攻撃\n クリ発生率ダウン (3T/20%)\n やけどを付与 (5T/OC:500〜2500)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 171,
+    "name_en": "Outrage Amazon\nA Hero to Die on My Rage",
+    "name_jp": "アウトレイジ・アマゾーン\n我が瞋恚にて果てよ英雄",
+    "description_en": "Deals damage to one enemy.\nReduces their attack for 3 turns.",
+    "description_jp": "敵単体に超強力な攻撃\n 攻撃力ダウン (3T/OC:10〜30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 202,
+    "name_en": "Tauropolos Skia Thermokrasía\nThe Arrow that Eclipsed The Somber Sky",
+    "name_jp": "タウロポロス・スキア・セルモクラスィア\n闇天蝕射",
+    "description_en": "Deals damage to one enemy. Seals their NP for 1 turn.\nInflicts Curse for 5 turns to them.",
+    "description_jp": "敵単体に超強力な攻撃\n 宝具封印を付与 (1T/確率100%)\n 呪いを付与 (5T/OC:500〜2500)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 219,
+    "name_en": "Völkermord Feuerdrache\nIncinerated Heaven's Law - Massacring Dragon",
+    "name_jp": "フェルカーモルト・フォイアドラッヘ\n焼却天理・鏖殺竜",
+    "description_en": "Deals damage to one enemy.\nInflicts Burn for 3 turns to them.",
+    "description_jp": "敵単体に超強力な攻撃\n やけどを付与 (3T/OC:3000〜5000)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 251,
+    "name_en": "Ningen Mukotsu\nBoneless Man",
+    "name_jp": "にんげんむこつ\n人間無骨",
+    "description_en": "Ignores Invincibility for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage that ignores defense buffs to one enemy.\nReduces their defense for 3 turns.",
+    "description_jp": "自身に 無敵貫通を付与 (1T)\n+敵単体に超強力な 防御無視攻撃\n 防御力ダウン (3T/OC:10〜30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 260,
+    "name_en": "Femme Fatale Baiser\nI Kissed You",
+    "name_jp": "ファム・ファタル・ベゼ\nあなたにくちづけしたわ",
+    "description_en": "Deals damage to one enemy. Inflicts Curse status with 1000 damage for 5 turns to them.\nInflicts Evil Curse status for 5 turns to them.(Increases Curse damage on them.)",
+    "description_jp": "敵単体に超強力な攻撃\n 呪いを付与 (5T/1000)\n呪厄を付与(5T/OC:200〜400%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 309,
+    "name_en": "Roadless Camelot\nThe Now Unreachable Utopia",
+    "name_jp": "ロードレス・キャメロット\nはや辿り着けぬ理想郷",
+    "description_en": "Increases own damage against Round Table Knight or Fae enemies by 50% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies. Inflicts Curse status with 1000 damage for 5 turns to them. Overcharges party's NP by 1 stage for 1 time, 3 turns.\nDeals extra damage to enemies with Man Attribute.",
+    "description_jp": "自身に円卓の騎士 特攻を付与 (1T/50%)\n妖精 特攻を付与 (1T/50%)\n円卓の騎士・妖精特攻は重複しない\n+敵全体に強力な人属性 特攻攻撃 (OC:150〜200%)\n 呪いを付与 (5T/1000)\n+味方全体の OC1増加 (1回/3T)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 345,
+    "name_en": "Balmung Kriemhild\nExiled Demonic Sword - Holy Queen's Forfeiture",
+    "name_jp": "バルムンク・クリームヒルト\n流離魔剣・聖妃失墜",
+    "description_en": "Removes one enemy's Defensive Buffs Defensive Buffs Defense Up / Damage Cut Card Resistance Up Damage Resistance Up Critical Damage Resistance Up NP Damage Resistance Up Evasion Lethal Damage Evasion Invincibility Anti-Purge Defense Change Defense Class Disadvantage Instant-Kill Resistance Up Damage Absorption. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to them. Deals 150% extra damage against Dragon enemies. Deals 150% extra damage against Dragon enemies. Tooltip for 25px|link= Deals 150% extra damage against Dragon enemies.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages.\nReduces their Arts resistance for 3 turns.",
+    "description_jp": "敵単体の防御 強化解除\n超強力な竜 特攻攻撃 (150%)\n アーツ耐性ダウン (3T/OC:20〜40%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 386,
+    "name_en": "Hopewill Camelot\nSword of Inherited Hopes",
+    "name_jp": "ホープウィル・キャメロット\n宿願接ぐ希望の剣",
+    "description_en": "Grants party Anti-Purge Defense for 1 attack, 1 turn.Deals damage to one enemy. Deals 150% extra damage against Threat to Humanity enemies. Deals 150% extra damage against Threat to Humanity enemies. Tooltip for 25px|link= Deals 150% extra damage against Threat to Humanity enemies.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages. Reduces their critical attack chance by 20% for 3 turns.\nIncreases own damage against enemies with Chaotic Alignment for 1 turns. (Activates first)(Activates first)This effect activates first before dealing damage.Increases own damage against Divinity enemies for 1 turns. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "味方全体に 対粛正防御を付与 (1回/1T)\n+自身に混沌 特攻を付与 (1T/OC:50〜100%)\n神性 特攻を付与 (1T/OC:50〜100%)\n+敵単体に超強力な人類の脅威 特攻攻撃 (150%)\n クリ発生率ダウン (3T/20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 398,
+    "name_en": "Ryūhiken\nDragonflight Blade",
+    "name_jp": "りゅうひけん\n龍飛剣",
+    "description_en": "Increases own critical damage by 100% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Removes one enemy's Evasion buffs. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy.\nIncreases own Buster performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の バスター性能アップ (1T/OC:20〜40%)\n クリ威力アップ (1T/100%)\n+敵単体の回避を解除\n超強力な攻撃",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 440,
+    "name_en": "Ishá Ra'á\nFalsehood is the Daughter of Darkness",
+    "name_jp": "イシャー・ラーアー\n虚妄は闇の娘",
+    "description_en": "Increases own damage against enemies with Lawful Alignment by 30% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Increases own damage against enemies with Good Alignment by 30% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy. Inflicts Poison with 1000 damage for 3 turns to them. Inflicts Curse with 1000 damage for 3 turns to them. Reduces their defense by 20% for 3 turns. Inflicts Chaotic Alignment Chaotic AlignmentTreated as neither Buff nor Debuff. for 3 turns to them. Inflicts Evil Alignment Evil AlignmentTreated as neither Buff nor Debuff. for 3 turns to them.\nDeals extra damage against enemies with Charm status.",
+    "description_jp": "自身に秩序 特攻を付与 (1T/30%)\n善 特攻を付与 (1T/30%)\n+敵単体に超強力な魅了 特攻攻撃 (OC:150〜200%)\n 毒を付与 (3T/1000)\n 呪いを付与 (3T/1000)\n 防御力ダウン (3T/20%)\n混沌 特性を付与 (3T)\n悪 特性を付与 (3T)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 447,
+    "name_en": "Daikōrin Ren'kanba Mōshūgeki\nGrand Advent Chain-Linked Horses Ferocious Assault",
+    "name_jp": "だいこうりんれんかんばもうしゅうげき\n大降臨連環馬猛襲撃",
+    "description_en": "Deals damage to all enemies. 30% Chance to Stun them for 1 turn. Reduces their critical attack chance by 20% for 3 turns.\nDeals extra damage against enemies with Lawful Alignment.",
+    "description_jp": "敵全体に強力な秩序 特攻攻撃 (OC:150〜200%)\n スタンを付与 (1T/確率30%)\n クリ発生率ダウン (3T/20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 36,
+    "name_en": "Requiem for Death\nA Funeral March For the Grim Reaper",
+    "name_jp": "レクイエム・フォー・デス\n死神のための葬送曲",
+    "description_en": "Chance to inflict each of the 2 debuffs below to all enemies.\nChance to reduce all enemies' attack for 3 turns.Chance to reduce their defense for 3 turns.Inflicts Curse for 3 turns to them.",
+    "description_jp": "敵全体の 攻撃力ダウン (3T/OC:20〜40%/LV:確率60〜80%)\n 防御力ダウン (3T/OC:20〜40%/LV:確率60〜80%)\n 呪いを付与 (3T/OC:500〜2500)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 61,
+    "name_en": "Báthory Halloween Erzsébet\nFresh Blood Special Demoness",
+    "name_jp": "バートリ・ハロウィン・エルジェーベト\n鮮血特上魔嬢",
+    "description_en": "Deals damage that ignores defense buffs to all enemies.\nInflicts Curse for 3 turns to them.",
+    "description_jp": "敵全体に強力な 防御無視攻撃\n 呪いを付与 (3T/OC:500〜2500)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 111,
+    "name_en": "Song of Grail\nSing Out, O' White Grail",
+    "name_jp": "ソング・オブ・グレイル\n白き聖杯よ、謳え",
+    "description_en": "Recovers party's HP.\nGrants party's Guts status for 1 time, 3 turns.",
+    "description_jp": "味方全体の HP回復 (LV:2000〜3000)\n ガッツを付与 (1回/3T/OC:1000〜3000)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 150,
+    "name_en": "Garden of Avalon\nThe Forever-Sealed Utopia",
+    "name_jp": "ガーデン・オブ・アヴァロン\n永久に閉ざされた理想郷",
+    "description_en": "Recovers party's HP every turn for 5 turns. Charges party's NP gauge by 5% every turn for 5 turns.\nGains critical stars every turn for 5 turns.",
+    "description_jp": "味方全体に 毎ターンHP回復 を付与(5T/LV:1000〜2000)\n 毎ターンNP獲得を付与 (5T/5%)\n+自身に毎ターン スター獲得 を付与(5T/OC:5〜25個)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 194,
+    "name_en": "Three Enigmas\nThree Riddle Tellings",
+    "name_jp": "スリー・エニグマズ\n三つの謎かけ",
+    "description_en": "Deals damage to one enemy.\nReduces their defense for 3 turns.Reduces their attack for 3 turns.Reduces their healing received for 3 turns.",
+    "description_jp": "敵単体に超強力な攻撃\n 防御力ダウン (3T/OC:10〜30%)\n 攻撃力ダウン (3T/OC:10〜30%)\n HP回復量ダウン (3T/OC:30〜70%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 208,
+    "name_en": "Ákafiloga All-gríð\nIncandescent Dragon's Breath - Liquefaction of Myriad Lands",
+    "name_jp": "アカフィローガ・アルグリーズ\n灼熱竜息・万地融解",
+    "description_en": "Deals damage to all enemies.\nReduces their defense for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "敵全体の 防御力ダウン (3T/OC:20〜40%)\n強力な攻撃",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 225,
+    "name_en": "Gohō Shōjo - Kuzuryū Ōsatsu\nMagifender Girl - Nine-headed Dragon Massacre",
+    "name_jp": "ごほうしょうじょ・くずりゅうおうさつ\n護法少女・九頭竜鏖殺",
+    "description_en": "Ignores Evasion for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy.\nInflicts Poison for 5 turns to them.",
+    "description_jp": "自身に 必中を付与 (1T)\n+敵単体に超強力な攻撃\n 毒を付与 (5T/OC:1000〜5000)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 249,
+    "name_en": "Resurrection Fraught Hades\nEmulated Medicine - The Obsolete Underworld's Grief",
+    "name_jp": "リザレクション・フロートハデス\n倣薬・不要なる冥府の悲歎",
+    "description_en": "Grants party Guts status except self for 1 time, 3 turns. Grants party Debuff Immunity for 1 time, 3 turns.\nRecovers party's HP every turn for 3 turns.",
+    "description_jp": "自身を除く味方全体に ガッツを付与 (1回/3T/LV:1000〜3000)\n+味方全体に 毎ターンHP回復 を付与(3T/OC:1000〜3000)\n 弱体無効を付与 (1回/3T)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 258,
+    "name_en": "Kikaku Ichijin\nTwo-Pronged Formation",
+    "name_jp": "きかくいちじん\n掎角一陣",
+    "description_en": "(Can only be used when there is at least one ally on the field that can be sacrificed.)Deals damage to all enemies. 500% chance to sacrifice first one ally except himself. [Demerit] The sacrifice cannot be prevented but can trigger Guts status. Two-Pronged Formation will sacrifice the leftmost ally if Chen Gong is in middle or rightmost order. However if he is in the leftmost order, then his NP will prioritize sacrificing the ally in the middle instead, or the rightmost ally if there is no ally in the middle.\nFurther deals additional hit damage to them. If enemies are alive by normal multiplier damage, adds hit of OC damage to each normal hit count. Like Arash' NP, OC does not simply increase the damage value, but rather, if an enemy cannot be defeated with the normal damage multiplier, an additional attack will be generated only against that enemy. Each time a 1-hit normal attack is performed, an additional attack is generated four times in total. Therefore, if an additional attack occurs, it will only hit the target enemy for 8 hits, and the NP gained will also increase. The damage per hit for each additional attack is 10%, 20%, 30%, and 40%, just like the multiplier for each hit of a normal attack. For example: If you attacked with NP Lv.5 (1500% Damage) and OC2 (225% Damage), the NP Lv-dependent damage multiplier would be 150%, 300%, 450%, and 600% for each Hit. The OC-dependent damage multiplier would be 22.5%, 45%, 67.5%, and 90%. Then the damage occurs in the following order: 150%, 22.5%, 300%, 45%, 450%, 67.5%, 600%, 90%.",
+    "description_jp": "敵全体に超強力な攻撃\nオーバーチャージで威力アップ\n+自身を除く左端のサーヴァントに即死を付与(即死耐性無視)【デメリット】",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 284,
+    "name_en": "Round of Avalon\nThe Promised Star Which Gathers The True Round",
+    "name_jp": "アラウンド・カリバーン(ラウンド・オブ・アヴァロン)\nきみをいだく希望の星(真円集う約束の星)",
+    "description_en": "Increases party's attack for 3 turns. Removes party's debuffs.\nGrants party Anti-Purge Defense for N attacks, 3 turns.(N: Based on Overcharge.)",
+    "description_jp": "味方全体の 攻撃力アップ (3T/LV:30〜50%)\n 弱体解除\n 対粛正防御を付与 (OC:1〜5回/3T)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 330,
+    "name_en": "Happy Merry Christmas\nMay Everyone Enjoy this Christmas Feast",
+    "name_jp": "ハッピー・メリー・クリスマス\n聖夜の御馳走、皆で楽しく",
+    "description_en": "Increases party's attack by 20% for 3 turns.Increases party's damage against Demon, Divinity, or Undead enemies for 3 turns. Gains 20 critical stars. This NP used to provide bonus damage to just one trait, that being \"Divine or Demon or Undead\". The trait should be applied to everything in the game that has either the Divine, Demon or Undead trait, but may not have been applied correctly to fights where the enemy Servant has one of the traits in question through special circumstances. This was changed with Wu Zetian (Caster)'s appearance as a story support on the 14th of August 2022.\nRecovers party's HP.",
+    "description_jp": "味方全体の HP回復 (OC:2000〜4000)\n 攻撃力アップ (3T/20%)\n神性 特攻を付与 (3T/LV:30〜50%)\n悪魔 特攻を付与 (3T/LV:30〜50%)\n死霊 特攻を付与 (3T/LV:30〜50%)\n神性・悪魔・死霊特攻は重複しない\n+ スター獲得 (20個)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 348,
+    "name_en": "Cangtian Yi Si, Huangtian Dang Li\nThe Azure Sky is Already Dead, the Yellow Sky will Soon Rise",
+    "name_jp": "そうてんすでにしす、こうてんまさにたつべし\n蒼天已死、黄天當立",
+    "description_en": "Reduces all enemies' Quick resistance by 20% on Forest Battlefield for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage. Reduces their Arts resistance by 20% on Waterside Battlefield for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage. Reduces their Buster resistance by 20% on Sunlight Battlefield for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage. Reduces their critical attack chance by 20% on Burning Battlefield for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to them.\nIncreases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の 宝具威力アップ (1T/OC:10〜30%)\n+森の時、敵全体の クイック耐性ダウン (3T/20%)\n水辺の時、 アーツ耐性ダウン (3T/20%)\n陽射しの時、 バスター耐性ダウン (3T/20%)\n炎上の時、 クリ発生率ダウン (3T/20%)\n+敵全体に強力な攻撃",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 233,
+    "name_en": "Yucatán Regalo de Navidad\nDelivering Love to Children on the Holy Night",
+    "name_jp": "ユカタン・レガーロ・デ・ナヴィダ\n愛、聖夜に子供達へ届け",
+    "description_en": "Increases own critical star generation rate by 100% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies.\nIncreases party's critical damage for 3 turns.",
+    "description_jp": "自身の スター発生率アップ (1T/100%)\n+敵全体に強力な攻撃\n+味方全体の クリ威力アップ (3T/OC:30〜50%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 320,
+    "name_en": "Dinosaur Summer Goodbye\nUnforgettable Summer Vacation, Cretaceous Dream",
+    "name_jp": "ダイナソア・サマー・グッドバイ\n忘れえぬ夏休み、白亜の夢",
+    "description_en": "Deals damage to one enemy.Grants one random buff from these 3 effects, only one can be activated: <Green Bullet> Gains 30 critical stars. [Weight: 33%] <Blue Bullet> Charges party's NP gauge by 20%. [Weight: 33%] <Red Bullet> Increases party's attack by 20% for 3 turns. [Weight: 33%]\nIncreases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の 宝具威力アップ (1T/OC:20〜40%)\n+敵単体に超強力な攻撃\n+選ばれた弾丸の色に応じた効果が発動\n【緑】 スター獲得 (30個)\n【青】味方全体の NPチャージ (20%)\n【赤】味方全体の 攻撃力アップ (3T/20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 357,
+    "name_en": "Gate of Aegir\nGate towards The Bountiful Ocean",
+    "name_jp": "ゲート・オブ・エーギル\n命溢るる大海への門",
+    "description_en": "Deals damage to all enemies. Reduces their NP gauge by 1.\nIncreases own NP damage on Waterside Battlefield for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals extra damage against enemies with Lawful Alignment.",
+    "description_jp": "水辺の時、自身の 宝具威力アップ (1T/OC:10〜30%)\n+敵全体に強力な秩序 特攻攻撃 (OC:150〜200%)\n チャージ減少 (確率100%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 364,
+    "name_en": "Yoiyami Kageru Tsuki no Mitama\nDivine Pearl of Dusk-Shadowed Moon",
+    "name_jp": "よいやみかげるつきのみたま\n宵闇翳る月御珠",
+    "description_en": "Increases own NP damage by 10% for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies. Inflicts Evil Curse status for 3 turn to them.(Increases Curse damage on them by 100%.)\nInflicts Curse for 3 turn to all enemies.",
+    "description_jp": "自身の 宝具威力アップ (3T/10%)\n+敵全体に強力な攻撃\n 呪いを付与 (3T/OC:1000〜3000)\n呪厄を付与(3T/100%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 390,
+    "name_en": "Spright Albion\nInnocent Heartbeat, Casting a Rainbow",
+    "name_jp": "スプライト・アルビオン\n虹を架ける、無垢なる鼓動",
+    "description_en": "Increases own critical damage by 30% for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies. Deals 150% extra damage against enemies with Earth Attribute. Deals 150% extra damage against enemies with Earth Attribute. Tooltip for 25px|link= Deals 150% extra damage against enemies with Earth Attribute.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages.\nIncreases own attack for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の 攻撃力アップ (3T/OC:20〜40%)\n クリ威力アップ (3T/30%)\n+敵全体に強力な地属性 特攻攻撃 (150%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 107,
+    "name_en": "Verg Avesta\nFalse Copy of Inscribed Creation",
+    "name_jp": "ヴェルグ・アヴェスター\n偽り写し記す万象",
+    "description_en": "500% Chance to inflict Waiting status to self for 1 turn. [Demerit](Waiting: Similar to Stun but ignores Buff/Debuff Removal, Buff Block, Debuff Immunity effects.)Reflects 1 hit (100%) damage received to all enemies at the end of turn. Reflect Damage Formula = Damage Multiplier × ( 1 − ( Previous HP − Current HP ) ) {\\displaystyle {\\begin{aligned}{\\text{Reflect Damage Formula}}={}&{\\text{Damage Multiplier}}\\times (1-({\\text{Previous HP}}-{\\text{Current HP}}))\\end{aligned}}} Reflected damage can't be blocked. It would pierce through all defensive buffs. This Noble Phantasm can still activate even if there are 0 enemies left in the battle.\nRecovers own HP.",
+    "description_jp": "自身に待機状態を付与(1T)\n HP回復 (OC:1000〜5000)\n敵ターン終了時に自身がそのターン中に受けたダメージを敵全体に倍化して返す",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 328,
+    "name_en": "Orchid Rounds X\nRanmaru X",
+    "name_jp": "おーきっどらうんず・X\n蘭丸・X",
+    "description_en": "Deals damage that ignores defense buffs to all enemies.\nIncreases own critical star generation rate for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の スター発生率アップ (1T/OC:100〜300%)\n+敵全体に強力な 防御無視攻撃 ",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 370,
+    "name_en": "Neferu Suen Anubis\nUnseal the Path to My Beautiful Underworld",
+    "name_jp": "ネフェルウ・スエン・アヌビス\n美しきわが冥府、その道を開け",
+    "description_en": "Deals damage to all enemies. Deals 150% extra damage against enemies with Man Attribute. Deals 150% extra damage against enemies with Man Attribute. Tooltip for 25px|link= Deals 150% extra damage against enemies with Man Attribute.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages. 50% Chance to Instant-Kill all enemies. 100% Chance to Instant-Kill all enemies with Evil Alignment. Instant-Kill is activated twice for all and Evil Alignment. Instant-Kill always succeeds against Mob Enemies with Evil Alignment that have 100% Death Rate. (Basically Bronze Rarity) Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% Instant-Kill 50% Kill Chance 50% 40% 25% 10% 5% 2.5% 0.5% Instant-Kill 50% + Sōya High School Uniform Lv.10 Kill Chance 75% 60% 37.5% 15% 7.5% 3.75% 0.75% vs. Evil Alignment Instant-Kill 100% Kill Chance 100% 80% 50% 20% 10% 5% 1% vs. Evil Alignment Instant-Kill 100% + Sōya High School Uniform Lv.10 Kill Chance 150% 120% 75% 30% 15% 7.5% 1.5%\nIncreases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の 宝具威力アップ (1T/OC:10〜30%)\n+敵全体に強力な人属性 特攻攻撃 (150%)\n 即死を付与 (確率50%)\n+悪特性の敵全体に 即死を付与 (確率100%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 454,
+    "name_en": "The First Evening Star, Charge!!\nSakigake - Ichibanboshi!!",
+    "name_jp": "さきがけ・いちばんぼし！！\n魁・一番星！！",
+    "description_en": "Deals damage to one enemy. Deals 150% extra damage against enemies with Lawful Allignment. Deals 150% extra damage against enemies with Lawful Allignment. Tooltip for 25px|link= Deals 150% extra damage against enemies with Lawful Allignment.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages. Reduces their defense by 20% for 3 turns. 500% Chance to sacrifice self. [Demerit] The sacrifice cannot be prevented but can trigger Guts status.\nIncreases own Quick performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の クイック性能アップ (1T/OC:10〜50%)\n+敵単体に超強力な秩序 特攻攻撃 (150%)\n 防御力ダウン (3T/20%)\n+自身に即死を付与【デメリット】",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 166,
+    "name_en": "Cursed Cupid Cleanser\nC.C.C.",
+    "name_jp": "カースド・カッティング・クレーター\nC.C.C.",
+    "description_en": "Deals damage to one enemy. Charges party's NP gauge by 20%.\nReduces their debuff resistance for 3 turns.",
+    "description_jp": "敵単体に超強力な攻撃\n 弱体耐性ダウン (3T/OC:10〜50%)\n+味方全体の NPチャージ (20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 220,
+    "name_en": "Cursed Cutting Crater\nC.C.C.",
+    "name_jp": "カースド・キューピッド・クレンザー\nC.C.C.",
+    "description_en": "Deals damage to all enemies. Reduces their NP gauge by 1.\nChance to further reduce their NP gauge by 1.",
+    "description_jp": "敵全体に強力な攻撃\n チャージ減少 (確率100%)\n チャージ減少 (OC:確率10〜50%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 425,
+    "name_en": "Void Record - Moon Anchor\nRecord, O' Moon Coffin Without a Composer",
+    "name_jp": "ヴォイドレコード・ムーンアンカー\n記録せよ、詠み手なき月の柩",
+    "description_en": "Ignores Anti-Purge Defense (Cannot Ignore Evasion) for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies.\nChance to Stun them.",
+    "description_jp": "自身に 対粛正貫通回避は貫通不能を付与 (1T)\n+敵全体に強力な攻撃\n スタンを付与 (1T/OC:確率60〜100%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 190,
+    "name_en": "Breast Zero Erzsébet\nSoaring Metallic Demoness",
+    "name_jp": "ブレストゼロ・エリジェーベト\n鋼鉄天空魔嬢",
+    "description_en": "Deals damage to one enemy. Removes their Defensive Buffs Defensive Buffs Defense Up / Damage Cut Card Resistance Up Damage Resistance Up Critical Damage Resistance Up NP Damage Resistance Up Evasion Lethal Damage Evasion Invincibility Anti-Purge Defense Change Defense Class Disadvantage Instant-Kill Resistance Up Damage Absorption.\nReduces their defense for 3 turns.",
+    "description_jp": "敵単体に超強力な攻撃\n防御 強化解除\n 防御力ダウン (3T/OC:20〜40%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 191,
+    "name_en": "Breast Zero Erzsébet\nSoaring Metallic Demoness",
+    "name_jp": "ブレストゼロ・エリジェーベト\n鋼鉄天空魔嬢",
+    "description_en": "Deals damage to one enemy. Removes their Defensive Buffs Defensive Buffs Defense Up / Damage Cut Card Resistance Up Damage Resistance Up Critical Damage Resistance Up NP Damage Resistance Up Evasion Lethal Damage Evasion Invincibility Anti-Purge Defense Change Defense Class Disadvantage Instant-Kill Resistance Up Damage Absorption.\nReduces their defense for 3 turns.",
+    "description_jp": "敵単体に超強力な攻撃\n防御 強化解除\n 防御力ダウン (3T/OC:20〜40%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 224,
+    "name_en": "Oputateshike Okimunpe\nRoar, My Friend, My Strength",
+    "name_jp": "オプタテシケ・オキムンペ\n吼えよ我が友、我が力",
+    "description_en": "Deals damage to one enemy. Reduces Dragon enemy's NP gauge by 1.\nReduces their defense for 3 turns.Reduces their critical attack chance for 3 turns.",
+    "description_jp": "敵単体に超強力な攻撃\n 防御力ダウン (3T/OC:20〜40%)\n クリ発生率ダウン (3T/OC:20〜40%)\n+敵単体〔竜〕の チャージ減少 (確率100%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 338,
+    "name_en": "Taisui Awaken\nMoving Soil Atop the Grand Duke's Head",
+    "name_jp": "タイソエイ・アウェイクン\n太歳頭上動土",
+    "description_en": "Inflicts Taisui's Misfortune debuff for 3 turns to all enemies. (Activates first)(Activates first)This effect activates first before dealing damage.(Taisui's Misfortune: When defeated, Reduces enemy party's defense by 20% for 3 turns. Inflicts Curse with 1000 damage for 3 turns to enemy party. Inflicts Evil Curse status for 3 turns to enemy party.(Increases Curse damage on them by 100%.)) Inflicts Curse with 2000 damage for 5 turns to them. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to them.\nDeals extra damage to enemies with Man Attribute.",
+    "description_jp": "敵全体に太歳の禍状態を付与(3T)死亡時に下記を発動\n「味方全体の 防御力ダウン (3T/20%)\n 呪いを付与 (3T/1000)\n呪厄を付与(3T/100%)」\n 呪いを付与 (5T/2000)\n強力な人属性 特攻攻撃 (OC:150〜200%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 352,
+    "name_en": "Korenaru wa Furōfushi no Reiyaku nari, Uso desukedo\nI Present You The Elixir of Immortality <Not Real>",
+    "name_jp": "これなるはふろうふしのれいやくなり、うそですけど\n是なるは不老不死の霊薬なり＜嘘＞",
+    "description_en": "Recovers own HP. Gains 20 critical stars every turn for 5 turns.\nRecovers own HP every turn for 3 turns.",
+    "description_jp": "自身の HP回復 (LV:3000〜5000)\n 毎ターンHP回復 を付与(3T/OC:1000〜2000)\n毎ターン スター獲得 を付与(5T/20個)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 451,
+    "name_en": "Heat Haze Sword - Crane's Vacance: Rendezvous in Swimsuits with You~\nHeat Haze Sword - Crane’s Summer Love Song",
+    "name_jp": "かげろうけん・つるのばかんす きみとみずぎらんでぶー\n陽炎剣・鶴憩水恋歌",
+    "description_en": "Removes all enemies' Offensive Buffs Offensive Buffs Attack Up Card Performance Up Card Damage Up Damage Up / Damage Plus / Specific Damage Up Special Damage Up Critical Attack Chance Up Critical Damage Up Card Critical Damage Up NP Damage Up NP Damage Up Boost Ignore Evasion Ignore Invincibility Ignore Anti-Purge Defense Ignore Defense / Damage Cut Hit Count Up Ignore Offensive Class Disadvantage. (Activates first)(Activates first)This effect activates first before dealing damage. Inflicts Confusion status for 3 turns to all enemies.( 30% Chance to activate the debuff below every turn.When activated, 500% Chance to seal their skills for 1 turn.)Deals damage to all enemies. Inflicts Critical Damage Resistance Down debuff by 20% for 3 turns to all enemies except Midsummer Glow enemies.(Midsummer Glow: Child Servant or Servant with Summer Alignment or Summer Mode Servant)\nIncreases own Arts performance for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の アーツ性能アップ (3T/OC:10〜30%)\n+敵全体の攻撃 強化解除\n 混乱を付与 (3T)毎ターン スキル封印を付与 \n強力な攻撃\n+敵全体の〔真夏のきらめき子供・夏特性・夏モードでないサーヴァント〕のクリ威力耐性をダウン(3T/20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 308,
+    "name_en": "Lumino Calibur\nLuminous Melodious Tyrannical Blade",
+    "name_jp": "ルミノカリバー\n煌彩幻奏覇道剣",
+    "description_en": "Deals damage to all enemies. Deals 150% extra damage to enemies with Evil Alignment. Deals 150% extra damage to enemies with Evil Alignment. Tooltip for 25px|link= Deals 150% extra damage to enemies with Evil Alignment.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages.\nIncreases own Quick performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の クイック性能アップ (1T/OC:20〜40%)\n+敵全体に強力な悪 特攻攻撃 (150%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 334,
+    "name_en": "Tunguska Nine Drive\nThunderous Heavenly Light - The Calamitous Star Crashes Down in Waves of Flame",
+    "name_jp": "ツングースカ・ナインドライブ\n雷天日光・禍音星落火流錘",
+    "description_en": "Increases own attack by 20% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies. Removes their Offensive Buffs Offensive Buffs Attack Up Card Performance Up Card Damage Up Damage Up / Damage Plus / Specific Damage Up Special Damage Up Critical Attack Chance Up Critical Damage Up Card Critical Damage Up NP Damage Up NP Damage Up Boost Ignore Evasion Ignore Invincibility Ignore Anti-Purge Defense Ignore Defense / Damage Cut Hit Count Up Ignore Offensive Class Disadvantage. Reduces their Buster resistance by 20% for 3 turns.\nDeals extra damage to enemies with Earth Attribute.",
+    "description_jp": "自身の 攻撃力アップ (1T/20%)\n+敵全体に強力な地属性 特攻攻撃 (OC:150〜200%)\n攻撃 強化解除\n バスター耐性ダウン (3T/20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 389,
+    "name_en": "Queen's Melty Heart\nPerpetual Heart - Fae Empire",
+    "name_jp": "クイーンズ・メルティハート\n永久機関・妖精帝国",
+    "description_en": "Deals damage to all enemies. Reduces defense for all enemies by 20% for 3 turns. Removes own debuffs.\nRecovers own HP.",
+    "description_jp": "敵全体に強力な攻撃\n 防御力ダウン (3T/20%)\n+自身の HP回復 (OC:5000〜15000)\n 弱体解除 ",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 316,
+    "name_en": "Lai Rhyme Goodfellow\nTale of Dreams Told Over Yonder",
+    "name_jp": "ライ・ライム・グッドフェロー\n彼方にかざす夢の噺",
+    "description_en": "Deals damage to all enemies. Removes their Offensive Buffs Offensive Buffs Attack Up Card Performance Up Card Damage Up Damage Up / Damage Plus / Specific Damage Up Special Damage Up Critical Attack Chance Up Critical Damage Up Card Critical Damage Up NP Damage Up NP Damage Up Boost Ignore Evasion Ignore Invincibility Ignore Anti-Purge Defense Ignore Defense / Damage Cut Hit Count Up Ignore Offensive Class Disadvantage. Inflicts Asleep status for 1 turn to them. 500% Chance to inflict Invincibility for 1 turn to them. [Demerit]\nDeals extra damage to enemies with Lawful Alignment.",
+    "description_jp": "敵全体に強力な秩序 特攻攻撃 (OC:150〜200%)\n攻撃 強化解除\n 睡眠を付与 (1T/確率100%)\n無敵を付与(1T)【デメリット】",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 335,
+    "name_en": "Hecatic Wheel\nWheel of Demonic Heaven",
+    "name_jp": "ヘカティック・ホイール\n魔天の車輪",
+    "description_en": "Deals damage to one enemy. Reduces their Buster resistance by 10% for 3 turns. Reduces their Arts resistance by 10% for 3 turns.\nIncreases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の 宝具威力アップ (1T/OC:10〜50%)\n+敵単体に超強力な攻撃\n アーツ耐性ダウン (3T/10%)\n バスター耐性ダウン (3T/10%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 353,
+    "name_en": "Winds of Avalon\nExtending an Invitation towards Utopia",
+    "name_jp": "ウィンズ・オブ・アヴァロン\n彼方に手まねく理想郷",
+    "description_en": "Increases party's Max HP for 3 turns.Charges party's NP gauge every turn for 3 turns.\nGains critical stars every turn for 5 turns.",
+    "description_jp": "味方全体の 最大HP増加 (3T/LV:3000〜5000)\n 毎ターンNP獲得を付与 (3T/LV:5〜10%)\n+自身に毎ターン スター獲得 を付与(5T/OC:5〜25個)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 367,
+    "name_en": "Jiurong Eli-chan Shooting Star!\nThe Nine Great Azure Dragon Maidens - Meteoric Sky!",
+    "name_jp": "ジウロンエリチャン・しゅーてぃんぐすたー！\n九大青竜姫・流星天",
+    "description_en": "Deals damage to all enemies. Reduces their defense by 10% for 3 turns.\nIncreases own critical star generation rate for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Increases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の スター発生率アップ (1T/OC:50〜150%)\n 宝具威力アップ (1T/OC:10〜30%)\n+敵全体に強力な攻撃\n 防御力ダウン (3T/10%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 372,
+    "name_en": "Ometeotl Tenochtitlan\nHeart of Mexico Twofold Booting Sequence",
+    "name_jp": "オメテオトル・テノチティトラン\n重機動心臓都市",
+    "description_en": "Increases own NP generation rate by 20% on Waterside Battlefield for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies. Increases party's NP damage by 20% except self for 3 turns.\nIncreases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の 宝具威力アップ (1T/OC:20〜40%)\n+水辺の時、自身の NP獲得量アップ (20%/1T)\n+敵全体に強力な攻撃\n+自身を除く味方全体の 宝具威力アップ (3T/20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 377,
+    "name_en": "Babalon Domus Aurea\nIngurgitating Golden Theater",
+    "name_jp": "ベイバロン・ドムス・アウレア\n抱き融す黄金劇場",
+    "description_en": "Deals damage to one enemy.\nDeals extra damage to Seven Knights Servant enemies.Deals extra damage to Seven Knights Servant enemies. Tooltip for Deals extra damage to Seven Knights Servant enemies.ⓘValid targets are any enemy which has a combination of 'Servant' Trait and Saber/Archer/Lancer/Rider/Assassin/Caster/Berserker Class (this will also include enemy-only Servants such as Solomon for example)",
+    "description_jp": "敵単体に超強力な七騎士のサーヴァント 特攻攻撃 (OC:150〜200%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 417,
+    "name_en": "Edin Shugra Collapsar\nBeast Crown Shining in the End of Universe",
+    "name_jp": "エディン・シュグラ・コラプサー\n終局宇宙に閃く獣冠",
+    "description_en": "If own Master Affection Level is 4 (Buddy) or higher, increases own Instant-Kill success rate by 100% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.If own Master Affection Level is 7 (Darling) or higher, grants self 2 buffs below: Grants self Ignore Defense for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Grants self Ignore Invincibility for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.If own Master Affection Level is 10 (Destiny), gains 50 critical stars. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies. Deals (100% + 10% * N) extra damage to them. Deals (100% + 10% * N) extra damage to them. Tooltip for 25px|link= Deals (100% + 10% * N) extra damage to them.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages.(N: Own Master Affection Level)Removes their Offensive Buffs Offensive Buffs Attack Up Card Performance Up Card Damage Up Damage Up / Damage Plus / Specific Damage Up Special Damage Up Critical Attack Chance Up Critical Damage Up Card Critical Damage Up NP Damage Up NP Damage Up Boost Ignore Evasion Ignore Invincibility Ignore Anti-Purge Defense Ignore Defense / Damage Cut Hit Count Up Ignore Offensive Class Disadvantage. 60% Chance to Instant-Kill them. If own Master Affection Level is 4 or Higher, Instant-Kill always succeeds against Mob Enemies that have 100% Death Rate. (Basically Bronze Rarity) Using Sōya High School Uniform Lv.10 can kill Enemies that have 80% or higher Death Rate. (Basically Bronze Rarity) Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% Master Affection Level 3 or Lower Kill Chance 60% 48% 30% 12% 6% 3% 0.6% Master Affection Level 4 or Higher Kill Chance 120% 96% 60% 24% 12% 6% 1.2% Master Affection Level 4 or Higher + Sōya High School Uniform Lv.10 Kill Chance 150% 120% 75% 30% 15% 7.5% 1.5%\nIncreases own Master Affection Points. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "オーバーチャージ時、自身のマスター好感度をアップ(OC:0〜20)\n+マスター好感度レベルが4(Buddy)以上の時、自身の 即死成功率アップ (1T/100%)\n+マスター好感度レベルが7(Darling)以上の時、自身に 防御無視を付与 (1T)\n 無敵貫通を付与 (1T)\n+マスター好感度レベルが10(Destiny)の時、 スター獲得 (50個)\n+敵全体に 強力な攻撃自身に付与されている好感度に応じて威力アップ(100+10×n%/最大10個)\n攻撃 強化解除\n 即死を付与 (確率/60%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 444,
+    "name_en": "Planet Olga Marie\nThe End of Humanity is already Over",
+    "name_jp": "プラネット・オルガマリー\nすでに過ぎし人理の終",
+    "description_en": "Reduces all enemies' Quick resistance by 20% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Reduces all enemies' Arts resistance by 20% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Reduces all enemies' Buster resistance by 20% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies.Increases party's attack for 3 turns. Charges party's NP gauge by 10%. Charges the NP gauge of allies with Man or Star Attributes, or Living Human allies by 10%.\nDeals extra damage against enemies with Man or Star Attributes.",
+    "description_jp": "敵全体の クイック耐性ダウン (1T/20%)\n アーツ耐性ダウン (1T/20%)\n バスター耐性ダウン (1T/20%)\n強力な人・星特攻攻撃(OC:150〜200)\n+味方全体の 攻撃力アップ (3T/LV:10〜30%)\n NPチャージ (10%)\n人・星属性または今を生きる人類の NPチャージ (10%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 385,
+    "name_en": "Summer Pool Dozmary\nWater Mirror of Summer that Births Hope",
+    "name_jp": "メモリー・オブ・ロンディニウム\n聖剣遥か夢の名残",
+    "description_en": "Grants self Invincibility for 1 attack, 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies.Deals extra damage against enemies with Evil Alignment. Reduces their defense by 20% for 3 turns.\nIncreases own Buster performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Reduces own 3rd Skill cooldown. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の バスター性能アップ (1T/OC:30〜50%)\n 無敵を付与 (1回/1T)\n スキル3のCT短縮 (OC:1〜5)\n+敵全体に強力な悪 特攻攻撃 (LV:150〜200%)\n 防御力ダウン (3T/20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 204,
+    "name_en": "Dio Santissimo Misericordia de Mi\nTo the Great One Up in the Heavens, Please Take Pity on Me",
+    "name_jp": "ディオ・サンティシモ・ミゼルコディア・ディ・ミ\n至高の神よ、我を憐れみたまえ",
+    "description_en": "Deals damage to all enemies. Gains 10 critical stars.\nDeals extra damage to enemies with Star Attribute. Reduces their Arts resistance for 3 turns.",
+    "description_jp": "敵全体に強力な星属性 特攻攻撃 (OC:150〜200%)\n& アーツ耐性ダウン (3T/OC:20〜40%)\n+ スター獲得 (10個)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 53,
+    "name_en": "Chaos Labyrinthos\nEternally Unchanging Labyrinth",
+    "name_jp": "ケイオス・ラビュリントス\n万古不易の迷宮",
+    "description_en": "Reduces all enemies' attack for 6 turns. Reduces their attack by 40% for 1 turn. Reduces their defense by 40% for 1 turn.\nReduces all enemies' defense for 6 turns.",
+    "description_jp": "敵全体の 攻撃力ダウン (6T/LV:10〜20%)\n& 防御力ダウン (6T/OC:10〜30%)\n& 攻撃力ダウン (1T/40%)\n& 防御力ダウン (1T/40%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 242,
+    "name_en": "Custos Morum\nThe Time of Judgement Is Now. State Thy Name",
+    "name_jp": "クストス・モルム\n裁きの時はいま。汝の名を告げよ",
+    "description_en": "Ignores Invincibility for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Deals damage to one enemy. Gains 20 critical stars.\nDeals extra damage to enemy with Evil Alignments.",
+    "description_jp": "自身に 無敵貫通を付与 (1T)\n+敵単体に超強力な悪 特攻攻撃 (OC:150〜200%)\n+ スター獲得 (20個)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 203,
+    "name_en": "Golem Keter Malkuth\nRoyal Crown, the Light of Wisdom",
+    "name_jp": "ゴーレム・ケテルマルクト\n王冠：叡智の光",
+    "description_en": "Deals damage to all enemies.\nIncreases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Increases party's NP generation rate for 3 turns.",
+    "description_jp": "自身の 宝具威力アップ (1T/OC:20〜40%)\n+敵全体に強力な攻撃\n+味方全体の NP獲得量アップ (3T/OC:10〜30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 89,
+    "name_en": "Grendel Buster\nPrimal Conflict",
+    "name_jp": "グレンデル・バスター\n源流闘争",
+    "description_en": "Ignores Evasion for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy.\nReduces their critical attack chance for 3 turns.",
+    "description_jp": "自身に 必中を付与 (1T)\n+敵単体に超強力な攻撃\n& クリ発生率ダウン (3T/OC:30〜50%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 38,
+    "name_en": "Wicker Man\nCage of Scorching, Consuming Flames",
+    "name_jp": "ウィッカーマン\n灼き尽くす炎の檻",
+    "description_en": "Increases own Buster performance by 20% for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage. Deals damage to all enemies.\nReduces their defense for 3 turns.Inflicts Burn for 10 turns to them.",
+    "description_jp": "自身の バスター性能アップ (3T/20%)\n+敵全体に強力な攻撃\n& 防御力ダウン (3T/OC:10〜30%)\n& やけどを付与 (10T/OC:300〜1500)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 54,
+    "name_en": "Flucticulus Diana\nDevour My Soul, Moonlight",
+    "name_jp": "フルクティクルス・ディアーナ\n我が心を喰らえ、月の光",
+    "description_en": "Chance to Seal all enemies' Skills for 3 turns. Reduces their defense by 30% for 3 turns.\nChance to Seal their NP for 3 turns.",
+    "description_jp": "敵全体に スキル封印を付与 (3T/LV:確率100〜150%)\n& 宝具封印を付与 (3T/OC:確率70〜90%)\n& 防御力ダウン (3T/30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 46,
+    "name_en": "Phantom Maiden\nPhantasmal Iron Maiden",
+    "name_jp": "ファントム・メイデン\n幻想の鉄処女",
+    "description_en": "Deals damage to one enemy. Recovers own HP by 2000. Increases own attack by 20% for 3 turns.\nDeals extra damage to Female enemy.",
+    "description_jp": "敵単体に超強力な女性 特攻攻撃 (OC:150〜200%)\n+自身の HP回復 (2000)\n& 攻撃力アップ (3T/20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 43,
+    "name_en": "La Mort Espoir\nDeath is Hope For Tomorrow",
+    "name_jp": "ラモール・エスポワール\n死は明日への希望なり",
+    "description_en": "Deals damage to one enemy.\nChance to Instant-Kill them.Reduces their defense for 3 turns. At OC 1, Instant-Kill always succeeds against Human Mob Enemies that have 100% Death Rate. (Basically Bronze Rarity) when using Severing the Threads of Life Lv.10 Also using Sōya High School Uniform Lv.10 will always Instant-Kill Human Mob Enemies with 80% Death Rate. At OC 2 + using Severing the Threads of Life Lv.10, Instant-Kill always succeeds against all Mob Enemies that have 100% Death Rate. Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% OC 1 + Severing the Threads of Life Lv.10 Kill Chance 75% 60% 37.5% 15% 7.5% 3.75% 0.75% vs. Human OC 1 + Severing the Threads of Life Lv.10 Kill Chance 120% 96% 60% 24% 12% 6% 1.2% vs. Human OC 1 + Severing the Threads of Life Lv.10 + Sōya High School Uniform Lv.10 Kill Chance 135% 108% 67.5% 27% 13.5% 6.75% 1.35% OC 2 + Severing the Threads of Life Lv.10 Kill Chance 106.25% 85% 53.125% 21.25% 10.625% 5.3125% 1.0625% vs. Human OC 2 + Severing the Threads of Life Lv.10 + Sōya High School Uniform Lv.10 Kill Chance 191.25% 153% 95.625% 38.25% 19.125% 9.5625% 1.9125% OC 3 + Severing the Threads of Life Lv.10 Kill Chance 137.5% 110% 68.75% 27.5% 13.75% 6.875% 1.375% vs. Human OC 3 + Severing the Threads of Life Lv.10 Kill Chance 220% 176% 110% 44% 22% 11% 2.2% vs. Human OC 3 + Severing the Threads of Life Lv.10 + Sōya High School Uniform Lv.10 Kill Chance 247.5% 198% 123.75% 49.5% 24.75% 12.375% 2.475% vs. Human OC 5 + Severing the Threads of Life Lv.10 + Sōya High School Uniform Lv.10 + Max Bond CE Kill Chance 368% 294.4% 184% 73.6% 36.8% 18.4% 3.68%",
+    "description_jp": "敵単体に超強力な攻撃\n& 即死を付与 (OC:確率30〜80%)\n& 防御力ダウン (3T/OC:30〜50%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 80,
+    "name_en": "Dimension of Steam\nGorgeous World of Ashes",
+    "name_jp": "ディメンジョン・オブ・スチーム\n絢爛なりし灰燼世界",
+    "description_en": "Deals damage to all enemies.\nReduces their defense for 3 turns.",
+    "description_jp": "敵全体に強力な攻撃\n& 防御力ダウン (3T/OC:10〜20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 259,
+    "name_en": "Le Rêve Ensoleillé\nLove to the Homeland, a Dream of Drowning",
+    "name_jp": "ラ・レーヴ・アンソレイエ\n故国に愛を、溺れるような夢を",
+    "description_en": "Removes one enemy's Evasion buffs. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage that ignores defense buffs to them.\nChance to Instant-Kill them. Instant-Kill always succeeds against Mob Enemies that have 100% Death Rate. (Basically Bronze Rarity) using Angel's Assassination A Lv.10. OC 2 + Angel's Assassination A Lv.10 can kill enemies with 80% Death Rate. Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% OC 1 + Angel of Assassination A Lv.10 Kill Chance 120% 96% 60% 24% 12% 6% 1.2% OC 1 + Angel of Assassination A Lv.10 + Sōya High School Uniform Lv.10 Kill Chance 150% 120% 75% 30% 15% 7.5% 1.5% OC 2 + Angel of Assassination A Lv.10 Kill Chance 140% 112% 70% 28% 14% 7% 1.4% OC 5 + Angel of Assassination A Lv.10 Kill Chance 200% 160% 100% 40% 20% 10% 2% OC 5 + Angel of Assassination A Lv.10 + Sōya High School Uniform Lv.10 Kill Chance 250% 200% 125% 50% 25% 12.5% 2.5%",
+    "description_jp": "敵単体の 回避解除\n超強力な 防御無視攻撃\n 即死を付与 (OC:確率60〜100%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 192,
+    "name_en": "Metabo Piglets\nForbidden Revelry",
+    "name_jp": "メタボ・ピグレッツ\n禁断なる狂宴",
+    "description_en": "Deals damage to one enemy. Inflicts Pigify for 1 turn to them.(Pigify: Similar to Stun, Only works on enemies except Immune to Pigify.)Removes their Offensive Buffs Offensive Buffs Attack Up Card Performance Up Card Damage Up Damage Up / Damage Plus / Specific Damage Up Special Damage Up Critical Attack Chance Up Critical Damage Up Card Critical Damage Up NP Damage Up NP Damage Up Boost Ignore Evasion Ignore Invincibility Ignore Anti-Purge Defense Ignore Defense / Damage Cut Hit Count Up Ignore Offensive Class Disadvantage.\nReduces their critical attack chance for 3 turns.",
+    "description_jp": "敵単体に超強力な攻撃\n& 豚化を付与 (1T/確率100%)\n& クリ発生率ダウン (3T/OC:10〜50%)\n&攻撃 強化解除 ",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 55,
+    "name_en": "Athanaton Ten Thousand\nImmortal Ten Thousand Soldiers",
+    "name_jp": "アタナトイ・テン・サウザンド\n不死の一万騎兵",
+    "description_en": "Deals damage to all enemies.\nReduces all enemies' attack for 3 turns.Reduces their defense for 3 turns.",
+    "description_jp": "敵全体に強力な攻撃\n& 攻撃力ダウン (3T/OC:10〜30%)\n& 防御力ダウン (3T/OC:10〜30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 109,
+    "name_en": "Chronos Rose\nPick Ye Rosebuds While Ye May",
+    "name_jp": "クロノス・ローズ\n時のある間に薔薇を摘め",
+    "description_en": "Deals damage that ignores defense buffs to one enemy. Reduces their NP gauge by 1.\nReduces their critical attack chance for 3 turns.",
+    "description_jp": "敵単体に超強力な 防御無視攻撃\n& チャージ減少 (確率100%)\n& クリ発生率ダウン (3T/OC:10〜50%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 117,
+    "name_en": "Immortal Chaos Brigade\nUndying Chaotic Brigade",
+    "name_jp": "イモータル・カオス・ブリゲイド\n不滅の混沌旅団",
+    "description_en": "Deals damage to all enemies. Reduces their defense by 20% for 3 turns.\nInflicts Confusion status for 5 turns to them.(Chance to activate the debuff below every turn.When activated, 500% Chance to seal their skills for 1 turn.)",
+    "description_jp": "敵全体に強力な攻撃\n& 混乱を付与 (5T)<毎ターン スキル封印を付与 (OC:確率30〜70%)>\n& 防御力ダウン (3T/20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 82,
+    "name_en": "Blasted Tree\nThe Lightning Tree of Crucifixion",
+    "name_jp": "ブラステッド・ツリー\n磔刑の雷樹",
+    "description_en": "Deals damage to all enemies. 500% Chance to Stun self for 2 turns. [Demerit]\nReduces their critical attack chance for 3 turns.",
+    "description_jp": "敵全体にかなり強力な攻撃\n& クリ発生率ダウン (3T/OC:20〜40%)\n+自身にスタンを付与(2T)【デメリット】",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 104,
+    "name_en": "Tsago Degi Naleya\nThe One Who Makes the Earth",
+    "name_jp": "ツァゴ・デジ・ナレヤ\n大地を創りし者",
+    "description_en": "Deals damage to all enemies. Reduces their critical attack chance by 20% for 3 turns.\nRecovers party's HP.Increases party's debuff resistance for 3 turns.",
+    "description_jp": "敵全体に強力な攻撃\n& クリ発生率ダウン (3T/20%)\n+味方全体の HP回復 (OC:1000〜2000)\n& 弱体耐性アップ (3T/OC:20〜60%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 145,
+    "name_en": "Melammu Dingir\nKing's Signal Cannon",
+    "name_jp": "メラム・ディンギル\n王の号砲",
+    "description_en": "Deals damage to all enemies. Increases party's defense by 20% for 3 turns. Increases party's critical damage by 30% for 3 turns.\nReduces their defense for 3 turns.",
+    "description_jp": "敵全体に強力な攻撃\n& 防御力ダウン (3T/OC:20〜40%)\n+味方全体の 防御力アップ (3T/20%)\n& クリ威力アップ (3T/30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 32,
+    "name_en": "Prelati's Spellbook\nTextbook of the Sunken Spiral Castle",
+    "name_jp": "プレラーティーズ・スペルブック\n螺湮城教本",
+    "description_en": "Deals damage to all enemies. Charges the NP gauge of Foreigner allies by 30%.\nReduces all enemies' attack for 3 turns.Reduces their defense for 3 turns.",
+    "description_jp": "敵全体に強力な攻撃\n& 攻撃力ダウン (3T/OC:20〜40%)\n& 防御力ダウン (3T/OC:20〜40%)\n+味方全体のフォーリナーの NPチャージ (30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 243,
+    "name_en": "Rhongomyniad\nThe Lance that Shines to the Ends of the World",
+    "name_jp": "ロンゴミニアド\n最果てにて輝ける槍",
+    "description_en": "Ignores Invincibility for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Deals damage to all enemies. Charges own NP gauge by 10%.\nReduces their Quick resistance for 3 turns.Reduces their Buster resistance for 3 turns.",
+    "description_jp": "自身に 無敵貫通を付与 (1T)\n+敵全体に強力な攻撃\n& クイック耐性ダウン (3T/OC:20〜40%)\n& バスター耐性ダウン (3T/OC:20〜40%)\n+自身の NPチャージ (10%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 33,
+    "name_en": "Märchen Meines Lebens\nA Tale Just For You",
+    "name_jp": "メルヒェン・マイネスレーベンス\n貴方のための物語",
+    "description_en": "Chance to apply each of the 3 buffs below to party.\nChance to increase party's attack for 3 turns.Chance to increase party's defense for 3 turns.Chance to increase party's critical star generation rate for 3 turns. Recovers party's HP every turn for 3 turns.",
+    "description_jp": "味方全体の 攻撃力アップ (3T/OC:20〜40%/LV:確率60〜80%)\n& 防御力アップ (3T/OC:20〜40%/LV:確率60〜80%)\n& スター発生率アップ (3T/OC:20〜40%/LV:確率60〜80%)\n& 毎ターンHP回復 を付与(3T/OC:1000〜3000)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 40,
+    "name_en": "Zabaniya\nDelusional Heartbeat",
+    "name_jp": "ザバーニーヤ\n妄想心音",
+    "description_en": "Deals damage to one enemy. If Instant-Kill succeeds, grants self the 2 buffs below: Increases own attack by 20% for 3 turns. Charges own NP gauge by 50%.\nChance to Instant-Kill them. As of the Japanese server update on the 11th of October, 2023, the Instant-Kill triggers after damage. This makes it impossible to gain the conditional effects of Hassan of the Cursed Arm's upgraded NP if the NP does enough damage to kill an enemy, as the Instant-Kill won't be attempted in that situation. At OC 3, Instant-Kill always succeeds against Mob Enemies that have 100% Death Rate. (Basically Bronze Rarity) OR OC 1 + Sōya High School Uniform Lv.10 Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% OC 1 + Sōya High School Uniform Lv.10 Kill Chance 120% 96% 60% 24% 12% 6% 1.2% OC 2 + Sōya High School Uniform Lv.10 Kill Chance 135% 108% 67.5% 27% 13.5% 6.75% 1.35% OC 3 + Sōya High School Uniform Lv.10 Kill Chance 150% 120% 75% 30% 15% 7.5% 1.5% OC 4 + Sōya High School Uniform Lv.10 Kill Chance 165% 132% 82.5% 33% 16.5% 8.25% 1.65% OC 5 + Sōya High School Uniform Lv.10 Kill Chance 180% 144% 90% 36% 18% 9% 1.8%",
+    "description_jp": "敵単体に超強力な攻撃\n& 即死を付与 (OC:確率80〜120%)\n+即死成功時、自身の 攻撃力アップ (3T/20%)\n& NPチャージ (50%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 110,
+    "name_en": "Zabaniya\nDelusional Illusion",
+    "name_jp": "ザバーニーヤ\n妄想幻像",
+    "description_en": "Deals damage to one enemy. Reduces their Arts resistance by 20% for 3 turns.\nReduces their critical attack chance for 3 turns.",
+    "description_jp": "敵単体に超強力な攻撃\n& クリ発生率ダウン (3T/OC:50〜100%)\n& アーツ耐性ダウン (3T/20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 124,
+    "name_en": "Zabaniya\nDelusional Poison Body",
+    "name_jp": "ザバーニーヤ\n妄想毒身",
+    "description_en": "Inflicts Poison with 2000 damage for 5 turns to one enemy. (Activates first)(Activates first)This effect activates first before dealing damage. 40% Chance to seal their skills for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. 40% Chance to seal their NP for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to them.\nChance to Instant-Kill them. (Activates first)(Activates first)This effect activates first before dealing damage. Instant-Kill always succeeds against Mob Enemies that have 100% Death Rate (Basically Bronze Rarity) using Danse Macabre A Lv.10 + Sōya High School Uniform Lv.10. Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% OC 1 + Danse Macabre A Lv.10 Kill Chance 90% 72% 45% 18% 9% 4.5% 0.9% OC 1 + Danse Macabre A Lv.10 + Sōya High School Uniform Lv.10(Same as OC 3 + Danse Macabre A Lv.10) Kill Chance 120% 96% 60% 24% 12% 6% 1.2% OC 4 + Danse Macabre A Lv.10 Kill Chance 135% 108% 67.5% 27% 13.5% 6.75% 1.35% OC 5 + Danse Macabre A Lv.10 Kill Chance 150% 120% 75% 30% 15% 7.5% 1.5% OC 5 + Danse Macabre A Lv.10 + Sōya High School Uniform Lv.10 Kill Chance 200% 160% 100% 40% 20% 10% 2%",
+    "description_jp": "敵単体に 毒を付与 (5T/2000)\n& スキル封印を付与 (1T/確率40%)\n& 宝具封印を付与 (1T/確率40%)\n& 即死を付与 (OC:確率60〜100%)\n&超強力な攻撃",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 100,
+    "name_en": "Sanat Kumara\nVenusian God, Heavenly Lord of the Flame",
+    "name_jp": "サナト・クマラ\n金星神・火炎天主",
+    "description_en": "Deals damage that ignores defense buffs to all enemies.\nReduces their defense for 3 turns.Reduces their critical attack chance for 3 turns.Reduces their debuff resistance for 3 turns.",
+    "description_jp": "敵全体に強力な 防御無視攻撃\n& 防御力ダウン (3T/OC:10〜50%)\n& クリ発生率ダウン (3T/OC:10〜50%)\n& 弱体耐性ダウン (3T/OC:10〜50%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 81,
+    "name_en": "Dangerous Game\nThe Secret Game of Sin",
+    "name_jp": "デンジャラス・ゲーム\n密やかなる罪の遊戯",
+    "description_en": "(This Noble Phantasm cannot be used when Henry Jekyll & Hyde is in Hyde form.) 500% Chance to transform self into Hyde.500% Chance to increase own Max HP permanently. 500% Chance to recover own HP by 100%.\n500% Chance to increase own Buster performance permanently.",
+    "description_jp": " 自身の人格を入れ替える\n& 最大HP増加 (永続/LV:3000〜6000)\n& HP全回復 (100%)\n& バスター性能アップ (永続/OC:40〜80%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 158,
+    "name_en": "Frieren Scharfrichter\nExecution of the Far-Away One",
+    "name_jp": "フリーレン・シャルフリヒター\n遥かなる者への斬罪",
+    "description_en": "Ignores Evasion for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Increases own critical damage by 20% for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage. Deals damage to one enemy.\nChance to Instant-Kill them. At OC 5, Instant-Kill always succeeds against Mob Enemies that have 100% Death Rate. (Basically Bronze Rarity) OR OC 1 + One Cloaked in Death Lv.10 + Sōya High School Uniform Lv.10 OR OC 2 + One Cloaked in Death Lv.10 Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% OC 1 + One Cloaked in Death Lv.10 Kill Chance 90% 72% 45% 18% 9% 4.5% 0.9% OC 1 + One Cloaked in Death Lv.10 + Sōya High School Uniform Lv.10(Same as OC 3 + One Cloaked in Death Lv.10) Kill Chance 120% 96% 60% 24% 12% 6% 1.2% OC 2 + One Cloaked in Death Lv.10 Kill Chance 105% 84% 52.5% 21% 10.5% 5.25% 1.05% OC 2 + One Cloaked in Death Lv.10 + Sōya High School Uniform Lv.10 Kill Chance 140% 112% 70% 28% 14% 7% 1.4% OC 4 + One Cloaked in Death Lv.10 Kill Chance 135% 108% 67.5% 27% 13.5% 6.75% 1.35% OC 5 + One Cloaked in Death Lv.10 + Sōya High School Uniform Lv.10 Kill Chance 200% 160% 100% 40% 20% 10% 2%",
+    "description_jp": "自身に 必中を付与 (1T)\n& クリ威力アップ (3T/20%)\n+敵単体に超強力な攻撃\n& 即死を付与 (OC:確率60〜100%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 161,
+    "name_en": "Shinsengumi\nImmortal Sincerity",
+    "name_jp": "しんせんぐみ\n不滅の誠",
+    "description_en": "Deals damage to one enemy.\nFurther deals damage by 0~N% to them based on own lower remaining HP (100~0%). (N: Multiplier Based on Overcharge) Additional Damage Formula = Multiplier Based on Overcharge × ( 1 − Current HP M a x H P ) {\\displaystyle {\\begin{aligned}{\\text{Additional Damage Formula}}={}&{\\text{Multiplier Based on Overcharge}}\\times \\left(1-{\\frac {\\text{Current HP}}{MaxHP}}\\right)\\end{aligned}}}",
+    "description_jp": "敵単体に自身のHPが少ないほど威力の高い超強力な攻撃",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 106,
+    "name_en": "Le Grondement de la Haine\nRoar, O' Rage of Mine",
+    "name_jp": "ラ・グロンドメント・デュ・ヘイン\n吼え立てよ、我が憤怒",
+    "description_en": "Deals damage to one enemy. Inflicts Buff Block status to them for 1 time. Gains 30 critical stars.\nInflicts Curse for 5 turns to them.",
+    "description_jp": "敵単体に超強力な攻撃\n& 強化無効を付与 (1回)\n& 呪いを付与 (5T/OC:500〜2500)\n+ スター獲得 (30個)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 42,
+    "name_en": "Only For Killing\nNonreturnable Dagger",
+    "name_jp": "ただ、あやめるのみ\n不還匕首",
+    "description_en": "Deals damage to one enemy. 500% Chance to deal 1000 damage to self. [Demerit]\nChance to Instant-Kill them.Gains critical stars. At OC 5, Instant-Kill always succeeds against Mob Enemies that have 100% Death Rate. (Basically Bronze Rarity) OR OC 3 + Sōya High School Uniform Lv.10 Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% OC 1 + Sōya High School Uniform Lv.10 Kill Chance 75% 60% 37.5% 15% 7.5% 3.75% 0.75% OC 2 + Sōya High School Uniform Lv.10 Kill Chance 93.75% 75% 46.875% 18.75% 9.375% 4.6875% 0.9375% OC 3 + Sōya High School Uniform Lv.10 Kill Chance 112.5% 90% 56.25% 22.5% 11.25% 5.625% 1.125% OC 4 + Sōya High School Uniform Lv.10 Kill Chance 131.25% 105% 65.625% 26.25% 13.125% 6.5625% 1.3125% OC 5 + Sōya High School Uniform Lv.10 Kill Chance 150% 120% 75% 30% 15% 7.5% 1.5%",
+    "description_jp": "敵単体に超強力な攻撃\n& 即死を付与 (OC:確率50〜100%)\n+ スター獲得 (OC:20〜40個)\n+自身のHP減少(1000)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 127,
+    "name_en": "Uomo Universale\nThe Universal Man",
+    "name_jp": "ウォモ・ウニヴェルサーレ\n万能の人",
+    "description_en": "Deals damage that ignores defense buffs to all enemies. Reduces their critical attack chance by 30% for 3 turns.\nIncreases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の 宝具威力アップ (1T/OC:30〜70%)\n+敵全体に強力な 防御無視攻撃\n& クリ発生率ダウン (3T/30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 135,
+    "name_en": "Tarasque\nO' Tragic Drake Who Runs Wild",
+    "name_jp": "タラスク\n愛知らぬ哀しき竜よ",
+    "description_en": "Deals damage to one enemy.\n500% Chance to reduce their defense for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "敵単体の 防御力ダウン (1T/OC:20〜60%)\n&超強力な攻撃",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 1,
+    "name_en": "Lord Camelot\nNow, a Fortress of Distant Ideals",
+    "name_jp": "ロード・キャメロット\nいまは遙か理想の城",
+    "description_en": "Reduces party's damage taken for 3 turns. Increases party's attack by 30% except self for 3 turns.\nIncreases party's defense for 3 turns.",
+    "description_jp": "味方全体の 防御力アップ (3T/OC:30〜50%)\n ダメージカットを付与 (3T/775)\n+自身を除く味方全体の 攻撃力アップ (3T/30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 31,
+    "name_en": "Rule Breaker\nAll Spells Must Be Broken",
+    "name_jp": "ルールブレイカー\n破戒すべき全ての符",
+    "description_en": "Deals damage to one enemy. Removes their buffs.\nCharges own NP gauge.",
+    "description_jp": "敵単体に強力な攻撃\n& 強化解除\n+自身の NPチャージ (OC:20〜100%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 35,
+    "name_en": "Ticktock Bomb\nDozing Bomb",
+    "name_jp": "チクタク・ボム\n微睡む爆弾",
+    "description_en": "Deals damage that ignores defense buffs to all enemies.\nInflicts Curse for 3 turns to all enemies.",
+    "description_jp": "敵全体に強力な 防御無視攻撃\n& 呪いを付与 (3T/OC:500〜2500)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 114,
+    "name_en": "Goō Shōrai - Tenmōkaikai\nOx-King Storm Call - The Inescapable Net of Heaven",
+    "name_jp": "ごおうしょうらい・てんもうかいかい\n牛王招雷・天網恢々",
+    "description_en": "Deals damage to all enemies. Reduces their critical attack chance by 20% for 3 turns.\nIncreases own critical star generation rate for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の スター発生率アップ (1T/OC:100〜300%)\n+敵全体に強力な攻撃\n& クリ発生率ダウン (3T/20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 261,
+    "name_en": "Ganryū-jima\nI Was Told There Would Be Magic Sword-Busting!",
+    "name_jp": "がんりゅうじま\n魔剣破り、承る！",
+    "description_en": "Deals damage to all enemies. Reduces their critical attack chance by 30% for 3 turns.\nDeals extra damage to Saber Class Servant enemies. Chance to seal all Saber enemies' NP for 1 turn.",
+    "description_jp": "敵全体に強力なセイバーのサーヴァント 特攻攻撃 (OC:200〜300%)\n& クリ発生率ダウン (3T/30%)\n+敵全体〔セイバー〕に 宝具封印を付与 (1T/OC:確率100〜200%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 185,
+    "name_en": "Kuchiyose - Ibuki Daimyōjin Engi\nSummoning - Omen of the Great God Ibuki",
+    "name_jp": "くちよせ・いぶきだいみょうじんえんぎ\n口寄せ・伊吹大明神縁起",
+    "description_en": "Deals damage to one enemy. Seals their skills for 1 turn. Inflicts Evil Curse status for 3 turns to them. (Increases Curse damage on them by 200%.)\nReduces their critical attack chance for 3 turns.",
+    "description_jp": "敵単体に超強力な攻撃\n& スキル封印を付与 (1T/確率100%)\n& クリ発生率ダウン (3T/OC:10〜30%)\n&呪厄を付与(3T/200%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 175,
+    "name_en": "Laudatum Domus Illustris\nGolden Threatre Praised in Song",
+    "name_jp": "ラウダレントゥム・ドムス・イルステリアス\n誉れ歌う黄金劇場",
+    "description_en": "Ignores Invincibility for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Increases own damage against enemies with Beast Attribute by 50% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Increases own damage against Threat to Humanity enemies by 50% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Deals damage to all enemies. Charges party's NP gauge by 10%.\nIncreases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身に 無敵貫通を付与 (1T)\n& 宝具威力アップ (OC:20〜60%)\n&<span class=\"bold\" style=\"color: #ff0000;\">獣属性 特攻を付与 (1T/50%)\n&人類の脅威 特攻を付与 (1T/50%)\n+敵全体に強力な攻撃\n+味方全体の NPチャージ (10%)</span>",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 120,
+    "name_en": "Anpu Neb Ta Djeser\nNether Mirror Thesaurus",
+    "name_jp": "アンプゥ・ネブ・タ・ジェセル\n冥鏡宝典",
+    "description_en": "Deals damage to all enemies. Reduces their critical attack chance by 20% for 3 turns.\nChance to Instant-Kill them. (Activates first)(Activates first)This effect activates first before dealing damage. Instant-Kill always succeeds against Mob Enemies that have 100% Death Rate (Basically Bronze Rarity) by using The Works of the Underworld God Lv.10 OC 5 + The Works of the Underworld God Lv.10 will Instant-Kill 50% or higher Death Rate (Basically Silver Rarity) Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% OC 1 + The Works of the Underworld God Lv.10 Kill Chance 100% 80% 50% 20% 10% 5% 1% OC 1 + The Works of the Underworld God Lv.10 + Sōya High School Uniform Lv.10 Kill Chance 125% 100% 62.5% 25% 12.5% 6.25% 1.25% OC 3 + The Works of the Underworld God Lv.10 Kill Chance 150% 120% 75% 30% 15% 7.5% 1.5% OC 3 + The Works of the Underworld God Lv.10 + Sōya High School Uniform Lv.10 Kill Chance 187.5% 150% 93.75% 37.5% 18.75% 9.375% 1.875% OC 5 + The Works of the Underworld God Lv.10 Kill Chance 200% 160% 100% 40% 20% 10% 2%",
+    "description_jp": "敵全体に 即死を付与 (OC:確率50〜100%)\n&強力な攻撃\n& クリ発生率ダウン (3T/20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 74,
+    "name_en": "Nursery Rhyme\nA Tale For Somebody's Sake",
+    "name_jp": "ナーサリー・ライム\n誰かの為の物語",
+    "description_en": "Deals damage to all enemies. Reduces their defense by 20% for 3 turns.\nChance to reduce their NP gauge by 1.",
+    "description_jp": "敵全体に強力な攻撃\n& チャージ減少 (OC:確率60〜100%)\n& 防御力ダウン (3T/20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 210,
+    "name_en": "Shimatsuken\nSettlement Sword",
+    "name_jp": "しまつけん\n始末剣",
+    "description_en": "Deals damage to one enemy.\nIncreases own critical star generation rate for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.Deals extra damage to enemies with Man Attributes.",
+    "description_jp": "自身の スター発生率アップ (3T/OC:100〜200%)\n+敵単体に超強力な人属性 特攻攻撃 (OC:150〜200%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 79,
+    "name_en": "Sword of Paracelsus\nMagic Sword of the Element User",
+    "name_jp": "ソード・オブ・パラケルスス\n元素使いの魔剣",
+    "description_en": "Deals damage to all enemies.\nReduces all enemies' attack for 3 turns.",
+    "description_jp": "敵全体にやや強力な攻撃\n& 攻撃力ダウン (3T/OC:10〜30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 174,
+    "name_en": "Marvelous Exploits\nExploits to be Astonished By",
+    "name_jp": "マーベラス・エクスプロイツ\n驚くべき偉業",
+    "description_en": "Deals damage to all enemies.\nReduces their defense for 5 turns.",
+    "description_jp": "敵全体に強力な攻撃\n&防御力をダウン(5T/OC:20〜40%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 44,
+    "name_en": "Christine, Christine\nSurely My Love Song Shall Resound Even Through Hell",
+    "name_jp": "クリスティーヌ・クリスティーヌ\n地獄にこそ響け我が愛の唄",
+    "description_en": "Deals damage that ignores defense buffs to all enemies.\nReduces all enemies' debuff resistance for 6 turns.",
+    "description_jp": "敵全体に強力な 防御無視攻撃\n& 弱体耐性ダウン (6T/OC:50〜100%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 92,
+    "name_en": "Yuishiki - Chokushi no Magan\nVijñapti-mātratā - Mystic Eyes of Death Perception",
+    "name_jp": "ゆいしき・ちょくしのまがん\n唯識・直死の魔眼",
+    "description_en": "Deals damage that ignores defense buffs to one enemy. Reduces their defense for 3 turns.\nChance to Instant-Kill them. Instant-Kill always succeeds against Mob Enemies that have 100% Death Rate (Basically Bronze Rarity) Using Mystic Eyes of Death Perception A Lv.10 will always Instant-Kill against Mob Enemies that have 50% or higher Death Rate (Basically Silver Rarity) Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% OC 1 + Mystic Eyes of Death Perception A Lv.10 Kill Chance 200% 160% 100% 40% 20% 10% 2% OC 3 + Mystic Eyes of Death Perception A Lv.10 Kill Chance 240% 192% 120% 48% 24% 12% 2.4% OC 5 + Mystic Eyes of Death Perception A Lv.10 Kill Chance 280% 224% 140% 56% 28% 14% 2.8% OC 5 + Mystic Eyes of Death Perception A Lv.10 * 2 Times Kill Chance 420% 336% 210% 84% 42% 21% 4.2% OC 1 + Mystic Eyes of Death Perception A Lv.10 + Sōya High School Uniform Lv.10 Kill Chance 250% 200% 125% 50% 25% 12.5% 2.5%",
+    "description_jp": "敵単体に超強力な 防御無視攻撃\n& 即死を付与 (OC:確率100〜140%)\n& 防御力ダウン (3T/LV:10〜20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 39,
+    "name_en": "Tsubame Gaeshi\nSwallow Reversal",
+    "name_jp": "つばめがえし\n燕返し",
+    "description_en": "Increases own Quick performance by 20% for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage. Deals damage to one enemy.\nGains critical stars.",
+    "description_jp": "自身の クイック性能アップ (3T/20%)\n+敵単体に超強力な攻撃\n+ スター獲得 (OC:15〜35個)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 215,
+    "name_en": "Gate of Skye\nGate to the Magical Realm Brimming with Death",
+    "name_jp": "ゲート・オブ・スカイ\n死溢るる魔境への門",
+    "description_en": "Increases party's attack for 5 turns. Increases party's critical damage for 3 attacks, 5 turns. Grants party Evasion for 1 attack, 3 turns. Grants party Instant-Kill Immunity for 1 time, 3 turns.\nReduces party's damage taken for 3 turns.",
+    "description_jp": "味方全体の 攻撃力アップ (5T/LV:20〜30%)\n& クリ威力アップ (3回/5T/LV:50〜100%)\n& 回避を付与 (1回/3T)\n& 即死無効を付与 (1回/3T)\n& ダメージカットを付与 (3T/OC:500〜1500)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 50,
+    "name_en": "Crying Warmonger\nThe Howl of the Wounded Beast",
+    "name_jp": "クライング・ウォーモンガー\n疵獣の咆吼",
+    "description_en": "Deals damage that ignores defense buffs to all enemies.\nRecovers own HP.",
+    "description_jp": "敵全体に強力な 防御無視攻撃\n+自身の HP回復 (OC:4000〜8000)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 41,
+    "name_en": "Smile of the Stheno\nGoddess's Smile",
+    "name_jp": "スマイル・オブ・ザ・ステンノ\n女神の微笑",
+    "description_en": "Chance to Instant-Kill one Male enemy.150% Chance to reduce their defense for 3 turns. Removes their buffs. Instant-Kill always succeeds against Male Mob Enemies that have 100% or higher Death Rate. (Basically Bronze Rarity) NP Level 2 can kill Male enemies with 80% Death Rate. (Basically Bronze Rarity) After NP Level 3, Using Sōya High School Uniform Lv.10 can kill Male enemies with 50% Death Rate. (Basically Silver Rarity) Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% vs. Male Instant-Kill 125% Kill Chance 125% 100% 62.5% 25% 12.5% 6.25% 1.25% vs. Male Instant-Kill 137.5% + Sōya High School Uniform Lv.10 Kill Chance 206.25% 165% 103.125% 41.25% 20.625% 10.3125% 2.0625% vs. Male Instant-Kill 150% Kill Chance 150% 120% 75% 30% 15% 7.5% 1.5% vs. Male Instant-Kill 150% + Sōya High School Uniform Lv.10 Kill Chance 225% 180% 112.5% 45% 22.5% 11.25% 2.25%\nChance to Charm Male enemy for 1 turn.",
+    "description_jp": "敵単体〔男性〕に 即死を付与 (LV:確率100〜150%)\n& 魅了を付与 (1T/OC:確率100〜200%)\n+敵単体の 防御力ダウン (3T/LV:20〜30%)\n& 強化解除 ",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 58,
+    "name_en": "Sansan Nikkō Hiruyasumi Shuchi Nikurin\nOpulence of Sunlight and Catnap",
+    "name_jp": "さんさんにっこう ひるやすみしゅちにくりん\n燦々日光午睡宮酒池肉林",
+    "description_en": "Deals damage to all enemies. 500% Chance to Stun self for 2 turns. [Demerit]\nRecovers own HP every turn for 3 turns.",
+    "description_jp": "敵全体に強力な攻撃\n+自身に 毎ターンHP回復 を付与(3T/OC:3000〜7000)\n&スタンを付与(2T)【デメリット】",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 62,
+    "name_en": "Suiten Nikkō Amaterasu Yano Shizu-Ishi\nEightfold Blessings of Amaterasu on the Weight Stone under the Sunlit Watery Heavens",
+    "name_jp": "すいてんにっこう あまてらすやのしずいし\n水天日光天照八野鎮石",
+    "description_en": "Reduces party's skill cooldown by 1.Recovers party's HP.\nCharges party's NP gauge.",
+    "description_jp": "味方全体の スキルCT1短縮\n& HP回復 (LV:2000〜3000)\n& NPチャージ (OC:25〜50%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 103,
+    "name_en": "World Faith Domination\nW. F. D.",
+    "name_jp": "ワールド・フェイス・ドミネーション\nW・F・D",
+    "description_en": "Deals damage to all enemies. Seals their skills for 1 turn. Seals their NP for 1 turn.\nReduces all enemies' critical attack chance for 3 turns.Reduces their attack for 3 turns.",
+    "description_jp": "敵全体に強力な攻撃\n& 宝具封印を付与 (1T/確率100%)\n& スキル封印を付与 (1T/確率100%)\n& クリ発生率ダウン (3T/OC:10〜50%)\n& 攻撃力ダウン (3T/OC:10〜50%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 34,
+    "name_en": "First Folio\nWhen the Curtain Rises, the Applause Shall Be As Ten Thousand Thunders",
+    "name_jp": "ファースト・フォリオ\n開演の刻は来たれり、此処に万雷の喝采を",
+    "description_en": "Deals damage to all enemies.\nChance to Stun them for 1 turn.",
+    "description_jp": "敵全体に強力な攻撃\n& スタンを付与 (1T/OC:確率40〜80%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 170,
+    "name_en": "Kokumitsu Rashokukei\nManual of Accusation",
+    "name_jp": "こくみつらしょくけい\n告密羅織経",
+    "description_en": "Deals damage to one enemy. Removes their buffs. Inflicts Poison with 1000 damage for 3 turns to them.\nIncreases own critical damage for 3 turns.",
+    "description_jp": "敵単体に超強力な攻撃\n& 強化解除\n& 毒を付与 (3T/1000)\n+自身の クリ威力アップ (3T/OC:50〜100%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 226,
+    "name_en": "Mountainous Strength, Conquering Might\nMy Strength Plucked Up the Hills, My Might Shadowed the World",
+    "name_jp": "ばつざんがいせい\n力抜山兮氣蓋世",
+    "description_en": "Ignores Defense for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Increases own critical damage by 50% for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage. Deals damage to all enemies. Reduces all enemies' defense by 20% for 3 turns.\nIncreases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "<span class=\"bold\" style=\"color: #ff0000;\">自身に 防御無視を付与 (1T)</span>\n& 宝具威力アップ (1T/OC:20〜60%)\n&<span class=\"bold\" style=\"color: #ff0000;\"> クリ威力アップ (3T/50%)\n+敵全体に強力な攻撃\n& 防御力ダウン (3T/20%)</span>",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 113,
+    "name_en": "Gogyōsan - Shaka Nyorai Shō\nFive Elements Mountain - Buddha Palm",
+    "name_jp": "ごぎょうさん・しゃかにょらいしょう\n五行山・釈迦如来掌",
+    "description_en": "Deals damage that ignores defense buffs to one enemy.\nReduces their critical attack chance for 1 turn.",
+    "description_jp": "敵単体に超強力な 防御無視攻撃\n& クリ発生率ダウン (1T/OC:80〜120%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 159,
+    "name_en": "Jūmenmaifuku Muei no Gotoku\nAmbushed from Ten Sides - As If There Was No Shadow",
+    "name_jp": "じゅうめんまいふく・むえいのごとく\n十面埋伏・無影の如く",
+    "description_en": "Deals damage to one enemy. Reduces their Quick resistance by 20% for 3 turns. Increases own critical damage by 50% for 3 turns.\nReduces their critical damage for 3 turns.",
+    "description_jp": "敵単体に超強力な攻撃\n& クリ威力ダウン (3T/OC:20〜40%)\n& クイック耐性ダウン (3T/20%)\n+自身の クリ威力アップ (3T/50%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 2,
+    "name_en": "Excalibur\nSword of Promised Victory",
+    "name_jp": "エクスカリバー\n約束された勝利の剣",
+    "description_en": "Deals damage to all enemies.\nCharges own NP gauge.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 4,
+    "name_en": "Caliburn\nGolden Sword of the Victorious",
+    "name_jp": "カリバーン\n勝利すべき黄金の剣",
+    "description_en": "Deals damage to all enemies.\nRecovers own HP.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 6,
+    "name_en": "Balmung\nPhantasmal Greatsword - Felling of the Sky Demon",
+    "name_jp": "バルムンク\n幻想大剣・天魔失墜",
+    "description_en": "Deals damage to all enemies. Increases own NP generation rate by 20% for 3 turns.\nDeals extra damage to Dragon enemies.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 7,
+    "name_en": "Crocea Mors\nYellow Death",
+    "name_jp": "クロケア・モース\n黄の死",
+    "description_en": "Increases own buff success rate by 0~40% based on own lower remaining HP (100~0%) for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. 80% Chance to increase own attack by 10% for 1 turn. (Max: 5 times per NP as long as buff succeeds continuously.) (Activates first)(Activates first)This effect activates first before dealing damage. Deals damage to one enemy. Buff Success Rate Formula = 40 % × ( 1 − Current HP M a x H P ) {\\displaystyle {\\begin{aligned}{\\text{Buff Success Rate Formula}}={}&40\\%\\times \\left(1-{\\frac {\\text{Current HP}}{MaxHP}}\\right)\\end{aligned}}}\nGains critical stars.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 9,
+    "name_en": "Saint War Order\nRally Upon the Holy Banner and Roar",
+    "name_jp": "セイント・ウォーオーダー\n神聖たる旗に集いて吼えよ",
+    "description_en": "Increases own attack for 2 turns. 500% Chance to reduce own defense by 50% for 3 turns. [Demerit]\nGains critical stars.",
+    "description_jp": "自身の 攻撃力アップ (2T/LV:50〜100%)\n防御力ダウン(3T/50%)【デメリット】\n+ スター獲得 (OC:5〜25個)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 10,
+    "name_en": "Fleur de Lys\nGorgeous Splendor of Blooming Lilie",
+    "name_jp": "フルール・ド・リス\n百合の花咲く豪華絢爛",
+    "description_en": "Reduces all enemies' attack for 3 turns. Reduces their defenses for 3 turns.\nChance to Charm all enemies for 1 turn.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 68,
+    "name_en": "Mumyō Sandan-Zuki\nAvidyā Three-Stage Thrust",
+    "name_jp": "むみょうさんだんづき\n無明三段突き",
+    "description_en": "Deals damage that ignores defense buffs to one enemy.\nReduces their defense for 3 turns.Reduces their Quick resistance for 3 turns. Reduces their critical damage resistance for 3 turns.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 72,
+    "name_en": "Caladbolg\nThe Rainbow Sword",
+    "name_jp": "カラドボルグ\n虹霓剣",
+    "description_en": "Deals damage to all enemies. Reduces their defense by 20% for 3 turns.\nReduces their debuff resistance for 3 turns.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 76,
+    "name_en": "Clarent Blood Arthur\nRebellion Against My Beautiful Father",
+    "name_jp": "クラレント・ブラッドアーサー\n我が麗しき父への叛逆",
+    "description_en": "Deals damage to all enemies.\nDeals extra damage to Arthur enemies.Charges own NP gauge.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 90,
+    "name_en": "Fax Caelestis\nClosing Rose That Fames Stars",
+    "name_jp": "ファクス・カエレスティス\n星馳せる終幕の薔薇",
+    "description_en": "Deals damage to one enemy.\nInflicts Burn for 5 turns to them. Reduces their defense for 5 turns.Reduces their critical attack chance for 5 turns.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 101,
+    "name_en": "Brahmastra\nRakshasa-Piercing Immortal",
+    "name_jp": "ブラフマーストラ\n羅刹を穿つ不滅",
+    "description_en": "Deals damage to one enemy. Reduces their Buster resistance by 20% for 3 turns. Reduces one Demonic enemy's NP gauge by 1.\nDeals extra damage to Demonic enemies.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 121,
+    "name_en": "Arondight Overload\nBreaking All Restraints - Overloaded Light of the Lake",
+    "name_jp": "アロンダイト・オーバーロード\n縛鎖全断・過重湖光",
+    "description_en": "Increases own Arts performance by 30% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage that ignores defense buffs to one enemy.\nIncreases their damage taken for 5 turns.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 123,
+    "name_en": "Excalibur Galatine\nSword of Revolving Victory",
+    "name_jp": "エクスカリバー・ガラティーン\n転輪する勝利の剣",
+    "description_en": "Deals damage to all enemies. Seals their skills for 1 turn. Increases own critical damage of Buster Cards by 50% on Sunlight Battefield for 3 turns. Increases own critical star absorption of Buster Cards by 300% on Sunlight Battefield for 3 turns.\nInflicts Burn for 5 turns to them.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 126,
+    "name_en": "Switch On - Airgetlám\nTake Up a Sword, Silver-Colored Arm",
+    "name_jp": "スイッチオン・アガートラム\n剣を摂れ、銀色の腕",
+    "description_en": "Deals damage to one enemy.\nIncreases own Buster performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 138,
+    "name_en": "Báthory Brave Erzsébet\nTornado Demon Daughter of Fresh Blood",
+    "name_jp": "バートリ・ブレイブ・エルジェーベト\n鮮血竜巻魔嬢",
+    "description_en": "Deals damage that ignores defense buffs to one enemy. Inflicts Spread of Fire status for 5 turn to them. (Increases Burn damage on them by 200%.)\nInflicts Burn for 5 turns to them.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 165,
+    "name_en": "Tenkiame\nDemonic Sun-Shower",
+    "name_jp": "てんきあめ\n天鬼雨",
+    "description_en": "Deals damage to all enemies. Increases own NP generation rate by 20% for 3 turns.\nIncreases own critical damage for 3 turns.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 223,
+    "name_en": "Móralltach\nSurge of Fury",
+    "name_jp": "モラ・ルタ\n憤怒の波濤",
+    "description_en": "Deals damage to one enemy. Removes their Defensive Buffs Defensive Buffs Defense Up / Damage Cut Card Resistance Up Damage Resistance Up Critical Damage Resistance Up NP Damage Resistance Up Evasion Lethal Damage Evasion Invincibility Anti-Purge Defense Change Defense Class Disadvantage Instant-Kill Resistance Up Damage Absorption.\nChance to Instant-Kill them. At OC 5, Instant-Kill always succeeds against Mob Enemies that have 100% Death Rate. (Basically Bronze Rarity) OR OC 2 + Sōya High School Uniform Lv.10 Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% OC 1 + Sōya High School Uniform Lv.10 Kill Chance 90% 72% 45% 18% 9% 4.5% 0.9% OC 2 + Sōya High School Uniform Lv.10 Kill Chance 105% 84% 52.5% 21% 10.5% 5.25% 1.05% OC 3 + Sōya High School Uniform Lv.10 Kill Chance 120% 96% 60% 24% 12% 6% 1.2% OC 4 + Sōya High School Uniform Lv.10 Kill Chance 135% 108% 67.5% 27% 13.5% 6.75% 1.35% OC 5 + Sōya High School Uniform Lv.10 Kill Chance 150% 120% 75% 30% 15% 7.5% 1.5%",
+    "description_jp": "敵単体に超強力な攻撃\n防御 強化解除\n 即死を付与 (OC:確率60〜100%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 227,
+    "name_en": "Gallant is the Masked One, Prince Ling Has Both Voice and Visage\nPrince Lanling in Battle",
+    "name_jp": "いさましきはかめんのもの、おんようけんびのりょうおうなり\n蘭陵王入陣曲",
+    "description_en": "Reduces all enemies' NP gauge by 1. Reduces their critical attack chance by 20% for 3 turns.Reduces party's damage taken for 3 turns.\nIncreases party's attack for 3 turns.",
+    "description_jp": "敵全体の チャージ減少 (確率100%)\n クリ発生率ダウン (3T/20%)\n+味方全体の 攻撃力アップ (3T/OC:30〜50%)\n ダメージカットを付与 (3T/LV:500〜1500)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 254,
+    "name_en": "Astrapste Argo\nThe Dazzling Ship that Splits the Heavens",
+    "name_jp": "アストラプスィテ・アルゴー\n天上引き裂きし煌々の船",
+    "description_en": "Gains 20 critical stars every turn for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage. Deals damage to all enemies.\nIncreases own Arts performance for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 264,
+    "name_en": "Shokoku Taki-meguri\nA Tour of the Waterfalls of the Provinces",
+    "name_jp": "しょこくたきめぐり\n諸国瀧廻り",
+    "description_en": "Deals damage to one enemy.\nIncreases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の 宝具威力アップ (1T/OC:30〜70%)\n+敵単体に超強力な攻撃",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 293,
+    "name_en": "Mugyō\nFormlessness",
+    "name_jp": "むぎょう\n無形",
+    "description_en": "Deals damage to one enemy. Reduces their critical attack chance by 20% for 3 turns.\nReduces their Arts resistance for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "敵単体の アーツ耐性ダウン (3T/OC:20〜40%)\n超強力な攻撃\n クリ発生率ダウン (3T/20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 298,
+    "name_en": "Ōeyama - Bodai Kisatsu\nMount Ōe - Enlightened Oni Slayer",
+    "name_jp": "おおえやま・ぼだいきさつ\n大江山・菩提鬼殺",
+    "description_en": "Deals damage to one enemy. Deals 200% extra damage to Oni enemies. Deals 200% extra damage to Oni enemies. Tooltip for 25px|link= Deals 200% extra damage to Oni enemies.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages.\nIncreases own damage against Demonic enemies for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身に魔性 特攻を付与 (1T/OC:20〜40%)\n+敵単体に超強力な鬼 特攻攻撃 (200%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 301,
+    "name_en": "Winning Arkaputra\nSaint's Combo-Punch",
+    "name_jp": "ウィニング・アルカプトラ\n聖人連続拳",
+    "description_en": "Removes one enemy's Guts status. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to them.\nIncreases own Quick performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の クイック性能アップ (1T/OC:20〜40%)\n+敵単体の ガッツ解除\n超強力な攻撃",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 310,
+    "name_en": "Black Dog Galatine\nHorn of Devouring Sun",
+    "name_jp": "ブラックドッグ・ガラティーン\n捕食する日輪の角",
+    "description_en": "Deals damage to all enemies. Increases own Max HP by 3000 for 5 turns. Reduces own skill cooldown by 1.\nIncreases own Buster performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の バスター性能アップ (1T/OC:20〜40%)\n+敵全体に強力な攻撃\n+自身の 最大HP増加 (5T/3000)\n スキルCT1短縮 ",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 343,
+    "name_en": "Joyeuse Ordre\nExemplify the King's Heroics, O' Twelve Traveling Swords",
+    "name_jp": "ジュワユーズ・オルドル\n王勇を示せ、遍く世を巡る十二の輝剣",
+    "description_en": "Deals damage to all enemies. Deals (100% + 10% * N) extra damage to enemies. Deals (100% + 10% * N) extra damage to enemies. Tooltip for 25px|link= Deals (100% + 10% * N) extra damage to enemies.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages.(N: Own Heroic King stack count, Max: 12 stacks.)\nReduces all enemies' Quick resistance for 3 turns.",
+    "description_jp": "敵全体に 強力な攻撃王勇の数だけ威力アップ(100+10×n%/最大12個)\n クイック耐性ダウン (3T/OC:20〜40%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 344,
+    "name_en": "Durandal\nUltimate Unbroken Hallow",
+    "name_jp": "デュランダル\n不毀の極聖",
+    "description_en": "Ignore Invincibility for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy.\nIncreases own attack for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.Increases own critical damage for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身に 無敵貫通を付与 (1T)\n 攻撃力アップ (3T/OC:20〜40%)\n クリ威力アップ (3T/OC:20〜40%)\n+敵単体に超強力な攻撃",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 354,
+    "name_en": "Lupus Strikefang\nTrue Wolfmaiden Unsheathing Strike",
+    "name_jp": "ルプス・ストライクファング\n真・乙女狼抜剣撃",
+    "description_en": "Deals damage to all enemies.\nIncreases own attack for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Further increases own attack on Sunlight Battlefield for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の 攻撃力アップ (1T/OC:10〜30%)\n陽射しの時、 攻撃力アップ (1T/OC:20〜40%)\n+敵全体に強力な攻撃",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 379,
+    "name_en": "Cruadín Sétanta\nShining Blade of Cleaving Death",
+    "name_jp": "クルージーン・セタンタ\n裂き断つ死輝の刃",
+    "description_en": "Ignores Evasion for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage that ignores defense buffs to one enemy.\nReduces their defense for 3 turns.",
+    "description_jp": "自身に 必中を付与 (1T)\n+敵単体に超強力な 防御無視攻撃\n 防御力ダウン (3T/OC:20〜40%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 396,
+    "name_en": "Ariadne Aporito Hades\nAnd Thus, The Thread Leads To The Extremity",
+    "name_jp": "アリアドネ・アポリト・アディス\nかくして紡糸は極点へ誘う",
+    "description_en": "Increases own damage against Demonic Beast Servant enemies by 50% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy. Deals 150% extra damage to Giant enemies. Deals 150% extra damage to Giant enemies. Tooltip for 25px|link= Deals 150% extra damage to Giant enemies.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages. Gains 20 critical stars.\nIncreases own critical damage for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の クリ威力アップ (3T/OC:50〜100%)\n魔獣型のサーヴァント 特攻を付与 (1T/50%)\n+敵単体に超強力な巨人 特攻攻撃 (150%)\n+ スター獲得 (20個)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 405,
+    "name_en": "Hiken - Hiyoku Sen'yō\nHidden Sword - Soaring Flash",
+    "name_jp": "ひけん・ひよくせんよう\n秘剣・比翼閃耀",
+    "description_en": "Increases own Quick performance by 20% for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage. Increases own Buster performance by 20% for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage. Ignores Evasion for 1 turns. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy.\nGains critical stars.",
+    "description_jp": "自身の クイック性能アップ (3T/20%)\n バスター性能アップ (3T/20%)\n 必中を付与 (1T)\n+敵単体に超強力な攻撃\n+ スター獲得 (OC:10〜30個)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 11,
+    "name_en": "Unlimited Blade Works\nInfinite Creation of Swords",
+    "name_jp": "アンリミテッド・ブレイドワークス\n無限の剣製",
+    "description_en": "Deals damage that ignores defense buffs to all enemies.\nReduces all enemies' attack for 3 turns.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 12,
+    "name_en": "Enuma Elish\nThe Star of Creation that Split Heaven and Earth",
+    "name_jp": "エヌマ・エリシュ\n天地乖離す開闢の星",
+    "description_en": "Increase own NP damage by 30% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Deals damage to all enemies.\nDeals extra damage to all Servant enemies except Enuma Elish Nullification enemies.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 13,
+    "name_en": "Yew Bow\nBow of Prayer",
+    "name_jp": "イー・バウ\n祈りの弓",
+    "description_en": "Deals damage to one enemy.\nDeals extra damage to enemies with Poison status.",
+    "description_jp": "敵単体に超強力な毒 特攻攻撃 (OC:200〜250%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 14,
+    "name_en": "Phoebus Catastrophe\nComplaint Message on the Arrow",
+    "name_jp": "ポイボス・カタストロフェ\n訴状の矢文",
+    "description_en": "Deals damage to all enemies.\nGains critical stars.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 15,
+    "name_en": "Eye of the Euryale\nGoddess's Gaze",
+    "name_jp": "アイ・オブ・ザ・エウリュアレ\n女神の視線",
+    "description_en": "Deals 1200% damage to one enemy. Deals extra damage to Male enemy. 150% Chance to reduce their attack by 20% for 3 turns.\nChance to Charm Male enemy for 1 turn.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 16,
+    "name_en": "Stella\nLone Meteor",
+    "name_jp": "ステラ\n流星一条",
+    "description_en": "Deals damage to all enemies. 500% Chance to sacrifice self. [Demerit] The sacrifice cannot be prevented but can trigger Guts status.\nFurther deals additional damage to them. If enemies are alive by normal multiplier damage, adds hit of OC damage to each normal hit count.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 63,
+    "name_en": "Hamesh Avanim\nThe Five Stones",
+    "name_jp": "ハメシュ・アヴァニム\n五つの石",
+    "description_en": "Ignores Evasion for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy. Deals 200% extra damage to Giant enemy. Deals 200% extra damage to Giant enemy. Tooltip for 25px|link= Deals 200% extra damage to Giant enemy. 15px|link=ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages.\nChance to Seal their skills for 1 turn.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 69,
+    "name_en": "Sandan Uchi: Sanzen Sekai\nThree Line Formation: Three Thousand Worlds",
+    "name_jp": "さんだんうち\n三千世界",
+    "description_en": "Deals damage to all enemies.\nDeals extra damage to Riding enemies.",
+    "description_jp": "敵全体に強力な騎乗スキル 特攻攻撃 (OC:150〜200%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 84,
+    "name_en": "Pashupata\nRaised Hand of the Destruction God",
+    "name_jp": "パーシュパタ\n破壊神の手翳",
+    "description_en": "Deals damage to all enemies. 50% Chance to Instant-Kill them. 80% Chance to Instant-Kill Divinity enemies. Instant-Kill is activated twice for all and Divinity. Instant-Kill always succeeds against Divinity Mob Enemies that have 100% Death Rate (Basically Bronze Rarity) when using Sōya High School Uniform Lv.10 Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% Instant-Kill 50% Kill Chance 50% 40% 25% 10% 5% 2.5% 0.5% Instant-Kill 50% + Sōya High School Uniform Lv.10 Kill Chance 75% 60% 37.5% 15% 7.5% 3.75% 0.75% vs. Divinity Instant-Kill 80% Kill Chance 80% 64% 40% 16% 8% 4% 0.8% vs. Divinity Instant-Kill 80% + Sōya High School Uniform Lv.10 Kill Chance 120% 96% 60% 24% 12% 6% 1.2%\nReduces their defense for 3 turns.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 95,
+    "name_en": "Gate of Babylon\nKing's Treasure",
+    "name_jp": "ゲート・オブ・バビロン\n王の財宝",
+    "description_en": "Deals damage to all enemies.\nReduces their NP damage for 1 turn.Reduces their critical damage for 1 turn.Reduces their debuff resistance for 1 turn.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 105,
+    "name_en": "Thunderer\nThunderbolt of Broken Sound",
+    "name_jp": "サンダラー\n壊音の霹靂",
+    "description_en": "Ignores Evasion for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy.\nReduces their critical attack chance for 3 turns.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 122,
+    "name_en": "Failnaught\nFantasia of Lamentation",
+    "name_jp": "フェイルノート\n痛哭の幻奏",
+    "description_en": "Ignores Evasion for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage that ignore defense buffs to one enemy.\nReduces their debuff resistance for 3 turns.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 125,
+    "name_en": "Namu Hachiman Daibosatsu - Kono Ya ni Kago wo\nHachiman Prayer - Shooting Through a Great Demon",
+    "name_jp": "なむはちまんだいぼさつ・このやにかごを\n八幡祈願・大妖射貫",
+    "description_en": "Deals damage to all enemies.\nIncreases own damage against Demonic enemies for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 137,
+    "name_en": "Kakuyoku San-Ren\nTriple-Linked Crane Wings",
+    "name_jp": "かくよくさんれん\n鶴翼三連",
+    "description_en": "Ignores Evasion for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy.\nReduces their critical attack chance for 3 turns.",
+    "description_jp": "自身に 必中を付与 (1T)\n+敵単体に超強力な攻撃\n クリ発生率ダウン (3T/OC:20〜60%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 156,
+    "name_en": "The Dynamics of an Asteroid\nThe Ultimate Crime",
+    "name_jp": "ザ・ダイナミクス・オブ・アン・アステロイド\n終局的犯罪",
+    "description_en": "Deals damage to one enemy.\nReduces their defense for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "敵単体の 防御力ダウン (3T/OC:20〜40%)\n超強力な攻撃",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 157,
+    "name_en": "Unlimited Lost Works\nInfinite(Void) Creation of Swords",
+    "name_jp": "アンリミテッド・ロストワークス\n無限の剣製",
+    "description_en": "Deals damage that ignores defense buffs to one enemy.\nChance to reduce their NP gauge by 1.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 184,
+    "name_en": "On Arorikya Sowaka\nMantra of the Sho Kanzeon Bosatsu",
+    "name_jp": "オン・アロリキヤ・ソワカ\n真言・聖観世音菩薩",
+    "description_en": "Deals damage to one enemy. Reduces their critical attack chance by 20% for 5 turns. Inflicts Burn with 2000 damage for 5 turns to them.\nInflicts Spread of Fire status for 5 turns to them.(Increases Burn damage on them.)",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 197,
+    "name_en": "Candy Star Photon Ray\nRainbow of the Holy Night, Sword of the War God",
+    "name_jp": "キャンディスター・フォトン・レイ\n聖夜の虹、軍神の剣",
+    "description_en": "Deals damage to one enemy.\nGains critical stars.",
+    "description_jp": "敵単体に超強力な攻撃\n+ スター獲得 (OC:20〜40個)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 207,
+    "name_en": "Antares Snipe\nHeavenly Scorpion Single-Shot",
+    "name_jp": "アンタレス・スナイプ\n天蠍一射",
+    "description_en": "Removes one enemy's Defensive Buffs Defensive Buffs Defense Up / Damage Cut Card Resistance Up Damage Resistance Up Critical Damage Resistance Up NP Damage Resistance Up Evasion Lethal Damage Evasion Invincibility Anti-Purge Defense Change Defense Class Disadvantage Instant-Kill Resistance Up Damage Absorption. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to them. Deals 150% extra damage to enemies with Earth Attributes. Deals 150% extra damage to enemies with Earth Attributes. Tooltip for 25px|link= Deals 150% extra damage to enemies with Earth Attributes.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages.\nReduces their critical attack chance for 3 turns.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 216,
+    "name_en": "Des Océans d'Allégresse\nO' Fruitful Ocean, with Great Happiness",
+    "name_jp": "デ・オセアン・ダレグレス\n豊穣たる大海よ、歓喜と共に",
+    "description_en": "Deals damage to all enemies.\nGains critical stars every turn for 3 turns.",
+    "description_jp": "敵全体に強力な攻撃\n+自身に毎ターン スター獲得 を付与(3T/OC:10〜30個)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 246,
+    "name_en": "Apfel Schießen\nReleased First Arrow of Faith",
+    "name_jp": "アプフェル・シーセン\n放たれし信力の一矢",
+    "description_en": "Ignores Evasion for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy.\nDeals extra damage to enemies with Evasion or Marking status.(Except Tooltip for 25px|link=ⓘThis effect is unremovable. Unremovable Evasion status.) On the NA server there's currently no actual check on this NP for whether an Evade buff is unremovable or not, making the Overcharge effect work on all Evades. This was something that got fixed in December 2021 for the JP server, but for whatever reason never got implemented in NA.",
+    "description_jp": "自身に 必中を付与 (1T)\n+敵単体に超強力な回避 特攻攻撃 解除不能を除く(OC:200〜250%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 248,
+    "name_en": "Sudarshan Chakra Yamaraj\nO' Chakram, Stir Up My Raging Flames",
+    "name_jp": "スダルシャンチャクラ・ヤムラージ\n転輪よ、憤炎を巻き起こせ",
+    "description_en": "Deals damage to one enemy. Removes their Defensive Buffs Defensive Buffs Defense Up / Damage Cut Card Resistance Up Damage Resistance Up Critical Damage Resistance Up NP Damage Resistance Up Evasion Lethal Damage Evasion Invincibility Anti-Purge Defense Change Defense Class Disadvantage Instant-Kill Resistance Up Damage Absorption.\nFurther deals damage by 0~N% to them based on own lower remaining HP (100~0%).(N: Multiplier Based on Overcharge) Additional Damage Formula = Multiplier Based on Overcharge × ( 1 − Current HP M a x H P ) {\\displaystyle {\\begin{aligned}{\\text{Additional Damage Formula}}={}&{\\text{Multiplier Based on Overcharge}}\\times \\left(1-{\\frac {\\text{Current HP}}{MaxHP}}\\right)\\end{aligned}}}",
+    "description_jp": "敵単体に自身のHPが少ないほど威力の高い超強力な攻撃\n防御 強化解除 ",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 255,
+    "name_en": "Troia Velos\nArrow of a Promising Conclusion",
+    "name_jp": "トロイア・ヴェロス\n輝かしき終天の一矢",
+    "description_en": "Ignores Invincibility for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy.\nDeals extra damage to enemy with Vital Spot Identified status.",
+    "description_jp": "自身に 無敵貫通を付与 (1T)\n+敵単体に超強力な急所判明 特攻攻撃 (OC:150〜200%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 262,
+    "name_en": "Hakuro-jō - Senshiki Milimili Night Fever\nHakuro Castle - Thousand Forms Mili-Mili Night Fever!",
+    "name_jp": "はくろじょう・せんしきミリミリナイトフィーバー\n白鷺城・千式ミリミリナイトフィーバー！",
+    "description_en": "Deals damage to all enemies.\nIncreases party's Buster performance for 3 turns.Increases party's critical damage for 3 turns.",
+    "description_jp": "敵全体に強力な攻撃\n+味方全体の バスター性能アップ (3T/OC:20〜40%)\n クリ威力アップ (3T/OC:30〜50%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 269,
+    "name_en": "Space Dead Man's Hand\nFirst Black Hand that Beckons Death",
+    "name_jp": "スペース・デッドマンズ・ハンド\n死を招く黒の一手",
+    "description_en": "Ignores Evasion for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy.\nReduces their defense for 2 turns. (Activates first)(Activates first)This effect activates first before dealing damage.Reduces their Quick resistance for 2 turns. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身に 必中を付与 (1T)\n+敵単体の 防御力ダウン (2T/OC:10〜30%)\n クイック耐性ダウン (2T/OC:10〜30%)\n超強力な攻撃",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 271,
+    "name_en": "Assault Medicine Full-Burst Party\nAngel Cries, Demon Disappears in the Shadows",
+    "name_jp": "アサルト・メディスン・フルバースト・パーティー\n天使は叫び、悪魔は影の中に消える",
+    "description_en": "Deals damage to all enemies. Removes their Offensive Buffs Offensive Buffs Attack Up Card Performance Up Card Damage Up Damage Up / Damage Plus / Specific Damage Up Special Damage Up Critical Attack Chance Up Critical Damage Up Card Critical Damage Up NP Damage Up NP Damage Up Boost Ignore Evasion Ignore Invincibility Ignore Anti-Purge Defense Ignore Defense / Damage Cut Hit Count Up Ignore Offensive Class Disadvantage. 500% Chance to remove their Ailment Debuffs Ailment Debuffs Burn Curse Poison. [Demerit]\nReduces their defense for 3 turns.",
+    "description_jp": "敵全体に強力な攻撃\n 防御力ダウン (3T/OC:10〜20%)\n攻撃 強化解除\n毒・呪い・やけど解除【デメリット】",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 325,
+    "name_en": "Authentic Triumph\nCrumble, O Golden Shackles, O Golden Shame",
+    "name_jp": "オーセンティック・トライアンフ\n砕けよ黄金の枷鎖、黄金の恥辱",
+    "description_en": "Increases own attack by 10% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies. Deals 150% extra damage to King enemies. Deals 150% extra damage to King enemies. Tooltip for 25px|link= Deals 150% extra damage to King enemies.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages.\nIncreases own critical damage for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の 攻撃力アップ (1T/10%)\n クリ威力アップ (3T/OC:50〜100%)\n+敵全体に強力な王 特攻攻撃 (150%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 395,
+    "name_en": "Futatsu Tama nite Uchi Sōrō\nShooting with Two Bullets",
+    "name_jp": "ふたつたまにてうちてそうろう\n二つ玉にて撃ちて候",
+    "description_en": "85% Chance to ignore Evasion for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. 55% Chance to increase own NP damage by 20% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. 55% Chance to increase own NP damage by 20% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy. Deals 150% extra damage against King enemies. Deals 150% extra damage against King enemies. Tooltip for 25px|link= Deals 150% extra damage against King enemies. 15px|link=ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages. Gains 20 critical stars.\n70% Chance to increase own Arts performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.70% Chance to increase own Buster performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 399,
+    "name_en": "Jūshin Yatagarasu\nRifle God - Yatagarasu",
+    "name_jp": "じゅうしん・やたがらす\n銃神・八咫烏",
+    "description_en": "Deals damage to one enemy. Reduces their critical attack chance by 20% for 3 turns.\nIncreases own Quick performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Increases own Buster performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の クイック性能アップ (1T/OC:20〜40%)\n バスター性能アップ (1T/OC:20〜40%)\n+敵単体に超強力な攻撃\n クリ発生率ダウン (3T/20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 17,
+    "name_en": "Gáe Bolg\nBarbed Spear that Pierces with Death",
+    "name_jp": "ゲイ・ボルク\n刺し穿つ死棘の槍",
+    "description_en": "Ignores Evasion for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Deals damage to one enemy.\nChance to Instant-Kill them. Reduces their defense for 3 turns. At OC 5, Instant-Kill always succeeds against Mob Enemies that have 100% Death Rate. (Basically Bronze Rarity) OR OC 2 + Sōya High School Uniform Lv.10 Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% OC 1 + Sōya High School Uniform Lv.10 Kill Chance 90% 72% 45% 18% 9% 4.5% 0.9% OC 2 + Sōya High School Uniform Lv.10 Kill Chance 105% 84% 52.5% 21% 10.5% 5.25% 1.05% OC 3 + Sōya High School Uniform Lv.10 Kill Chance 120% 96% 60% 24% 12% 6% 1.2% OC 4 + Sōya High School Uniform Lv.10 Kill Chance 135% 108% 67.5% 27% 13.5% 6.75% 1.35% OC 5 + Sōya High School Uniform Lv.10 Kill Chance 150% 120% 75% 30% 15% 7.5% 1.5%",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 18,
+    "name_en": "Báthory Erzsébet\nFresh Blood Demoness",
+    "name_jp": "ートリ・エルジェーベト\n鮮血魔嬢",
+    "description_en": "Deals damage that ignores defense buffs to all enemies. Reduces their received buff success rate by 20% for 3 turns.\nInflicts Curse for 3 turns to them.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 19,
+    "name_en": "Gohyaku Rakan Fudarakutokai\nPilgrimage of the Five Hundred Arhat",
+    "name_jp": "ごひゃくらかんふだらくとかい\n五百羅漢補陀落渡海",
+    "description_en": "Chance to Stun all enemies for 1 turn. Removes their buffs.\nInflicts Curse for 3 turns to them.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 20,
+    "name_en": "Gáe Bolg\nPiercing Crimson Lance",
+    "name_jp": "ゲイ・ボルク\n穿ちの朱槍",
+    "description_en": "Increases own Quick performance by 20% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Deals damage that ignores defense buffs to one enemy.\nChance to Instant-Kill them.Reduces their defense for 3 turns. At OC 5, Instant-Kill always succeeds against Mob Enemies that have 100% Death Rate. (Basically Bronze Rarity) OR OC 3 + Sōya High School Uniform Lv.10 Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% OC 1 + Sōya High School Uniform Lv.10 Kill Chance 75% 60% 37.5% 15% 7.5% 3.75% 0.75% OC 2 + Sōya High School Uniform Lv.10 Kill Chance 93.75% 75% 46.875% 18.75% 9.375% 4.6875% 0.9375% OC 3 + Sōya High School Uniform Lv.10 Kill Chance 112.5% 90% 56.25% 22.5% 11.25% 5.625% 1.125% OC 4 + Sōya High School Uniform Lv.10 Kill Chance 131.25% 105% 65.625% 26.25% 13.125% 6.5625% 1.3125% OC 5 + Sōya High School Uniform Lv.10 Kill Chance 150% 120% 75% 30% 15% 7.5% 1.5%",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 21,
+    "name_en": "Thermopylae Enomotia\nGuardian of the Flame Gate",
+    "name_jp": "テルモピュライ・エノモタイア\n炎門の守護者",
+    "description_en": "Gains critical stars.\nIncreases own defense for 3 turns.Draws attention of all enemies to self for 3 turns.",
+    "description_jp": "自身の 防御力アップ (3T/OC:30〜50%)\n ターゲット集中を付与 (3T)\n+ スター獲得 (LV:5〜25個)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 22,
+    "name_en": "Magna Voluisse Magnum\nAll Things Lead to My Spear",
+    "name_jp": "マグナ・ウォルイッセ・マグヌム\nすべては我が槍に通ずる",
+    "description_en": "Deals damage to all enemies.\nIncreases party's attack for 3 turns.",
+    "description_jp": "敵全体に強力な攻撃\n+味方全体の 攻撃力アップ (3T/OC:10〜30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 64,
+    "name_en": "Durindana\nUltimate Unbroken Spear",
+    "name_jp": "ドゥリンダナ\n不毀の極槍",
+    "description_en": "Deals damage that ignores defense buffs to all enemies.\nReduces their defense for 3 turns.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 71,
+    "name_en": "Gáe Dearg & Gáe Buidhe\nCrimson Rose of Exorcism and Yellow Rose of Mortality",
+    "name_jp": "ゲイ・ジャルグ&ゲイ・ボウ\n破魔の紅薔薇、必滅の黄薔薇",
+    "description_en": "Deals damage to one enemy. Removes their buffs.\nInflicts Curses for 5 turns to them.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 87,
+    "name_en": "Mac an Luin\nUndefeated Violet Flower",
+    "name_jp": "マク・ア・ルイン\n無敗の紫靫草",
+    "description_en": "Deals damage to all enemies. Grants self Mental Debuff Mental Debuffs Asleep Bewitchment Charm Charm Resistance Down Confusion Eternal-Sleep Terror Immunity for 3 turns.\nReduces all enemies' attack for 3 turns.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 102,
+    "name_en": "Shen Qiang Wu Er Da\nGod Spear, No Second Strike",
+    "name_jp": "しんそうにのうちいらず\n神槍无二打",
+    "description_en": "Deals damage that ignores defense buffs to one enemy. Reduces their defense by 30% for 3 turns.\nChance to Instant-Kill them. At OC 4, Instant-Kill always succeeds against Mob Enemies that have 100% Death Rate. (Basically Bronze Rarity) when using Sōya High School Uniform Lv.10 Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% OC 1 + Sōya High School Uniform Lv.10 Kill Chance 60% 48% 30% 12% 6% 3% 0.6% OC 2 + Sōya High School Uniform Lv.10 Kill Chance 75% 60% 37.5% 15% 7.5% 3.75% 0.75% OC 3 + Sōya High School Uniform Lv.10 Kill Chance 90% 72% 45% 18% 9% 4.5% 0.9% OC 4 + Sōya High School Uniform Lv.10 Kill Chance 105% 84% 52.5% 21% 10.5% 5.25% 1.05% OC 5 + Sōya High School Uniform Lv.10 Kill Chance 120% 96% 60% 24% 12% 6% 1.2%",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 141,
+    "name_en": "La Grâce Fille Noël\nSing Elegantly, For The Christmas",
+    "name_jp": "ラ・グラスフィーユ・ノエル\n優雅に歌え、かの聖誕を",
+    "description_en": "Deals damage to all enemies. Reduces their debuff resistance by 10% for 3 turns.\nIncreases party's attack for 3 turns. Increases party's healing received for 3 turns.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 146,
+    "name_en": "Caress of the Medusa\nEmbrace of the Goddess",
+    "name_jp": "カレス・オブ・ザ・メドゥーサ\n女神の抱擁",
+    "description_en": "Deals damage to one enemy. Reduces their Quick resistance by 20% for 3 turns.\nChance to Stun them for 1 turn.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 148,
+    "name_en": "Great Death Claw\nThe Inescapable Claw of Death",
+    "name_jp": "グレート・デス・クロー\n逃れ得ぬ死の鉤爪",
+    "description_en": "Ignores Evasion for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy.\nReduces their debuff resistance for 3 turns.",
+    "description_jp": "自身に 必中を付与 (1T)\n+敵単体に超強力な攻撃\n 弱体耐性ダウン (3T/OC:10〜50%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 183,
+    "name_en": "Trishula Shakti\nKnowing What is Love and Refusing to Love",
+    "name_jp": "トリシューラ・シャクティ\n恋見てせざるは愛無きなり",
+    "description_en": "Deals damage to all enemies. 60% Chance to Charm them for 1 turn.\nCharges party's NP gauge.",
+    "description_jp": "敵全体に強力な攻撃\n 魅了を付与 (1T/確率60%)\n+味方全体の NPチャージ (OC:10〜30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 186,
+    "name_en": "Oboro Urazuki Jūichi Shiki\nHazy Inverted Moon - Eleven Styles",
+    "name_jp": "おぼろうらづきじゅういちしき\n朧裏月十一式",
+    "description_en": "Increases own attack for 3 turns. Increases own critical damage by 100% for 3 turns. Grants self Instant-Kill Immunity for 1 turn. Grants self Evasion for 1 time.\nIncreases own critical star generation rate for 3 turns.",
+    "description_jp": "自身の 攻撃力アップ (3T/LV:30〜50%)\n スター発生率アップ (3T/OC:100〜200%)\n クリ威力アップ (3T/100%)\n 即死無効を付与 (1T)\n 回避を付与 (1回)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 193,
+    "name_en": "Chihi Sōrei - Kasensō\nFlying Bright Spirit - Fire-Tipped Spear",
+    "name_jp": "ちひそうれい かせんそう\n地飛爽霊 火尖槍",
+    "description_en": "Deals damage to all enemies. Inflicts Burn with 3000 damage for 5 turns to them.\nIncreases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 196,
+    "name_en": "Kur Ki Gal Irkalla\nThe Bellows of Kur that Tramples upon Ekur",
+    "name_jp": "クル・キガル・イルカルラ\n霊峰踏抱く冥府の鞴",
+    "description_en": "Deals damage to all enemies. Deals 150% extra damage to enemies with Earth Attribute. Deals 150% extra damage to enemies with Earth Attribute. Tooltip for 25px|link= Deals 150% extra damage to enemies with Earth Attribute.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages. Increases the attack of allies with Blessing of Kur buff by 20% for 3 turns. Increases their critical attack chance resistance by 20% for 3 turns. Grants them Instant-Kill Immunity for 3 turns.\nIncreases own Buster performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 214,
+    "name_en": "Ragnarök Lífþrasir\nFinal Phantasm - Girls Advent",
+    "name_jp": "ラグナロク・リーヴスラシル\n終末幻想・少女降臨",
+    "description_en": "Ignores Evasion for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies.\nChance to Instant-Kill Demonic enemies. At OC 5, Instant-Kill always succeeds against Demonic Mob Enemies that have 100% Death Rate (Basically Bronze Rarity) OR OC3 + Sōya High School Uniform Lv.10 Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% OC1 + Sōya High School Uniform Lv.10 Kill Chance 75% 60% 37.5% 15% 7.5% 3.75% 0.75% OC2 + Sōya High School Uniform Lv.10 Kill Chance 93.75% 75% 46.875% 18.75% 9.375% 4.6875% 0.9375% OC3 + Sōya High School Uniform Lv.10 Kill Chance 112.5% 90% 56.25% 22.5% 11.25% 5.625% 1.125% OC4 + Sōya High School Uniform Lv.10 Kill Chance 131.25% 105% 65.625% 26.25% 13.125% 6.5625% 1.3125% OC5 + Sōya High School Uniform Lv.10 Kill Chance 150% 120% 75% 30% 15% 7.5% 1.5%",
+    "description_jp": "自身に 必中を付与 (1T)\n+敵全体に強力な攻撃\n+敵全体〔魔性〕に 即死を付与 (OC:確率50〜100%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 228,
+    "name_en": "Poem of Altruism and Loyalty\nChongzhen Emperor's Four Poems",
+    "name_jp": "むよくにしてちゅうぎのうた\n崇禎帝四詩歌",
+    "description_en": "Grants self Debuff-On-Attack buff for 3 times, 5 turns.( Inflicts Defense Down by 10% for 3 turns to enemy when normal attacking.) Grants self Debuff-On-Attack buff for 3 times, 5 turns.( Removes the enemy's buffs when critical attacking.) Grants self Debuff-On-Defense buff for 3 times, 5 turns.( Inflicts Critical Damage Down by 10% for 3 turns to enemy when taking normal attack.)Increases own attack for 3 turns.\nGrants self Buff-On-Defense buff for 3 times, 5 turns.(Recovers party's HP when taking critical attack.)",
+    "description_jp": "自身に「通常攻撃後に敵単体の 防御力ダウン (3T/10%)」を付与(3回/5T)\n「クリ攻撃後に敵単体の 強化解除 」を付与(3回/5T)\n「被ダメージ後に敵単体の クリ威力ダウン (3T/10%)」を付与(3回/5T)\n「被クリダメージ後に味方全体の HP回復 」を付与(3回/5T/OC:2000〜4000)\n 攻撃力アップ (3T/LV:30〜50%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 252,
+    "name_en": "Biten-Hassō - Kuruma Gakari no Jin\nBishamonten's Eight Aspect - Rotating Formation",
+    "name_jp": "びてんはっそうくるまがかりのじん\n毘天八相車懸りの陣",
+    "description_en": "Deals damage to one enemy. Removes their Offensive Buffs Offensive Buffs Attack Up Card Performance Up Card Damage Up Damage Up / Damage Plus / Specific Damage Up Special Damage Up Critical Attack Chance Up Critical Damage Up Card Critical Damage Up NP Damage Up NP Damage Up Boost Ignore Evasion Ignore Invincibility Ignore Anti-Purge Defense Ignore Defense / Damage Cut Hit Count Up Ignore Offensive Class Disadvantage.\nReduces their critical attack chance for 3 turns.",
+    "description_jp": "敵単体に超強力な攻撃\n攻撃 強化解除\n クリ発生率ダウン (3T/OC:20〜60%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 256,
+    "name_en": "Ira lupus\nRampaging Maiden Wolf",
+    "name_jp": "イーラ・ルプス\n猛り狂う乙女狼",
+    "description_en": "Ignores Invincibility for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy.\nReduces their defense for 3 turns.",
+    "description_jp": "自身に 無敵貫通を付与 (1T)\n+敵単体に超強力な攻撃\n 防御力ダウン (3T/OC:10〜30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 283,
+    "name_en": "Ame-no-Sakahoko\nHeavenly Retracing Spear",
+    "name_jp": "アメノサカホコ\n天遡鉾",
+    "description_en": "Deals damage to all enemies. Removes their Defensive Buffs Defensive Buffs Defense Up / Damage Cut Card Resistance Up Damage Resistance Up Critical Damage Resistance Up NP Damage Resistance Up Evasion Lethal Damage Evasion Invincibility Anti-Purge Defense Change Defense Class Disadvantage Instant-Kill Resistance Up Damage Absorption.\nChance to Instant-Kill them. (Activates first)(Activates first)This effect activates first before dealing damage. At OC 3 + Grim Reaper Lv.10, Instant-Kill always succeeds against Mob Enemies that have 100% Death Rate (Basically Bronze Rarity) Enemy Death Rate Death Rate 100% 80% 50% 20% 10% 5% 1% OC 1 + Grim Reaper B Lv.10 Kill Chance 60% 48% 30% 12% 6% 3% 0.6% OC 3 + Grim Reaper B Lv.10 Kill Chance 110% 88% 55% 22% 11% 5.5% 1.1% OC 3 + Grim Reaper B Lv.10 + Sōya High School Uniform Lv.10 Kill Chance 137.5% 110% 68.75% 27.5% 13.75% 6.875% 1.375% OC 5 + Grim Reaper B Lv.10 Kill Chance 160% 128% 80% 32% 16% 8% 1.6% OC 5 + Grim Reaper B Lv.10 + Sōya High School Uniform Lv.10 Kill Chance 200% 160% 100% 40% 20% 10% 2%",
+    "description_jp": "敵全体に 即死を付与 (OC:確率30〜70%)\n強力な攻撃\n防御 強化解除 ",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 288,
+    "name_en": "Anti-Fling Rondo\nSummer Demon's Spear Dance of Certain Death",
+    "name_jp": "アンチフリング・ロンド\n夏魔必滅槍舞",
+    "description_en": "Deals damage to one enemy. Deals 150% extra damage to Male enemies. Deals 150% extra damage to Male enemies. Tooltip for 25px|link= Deals 150% extra damage to Male enemies.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages.\nInflicts Curse for 3 turns to them.Inflicts Burn for 3 turns to them.",
+    "description_jp": "敵単体に超強力な男性 特攻攻撃 (150%)\n 呪いを付与 (3T/OC:500〜2500)\n やけどを付与 (3T/OC:500〜2500)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 312,
+    "name_en": "Innocence Arondight\nKnow Not Now, Innocent Light of the Lake",
+    "name_jp": "イノセンス・アロンダイト\n今は知らず、無垢なる湖光",
+    "description_en": "Deals damage to one enemy. Increases their damage taken by 1000 for 5 turns. Gains 10 critical stars.\nIncreases own NP generation rate for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の NP獲得量アップ (3T/OC:20〜40%)\n+敵単体に超強力な攻撃\n 被ダメージが増える状態を付与 (5T/1000)\n+ スター獲得 (10個)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 341,
+    "name_en": "Duria Antiquior\nA More Ancient Dorset",
+    "name_jp": "ドゥリア・アンティクィオル\n在りし世のドーセット沿岸",
+    "description_en": "Deals damage to all enemies. Inflicts Buff Block for 1 time, 3 turns to them.\nIncreases own Arts performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の アーツ性能アップ (1T/OC:10〜30%)\n+敵全体に強力な攻撃\n 強化無効を付与 (1回/3T)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 455,
+    "name_en": "Straight Line that Failed to Die\nShinazu Ichimonji",
+    "name_jp": "しなずいちもんじ\n死損ね一文字",
+    "description_en": "Grants self Guts status for 1 time, 1 turn. (Revives with 3000 HP.) (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy. Reduces their defense by 20% for 3 turns. Reduces their critical attack chance by 20% for 3 turns.\nIncreases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身に ガッツを付与 (1回/1T/3000)\n 宝具威力アップ (1T/OC:10〜30%)\n+敵単体に超強力な攻撃\n 防御力ダウン (3T/20%)\n クリ発生率ダウン (3T)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 23,
+    "name_en": "Bellerophon\nBridle of Chivalry",
+    "name_jp": "ベルレフォーン\n騎英の手綱",
+    "description_en": "Deals damage to all enemies. Reduces their critical attack chance by 20% for 3 turns.\nIncreases party's critical star generation rate for 3 turns.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 24,
+    "name_en": "Ascalon\nThe Blessed Sword By Which Force is Slain",
+    "name_jp": "アスカロン\n力屠る祝福の剣",
+    "description_en": "200% Chance to inflict Dragon Trait DragonTreated as neither Buff nor Debuff. Trait to one enemy for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to them.\nIncreases own defense for 1 turn.",
+    "description_jp": "敵単体に竜 特性を付与 (3T)\n超強力な攻撃\n+自身の 防御力アップ (1T/OC:20〜40%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 25,
+    "name_en": "Queen Anne's Revenge\nRevenge of the Queen Anne",
+    "name_jp": "クイーンアンズ・リベンジ\nアン女王の復讐",
+    "description_en": "Deals damage to all enemies. Gains 10 critical stars.\nChance to reduce their NP gauge by 1.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 26,
+    "name_en": "Chariot of Boudica\nChariot Without Promised Protection",
+    "name_jp": "チャリオット・オブ・ブディカ\n約束されざる守護の車輪",
+    "description_en": "Increases party's defense for 3 turns.\nFurther increases party's defense for 1 turn.Increases party's attack for 3 turns.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 27,
+    "name_en": "Dan-no-ura - Hassō Tobi\nDan-No-Ura Eight-Boat Leap",
+    "name_jp": "だんのうら・はっそうとび\n壇ノ浦・八艘跳",
+    "description_en": "Deals damage to one enemy.\nIncreases own critical star generation rate for 3 turns.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 28,
+    "name_en": "Bucephalus\nThe Beginning of Trampling Conquest",
+    "name_jp": "ブケファラス\n始まりの蹂躙制覇",
+    "description_en": "Deals damage to all enemies.\nGains critical stars.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 29,
+    "name_en": "Guillotine Breaker\nGlory to the Crown of Lillies",
+    "name_jp": "ギロチン・ブレイカー\n百合の王冠に栄光あれ",
+    "description_en": "Deals damage to all enemies. Removes party's debuffs. Increases party's critical damage by 20% for 3 turns.\nRecovers party's HP.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 30,
+    "name_en": "Tarasque\nO' Tragic Drake Who Knew Naught of Love",
+    "name_jp": "タラスク\n荒れ狂う哀しき竜よ",
+    "description_en": "Increases own Buster performance by 20% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Deals damage to all enemies.\nReduces their defense for 3 turns.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 66,
+    "name_en": "Caribbean Free Bird\nWings Abreast As If Trees With Entwined Branches",
+    "name_jp": "カリビアン・フリーバード\n比翼にして連理",
+    "description_en": "Deals damage to one enemy.\nFurther deals damage by 0~N% to them based on own lower remaining HP (100~0%).(N: Multiplier Based on Overcharge) Additional Damage Formula = Multiplier Based on Overcharge × ( 1 − Current HP M a x H P ) {\\displaystyle {\\begin{aligned}{\\text{Additional Damage Formula}}={}&{\\text{Multiplier Based on Overcharge}}\\times \\left(1-{\\frac {\\text{Current HP}}{MaxHP}}\\right)\\end{aligned}}}",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 73,
+    "name_en": "Excalibur Morgan\nSword of Promised Victory",
+    "name_jp": "エクスカリバー・モルガン\n約束された勝利の剣",
+    "description_en": "Deals damage to all enemies.\nCharges own NP gauge.",
+    "description_jp": "敵全体にとても強力な攻撃\n+自身の NPチャージ (OC:10〜30%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 94,
+    "name_en": "Hippogriff\nOtherworldly Phantom Horse",
+    "name_jp": "ヒポグリフ\nこの世ならざる幻馬",
+    "description_en": "Deals damage that ignores defense buffs to all enemies. Grants self Evasion for 3 attacks.\nGains critical stars.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 115,
+    "name_en": "Golden Drive - Good Night\nNight Wolf Deadly Nine - Golden Dash",
+    "name_jp": "ゴールデンドライブ・グッドナイト\n夜狼死九・黄金疾走",
+    "description_en": "Deals damage to one enemy.\nIncreases own Quick performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の クイック性能アップ (1T/OC:10〜90%)\n+敵単体に超強力な攻撃",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 172,
+    "name_en": "Santa María Drop Anchor\nExploration of the New World",
+    "name_jp": "サンタマリア・ドロップアンカー\n新天地探索航",
+    "description_en": "Deals damage to all enemies.\nReduces their critical attack chance for 3 turns.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 182,
+    "name_en": "An Gal Ta Seven Colors\nVenusian Rainbow Traversing Ekur",
+    "name_jp": "アンガルタ・セブンカラーズ\n神峰天廻る明星の虹",
+    "description_en": "Deals damage to all enemies.\nIncreases own Quick performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の クイック性能アップ (1T/OC:20〜60%)\n+敵全体に強力な攻撃",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 211,
+    "name_en": "Amakakeru Ryū ga Gotoku\nLike a Soaring Dragon",
+    "name_jp": "あまかけるりゅうがごとく\n天駆ける竜が如く",
+    "description_en": "Deals damage to one enemy. Reduces their NP gauge by 1.\nGains critical stars.",
+    "description_jp": "",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 231,
+    "name_en": "Imitation God Force\nFalse - The Five Soldiers of the War God",
+    "name_jp": "イミテーション・ゴッド・フォース\n偽・軍神五兵",
+    "description_en": "Deals damage that ignores defense buffs to all enemies.\nChance to Seal their skills for 1 turn.",
+    "description_jp": "敵全体に強力な 防御無視攻撃\n スキル封印を付与 (1T/OC:確率60〜100%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 253,
+    "name_en": "Beautiful Journey\nThe One Who is Beyond the Border",
+    "name_jp": "ビューティフル・ジャーニー\n境界を超えるもの",
+    "description_en": "Deals damage to all enemies. Charges party's NP gauge by 20%.\nIncreases own Arts performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の アーツ性能アップ (1T/OC:20〜40%)\n+敵全体に強力な攻撃\n+味方全体の NPチャージ (20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 257,
+    "name_en": "Black Dirty Barty Howling\nHowl of the Noble Pirate Baron",
+    "name_jp": "ブラック・ダーティ・バーティ・ハウリング\n高貴なる海賊準男爵の咆吼",
+    "description_en": "Deals damage to all enemies. Reduces their defense by 20% for 3 turns.\nDeals extra damage to Bronze Rarity enemies.(Bronze Rarity: 1★ ~ 2★)",
+    "description_jp": "敵全体に強力な低レア 特攻攻撃 (OC:150〜200%)\n 防御力ダウン (3T/20%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 263,
+    "name_en": "Testarossa Maiden\nThe Iron Maiden that Races in the Dead of Night",
+    "name_jp": "テスタロッサ・メイデン\n夜闇を駆ける鉄処女",
+    "description_en": "Deals damage to all enemies. Inflicts Buff Block status to them for 1 time, 3 turns.\nReduces their Quick resistance for 3 turns.",
+    "description_jp": "敵全体に強力な攻撃\n クイック耐性ダウン (3T/OC:20〜40%)\n 強化無効を付与 (1回/3T)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 273,
+    "name_en": "Serment de Durandal\nOath to Not Wield a Sword",
+    "name_jp": "セルマン・デ・デュランダル\n不帯剣の誓い",
+    "description_en": "Deals damage to one enemy.500% Chance to reduce own attack by 10% for 1 turn. [Demerit]\nIncreases own Quick performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Increases own Arts performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Increases own Buster performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の クイック性能アップ (1T/OC:20〜40%)\n アーツ性能アップ (1T/OC:20〜40%)\n バスター性能アップ (1T/OC:20〜40%)\n+敵単体に超強力な攻撃\n+自身の攻撃力ダウン(1T/10%)【デメリット】",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 274,
+    "name_en": "Sfyrí tou Tálos\nBronze Giant's Ultra-Heavy Mallet",
+    "name_jp": "スフィリ・トゥ・ターロー\n青銅巨人の超重鎚",
+    "description_en": "Increases own defense by 50% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies.\nIncreases own Buster performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の バスター性能アップ (1T/OC:20〜40%)\n 防御力アップ (1T/50%)\n+敵全体に強力な攻撃",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 315,
+    "name_en": "Spinster Habetrot\nWheel of Time that Spins for You",
+    "name_jp": "スピンスター・ハベトロット\nきみに紡ぐ刻の車輪",
+    "description_en": "Increases own NP damage by 30% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage that ignores defense buffs to all enemies. Reduces own critical star absorption by 100% for 3 turns.\nGain critical stars.",
+    "description_jp": "自身の 宝具威力アップ (1T/30%)\n+敵全体に強力な 防御無視攻撃\n+ スター獲得 (OC:20〜40個)\n+自身の スター集中度ダウン (3T/100%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 326,
+    "name_en": "Fairy Tale Erzsébet\nThe Tale of the Briar Snow Demoness",
+    "name_jp": "フェアリーテイル・エルジェーベト\n御伽茨雪魔嬢",
+    "description_en": "Removes own debuffs. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy.\nIncreases the attack of Fairy Tale Servant allies for 3 turns. (Activates second)(Activates second)This effect activates before dealing damage, but after effects labeled \"Activates first\".",
+    "description_jp": "自身の 弱体解除\n+味方全体〔童話のサーヴァント〕の 攻撃力アップ (3T/OC:20〜40%)\n+敵単体に超強力な攻撃",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 331,
+    "name_en": "Gods-Smiting Whip\nDǎ Shén Biān",
+    "name_jp": "だしんべん\n打神鞭",
+    "description_en": "Deals damage to all enemies. Deals 150% extra damage to Divinity enemies. Deals 150% extra damage to Divinity enemies. Tooltip for 25px|link= Deals 150% extra damage to Divinity enemies.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages.\nReduces their Quick resistance for 3 turns.",
+    "description_jp": "敵全体に強力な神性 特攻攻撃 (150%)\n クイック耐性ダウン (3T/OC:20〜40%)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 349,
+    "name_en": "Nansō Satomi Hakkenden\nThe Eight Dog Chronicles",
+    "name_jp": "なんそうさとみはっけんでん\n南総里見八犬伝",
+    "description_en": "Increases own damage againt Demonic enemies by 30% for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies. Gains 8 critical stars.\nDeals extra damage against enemies with Evil Alignment.",
+    "description_jp": "自身に魔性 特攻を付与 (1T/30%)\n+敵全体に強力な悪 特攻攻撃 (OC:150〜200%)\n+ スター獲得 (8個)",
+    "level": 1,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 277,
+    "name_en": "Troia Hippos\nColossal Trojan Horse of Obliteration",
+    "name_jp": "終焉の大木馬",
+    "description_en": "Removes all enemies' Defensive Buffs Defensive Buffs Defense Up / Damage Cut Card Resistance Up Damage Resistance Up Critical Damage Resistance Up NP Damage Resistance Up Evasion Lethal Damage Evasion Invincibility Anti-Purge Defense Change Defense Class Disadvantage Instant-Kill Resistance Up Damage Absorption. (Activates first)(Activates first)This effect activates first before dealing damage. Increases own critical damage by 30% for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage. Gains 10 critical stars. (Activates first)(Activates first)This effect activates first before dealing damage. Deals damage to them. Reduces their Arts resistance by 20% for 3 turns.\nIncreases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の 宝具威力アップ (1T/OC:30〜70%)\n<span class=\"bold\" style=\"color: #ff0000;\"> クリ威力アップ (3T/30%)\n+ スター獲得 (10個)</span>\n+敵全体の防御 強化解除\n強力な攻撃\n アーツ耐性ダウン (3T/20%)",
+    "level": 0,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 401,
+    "name_en": "Holy Land, Nautilus\nI Shall Bear the Nautilus of the Holy Night Festival",
+    "name_jp": "我は担う、聖夜祭の鸚鵡貝",
+    "description_en": "Deals damage to all enemies. Seals all enemies' skills for 1 turn.\nDeals extra damage against enemies with Evil Alignment.Deals extra damage against enemies with Evil Alignment. Tooltip for Deals extra damage against enemies with Evil Alignment.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages.",
+    "description_jp": "敵全体に強力な悪 特攻攻撃 (OC:150〜200%)\n スキル封印を付与 (1T/確率100%)",
+    "level": 0,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 424,
+    "name_en": "Void Record - Moon Anchor\nObserve, O' Moon Coffin Without a Master",
+    "name_jp": "観測せよ、主なき月の柩",
+    "description_en": "Ignores Anti-Purge Defense (Cannot Ignore Evasion) for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies.\nChance to Stun them.",
+    "description_jp": "自身に 対粛正貫通回避は貫通不能を付与 (1T)\n+敵全体に強力な攻撃\n スタンを付与 (1T/OC:確率60〜100%)",
+    "level": 0,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 409,
+    "name_en": "Paradis Château d'If\nO Stars, Conquer the Path towards Brilliance",
+    "name_jp": "星よ、輝きの道を征け",
+    "description_en": "Ignores Invincibility for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. 500% Chance to Stun them for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy. Deals (100% + 10% * N) extra damage to enemies with Burn status. Deals (100% + 10% * N) extra damage to enemies with Burn status. Tooltip for 25px|link= Deals (100% + 10% * N) extra damage to enemies with 25px|link= Burn status.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages.(N: On enemy Burn stack count, Max: 10 stacks.) 500% Chance to inflict Burn with 500 damage for 3 turns to self. [Demerit]\nReduces their defense for 3 turns.",
+    "description_jp": "自身に 無敵貫通を付与 (1T)\n+敵単体に スタンを付与 (1T/確定)\n超強力なやけど 特攻攻撃 やけどの数だけ威力アップ(100+10×n%/最大10個)\n 防御力ダウン (3T/OC:10〜30%)\n+自身にやけど付与(3T)【デメリット】",
+    "level": 0,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 450,
+    "name_en": "Nammu Marine Heart\nMay the Ephemeral Summer Return to the Sparkle of Youth",
+    "name_jp": "儚き夏よ、青春のきらめきに還れ",
+    "description_en": "Grants party Invincibility for 1 turn.Increases party's debuff resistance for 3 turns.Increases party's Quick performance for 3 turns.Increases party's Arts performance for 3 turns.\nIncreases party's critical damage for 3 turns.",
+    "description_jp": "味方全体に 無敵を付与 (1T)\n 弱体耐性アップ (3T/LV:50〜100%)\n クイック性能アップ (3T/LV:30〜50%)\n アーツ性能アップ (3T/LV:30〜50%)\n クリ威力アップ (3T/OC:50〜150%)",
+    "level": 0,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 67,
+    "name_en": "Pain Breaker\nAll Wounds Must Be Repaired",
+    "name_jp": "修補すべき全ての疵",
+    "description_en": "Removes party's debuffs.Recovers party's HP.\nIncreases party's debuff resistance for 3 turns.",
+    "description_jp": "味方全体の 弱体解除\n HP回復 (LV:4000〜6000)\n 弱体耐性アップ (3T/OC:40〜120%)",
+    "level": 0,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 459,
+    "name_en": "Ars Almadel Salomonis\nThe Time of Birth has Come, He is the One who Masters All",
+    "name_jp": "誕生の時きたれり、其は全てを修めるもの",
+    "description_en": "Removes all enemies' buffs. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies. Reduces their Buster resistance by 20% for 3 turns. Charges own NP gauge by 20%.\nIncreases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の 宝具威力アップ (1T/OC:10〜50%)\n+敵全体の 強化解除\n強力な攻撃\n バスター耐性ダウン (3T/20%)\n+自身の NPチャージ (20%)",
+    "level": 0,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 188,
+    "name_en": "Karakuri Genpō - Dongyū\nMechanical Illusionary Art - Bull Swallowing",
+    "name_jp": "絡繰幻法・呑牛",
+    "description_en": "Deals damage to all enemies. Increases party's Buster performance by 20% for 3 turns.\nDeals extra damage to Demonic enemies.",
+    "description_jp": "敵全体に強力な魔性 特攻攻撃 (OC:150〜200%)\n+味方全体の バスター性能アップ (3T/20%)",
+    "level": 0,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 391,
+    "name_en": "Watersave Galatine\nHorn of the Sun that Cleanses the Disaster",
+    "name_jp": "災禍祓う日輪の角",
+    "description_en": "Deals damage to all enemies. Removes their Offensive Buffs Offensive Buffs Attack Up Card Performance Up Card Damage Up Damage Up / Damage Plus / Specific Damage Up Special Damage Up Critical Attack Chance Up Critical Damage Up Card Critical Damage Up NP Damage Up Buff Boost Up Ignore Evasion Ignore Invincibility Ignore Anti-Purge Defense Ignore Defense / Damage Cut Hit Count Up Ignore Offensive Class Disadvantage. Removes their Burn and Spread of Fire status. [Demerit]\nIncreases own Arts performance for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の アーツ性能アップ (1T/OC:20〜40%)\n+敵単体に超強力な攻撃\n攻撃強化解除\nやけど・延焼を解除【デメリット】",
+    "level": 0,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 279,
+    "name_en": "Lapithai Caeneus\nSoar, My Great Golden Wings",
+    "name_jp": "飛翔せよ、わが金色の大翼",
+    "description_en": "Increases own critical damage by 50% for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies.\nIncreases own NP damage for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の 宝具威力アップ (3T/OC:10〜30%)\n クリ威力アップ (3T/50%)\n+敵全体に強力な攻撃",
+    "level": 0,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 422,
+    "name_en": "Armoured Tenochtitlan\nHeavy Armoured Decisive Battle City",
+    "name_jp": "重装甲決戦都市",
+    "description_en": "Ignores Invincibility for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies. Deals 150% extra damage against Super Large enemies. Deals 150% extra damage against Super Large enemies. Tooltip for 25px|link= Deals 150% extra damage against Super Large enemies.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages. Reduces their defense by 20% for 3 turns.\nIncreases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身に 無敵貫通を付与 (1T)\n 宝具威力アップ (1T/OC:20〜40%)\n+敵全体に強力な超巨大 特攻攻撃 (150%)\n 防御力ダウン (3T/20%)",
+    "level": 0,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 430,
+    "name_en": "Grand Pas de Deux\nA Faint Dream I Once Seek For",
+    "name_jp": "希う淡き夢見し",
+    "description_en": "Increases the value of Master Skills by 10% while self is on the field for 3 turns.Increases party's critical damage for 3 turns.Recovers party's HP. Reduces all enemies' NP gauge by 1.\nIncreases party's Arts performance for 3 turns.",
+    "description_jp": "自身に「自身がフィールドにいる間、マスタースキルの一部の効果10%アップ状態」を付与(3T)\n+味方全体の アーツ性能アップ (3T/OC:20〜40%)\n クリ威力アップ (3T/LV:30〜50%)\n HP回復 (LV:1000〜3000)\n+敵全体の チャージ減少 (確率100%)",
+    "level": 0,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 428,
+    "name_en": "Caféterras Bij Nacht\nCafé Terrace At Night",
+    "name_jp": "夜のカフェテラス",
+    "description_en": "Deals damage to all enemies. Deals 150% extra damage to enemies with Lawful Alignment. Deals 150% extra damage to enemies with Lawful Alignment. Tooltip for 25px|link= Deals 150% extra damage to enemies with Lawful Alignment.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages. 40% Chance to Stun them for 1 turn. Adds City Battlefield status to field for 5 turns. City Battlefield icon at top right corner of the battle screen indicates this field buff is active. Tapping on it will also show the duration. City Battlefield cannot be removed because it is attached to the field itself, not Servants. City Battlefield is stackable. City Battlefield is removed if the user is defeated.\nIncreases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の 宝具威力アップ (1T/OC:20〜40%)\n+敵全体に強力な秩序 特攻攻撃 (150%)\n スタンを付与 (1T/確率40%)\n+ フィールドを都市にする(5T)",
+    "level": 0,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 414,
+    "name_en": "Retrogression Canal - Evil Spirit Killing\nCoord■■■tes Unknown - Evil Spirit K■■■ing",
+    "name_jp": "座■不明　悪霊■し",
+    "description_en": "Ignores Invincibility for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage. Ignores Damage Cut for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to one enemy. Deals 150% extra damage against enemies with Defense Up status. Deals 150% extra damage against enemies with Defense Up status. Tooltip for 25px|link= Deals 150% extra damage against enemies with 25px|link= Defense Up status.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages. 500% Chance to sacrifice self. [Demerit] The sacrifice cannot be prevented but can trigger Guts status.\nIncreases own attack for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の 攻撃力アップ (1T/OC:10〜50%)\n 無敵貫通を付与 (1T)\n 被ダメージカット貫通を付与 (1T)\n+敵単体に超強力な 防御力アップ 状態 特攻攻撃 (150%)\n+自身に即死効果【デメリット】",
+    "level": 0,
+    "upgrade": 0
+  },
+  {
+    "servant_external_id": 458,
+    "name_en": "King Eliza - Tharsis Montes\nThree-Headed Monster of the End, Returns Once More",
+    "name_jp": "終焉の三つ首怪獣、再び来る",
+    "description_en": "Deals damage to all enemies. Removes their Offensive Buffs Offensive Buffs Attack Up Card Performance Up Card Damage Up Damage Up / Damage Plus / Specific Damage Up Special Damage Up Critical Attack Chance Up Critical Damage Up Card Critical Damage Up NP Damage Up Buff Boost Up Ignore Evasion Ignore Invincibility Ignore Anti-Purge Defense Ignore Defense / Damage Cut Hit Count Up Ignore Offensive Class Disadvantage. Inflicts Curse with 1000 damage for 3 turns to them. Inflicts Burn with 1000 damage for 3 turns to them.\nIncreases own Buster performance for 3 turns. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身の バスター性能アップ (3T/OC:10〜30%)\n+敵全体に強力な攻撃\n攻撃 強化解除\n 呪いを付与 (3T/1000)\n やけどを付与 (3T/1000)",
+    "level": 0,
+    "upgrade": 0
+  }
+]

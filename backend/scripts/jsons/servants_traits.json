@@ -1,0 +1,4517 @@
+[
+  {
+    "servant_external_id": 453,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 39,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Evil",
+      "Male",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 40,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Evil",
+      "Male",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 41,
+    "trait_names": [
+      "Sky",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Divinity",
+      "Humanoid",
+      "Non-Hominidae"
+    ]
+  },
+  {
+    "servant_external_id": 42,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 43,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Evil",
+      "Male",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 44,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 45,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Balanced",
+      "Female",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 46,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 81,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Evil",
+      "Male",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 92,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Enuma Elish Nullification",
+      "Hominidae",
+      "Humanoid",
+      "Living Human"
+    ]
+  },
+  {
+    "servant_external_id": 109,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 110,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Evil",
+      "Female",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 117,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 124,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Evil",
+      "Female",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 133,
+    "trait_names": [
+      "Star",
+      "Neutral",
+      "Good",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 159,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Mount Liang"
+    ]
+  },
+  {
+    "servant_external_id": 170,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Evil",
+      "Female",
+      "Child",
+      "Hominidae",
+      "Humanoid",
+      "King"
+    ]
+  },
+  {
+    "servant_external_id": 185,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "Serpent"
+    ]
+  },
+  {
+    "servant_external_id": 210,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Evil",
+      "Male",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid",
+      "Male"
+    ]
+  },
+  {
+    "servant_external_id": 230,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Evil",
+      "Female",
+      "Consort Yu",
+      "Demonic",
+      "Humanoid",
+      "Non-Hominidae"
+    ]
+  },
+  {
+    "servant_external_id": 243,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Female",
+      "Artoria Face",
+      "Hominidae",
+      "Humanoid",
+      "Living Human",
+      "Knight of the Round Table"
+    ]
+  },
+  {
+    "servant_external_id": 259,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Good",
+      "Female",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 304,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Balanced",
+      "Unknown Gender",
+      "Demonic",
+      "Feminine Looking",
+      "Humanoid",
+      "Non-Hominidae"
+    ]
+  },
+  {
+    "servant_external_id": 314,
+    "trait_names": [
+      "Beast",
+      "Lawful",
+      "Evil",
+      "Female",
+      "Animal Characteristics",
+      "Bunny",
+      "Costume-Owning",
+      "Demonic",
+      "Demonic Beast",
+      "Divinity",
+      "Humanoid",
+      "Non-Hominidae",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 359,
+    "trait_names": [
+      "Sky",
+      "Lawful",
+      "Summer Mode",
+      "Female",
+      "Costume-Owning",
+      "Divinity",
+      "Humanoid",
+      "Levitating",
+      "Non-Hominidae",
+      "Valkyrie"
+    ]
+  },
+  {
+    "servant_external_id": 360,
+    "trait_names": [
+      "Sky",
+      "Lawful",
+      "Summer Mode",
+      "Female",
+      "Costume-Owning",
+      "Divinity",
+      "Humanoid",
+      "Levitating",
+      "Non-Hominidae",
+      "Valkyrie"
+    ]
+  },
+  {
+    "servant_external_id": 361,
+    "trait_names": [
+      "Sky",
+      "Lawful",
+      "Summer Mode",
+      "Female",
+      "Costume-Owning",
+      "Divinity",
+      "Humanoid",
+      "Levitating",
+      "Non-Hominidae",
+      "Valkyrie"
+    ]
+  },
+  {
+    "servant_external_id": 284,
+    "trait_names": [
+      "Star",
+      "Neutral",
+      "Good",
+      "Female",
+      "Arthur",
+      "Artoria Face",
+      "Enuma Elish Nullification",
+      "Humanoid",
+      "Non-Hominidae",
+      "Knight of the Round Table"
+    ]
+  },
+  {
+    "servant_external_id": 47,
+    "trait_names": [
+      "Sky",
+      "Chaotic",
+      "Insane",
+      "Male",
+      "Argo-Related",
+      "Divinity",
+      "Greek Mythology Male",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 48,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Insane",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Knight of the Round Table"
+    ]
+  },
+  {
+    "servant_external_id": 49,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Mechanical"
+    ]
+  },
+  {
+    "servant_external_id": 50,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Balanced",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Roman"
+    ]
+  },
+  {
+    "servant_external_id": 53,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Animal Characteristics",
+      "Child",
+      "Demonic Beast",
+      "Giant",
+      "Greek Mythology Male",
+      "Humanoid",
+      "Non-Hominidae"
+    ]
+  },
+  {
+    "servant_external_id": 54,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Roman"
+    ]
+  },
+  {
+    "servant_external_id": 55,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Giant",
+      "Hominidae",
+      "Humanoid",
+      "King"
+    ]
+  },
+  {
+    "servant_external_id": 56,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Child",
+      "Dragon",
+      "Hominidae",
+      "Humanoid",
+      "Serpent"
+    ]
+  },
+  {
+    "servant_external_id": 57,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Balanced",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "King"
+    ]
+  },
+  {
+    "servant_external_id": 58,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Animal Characteristics",
+      "Costume-Owning",
+      "Demonic Beast",
+      "Humanoid",
+      "Non-Hominidae",
+      "Wild Beast"
+    ]
+  },
+  {
+    "servant_external_id": 82,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Balanced",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "Mechanical"
+    ]
+  },
+  {
+    "servant_external_id": 89,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Good",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 114,
+    "trait_names": [
+      "Sky",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Divinity",
+      "Genji",
+      "Hominidae",
+      "Humanoid",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 116,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Child",
+      "Demon Beast",
+      "Demonic",
+      "Humanoid",
+      "Non-Hominidae",
+      "Oni"
+    ]
+  },
+  {
+    "servant_external_id": 161,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Evil",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Costume-Owning",
+      "Shinsengumi"
+    ]
+  },
+  {
+    "servant_external_id": 162,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Balanced",
+      "Female",
+      "Child",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 171,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Female",
+      "Costume-Owning",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "King"
+    ]
+  },
+  {
+    "servant_external_id": 174,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Balanced",
+      "Female",
+      "Child",
+      "Costume-Owning",
+      "Fairy Tale",
+      "Giant",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 202,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Animal Characteristics",
+      "Argo-Related",
+      "Hominidae",
+      "Humanoid",
+      "Wild Beast"
+    ]
+  },
+  {
+    "servant_external_id": 219,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Summer Mode",
+      "Female",
+      "Artoria Face",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 226,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Giant",
+      "Hominidae",
+      "Humanoid",
+      "Mechanical"
+    ]
+  },
+  {
+    "servant_external_id": 251,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Insane",
+      "Male",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 260,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "Levitating"
+    ]
+  },
+  {
+    "servant_external_id": 261,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Costume-Owning",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "Riding",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 309,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Evil",
+      "Female",
+      "Artoria Face",
+      "Costume-Owning",
+      "Fae",
+      "Humanoid",
+      "King",
+      "Non-Hominidae"
+    ]
+  },
+  {
+    "servant_external_id": 345,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Balanced",
+      "Female",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 386,
+    "trait_names": [
+      "Star",
+      "Neutral",
+      "Good",
+      "Female",
+      "Arthur",
+      "Artoria Face",
+      "Enuma Elish Nullification",
+      "Fae",
+      "Humanoid",
+      "Non-Hominidae",
+      "Knight of the Round Table",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 398,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Good",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Shinsengumi"
+    ]
+  },
+  {
+    "servant_external_id": 440,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Animal Characteristics",
+      "Demon",
+      "Demonic",
+      "Demonic Beast",
+      "Divinity",
+      "Humanoid",
+      "Non-Hominidae"
+    ]
+  },
+  {
+    "servant_external_id": 447,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Summer Mode",
+      "Female",
+      "Animal Characteristics",
+      "Demonic",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Mount Liang",
+      "Wild Beast"
+    ]
+  },
+  {
+    "servant_external_id": 31,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Evil",
+      "Female",
+      "Argo-Related",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 32,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 33,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Child",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 34,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Balanced",
+      "Male",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 35,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 36,
+    "trait_names": [
+      "Star",
+      "Neutral",
+      "Good",
+      "Male",
+      "Enuma Elish Nullification",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 38,
+    "trait_names": [
+      "Sky",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Costume-Owning",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 61,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Dragon",
+      "Hominidae",
+      "Humanoid",
+      "Levitating"
+    ]
+  },
+  {
+    "servant_external_id": 62,
+    "trait_names": [
+      "Sky",
+      "Neutral",
+      "Evil",
+      "Female",
+      "Animal Characteristics",
+      "Demonic Beast",
+      "Divinity",
+      "Humanoid",
+      "Non-Hominidae"
+    ]
+  },
+  {
+    "servant_external_id": 74,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Balanced",
+      "Female",
+      "Fairy Tale",
+      "Humanoid",
+      "Non-Hominidae"
+    ]
+  },
+  {
+    "servant_external_id": 79,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Good",
+      "Male",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 80,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Balanced",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Mechanical"
+    ]
+  },
+  {
+    "servant_external_id": 100,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 103,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 104,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Good",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 111,
+    "trait_names": [
+      "Sky",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Divinity",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 113,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Female",
+      "Divinity",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 120,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Female",
+      "Costume-Owning",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "King"
+    ]
+  },
+  {
+    "servant_external_id": 127,
+    "trait_names": [
+      "Star",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 145,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Male",
+      "Costume-Owning",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 150,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Male",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid",
+      "Knight of the Round Table"
+    ]
+  },
+  {
+    "servant_external_id": 175,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Female",
+      "Artoria Face",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Riding",
+      "Roman",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 192,
+    "trait_names": [
+      "Sky",
+      "Chaotic",
+      "Balanced",
+      "Female",
+      "Argo-Related",
+      "Hominidae",
+      "Humanoid",
+      "Levitating"
+    ]
+  },
+  {
+    "servant_external_id": 194,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Good",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "King"
+    ]
+  },
+  {
+    "servant_external_id": 203,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 208,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Good",
+      "Male",
+      "Dragon",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 215,
+    "trait_names": [
+      "Sky",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Divinity",
+      "Humanoid",
+      "King",
+      "Non-Hominidae"
+    ]
+  },
+  {
+    "servant_external_id": 225,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Demon Beast",
+      "Demonic",
+      "Divinity",
+      "Dragon",
+      "Humanoid",
+      "Non-Hominidae",
+      "Oni",
+      "Serpent",
+      "Shuten Dōji"
+    ]
+  },
+  {
+    "servant_external_id": 249,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Balanced",
+      "Male",
+      "Argo-Related",
+      "Costume-Owning",
+      "Divinity",
+      "Greek Mythology Male",
+      "Hominidae",
+      "Humanoid",
+      "Serpent"
+    ]
+  },
+  {
+    "servant_external_id": 258,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Good",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Male"
+    ]
+  },
+  {
+    "servant_external_id": 330,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 348,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Good",
+      "Male",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 385,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Balanced",
+      "Summer Mode",
+      "Female",
+      "Artoria Face",
+      "Fae",
+      "Humanoid",
+      "Non-Hominidae"
+    ]
+  },
+  {
+    "servant_external_id": 1,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Female",
+      "Costume-Owning",
+      "Demi-Servant",
+      "Hominidae",
+      "Humanoid",
+      "Living Human",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 135,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 233,
+    "trait_names": [
+      "Sky",
+      "Lawful",
+      "Good",
+      "Female",
+      "Costume-Owning",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Serpent"
+    ]
+  },
+  {
+    "servant_external_id": 242,
+    "trait_names": [
+      "Sky",
+      "Lawful",
+      "Good",
+      "Female",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "Living Human",
+      "Pseudo-Servant",
+      "Roman"
+    ]
+  },
+  {
+    "servant_external_id": 320,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Female",
+      "Child",
+      "Enuma Elish Nullification",
+      "Hominidae",
+      "Humanoid",
+      "Riding",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 357,
+    "trait_names": [
+      "Sky",
+      "Chaotic",
+      "Female",
+      "Costume-Owning",
+      "Divinity",
+      "Humanoid",
+      "King",
+      "Non-Hominidae",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 364,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Evil",
+      "Female",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid",
+      "King"
+    ]
+  },
+  {
+    "servant_external_id": 390,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Evil",
+      "Female",
+      "Animal Characteristics",
+      "Demonic Beast",
+      "Dragon",
+      "Enuma Elish Nullification",
+      "Fae",
+      "Fairy Tale",
+      "Humanoid",
+      "Loved One",
+      "Non-Hominidae",
+      "Riding",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 106,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Artoria Face",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 107,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 158,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Animal Characteristics",
+      "Demonic Beast",
+      "Fairy Tale",
+      "Humanoid",
+      "Non-Hominidae",
+      "Wild Beast"
+    ]
+  },
+  {
+    "servant_external_id": 204,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 328,
+    "trait_names": [
+      "Star",
+      "Lawful",
+      "Good",
+      "Unknown Gender",
+      "Enuma Elish Nullification",
+      "Existence Outside the Domain",
+      "Feminine Looking",
+      "Hominidae",
+      "Humanoid",
+      "Levitating",
+      "Spaceflight-able"
+    ]
+  },
+  {
+    "servant_external_id": 370,
+    "trait_names": [
+      "Sky",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Levitating"
+    ]
+  },
+  {
+    "servant_external_id": 454,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Shinsengumi"
+    ]
+  },
+  {
+    "servant_external_id": 166,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "Mechanical",
+      "Sakura Series"
+    ]
+  },
+  {
+    "servant_external_id": 220,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Costume-Owning",
+      "Divinity",
+      "Existence Outside the Domain",
+      "Giant",
+      "Mechanical",
+      "Non-Hominidae",
+      "Sakura Series",
+      "Summer Mode",
+      "Super Large"
+    ]
+  },
+  {
+    "servant_external_id": 425,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Good",
+      "Female",
+      "Enuma Elish Nullification",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Mechanical"
+    ]
+  },
+  {
+    "servant_external_id": 190,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Female",
+      "Humanoid",
+      "Mechanical",
+      "Non-Hominidae",
+      "Threat to Humanity"
+    ]
+  },
+  {
+    "servant_external_id": 191,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Female",
+      "Humanoid",
+      "Mechanical",
+      "Non-Hominidae",
+      "Threat to Humanity"
+    ]
+  },
+  {
+    "servant_external_id": 224,
+    "trait_names": [
+      "Sky",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Child",
+      "Divinity",
+      "Fairy Tale",
+      "Hominidae",
+      "Humanoid",
+      "Illya",
+      "Pseudo-Servant"
+    ]
+  },
+  {
+    "servant_external_id": 338,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Balanced",
+      "Male",
+      "Beautiful Boy",
+      "Child",
+      "Demonic",
+      "Divinity",
+      "Humanoid",
+      "Non-Hominidae"
+    ]
+  },
+  {
+    "servant_external_id": 352,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Balanced",
+      "Female",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 451,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Good",
+      "Female",
+      "Animal Characteristics",
+      "Hominidae",
+      "Humanoid",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 308,
+    "trait_names": [
+      "Star",
+      "Neutral",
+      "Good",
+      "Female",
+      "Arthur",
+      "Artoria Face",
+      "Dragon",
+      "Enuma Elish Nullification",
+      "Existence Outside the Domain",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Knight of the Round Table",
+      "Spaceflight-able"
+    ]
+  },
+  {
+    "servant_external_id": 334,
+    "trait_names": [
+      "Beast",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Animal Characteristics",
+      "Demonic",
+      "Demonic Beast",
+      "Divinity",
+      "Existence Outside the Domain",
+      "Humanoid",
+      "Non-Hominidae",
+      "Wild Beast"
+    ]
+  },
+  {
+    "servant_external_id": 389,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Fae",
+      "Humanoid",
+      "King",
+      "Non-Hominidae",
+      "Obstacle Maker",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 316,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Costume-Owning",
+      "Dragon",
+      "Enuma Elish Nullification",
+      "Fae",
+      "Humanoid",
+      "King",
+      "Non-Hominidae",
+      "Riding",
+      "Threat to Humanity"
+    ]
+  },
+  {
+    "servant_external_id": 335,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Balanced",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 353,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "Knight of the Round Table",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 367,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Child",
+      "Dragon",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Mount Liang"
+    ]
+  },
+  {
+    "servant_external_id": 372,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Female",
+      "Divinity",
+      "Humanoid",
+      "Non-Hominidae"
+    ]
+  },
+  {
+    "servant_external_id": 377,
+    "trait_names": [
+      "Beast",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Animal Characteristics",
+      "Artoria Face",
+      "Dragon",
+      "Enuma Elish Nullification",
+      "Humanoid",
+      "King",
+      "Non-Hominidae",
+      "Roman"
+    ]
+  },
+  {
+    "servant_external_id": 417,
+    "trait_names": [
+      "Beast",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Divinity",
+      "Enuma Elish Nullification",
+      "Humanoid",
+      "King",
+      "Spaceflight-able"
+    ]
+  },
+  {
+    "servant_external_id": 444,
+    "trait_names": [
+      "Star",
+      "Lawful",
+      "Evil",
+      "Good",
+      "Female",
+      "Divinity",
+      "Enuma Elish Nullification",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 385,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 107,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 204,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 284,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 386,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 249,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 53,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 242,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 202,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 203,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 166,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 220,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 89,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 38,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 54,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 46,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 162,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 43,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 80,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 259,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 258,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 192,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 389,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 230,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 55,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 61,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 109,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 57,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 117,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 82,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 104,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 145,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 32,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 243,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 33,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 40,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 110,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 124,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 100,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 81,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 335,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 47,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 158,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 161,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 360,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 447,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 116,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 111,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 364,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 106,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 219,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 451,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 42,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 453,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 304,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 425,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 56,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 334,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 314,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 345,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 353,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 48,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 127,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 320,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 440,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 49,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 390,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 135,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 330,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 1,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 45,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 190,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 191,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 31,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 35,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 150,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 114,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 261,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 185,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 309,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 251,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 308,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 328,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 398,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 175,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 367,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 120,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 370,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 74,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 316,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 210,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 361,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 79,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 174,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 171,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 44,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 194,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 233,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 92,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 260,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 39,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 215,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 357,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 133,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 225,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 208,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 224,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 377,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 417,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 50,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 41,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 454,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 338,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 58,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 62,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 372,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 103,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 359,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 444,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 34,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 36,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 170,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 226,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 113,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 352,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 159,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 348,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 385,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 107,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 204,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 284,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 386,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 249,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 53,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 242,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 202,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 203,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 166,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 220,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 89,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 38,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 54,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 46,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 162,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 43,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 80,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 259,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 258,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 192,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 389,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 230,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 55,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 61,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 109,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 57,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 117,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 82,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 104,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 145,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 32,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 243,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 33,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 40,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 110,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 124,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 100,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 81,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 335,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 47,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 158,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 161,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 360,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 447,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 116,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 111,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 364,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 106,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 219,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 451,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 42,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 453,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 304,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 425,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 56,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 334,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 314,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 345,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 353,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 48,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 127,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 320,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 440,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 49,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 390,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 135,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 330,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 1,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 45,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 190,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 191,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 31,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 35,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 150,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 114,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 261,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 185,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 309,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 251,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 308,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 328,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 398,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 175,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 367,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 120,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 370,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 74,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 316,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 210,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 361,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 79,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 174,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 171,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 44,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 194,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 233,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 92,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 260,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 39,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 215,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 357,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 133,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 225,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 208,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 224,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 377,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 417,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 50,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 41,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 454,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 338,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 58,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 62,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 372,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 103,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 359,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 444,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 34,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 36,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 170,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 226,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 113,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 352,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 159,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 348,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 2,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 2,
+    "trait_names": []
+  },
+  {
+    "servant_external_id": 2,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Female",
+      "Arthur",
+      "Artoria Face",
+      "Costume-Owning",
+      "Dragon",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Riding",
+      "Knight of the Round Table"
+    ]
+  },
+  {
+    "servant_external_id": 2,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Female",
+      "Arthur",
+      "Artoria Face",
+      "Costume-Owning",
+      "Dragon",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Riding",
+      "Knight of the Round Table"
+    ]
+  },
+  {
+    "servant_external_id": 4,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Female",
+      "Arthur",
+      "Artoria Face",
+      "Dragon",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 6,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Good",
+      "Male",
+      "Costume-Owning",
+      "Dragon",
+      "Dragon Slayer",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 7,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Balanced",
+      "Male",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Loved One",
+      "Riding",
+      "Roman"
+    ]
+  },
+  {
+    "servant_external_id": 9,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 10,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Balanced",
+      "Unknown Gender",
+      "Feminine Looking",
+      "Hominidae",
+      "Humanoid",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 68,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Balanced",
+      "Female",
+      "Artoria Face",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid",
+      "Riding",
+      "Shinsengumi"
+    ]
+  },
+  {
+    "servant_external_id": 72,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 76,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Balanced",
+      "Female",
+      "Artoria Face",
+      "Costume-Owning",
+      "Dragon",
+      "Hominidae",
+      "Humanoid",
+      "Riding",
+      "Knight of the Round Table"
+    ]
+  },
+  {
+    "servant_external_id": 90,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Bride",
+      "Female",
+      "Artoria Face",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Riding",
+      "Roman"
+    ]
+  },
+  {
+    "servant_external_id": 101,
+    "trait_names": [
+      "Sky",
+      "Lawful",
+      "Good",
+      "Male",
+      "Beautiful Boy",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 121,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Male",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Riding",
+      "Knight of the Round Table"
+    ]
+  },
+  {
+    "servant_external_id": 123,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Male",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Riding",
+      "Knight of the Round Table"
+    ]
+  },
+  {
+    "servant_external_id": 126,
+    "trait_names": [
+      "Star",
+      "Lawful",
+      "Good",
+      "Male",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Riding",
+      "Knight of the Round Table"
+    ]
+  },
+  {
+    "servant_external_id": 138,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Dragon",
+      "Elizabeth",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 165,
+    "trait_names": [
+      "Sky",
+      "Neutral",
+      "Evil",
+      "Female",
+      "Divinity",
+      "Humanoid",
+      "Non-Hominidae",
+      "Oni",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 223,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 227,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Male",
+      "Beautiful Boy",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 254,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Male",
+      "Argo-Related",
+      "Greek Mythology Male",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 264,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "Summer Mode",
+      "Threat to Humanity"
+    ]
+  },
+  {
+    "servant_external_id": 293,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid",
+      "Shinsengumi"
+    ]
+  },
+  {
+    "servant_external_id": 298,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Good",
+      "Male",
+      "Genji",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 301,
+    "trait_names": [
+      "Sky",
+      "Lawful",
+      "Good",
+      "Male",
+      "Divinity",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 310,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Animal Characteristics",
+      "Demonic Beast",
+      "Fae",
+      "Humanoid",
+      "Loved One",
+      "Non-Hominidae"
+    ]
+  },
+  {
+    "servant_external_id": 343,
+    "trait_names": [
+      "Star",
+      "Lawful",
+      "Good",
+      "Male",
+      "Costume-Owning",
+      "Enuma Elish Nullification",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Loved One",
+      "Riding",
+      "Roman"
+    ]
+  },
+  {
+    "servant_external_id": 344,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 354,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Riding",
+      "Knight of the Round Table",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 379,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Beautiful Boy",
+      "Child",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 396,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Male",
+      "Argo-Related",
+      "Greek Mythology Male",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 405,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 11,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Balanced",
+      "Male",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 12,
+    "trait_names": [
+      "Sky",
+      "Chaotic",
+      "Good",
+      "Male",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "King"
+    ]
+  },
+  {
+    "servant_external_id": 13,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Good",
+      "Male",
+      "Costume-Owning",
+      "Fairy Tale",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 14,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Evil",
+      "Female",
+      "Animal Characteristics",
+      "Argo-Related",
+      "Hominidae",
+      "Humanoid",
+      "Moon"
+    ]
+  },
+  {
+    "servant_external_id": 15,
+    "trait_names": [
+      "Sky",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Costume-Owning",
+      "Divinity",
+      "Humanoid",
+      "Non-Hominidae"
+    ]
+  },
+  {
+    "servant_external_id": 16,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Balanced",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 63,
+    "trait_names": [
+      "Sky",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "King"
+    ]
+  },
+  {
+    "servant_external_id": 69,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Balanced",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Nobunaga"
+    ]
+  },
+  {
+    "servant_external_id": 84,
+    "trait_names": [
+      "Sky",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Costume-Owning",
+      "Divinity",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 95,
+    "trait_names": [
+      "Sky",
+      "Chaotic",
+      "Good",
+      "Male",
+      "Beautiful Boy",
+      "Child",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "King"
+    ]
+  },
+  {
+    "servant_external_id": 105,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Balanced",
+      "Male",
+      "Beautiful Boy",
+      "Hominidae",
+      "Humanoid",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 122,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Male",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid",
+      "Knight of the Round Table"
+    ]
+  },
+  {
+    "servant_external_id": 125,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Good",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 137,
+    "trait_names": [
+      "Sky",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Child",
+      "Hominidae",
+      "Humanoid",
+      "Living Human"
+    ]
+  },
+  {
+    "servant_external_id": 156,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 157,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 184,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Balanced",
+      "Female",
+      "Demonic",
+      "Genji",
+      "Hominidae",
+      "Humanoid",
+      "Oni"
+    ]
+  },
+  {
+    "servant_external_id": 197,
+    "trait_names": [
+      "Star",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Divinity",
+      "Enuma Elish Nullification",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 207,
+    "trait_names": [
+      "Sky",
+      "Lawful",
+      "Good",
+      "Male",
+      "Argo-Related",
+      "Divinity",
+      "Greek Mythology Male",
+      "Humanoid",
+      "Non-Hominidae"
+    ]
+  },
+  {
+    "servant_external_id": 216,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Female",
+      "Artoria Face",
+      "Hominidae",
+      "Humanoid",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 246,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Male",
+      "Fairy Tale",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 248,
+    "trait_names": [
+      "Sky",
+      "Chaotic",
+      "Balanced",
+      "Male",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 255,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Balanced",
+      "Male",
+      "Argo-Related",
+      "Beautiful Boy",
+      "Child",
+      "Greek Mythology Male",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 262,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Female",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 269,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Balanced",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 271,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Female",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 325,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 395,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Balanced",
+      "Unknown Gender",
+      "Feminine Looking",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 399,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Female",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 17,
+    "trait_names": [
+      "Sky",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 18,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Dragon",
+      "Elizabeth",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 19,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Good",
+      "Male",
+      "Defender",
+      "Fairy Tale",
+      "Genji",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 20,
+    "trait_names": [
+      "Sky",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Divinity",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 21,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Defender",
+      "Hominidae",
+      "Humanoid",
+      "King"
+    ]
+  },
+  {
+    "servant_external_id": 22,
+    "trait_names": [
+      "Star",
+      "Chaotic",
+      "Balanced",
+      "Male",
+      "Enuma Elish Nullification",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Roman"
+    ]
+  },
+  {
+    "servant_external_id": 64,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Greek Mythology Male",
+      "Hominidae",
+      "Humanoid",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 71,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 87,
+    "trait_names": [
+      "Sky",
+      "Neutral",
+      "Balanced",
+      "Male",
+      "Divinity",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 102,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Evil",
+      "Male",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 141,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Artoria Face",
+      "Child",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 146,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Good",
+      "Female",
+      "Child",
+      "Divinity",
+      "Humanoid",
+      "Non-Hominidae",
+      "Serpent"
+    ]
+  },
+  {
+    "servant_external_id": 148,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Balanced",
+      "Female",
+      "Animal Characteristics",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "Living Human",
+      "Pseudo-Servant",
+      "Wild Beast"
+    ]
+  },
+  {
+    "servant_external_id": 183,
+    "trait_names": [
+      "Sky",
+      "Lawful",
+      "Good",
+      "Female",
+      "Costume-Owning",
+      "Divinity",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "Living Human",
+      "Pseudo-Servant"
+    ]
+  },
+  {
+    "servant_external_id": 186,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Balanced",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 193,
+    "trait_names": [
+      "Sky",
+      "Neutral",
+      "Good",
+      "Female",
+      "Humanoid",
+      "Levitating",
+      "Mechanical",
+      "Non-Hominidae"
+    ]
+  },
+  {
+    "servant_external_id": 196,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Costume-Owning",
+      "Divinity",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Pseudo-Servant"
+    ]
+  },
+  {
+    "servant_external_id": 214,
+    "trait_names": [
+      "Sky",
+      "Lawful",
+      "Good",
+      "Female",
+      "Divinity",
+      "Humanoid",
+      "Levitating",
+      "Non-Hominidae",
+      "Valkyrie"
+    ]
+  },
+  {
+    "servant_external_id": 228,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 252,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Female",
+      "Costume-Owning",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 256,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Riding",
+      "Knight of the Round Table"
+    ]
+  },
+  {
+    "servant_external_id": 283,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Balanced",
+      "Female",
+      "Child",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "Living Human",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 288,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Evil",
+      "Female",
+      "Consort Yu",
+      "Demonic",
+      "Humanoid",
+      "Non-Hominidae",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 312,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Evil",
+      "Female",
+      "Animal Characteristics",
+      "Costume-Owning",
+      "Demonic Beast",
+      "Dragon",
+      "Enuma Elish Nullification",
+      "Fae",
+      "Fairy Tale",
+      "Humanoid",
+      "Loved One",
+      "Non-Hominidae"
+    ]
+  },
+  {
+    "servant_external_id": 341,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Balanced",
+      "Female",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 455,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Balanced",
+      "Male",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid",
+      "Shinsengumi"
+    ]
+  },
+  {
+    "servant_external_id": 23,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Costume-Owning",
+      "Divinity",
+      "Humanoid",
+      "Non-Hominidae",
+      "Riding",
+      "Serpent"
+    ]
+  },
+  {
+    "servant_external_id": 24,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Male",
+      "Dragon Slayer",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 25,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 26,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Good",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 27,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Balanced",
+      "Female",
+      "Costume-Owning",
+      "Fairy Tale",
+      "Genji",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 28,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Good",
+      "Male",
+      "Beautiful Boy",
+      "Child",
+      "Divinity",
+      "Greek Mythology Male",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 29,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 30,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Female",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 66,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Group",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 73,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Female",
+      "Arthur",
+      "Artoria Face",
+      "Dragon",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Riding",
+      "Knight of the Round Table"
+    ]
+  },
+  {
+    "servant_external_id": 94,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Good",
+      "Unknown Gender",
+      "Costume-Owning",
+      "Feminine Looking",
+      "Hominidae",
+      "Humanoid",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 115,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Male",
+      "Divinity",
+      "Fairy Tale",
+      "Genji",
+      "Hominidae",
+      "Humanoid",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 172,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Evil",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 182,
+    "trait_names": [
+      "Sky",
+      "Lawful",
+      "Good",
+      "Female",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "Levitating",
+      "Living Human",
+      "Pseudo-Servant",
+      "Riding",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 211,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Balanced",
+      "Male",
+      "Divinity",
+      "Group",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Riding",
+      "Serpent"
+    ]
+  },
+  {
+    "servant_external_id": 231,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Balanced",
+      "Male",
+      "Animal Characteristics",
+      "Demonic Beast",
+      "Humanoid",
+      "Loved One",
+      "Non-Hominidae",
+      "Riding",
+      "Wild Beast"
+    ]
+  },
+  {
+    "servant_external_id": 253,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Good",
+      "Female",
+      "Child",
+      "Costume-Owning",
+      "Enuma Elish Nullification",
+      "Hominidae",
+      "Humanoid",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 257,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 263,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Evil",
+      "Female",
+      "Elizabeth",
+      "Hominidae",
+      "Humanoid",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 273,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Balanced",
+      "Male",
+      "Costume-Owning",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 274,
+    "trait_names": [
+      "Sky",
+      "Neutral",
+      "Good",
+      "Female",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 315,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Good",
+      "Female",
+      "Fae",
+      "Fairy Tale",
+      "Humanoid",
+      "Levitating",
+      "Loved One",
+      "Non-Hominidae",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 326,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Balanced",
+      "Female",
+      "Dragon",
+      "Elizabeth",
+      "Fairy Tale",
+      "Hominidae",
+      "Humanoid",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 331,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Good",
+      "Male",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 349,
+    "trait_names": [
+      "Man",
+      "Lawful",
+      "Balanced",
+      "Female",
+      "Divinity",
+      "Hominidae",
+      "Humanoid",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 401,
+    "trait_names": [
+      "Sky",
+      "Chaotic",
+      "Balanced",
+      "Male",
+      "Argo-Related",
+      "Beautiful Boy",
+      "Divinity",
+      "Greek Mythology Male",
+      "Hominidae",
+      "Humanoid",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 277,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Good",
+      "Male",
+      "Costume-Owning",
+      "Greek Mythology Male",
+      "Hominidae",
+      "Humanoid",
+      "King",
+      "Loved One",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 401,
+    "trait_names": [
+      "Sky",
+      "Chaotic",
+      "Balanced",
+      "Male",
+      "Argo-Related",
+      "Beautiful Boy",
+      "Divinity",
+      "Greek Mythology Male",
+      "Hominidae",
+      "Humanoid",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 401,
+    "trait_names": [
+      "Sky",
+      "Chaotic",
+      "Balanced",
+      "Male",
+      "Argo-Related",
+      "Beautiful Boy",
+      "Divinity",
+      "Greek Mythology Male",
+      "Hominidae",
+      "Humanoid",
+      "Riding"
+    ]
+  },
+  {
+    "servant_external_id": 424,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Good",
+      "Male",
+      "Enuma Elish Nullification",
+      "Hominidae",
+      "Humanoid",
+      "Loved One",
+      "Mechanical"
+    ]
+  },
+  {
+    "servant_external_id": 409,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 450,
+    "trait_names": [
+      "Star",
+      "Chaotic",
+      "Summer Mode",
+      "Female",
+      "Animal Characteristics",
+      "Demonic Beast",
+      "Divinity",
+      "Dragon",
+      "Enuma Elish Nullification",
+      "Humanoid",
+      "Non-Hominidae",
+      "Obstacle Maker",
+      "Super Large"
+    ]
+  },
+  {
+    "servant_external_id": 67,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Female",
+      "Argo-Related",
+      "Hominidae",
+      "Humanoid"
+    ]
+  },
+  {
+    "servant_external_id": 459,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Evil",
+      "Male",
+      "Defender",
+      "King"
+    ]
+  },
+  {
+    "servant_external_id": 188,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Balanced",
+      "Female",
+      "Hominidae",
+      "Humanoid",
+      "Mechanical"
+    ]
+  },
+  {
+    "servant_external_id": 391,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Animal Characteristics",
+      "Defender",
+      "Demonic Beast",
+      "Fae",
+      "Humanoid",
+      "Loved One",
+      "Non-Hominidae",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 279,
+    "trait_names": [
+      "Earth",
+      "Neutral",
+      "Evil",
+      "Unknown Gender",
+      "Argo-Related",
+      "Caenis",
+      "Divinity",
+      "Feminine Looking",
+      "Humanoid",
+      "King",
+      "Loved One",
+      "Non-Hominidae"
+    ]
+  },
+  {
+    "servant_external_id": 422,
+    "trait_names": [
+      "Earth",
+      "Lawful",
+      "Good",
+      "Female",
+      "Divinity",
+      "Humanoid",
+      "Non-Hominidae",
+      "Summer Mode"
+    ]
+  },
+  {
+    "servant_external_id": 430,
+    "trait_names": [
+      "Earth",
+      "Chaotic",
+      "Good",
+      "Female",
+      "Child",
+      "Enuma Elish Nullification",
+      "Existence Outside the Domain",
+      "Fairy Tale",
+      "Humanoid",
+      "Non-Hominidae",
+      "Threat to Humanity"
+    ]
+  },
+  {
+    "servant_external_id": 428,
+    "trait_names": [
+      "Man",
+      "Chaotic",
+      "Balanced",
+      "Female",
+      "Child",
+      "Costume-Owning",
+      "Existence Outside the Domain",
+      "Hominidae",
+      "Humanoid",
+      "Threat to Humanity"
+    ]
+  },
+  {
+    "servant_external_id": 414,
+    "trait_names": [
+      "Man",
+      "Neutral",
+      "Balanced",
+      "Male",
+      "Enuma Elish Nullification",
+      "Hominidae",
+      "Humanoid",
+      "Living Human",
+      "Loved One"
+    ]
+  },
+  {
+    "servant_external_id": 458,
+    "trait_names": [
+      "Star",
+      "Chaotic",
+      "Evil",
+      "Female",
+      "Animal Characteristics",
+      "Demonic Beast",
+      "Dragon",
+      "Elizabeth",
+      "Humanoid",
+      "Non-Hominidae",
+      "Obstacle Maker"
+    ]
+  }
+]
