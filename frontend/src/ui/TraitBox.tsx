@@ -41,7 +41,6 @@ const TraitBox: React.FC<TraitBoxProps> = ({
       <LocalizedName
         text_en={trait.name_en}
         text_jp={trait.name_jp}
-        text_jp_furigana={trait.name_jp_furigana}
         locale={displayLocale}
         className="px-2 py-1"
       />
@@ -60,14 +59,12 @@ const TraitBox: React.FC<TraitBoxProps> = ({
         <LocalizedName
           text_en={trait.name_en}
           text_jp={trait.name_jp}
-          text_jp_furigana={trait.name_jp_furigana}
           locale={'en'}
           className="px-2 py-1"
         />
         <LocalizedName
           text_en={trait.name_en}
           text_jp={trait.name_jp}
-          text_jp_furigana={trait.name_jp_furigana}
           locale={'jp'}
           className="px-2 py-1"
         />

@@ -1,7 +1,7 @@
 import db from '../database/connection';
 import {
   NoblePhantasm
-} from '../types';
+} from '@shared/types';
 import { TraitService } from './traitService';
 
 export class NoblePhantasmService {
@@ -25,10 +25,8 @@ export class NoblePhantasmService {
           servant_id: row.servant_id,
           name_en: row.name_en,
           name_jp: row.name_jp,
-          name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
           description_en: row.description_en,
           description_jp: row.description_jp,
-          description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
           level: row.level,
           upgrade: row.upgrade,
           created_at: row.created_at
@@ -58,10 +56,8 @@ export class NoblePhantasmService {
               'id', t.id,
               'name_en', t.name_en,
               'name_jp', t.name_jp,
-              'name_jp_furigana', t.name_jp_furigana,
               'description_en', t.description_en,
               'description_jp', t.description_jp,
-              'description_jp_furigana', t.description_jp_furigana,
               'type', t.type,
               'target', t.target
             )
@@ -93,10 +89,8 @@ export class NoblePhantasmService {
             servant_id: row.servant_id,
             name_en: row.name_en,
             name_jp: row.name_jp,
-            name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
             description_en: row.description_en,
             description_jp: row.description_jp,
-            description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
             level: row.level,
             upgrade: row.upgrade,
             created_at: row.created_at,
@@ -105,10 +99,8 @@ export class NoblePhantasmService {
               id: t.id,
               name_en: t.name_en,
               name_jp: t.name_jp,
-              name_jp_furigana: t.name_jp_furigana ? JSON.parse(t.name_jp_furigana) : undefined,
               description_en: t.description_en,
               description_jp: t.description_jp,
-              description_jp_furigana: t.description_jp_furigana ? JSON.parse(t.description_jp_furigana) : undefined,
               type: t.type,
               target: t.target
             }))
@@ -126,20 +118,18 @@ export class NoblePhantasmService {
   ): Promise<number> {
     const insertQuery = `
       INSERT INTO noble_phantasms (
-        servant_id, name_en, name_jp, name_jp_furigana,
-        description_en, description_jp, description_jp_furigana,
+        servant_id, name_en, name_jp,
+        description_en, description_jp,
         level, upgrade
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?)
     `;
 
     const insertValues = [
       servantId,
       np.name_en || "",
       np.name_jp || "",
-      JSON.stringify(np.name_jp_furigana || []),
       np.description_en || "",
       np.description_jp || "",
-      JSON.stringify(np.description_jp_furigana || []),
       np.level ?? 1,
       np.upgrade ?? 0
     ];
@@ -176,10 +166,8 @@ export class NoblePhantasmService {
         const fieldMap: Record<string, string> = {
           name_en: "name_en",
           name_jp: "name_jp",
-          name_jp_furigana: "name_jp_furigana",
           description_en: "description_en",
           description_jp: "description_jp",
-          description_jp_furigana: "description_jp_furigana",
           level: "level",
           upgrade: "upgrade"
         };
@@ -187,11 +175,7 @@ export class NoblePhantasmService {
         for (const [key, value] of Object.entries(np)) {
           if (fieldMap[key] && value !== undefined) {
             updateFields.push(`${fieldMap[key]} = ?`);
-            if (key.includes("furigana")) {
-              updateValues.push(JSON.stringify(value));
-            } else {
-              updateValues.push(value);
-            }
+            updateValues.push(value);
           }
         }
 
@@ -220,7 +204,7 @@ export class NoblePhantasmService {
   }
 
   getCardIconUrl = (cardType: number): string => {
-    if (!cardType) return '/media/icons/np/Default.webp';
+    if (!cardType) return '/media/icons/np/Default.png';
 
     return `/media/icons/np/${cardType}.webp`;
   };

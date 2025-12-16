@@ -1620,25 +1620,20 @@ const skillTraits = [
 ];
 
 // Noble phantasm-trait relationships
-const noblePhantasmTraits = [
-  // Excalibur traits
-  { noble_phantasm_name: 'Excalibur Sword of Promised Victory', trait_names: ['Buster', 'Anti-Fortress', 'King'] },
-];
+const noblePhantasmTraits = loadJsonFile('noble_phantasms_traits.json') as any[];
 
 db.serialize(() => {
   // Insert traits
-  console.log('Inserting traits..  .');
-  const traitStmt = db.prepare('INSERT OR IGNORE INTO traits (name_en, name_jp, name_jp_furigana, description_en, description_jp, description_jp_furigana, type, target) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+  console.log('Inserting traits...');
+  const traitStmt = db.prepare('INSERT OR IGNORE INTO traits (name_en, name_jp, description_en, description_jp, type, target) VALUES (?, ?, ?, ?, ?, ?)');
 
   traits.forEach(trait => {
     traitStmt.run(
       trait.name_en,
       trait.name_jp,
-      JSON.stringify(trait.name_jp_furigana),
-      trait.description_en,
+            trait.description_en,
       trait.description_jp,
-      JSON.stringify(trait.description_jp_furigana),
-      trait.type,
+            trait.type,
       trait.target
     );
   });
@@ -1646,18 +1641,16 @@ db.serialize(() => {
 
   // Insert craft essences
   console.log('Inserting craft essences...');
-  const ceStmt = db.prepare('INSERT OR IGNORE INTO craft_essences (external_id, name_en, name_jp, name_jp_furigana, description_en, description_jp, description_jp_furigana, rarity, level, icon_url, portrait_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+  const ceStmt = db.prepare('INSERT OR IGNORE INTO craft_essences (external_id, name_en, name_jp, description_en, description_jp, rarity, level, icon_url, portrait_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
 
   craftEssences.forEach(ce => {
     ceStmt.run(
       ce.external_id,
       ce.name_en,
       ce.name_jp,
-      JSON.stringify(ce.name_jp_furigana),
-      ce.description_en,
+            ce.description_en,
       ce.description_jp,
-      JSON.stringify(ce.description_jp_furigana),
-      ce.rarity,
+            ce.rarity,
       ce.level,
       ce.icon_url,
       ce.portrait_url
@@ -1666,18 +1659,16 @@ db.serialize(() => {
   ceStmt.finalize();
 
   // Insert append skills
-  console.log('Inserting append skills.. .');
-  const asStmt = db.prepare('INSERT OR IGNORE INTO append_skills (name_en, name_jp, name_jp_furigana, description_en, description_jp, description_jp_furigana, position, icon_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+  console.log('Inserting append skills...');
+  const asStmt = db.prepare('INSERT OR IGNORE INTO append_skills (name_en, name_jp, description_en, description_jp, position, icon_url) VALUES (?, ?, ?, ?, ?, ?)');
 
   appendSkills.forEach(as => {
     asStmt.run(
       as.name_en,
       as.name_jp,
-      JSON.stringify(as.name_jp_furigana),
-      as.description_en,
+            as.description_en,
       as.description_jp,
-      JSON.stringify(as.description_jp_furigana),
-      as.position,
+            as.position,
       as.icon_url
     );
   });
@@ -1685,15 +1676,14 @@ db.serialize(() => {
 
   // Insert servants
   console.log('Inserting servants...');
-  const servantStmt = db.prepare('INSERT OR IGNORE INTO servants (external_id, name_en, name_jp, name_jp_furigana, class, rarity, bond_level, bond_exp, bond_craft_essence, level, icon_url, portrait_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+  const servantStmt = db.prepare('INSERT OR IGNORE INTO servants (external_id, name_en, name_jp, class, rarity, bond_level, bond_exp, bond_craft_essence, level, icon_url, portrait_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
 
   servants.forEach(servant => {
     servantStmt.run(
       servant.external_id,
       servant.name_en,
       servant.name_jp,
-      JSON.stringify(servant.name_jp_furigana),
-      servant.class,
+            servant.class,
       servant.rarity,
       servant.bond_level,
       servant.bond_exp,
@@ -1714,24 +1704,22 @@ db.serialize(() => {
     skills.forEach(skill => {
       const promise = new Promise<void>((resolve) => {
         // Get servant ID
-        db.get('SELECT id FROM servants WHERE name_en = ?', [skill.servant_name], (err: any, servant: any) => {
+        db.get('SELECT id FROM servants WHERE external_id = ?', [skill.servant_external_id], (err: any, servant: any) => {
           if (err || !servant) {
-            console.error(`Error finding servant ${skill.servant_name}:`, err);
+            console.error(`Error finding servant with external ID - ${skill.servant_external_id}:`, err);
             resolve();
             return;
           }
 
           db.run(
-            'INSERT OR IGNORE INTO skills (servant_id, name_en, name_jp, name_jp_furigana, description_en, description_jp, description_jp_furigana, position, cooldown, level, upgrade, icon_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+            'INSERT OR IGNORE INTO skills (servant_id, name_en, name_jp, description_en, description_jp, position, cooldown, level, upgrade, icon_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
             [
               servant.id,
               skill.name_en,
               skill.name_jp,
-              JSON.stringify(skill.name_jp_furigana),
-              skill.description_en,
+                            skill.description_en,
               skill.description_jp,
-              JSON.stringify(skill.description_jp_furigana),
-              skill.position,
+                            skill.position,
               skill.cooldown,
               skill.level,
               skill.upgrade,
@@ -1756,24 +1744,22 @@ db.serialize(() => {
     noblePhantasms.forEach(np => {
       const promise = new Promise<void>((resolve) => {
         // Get servant ID
-        db.get('SELECT id FROM servants WHERE name_en = ?', [np.servant_name], (err: any, servant: any) => {
+        db.get('SELECT id FROM servants WHERE external_id = ?', [np.servant_external_id], (err: any, servant: any) => {
           if (err || !servant) {
-            console.error(`Error finding servant ${np.servant_name}:`, err);
+            console.error(`Error finding servant with external ID - ${np.servant_external_id}:`, err);
             resolve();
             return;
           }
 
           db.run(
-            'INSERT OR IGNORE INTO noble_phantasms (servant_id, name_en, name_jp, name_jp_furigana, description_en, description_jp, description_jp_furigana, level, upgrade) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+            'INSERT OR IGNORE INTO noble_phantasms (servant_id, name_en, name_jp, description_en, description_jp, level, upgrade) VALUES (?, ?, ?, ?, ?, ?, ?)',
             [
               servant.id,
               np.name_en,
               np.name_jp,
-              JSON.stringify(np.name_jp_furigana),
-              np.description_en,
+                            np.description_en,
               np.description_jp,
-              JSON.stringify(np.description_jp_furigana),
-              np.level,
+                            np.level,
               np.upgrade
             ],
             (err: any) => {
@@ -1797,15 +1783,15 @@ db.serialize(() => {
       servantTraits.forEach(relationship => {
         const promise = new Promise<void>((resolve) => {
           // Get servant ID
-          db.get('SELECT id FROM servants WHERE name_en = ?', [relationship.servant_name], (err: any, servant: any) => {
+          db.get('SELECT id FROM servants WHERE external_id = ?', [relationship.servant_external_id], (err: any, servant: any) => {
             if (err || !servant) {
-              console.error(`Error finding servant ${relationship.servant_name}:`, err);
+              console.error(`Error finding servant with external ID - ${relationship.servant_external_id}:`, err);
               resolve();
               return;
             }
 
             // Get trait IDs and insert relationships
-            const traitPromises = relationship.trait_names.map(traitName =>
+            const traitPromises = relationship.trait_names.map((traitName: string) =>
               new Promise<void>((traitResolve) => {
                 db.get('SELECT id FROM traits WHERE name_en = ?', [traitName], (err: any, trait: any) => {
                   if (err || !trait) {
@@ -1887,7 +1873,7 @@ db.serialize(() => {
             }
 
             // Get trait IDs and insert relationships
-            const traitPromises = relationship.trait_names.map(traitName =>
+            const traitPromises = relationship.trait_names.map((traitName: string) =>
               new Promise<void>((traitResolve) => {
                 db.get('SELECT id FROM traits WHERE name_en = ?', [traitName], (err: any, trait: any) => {
                   if (err || !trait) {
@@ -1920,9 +1906,9 @@ db.serialize(() => {
 
       servantAppendSkills.forEach(relationship => {
         const promise = new Promise<void>((resolve) => {
-          db.get('SELECT id FROM servants WHERE name_en = ?', [relationship.servant_name], (err: any, servant: any) => {
+          db.get('SELECT id FROM servants WHERE external_id = ?', [relationship.servant_external_id], (err: any, servant: any) => {
             if (err || !servant) {
-              console.error(`Error finding servant ${relationship.servant_name}:`, err);
+              console.error(`Error finding servant with external ID - ${relationship.servant_external_id}:`, err);
               resolve();
               return;
             }
@@ -1965,7 +1951,7 @@ db.serialize(() => {
             console.log('✅ Database seeding completed successfully!');
             console.log(`📊 Inserted ${traits.length} traits`);
             console.log(`🃏 Inserted ${craftEssences.length} craft essences`);
-            console.log(`⚔️ Inserted ${servants.length} servants`);
+            console.log(`⚔️  Inserted ${servants.length} servants`);
             console.log(`✨ Inserted ${skills.length} skills`);
             console.log(`🔥 Inserted ${noblePhantasms.length} noble phantasms`);
             console.log('🔗 Created servant-trait relationships');

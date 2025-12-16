@@ -1,7 +1,6 @@
 import React, { useCallback } from "react";
 import { NoblePhantasm, Servant, Trait } from "@shared/types";
 import TraitSelect from "../../ui/TraitSelect";
-import KanjiReadingFields from "../utils/KanjiReadingFields";
 import Expandable from "../../ui/Expandable";
 import { PlusIcon } from '@heroicons/react/24/outline';
 
@@ -21,10 +20,8 @@ const NoblePhantasmsForm: React.FC<NoblePhantasmsFormProps> = ({
     servant_id: form.id,
     name_en: "",
     name_jp: "",
-    name_jp_furigana: [],
     description_en: "",
     description_jp: "",
-    description_jp_furigana: [],
     level: 1,
     upgrade: 0,
     traits: []
@@ -152,12 +149,6 @@ const NoblePhantasmsForm: React.FC<NoblePhantasmsFormProps> = ({
           </div>
 
 
-          {/* Name Kanji Readings */}
-          <KanjiReadingFields
-            readings={np.name_jp_furigana || []}
-            onChange={(updated) => updateField(index, "name_jp_furigana", updated)}
-          />
-
           {/* Description Fields */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
@@ -197,12 +188,6 @@ const NoblePhantasmsForm: React.FC<NoblePhantasmsFormProps> = ({
             </div>
           </div>
 
-
-          {/* Description Kanji Readings */}
-          <KanjiReadingFields
-            readings={np.description_jp_furigana || []}
-            onChange={(updated) => updateField(index, "description_jp_furigana", updated)}
-          />
 
           {/* Other Fields */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">

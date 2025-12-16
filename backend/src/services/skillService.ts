@@ -1,5 +1,5 @@
 import db from '../database/connection';
-import { Skill, AppendSkill } from '../types';
+import { Skill, AppendSkill } from '@shared/types';
 import { TraitService } from './traitService';
 
 export class SkillService {
@@ -31,10 +31,8 @@ export class SkillService {
           servant_id: row.servant_id,
           name_en: row.name_en,
           name_jp: row.name_jp,
-          name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
           description_en: row.description_en,
           description_jp: row.description_jp,
-          description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
           position: row.position,
           cooldown: row.cooldown,
           level: row.level,
@@ -59,10 +57,8 @@ export class SkillService {
               'id', t.id,
               'name_en', t.name_en,
               'name_jp', t.name_jp,
-              'name_jp_furigana', t.name_jp_furigana,
               'description_en', t.description_en,
               'description_jp', t.description_jp,
-              'description_jp_furigana', t.description_jp_furigana,
               'type', t.type,
               'target', t.target
             )
@@ -93,10 +89,8 @@ export class SkillService {
             servant_id: row.servant_id,
             name_en: row.name_en,
             name_jp: row.name_jp,
-            name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
             description_en: row.description_en,
             description_jp: row.description_jp,
-            description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
             position: row.position,
             cooldown: row.cooldown,
             level: row.level,
@@ -107,10 +101,8 @@ export class SkillService {
               id: t.id,
               name_en: t.name_en,
               name_jp: t.name_jp,
-              name_jp_furigana: t.name_jp_furigana ? JSON.parse(t.name_jp_furigana) : undefined,
               description_en: t.description_en,
               description_jp: t.description_jp,
-              description_jp_furigana: t.description_jp_furigana ? JSON.parse(t.description_jp_furigana) : undefined,
               type: t.type,
               target: t.target
             }))
@@ -154,10 +146,8 @@ export class SkillService {
             id: row.id,
             name_en: row.name_en,
             name_jp: row.name_jp,
-            name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
             description_en: row.description_en,
             description_jp: row.description_jp,
-            description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
             position: row.position,
             level: row.level,
             created_at: row.created_at,
@@ -176,20 +166,18 @@ export class SkillService {
   ): Promise<number> {
     const insertQuery = `
       INSERT INTO skills (
-        servant_id, name_en, name_jp, name_jp_furigana,
-        description_en, description_jp, description_jp_furigana,
+        servant_id, name_en, name_jp,
+        description_en, description_jp,
         position, cooldown, level, upgrade, icon_url
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
 
     const insertValues = [
       servantId,
       skill.name_en || "",
       skill.name_jp || "",
-      JSON.stringify(skill.name_jp_furigana || []),
       skill.description_en || "",
       skill.description_jp || "",
-      JSON.stringify(skill.description_jp_furigana || []),
       skill.position ?? 1,
       skill.cooldown ?? 1,
       skill.level ?? 1,
@@ -229,10 +217,8 @@ export class SkillService {
         const fieldMap: Record<string, string> = {
           name_en: "name_en",
           name_jp: "name_jp",
-          name_jp_furigana: "name_jp_furigana",
           description_en: "description_en",
           description_jp: "description_jp",
-          description_jp_furigana: "description_jp_furigana",
           position: "position",
           cooldown: "cooldown",
           level: "level",
@@ -243,11 +229,7 @@ export class SkillService {
         for (const [key, value] of Object.entries(skill)) {
           if (fieldMap[key] && value !== undefined) {
             updateFields.push(`${fieldMap[key]} = ?`);
-            if (key.includes("furigana")) {
-              updateValues.push(JSON.stringify(value));
-            } else {
-              updateValues.push(value);
-            }
+            updateValues.push(value);
           }
         }
 

@@ -1,7 +1,7 @@
 import db from '../database/connection';
 import {
   Trait
-} from '../types';
+} from '@shared/types';
 
 
 export class TraitService {
@@ -17,10 +17,8 @@ export class TraitService {
           id: row.id,
           name_en: row.name_en,
           name_jp: row.name_jp,
-          name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
           description_en: row.description_en,
           description_jp: row.description_jp,
-          description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
           type: row.type,
           target: row.target,
           created_at: row.created_at
@@ -66,10 +64,8 @@ export class TraitService {
             id: row.id,
             name_en: row.name_en,
             name_jp: row.name_jp,
-            name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
             description_en: row.description_en,
             description_jp: row.description_jp,
-            description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
             type: row.type,
             target: row.target,
             applies_to: row.applies_to,
@@ -91,10 +87,8 @@ export class TraitService {
           t.id, 
           t.name_en,
           t.name_jp,
-          t.name_jp_furigana,
           t.description_en,
           t.description_jp,
-          t.description_jp_furigana,
           t.type,
           t.target,
           COUNT(${junctionTable}.${foreignKeyColumn}) as usage_count
@@ -114,10 +108,8 @@ export class TraitService {
           id: row.id,
           name_en: row.name_en,
           name_jp: row.name_jp,
-          name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
           description_en: row.description_en,
           description_jp: row.description_jp,
-          description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
           type: row.type,
           target: row.target,
           usage_count: row.usage_count,
@@ -168,10 +160,8 @@ export class TraitService {
           t.id, 
           t.name_en,
           t.name_jp,
-          t.name_jp_furigana,
           t.description_en,
           t.description_jp,
-          t.description_jp_furigana,
           t.type,
           t.target,
           st.applies_to,
@@ -191,10 +181,8 @@ export class TraitService {
           id: row.id,
           name_en: row.name_en,
           name_jp: row.name_jp,
-          name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
           description_en: row.description_en,
           description_jp: row.description_jp,
-          description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
           type: row.type,
           target: row.target,
           applies_to: row.target,
@@ -242,17 +230,15 @@ export class TraitService {
   async createTrait(traitData: Partial<Trait>): Promise<Trait> {
     return new Promise((resolve, reject) => {
       const query = `
-        INSERT INTO traits (name_en, name_jp, name_jp_furigana, description_en, description_jp, description_jp_furigana, type, target)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO traits (name_en, name_jp, description_en, description_jp, type, target)
+        VALUES (?, ?, ?, ?, ?, ?)
       `;
 
       const params = [
         traitData.name_en,
         traitData.name_jp || null,
-        traitData.name_jp_furigana ? JSON.stringify(traitData.name_jp_furigana) : null,
         traitData.description_en || null,
         traitData.description_jp || null,
-        traitData.description_jp_furigana ? JSON.stringify(traitData.description_jp_furigana) : null,
         traitData.type || 'NEUTRAL',
         traitData.target || 'SELF'
       ];
@@ -274,10 +260,8 @@ export class TraitService {
             id: row.id,
             name_en: row.name_en,
             name_jp: row.name_jp,
-            name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
             description_en: row.description_en,
             description_jp: row.description_jp,
-            description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
             type: row.type,
             target: row.target,
             created_at: row.created_at
@@ -301,10 +285,6 @@ export class TraitService {
         updateFields.push('name_jp = ?');
         params.push(traitData.name_jp);
       }
-      if (traitData.name_jp_furigana !== undefined) {
-        updateFields.push('name_jp_furigana = ?');
-        params.push(traitData.name_jp_furigana ? JSON.stringify(traitData.name_jp_furigana) : null);
-      }
       if (traitData.description_en !== undefined) {
         updateFields.push('description_en = ?');
         params.push(traitData.description_en);
@@ -312,10 +292,6 @@ export class TraitService {
       if (traitData.description_jp !== undefined) {
         updateFields.push('description_jp = ?');
         params.push(traitData.description_jp);
-      }
-      if (traitData.description_jp_furigana !== undefined) {
-        updateFields.push('description_jp_furigana = ?');
-        params.push(traitData.description_jp_furigana ? JSON.stringify(traitData.description_jp_furigana) : null);
       }
       if (traitData.type !== undefined) {
         updateFields.push('type = ?');
@@ -356,10 +332,8 @@ export class TraitService {
             id: row.id,
             name_en: row.name_en,
             name_jp: row.name_jp,
-            name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
             description_en: row.description_en,
             description_jp: row.description_jp,
-            description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
             type: row.type,
             target: row.target,
             created_at: row.created_at
@@ -406,10 +380,8 @@ export class TraitService {
           id: row.id,
           name_en: row.name_en,
           name_jp: row.name_jp,
-          name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
           description_en: row.description_en,
           description_jp: row.description_jp,
-          description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
           type: row.type,
           target: row.target,
           created_at: row.created_at

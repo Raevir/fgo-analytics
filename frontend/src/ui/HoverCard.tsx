@@ -1,14 +1,12 @@
-import { Trait, KanjiReading } from '@shared/types';
+import { Trait } from '@shared/types';
 import { LocalizedName } from '../utils/localeUtils';
 import TraitBox from './TraitBox';
 
 export const HoverCard: React.FC<{
   text_en: string;
   text_jp: string | undefined;
-  text_jp_furigana: KanjiReading[] | undefined
   text_2_en?: string | undefined;
   text_2_jp?: string | undefined;
-  text_2_jp_furigana?: KanjiReading[] | undefined
   imageURL?: string;
   traits?: Trait[];
   imageOverlay?: React.ReactNode | undefined;
@@ -16,10 +14,8 @@ export const HoverCard: React.FC<{
 }> = ({
   text_en,
   text_jp,
-  text_jp_furigana,
   text_2_en,
   text_2_jp,
-  text_2_jp_furigana,
   imageURL,
   traits,
   imageOverlay,
@@ -42,10 +38,13 @@ export const HoverCard: React.FC<{
           )}
 
           <div className="flex-1">
-            <p className="text-lg font-semibold mb-1">{text_en}</p>
+            <LocalizedName
+              text_en={text_en}
+              locale={'en'}
+              className='text-lg font-semibold mb-1'
+            />
             <LocalizedName
               text_jp={text_jp}
-              text_jp_furigana={text_jp_furigana}
               locale={'jp'}
             />
           </div>
@@ -56,15 +55,18 @@ export const HoverCard: React.FC<{
             </div>
           )}
         </div>
-        
+
         {/* Additional Text Content Section */}
         {text_2_en && (
           <div className="flex p-2">
             <div>
-              <p className="text-base mb-1">{text_2_en}</p>
+              <LocalizedName
+                text_en={text_2_en}
+                locale={'en'}
+                className='text-base mb-1'
+              />
               <LocalizedName
                 text_jp={text_2_jp}
-                text_jp_furigana={text_2_jp_furigana}
                 locale={'jp'}
               />
             </div>

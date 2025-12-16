@@ -38,24 +38,20 @@ export const applyFurigana = (
 export const LocalizedName: React.FC<{
   text_en?: string;
   text_jp?: string;
-  text_jp_furigana?: KanjiReading[];
-  locale: 'en' | 'jp';
+    locale: 'en' | 'jp';
   className?: string;
 }> = ({
   text_en,
   text_jp,
-  text_jp_furigana,
-  locale,
+    locale,
   className = ''
 }) => {
-    if (locale === 'jp' && text_jp) {
-      if (text_jp_furigana) {
-        return (
-          <div className={`${className}`}>
-            {applyFurigana(text_jp, text_jp_furigana)}
-          </div>
-        );
-      }
+  const { sortedDictEntries } = useLocale();
+
+  const jpContent = useMemo(() => {
+    if (locale !== 'jp' || !text_jp) return null;
+
+    if (sortedDictEntries) {
       return (
         <div className={`text-lg ${className}`} style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.8), -2px -2px 4px rgba(0,0,0,0.8), 2px -2px 4px rgba(0,0,0,0.8), -2px 2px 4px rgba(0,0,0,0.8)' }}>
           {text_jp}

@@ -4,7 +4,6 @@ import CustomSelect, { SelectOption } from "../../ui/CustomSelect";
 import { ServantAPI } from "../../services/api";
 import TraitSelect from "../../ui/TraitSelect";
 import Expandable from "../../ui/Expandable";
-import KanjiReadingFields from "../utils/KanjiReadingFields";
 import NoblePhantasmsForm from "./NoblePhantasmsForm";
 import SkillsForm from "./SkillsForm";
 import { ToastContext } from "../ToastProvider";
@@ -25,7 +24,6 @@ const emptyServant: Partial<Servant> = {
   external_id: 0,
   name_en: "",
   name_jp: "",
-  name_jp_furigana: [],
   class: ServantClass.SABER,
   rarity: 1,
   bond_level: 1,
@@ -255,12 +253,6 @@ const ServantForm: React.FC<ServantFormProps> = ({
 
               </div>
 
-              {/* Name Kanji Readings */}
-              <KanjiReadingFields
-                readings={form.name_jp_furigana || []}
-                onChange={(updated) => updateField("name_jp_furigana", updated)}
-              />
-
               {/* Other Fields */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
                 {/* External ID */}
@@ -406,7 +398,7 @@ const ServantForm: React.FC<ServantFormProps> = ({
                   selectedTraits={form.traits || []}
                   traitSelect={traitSelect}
                   traitRemove={traitRemove}
-                  useApplyTo={true}
+                  useAdditionalInput={true}
                   placeholder="Search traits..."
                   className="mb-4"
                 />

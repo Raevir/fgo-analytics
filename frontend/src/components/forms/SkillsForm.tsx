@@ -1,7 +1,6 @@
 import React, { useCallback } from "react";
 import { Skill, Servant, Trait } from "@shared/types";
 import TraitSelect from "../../ui/TraitSelect";
-import KanjiReadingFields from "../utils/KanjiReadingFields";
 import CustomSelect, { SelectOption } from "../../ui/CustomSelect";
 import Expandable from "../../ui/Expandable";
 import { PlusIcon } from '@heroicons/react/24/outline';
@@ -24,10 +23,8 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     servant_id: form.id,
     name_en: "",
     name_jp: "",
-    name_jp_furigana: [],
     description_en: "",
     description_jp: "",
-    description_jp_furigana: [],
     position: 1,
     cooldown: 1,
     level: 1,
@@ -157,12 +154,6 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
           </div>
 
 
-          {/* Name Kanji Readings */}
-          <KanjiReadingFields
-            readings={skill.name_jp_furigana || []}
-            onChange={(updated) => updateField(index, "name_jp_furigana", updated)}
-          />
-
           {/* Description Fields */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
@@ -202,12 +193,6 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
             </div>
           </div>
 
-
-          {/* Description Kanji Readings */}
-          <KanjiReadingFields
-            readings={skill.description_jp_furigana || []}
-            onChange={(updated) => updateField(index, "description_jp_furigana", updated)}
-          />
 
           {/* Other Fields */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">

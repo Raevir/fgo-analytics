@@ -13,8 +13,7 @@ export interface Servant {
   external_id: number;
   name_en: string;
   name_jp?: string;
-  name_jp_furigana?: KanjiReading[];
-  class: ServantClass;
+    class: ServantClass;
   is_grand: boolean;
   rarity: number;
   bond_level: number;

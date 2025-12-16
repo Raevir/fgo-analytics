@@ -166,11 +166,9 @@ export default function TraitSelect({
                   <HoverCard
                     text_en={trait.name_en}
                     text_jp={trait.name_jp}
-                    text_jp_furigana={trait.name_jp_furigana}
-                    text_2_en={trait.description_en}
+                                        text_2_en={trait.description_en}
                     text_2_jp={trait.description_jp}
-                    text_2_jp_furigana={trait.description_jp_furigana}
-                  />
+                                      />
                 </BorderWrapper>
               }
             />

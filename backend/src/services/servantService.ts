@@ -67,8 +67,7 @@ export class ServantService {
             external_id: row.external_id,
             name_en: row.name_en,
             name_jp: row.name_jp,
-            name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
-            class: row.class,
+                        class: row.class,
             is_grand: row.is_grand,
             rarity: row.rarity,
             bond_level: row.bond_level,
@@ -125,8 +124,7 @@ export class ServantService {
           external_id: row.external_id,
           name_en: row.name_en,
           name_jp: row.name_jp,
-          name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
-          class: row.class,
+                    class: row.class,
           is_grand: row.is_grand,
           rarity: row.rarity,
           bond_level: row.bond_level,
@@ -150,10 +148,10 @@ export class ServantService {
   async createServant(servant: Partial<Servant>): Promise<number> {
     const insertQuery = `
       INSERT INTO servants (
-        external_id, name_en, name_jp, name_jp_furigana, class, is_grand,
+        external_id, name_en, name_jp, class, is_grand,
         rarity, bond_level, bond_exp, bond_craft_essence,
         level, icon_url, portrait_url
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
 
     if (servant.class) {
@@ -169,8 +167,7 @@ export class ServantService {
       servant.external_id ?? null,
       servant.name_en ?? "",
       servant.name_jp ?? "",
-      JSON.stringify(servant.name_jp_furigana || []),
-      servant.class ?? null,
+            servant.class ?? null,
       servant.is_grand ?? 0,
       servant.rarity ?? null,
       servant.bond_level ?? null,
@@ -226,8 +223,7 @@ export class ServantService {
               external_id: "external_id",
               name_en: "name_en",
               name_jp: "name_jp",
-              name_jp_furigana: "name_jp_furigana",
-              class: "class",
+                            class: "class",
               is_grand: "is_grand",
               rarity: "rarity",
               bond_level: "bond_level",

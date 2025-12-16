@@ -1,5 +1,5 @@
 import db from '../database/connection';
-import { AppendSkill } from '../types';
+import { AppendSkill } from '@shared/types';
 
 export class AppendSkillService {
 
@@ -22,10 +22,8 @@ export class AppendSkillService {
           id: row.id,
           name_en: row.name_en,
           name_jp: row.name_jp,
-          name_jp_furigana: row.name_jp_furigana ? JSON.parse(row.name_jp_furigana) : undefined,
           description_en: row.description_en,
           description_jp: row.description_jp,
-          description_jp_furigana: row.description_jp_furigana ? JSON.parse(row.description_jp_furigana) : undefined,
           position: row.position,
           icon_url: row.icon_url,
           created_at: row.created_at

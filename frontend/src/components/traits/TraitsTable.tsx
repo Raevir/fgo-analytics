@@ -5,7 +5,6 @@ import { useLocale } from '../../context/LocaleContext';
 import { TraitType, TraitTarget, TRAIT_TYPE_LIST, TRAIT_TARGET_LIST } from '@shared/constants/traits';
 import CustomSelect, { SelectOption } from '../../ui/CustomSelect';
 import TraitBox from '../../ui/TraitBox';
-import KanjiReadingFields from '../utils/KanjiReadingFields';
 
 interface TraitsTableProps {
   traits: Trait[];
@@ -161,8 +160,7 @@ const TraitsTable: React.FC<TraitsTableProps> = ({ traits, createTrait, updateTr
     return <ChevronUpIcon className="w-4 h-4 text-gray-500 opacity-50" />;
   };
 
-  // Render editable field
-  const renderEditableField = (trait: Trait, field: string, value: any, type: 'text' | 'select' | 'textarea', options?: SelectOption[]) => {
+    const renderEditableField = (trait: Trait, field: string, value: any, type: 'text' | 'select' | 'textarea' | 'kanjiReading', options?: SelectOption[]) => {
     const isEditing = editingState.id === trait.id && editingState.field === field;
 
     if (isEditing) {
@@ -230,8 +228,7 @@ const TraitsTable: React.FC<TraitsTableProps> = ({ traits, createTrait, updateTr
   // Filter and sort traits
   const filteredAndSortedTraits = useMemo(() => {
     let filtered = traits.filter(trait => {
-      // Name filter (searches both English and Japanese names)
-      if (filters.name) {
+            if (filters.name) {
         const searchTerm = filters.name.toLowerCase();
         const matchesEn = trait.name_en.toLowerCase().includes(searchTerm);
         const matchesJp = trait.name_jp?.toLowerCase().includes(searchTerm);
@@ -499,16 +496,7 @@ const TraitsTable: React.FC<TraitsTableProps> = ({ traits, createTrait, updateTr
                 {renderEditableField(trait, 'name_jp', trait.name_jp, 'text')}
               </td>
 
-              {/* Name JP Furigana Column */}
-              <td className="px-4 py-3">
-                <KanjiReadingFields
-                  readings={trait.name_jp_furigana || []}
-                  onChange={(updated) => handleEditStart(trait.id, "name_jp_furigana", updated)}
-                />
-              </td>
-
-              {/* Type Column */}
-              <td className="px-4 py-3">
+              <td className="relative px-4 py-3">
                 {renderEditableField(trait, 'type', trait.type, 'select', TRAIT_TYPE_LIST.map(type => ({ key: type.key, name: type.name })))}
               </td>
 
@@ -525,14 +513,6 @@ const TraitsTable: React.FC<TraitsTableProps> = ({ traits, createTrait, updateTr
               {/* Description JP Column */}
               <td className="px-4 py-3">
                 {renderEditableField(trait, 'description_jp', trait.description_jp, 'textarea')}
-              </td>
-
-              {/* Description JP Furigana Column */}
-              <td className="px-4 py-3">
-                <KanjiReadingFields
-                  readings={trait.name_jp_furigana || []}
-                  onChange={(updated) => handleEditStart(trait.id, "name_jp_furigana", updated)}
-                />
               </td>
 
               {/* Preview Column */}

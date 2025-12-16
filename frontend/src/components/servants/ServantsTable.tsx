@@ -322,8 +322,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                           <LocalizedName
                             text_en={servant.name_en}
                             text_jp={servant.name_jp}
-                            text_jp_furigana={servant.name_jp_furigana}
-                            locale={locale}
+                                                        locale={locale}
                           />
                         }
                         tooltip={
@@ -333,8 +332,7 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                             <HoverCard
                               text_en={servant.name_en}
                               text_jp={servant.name_jp}
-                              text_jp_furigana={servant.name_jp_furigana}
-                            />
+                                                          />
                           </BorderWrapper>
                         }
                       />
@@ -467,11 +465,9 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                                     <HoverCard
                                       text_en={skill.name_en}
                                       text_jp={skill.name_jp}
-                                      text_jp_furigana={skill.name_jp_furigana}
-                                      text_2_en={skill.description_en}
+                                                                            text_2_en={skill.description_en}
                                       text_2_jp={skill.description_jp}
-                                      text_2_jp_furigana={skill.description_jp_furigana}
-                                      imageURL={skill.icon_url}
+                                                                            imageURL={skill.icon_url}
                                       traits={skill.traits}
                                       imageOverlay={
                                         skill.level !== 0 ? (
@@ -532,11 +528,9 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                               <HoverCard
                                 text_en={appendSkill.name_en}
                                 text_jp={appendSkill.name_jp}
-                                text_jp_furigana={appendSkill.name_jp_furigana}
-                                text_2_en={appendSkill.description_en}
+                                                                text_2_en={appendSkill.description_en}
                                 text_2_jp={appendSkill.description_jp}
-                                text_2_jp_furigana={appendSkill.description_jp_furigana}
-                                imageURL={appendSkill.icon_url}
+                                                                imageURL={appendSkill.icon_url}
                                 imageOverlay={
                                   appendSkill.level !== 0 ? (
                                     <div className={`
@@ -581,11 +575,9 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                             <HoverCard
                               text_en={np.name_en}
                               text_jp={np.name_jp}
-                              text_jp_furigana={np.name_jp_furigana}
-                              text_2_en={np.description_en}
+                                                            text_2_en={np.description_en}
                               text_2_jp={np.description_jp}
-                              text_2_jp_furigana={np.description_jp_furigana}
-                              imageURL={np.icon_url}
+                                                            imageURL={np.icon_url}
                               traits={np.traits}
                             />
                           </BorderWrapper>
@@ -640,11 +632,9 @@ const ServantsTable: React.FC<ServantsTableProps> = ({
                                     <HoverCard
                                       text_en={trait.name_en}
                                       text_jp={trait.name_jp}
-                                      text_jp_furigana={trait.name_jp_furigana}
-                                      text_2_en={trait.description_en}
+                                                                            text_2_en={trait.description_en}
                                       text_2_jp={trait.description_jp}
-                                      text_2_jp_furigana={trait.description_jp_furigana}
-                                    />
+                                                                          />
                                   </BorderWrapper>
                                 }
                               />
