@@ -2,7 +2,7 @@ import { useState, useRef, useCallback, useEffect, useLayoutEffect } from 'react
 import ReactDOM from 'react-dom';
 
 interface UsePortalComponentOptions {
-  wrapperRef: React.MutableRefObject<HTMLElement | null>;
+  wrapperRef?: React.MutableRefObject<HTMLElement | null>;
   container?: Element | DocumentFragment;
   className?: string;
   style?: React.CSSProperties;
@@ -10,7 +10,6 @@ interface UsePortalComponentOptions {
     initial?: any;
     animate?: any;
     exit?: any;
-    transition?: any;
   };
   zIndex?: number;
   initialOpen?: boolean;
@@ -25,17 +24,18 @@ export default function usePortalComponent({
   initialOpen = false
 }: UsePortalComponentOptions) {
   const [isPortalOpen, setIsPortalOpen] = useState(initialOpen);
-  const [portalStyle, setPortalStyle] = useState<{ top: number; left: number; width: number }>({
+  const [portalStyle, setPortalStyle] = useState<{ top: number; left: number; width?: number; }>({
     top: 0,
     left: 0,
-    width: 0
   });
 
   const portalRef = useRef<HTMLDivElement | null>(null);
 
   const updatePortalPosition = useCallback(() => {
+    if (!wrapperRef) return;
     const wr = wrapperRef.current;
     if (!wr) return;
+
     const rect = wr.getBoundingClientRect();
     setPortalStyle({
       top: rect.bottom + window.scrollY,
@@ -75,7 +75,7 @@ export default function usePortalComponent({
       const target = e.target as Node | null;
       if (!target) return;
 
-      // Don't close if clicking on trigger or portal content
+      // don't close if clicking on trigger or portal content
       if (wrapperRef?.current?.contains(target)) return;
       if (portalRef?.current?.contains(target)) return;
 
@@ -130,6 +130,7 @@ export default function usePortalComponent({
     openPortal,
     closePortal,
     togglePortal,
+    setPortalStyle,
     updatePortalPosition,
     PortalComponent,
     portalRef
