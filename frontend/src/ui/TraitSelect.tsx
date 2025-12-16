@@ -15,7 +15,7 @@ interface TraitSelectProps {
   selectedTraits: Trait[];
   traitSelect: (...args: any[]) => void;
   traitRemove: (...args: any[]) => void;
-  useApplyTo?: boolean;
+  useAdditionalInput?: boolean;
   placeholder?: string;
   className?: string;
 }
@@ -25,7 +25,7 @@ export default function TraitSelect({
   selectedTraits,
   traitSelect,
   traitRemove,
-  useApplyTo = false,
+  useAdditionalInput = false,
   placeholder = "Search traits...",
   className = ""
 }: TraitSelectProps) {
@@ -34,7 +34,7 @@ export default function TraitSelect({
   const [traits, setTraits] = useState<Trait[]>([]);
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
-  const [appliesTo, setAppliesTo] = useState<string>('');
+  const [additionalInput, setAdditionalInput] = useState<string>('');
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
 
   const wrapperRef = useRef<HTMLDivElement | null>(null);
@@ -70,12 +70,12 @@ export default function TraitSelect({
   );
 
   const handleTraitSelect = useCallback((trait: Trait) => {
-    traitSelect({ ...trait, applies_to: appliesTo || undefined });
+    traitSelect({ ...trait, applies_to: additionalInput || undefined });
     setQuery('');
     setHighlightedIndex(-1);
     setTimeout(() => updatePortalPosition(), 0);
     inputRef.current?.focus();
-  }, [traitSelect, appliesTo]);
+  }, [traitSelect, additionalInput]);
 
   const handleKeyDown = useCallback((e: KeyboardEvent<HTMLInputElement>) => {
     switch (e.key) {
@@ -113,9 +113,7 @@ export default function TraitSelect({
     setHighlightedIndex(-1);
   }, []);
 
-  const handleInputFocus = () => {
-    openPortal();
-  };
+  const handleInputFocus = () => openPortal();
 
   return (
     <div ref={wrapperRef} className={`relative w-full ${className}`}>
@@ -127,12 +125,12 @@ export default function TraitSelect({
           inputRef.current?.focus();
         }}
       >
-        {useApplyTo && (
+        {useAdditionalInput && (
           <input
             className="w-24 bg-gray-800 border border-gray-600 rounded px-2 py-1 text-sm text-gray-200"
-            value={appliesTo}
+            value={additionalInput}
             placeholder='Applies to...'
-            onChange={(e) => setAppliesTo(e.target.value)}
+            onChange={(e) => setAdditionalInput(e.target.value)}
             onClick={(e) => e.stopPropagation()}
           />
         )}
@@ -166,9 +164,9 @@ export default function TraitSelect({
                   <HoverCard
                     text_en={trait.name_en}
                     text_jp={trait.name_jp}
-                                        text_2_en={trait.description_en}
+                    text_2_en={trait.description_en}
                     text_2_jp={trait.description_jp}
-                                      />
+                  />
                 </BorderWrapper>
               }
             />
