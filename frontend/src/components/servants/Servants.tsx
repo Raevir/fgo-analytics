@@ -17,7 +17,97 @@ const clearFilterState = {
   all_traits: [],
   servant_traits: [],
   skill_traits: [],
-  np_traits: []
+  np_traits: [],
+  limit: 50,
+  page: 1
+};
+
+function PaginationControls({
+  pagination,
+  handlePageChange
+}: {
+  pagination: PaginationMetadata | null;
+  handlePageChange: (page: number) => void;
+}) {
+  if (!pagination || pagination.total_pages <= 1) return null;
+
+  const { page, total_pages } = pagination;
+  const pages = [];
+  
+  const startPage = Math.max(1, page - 2);
+  const endPage = Math.min(total_pages, page + 2);
+  
+  for (let i = startPage; i <= endPage; i++) {
+    pages.push(i);
+  }
+
+  return (
+    <div className="flex items-center justify-between bg-gray-900 border border-gray-700 rounded-lg p-4 mt-6">
+      <div className="text-sm text-gray-400">
+        Showing {((page - 1) * pagination.limit) + 1} to {Math.min(page * pagination.limit, pagination.total)} of {pagination.total} servants
+      </div>
+      
+      <div className="flex items-center space-x-2">
+        <button
+          onClick={() => handlePageChange(page - 1)}
+          disabled={page <= 1}
+          className="px-3 py-2 flex items-center bg-gray-700 text-gray-300 rounded-lg hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+        >
+          <ChevronLeftIcon className="h-4 w-4 mr-1" />
+          Previous
+        </button>
+        
+        <div className="flex space-x-1">
+          {startPage > 1 && (
+            <>
+              <button
+                onClick={() => handlePageChange(1)}
+                className="px-3 py-2 bg-gray-700 text-gray-300 rounded-lg hover:bg-gray-600 transition-colors duration-200"
+              >
+                1
+              </button>
+              {startPage > 2 && <span className="px-2 py-2 text-gray-500">...</span>}
+            </>
+          )}
+          
+          {pages.map(pageNum => (
+            <button
+              key={pageNum}
+              onClick={() => handlePageChange(pageNum)}
+              className={`px-3 py-2 rounded-lg transition-colors duration-200 ${
+                pageNum === page
+                  ? 'bg-gold text-gray-900 font-semibold'
+                  : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+              }`}
+            >
+              {pageNum}
+            </button>
+          ))}
+          
+          {endPage < total_pages && (
+            <>
+              {endPage < total_pages - 1 && <span className="px-2 py-2 text-gray-500">...</span>}
+              <button
+                onClick={() => handlePageChange(total_pages)}
+                className="px-3 py-2 bg-gray-700 text-gray-300 rounded-lg hover:bg-gray-600 transition-colors duration-200"
+              >
+                {total_pages}
+              </button>
+            </>
+          )}
+        </div>
+        
+        <button
+          onClick={() => handlePageChange(page + 1)}
+          disabled={page >= total_pages}
+          className="px-3 py-2 flex items-center bg-gray-700 text-gray-300 rounded-lg hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+        >
+          Next
+          <ChevronRightIcon className="h-4 w-4 ml-1" />
+        </button>
+      </div>
+    </div>
+  );
 };
 
 const Servants: React.FC = () => {
@@ -26,6 +116,7 @@ const Servants: React.FC = () => {
   const [servants, setServants] = useState<Servant[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [pagination, setPagination] = useState<PaginationMetadata | null>(null);
   const [totalServants, setTotalServants] = useState(0);
   const [editedServant, setEditedServant] = useState<Servant | null | undefined>(null);
 
@@ -64,7 +155,14 @@ const Servants: React.FC = () => {
     try {
       const response = await ServantAPI.createServant(createServantData);
       const createdServant = response.data;
-      setServants(prev => [...prev, createdServant]);
+
+      if (pagination && pagination.page === 1 && servants.length < pagination.limit) {
+      setServants(prev => [createdServant, ...prev]);
+setPagination(prev => prev ? { ...prev, total: prev.total + 1 } : null);
+      } else {
+        loadServants(filters || undefined);
+      }
+
       showToast("Servant created successfully", "success")
     } catch (err) {
       console.error('Error creating servant:', err);
@@ -90,6 +188,13 @@ const Servants: React.FC = () => {
     try {
       await ServantAPI.deleteServant(id);
       setServants(prev => prev.filter(servant => servant.id !== id));
+
+      setPagination(prev => prev ? {
+        ...prev,
+        total: prev.total - 1,
+        total_pages: Math.ceil((prev.total - 1) / prev.limit)
+      } : null);
+
       setTotalServants(prev => prev - 1);
       showToast("Servant deleted successfully", "success")
     } catch (err) {
@@ -265,6 +370,24 @@ const Servants: React.FC = () => {
           <div className="text-gray-400 text-lg mb-2">No servants found</div>
           <p className="text-gray-500">Try adjusting your filters or add some servants to get started.</p>
         </div>
+      ) : (
+        <>
+          <PaginationControls
+            pagination={pagination}
+            handlePageChange={handlePageChange}
+          />
+
+          <ServantsTable
+            servants={servants}
+            setEditedServant={setEditedServant}
+            deleteServant={handleServantDelete}
+          />
+
+          <PaginationControls
+            pagination={pagination}
+            handlePageChange={handlePageChange}
+          />
+        </>
       )}
 
       {/* Edit Form Modal */}

@@ -4,7 +4,10 @@ import {
   Servant,
   Trait,
   APIResponse,
-  AppendSkill
+  PaginatedData,
+  AppendSkill,
+  ServantFilterRequest,
+  ServantWithBondFilter
 } from '@shared/types';
 
 const API_BASE_URL = '/api';
@@ -17,8 +20,14 @@ const api = axios.create({
 });
 
 export class ServantAPI {
-  static async getServants(): Promise<APIResponse<Servant[]>> {
-    return apiCall(api.get('/servants'));
+  // Get servants according to filters and pagination
+  static async getServants(filters: ServantFilterRequest): Promise<APIResponse<PaginatedData<Servant[]>>> {
+    return apiCall(api.post('/servants', filters));
+  }
+
+  // Get servants with bond filters
+  static async getServantsBondFilter(filters: ServantFilterRequest): Promise<APIResponse<PaginatedData<ServantWithBondFilter[]>>> {
+    return apiCall(api.post('/servants/bond-filter', filters));
   }
 
   // Get servant by ID
@@ -28,7 +37,7 @@ export class ServantAPI {
 
   // Create new servant
   static async createServant(servant: Partial<Servant>): Promise<APIResponse<Servant>> {
-    return apiCall(api.post('/servants', servant));
+    return apiCall(api.post('/servants/create', servant));
   }
 
   // Update servant
