@@ -15526,5 +15526,41 @@
     "level": 1,
     "upgrade": 0,
     "icon_url": "/media/icons/skill/Selfheal.webp"
+  },
+  {
+    "servant_external_id": 461,
+    "name_en": "Finis Dracon EX",
+    "name_jp": "フィニス・ドラコーン EX",
+    "description_en": "Charges own NP gauge every turn for 5 turns.\nGrants self Debuff Immunity for 1 time, 5 turns.\nIncreases own buff removal resistance for 1 time, 5 turns.\nGrants self Debuff Regeneration for 5 turns. (Treated as buff) [Demerit]\n( Deals 1000 damage to self every turn for 5 turns.)",
+    "description_jp": "自身に 毎ターンNP獲得を付与 (5T/ 50%)\n 弱体無効を付与 (1回/5T)\n 強化解除耐性アップ (1回/5T)\n毎ターンHP1000減少状態付与強化扱い(5T)【デメリット】",
+    "position": 1,
+    "cooldown": 8,
+    "level": 1,
+    "upgrade": 0,
+    "icon_url": "/media/icons/skill/NPturn.webp"
+  },
+  {
+    "servant_external_id": 461,
+    "name_en": "Rex Miroir A",
+    "name_jp": "レックス・ミロワール A",
+    "description_en": "Increases party's attack for 3 turns.\nIncreases party's critical damage for 3 turns.\nIncreases party's critical attack chance resistance for 3 turns.\nGains critical stars.",
+    "description_jp": "味方全体の 攻撃力アップ (3T/ 20%)\n クリ威力アップ (3T/ 30%)\n 被クリ発生耐性アップ (3T)\n+ スター獲得 (50個)",
+    "position": 2,
+    "cooldown": 6,
+    "level": 1,
+    "upgrade": 0,
+    "icon_url": "/media/icons/skill/Atk_up.webp"
+  },
+  {
+    "servant_external_id": 461,
+    "name_en": "Ynys Wydryn -",
+    "name_jp": "エニス・グイトリン -",
+    "description_en": "Grants self Anti-Purge Defense for 2 attacks, 3 turns.\nIncreases own Buster performance for 3 turns.\nReduces party's skill cooldown by 2.\nTooltip for 25px|link=ⓘThis effect is unremovable. 500% Chance to grant self delayed debuff for 3 turns. (Treated as buff, Ignores  Debuff Resistance and  Immunity.) [Demerit]\n(Grants self the effects below after 3 turns:\nTooltip for 25px|link=ⓘThis effect is unremovable. 500% Chance to grant them Dream of Lake Waters debuff for N turns.\n<N: Based on Skill Level.\nTooltip for 25px|link=ⓘThis effect is unremovable. Dream of Lake Waters: Similar to Stun, unlike Stun this status will ignore  Debuff Resistance and  Immunity, and affected target would be unable to be selected as  Sacrifice, and  seal their Order Change.>)",
+    "description_jp": "自身に対粛正防御状態を付与(2回/3T)\n バスター性能アップ (3T/ 50%)\n+味方全体のCT2短縮\n+自身に「3ターン後に自身に〔湖水の夢〕状態特殊な睡眠状態、耐性無効・解除不能・生贄選択不能・オーダーチェンジ不能(6T、Lv.6で4T、Lv.10で2T)を付与する状態」を付与耐性無効・解除不能(3ターン)【デメリット】",
+    "position": 3,
+    "cooldown": 10,
+    "level": 1,
+    "upgrade": 0,
+    "icon_url": "/media/icons/skill/Antipurgedefense.webp"
   }
 ]

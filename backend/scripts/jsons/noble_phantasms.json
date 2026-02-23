@@ -2266,5 +2266,14 @@
     "description_jp": "自身の バスター性能アップ (3T/OC:10〜30%)\n+敵全体に強力な攻撃\n攻撃 強化解除\n 呪いを付与 (3T/1000)\n やけどを付与 (3T/1000)",
     "level": 0,
     "upgrade": 0
+  },
+  {
+    "servant_external_id": 461,
+    "name_en": "Excalibur Excelsus\nAnd thus, the Sword of Promised Victory",
+    "name_jp": "かくて、約束された勝利の剣",
+    "description_en": "Ignores Invincibility for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.Deals damage to all enemies. Deals 200% extra damage against Threat to Humanity enemies. Deals 200% extra damage against Threat to Humanity enemies. Tooltip for 25px|link= Deals 200% extra damage against Threat to Humanity enemies.ⓘThis value deals 100% = 1.0x and multiplied by base NP Damage. For more information about damage formula, see Battle pages. Increases party's attack by 20% for 3 turns. Charges party's NP gauge by 20%. Overcharges party's NP by 1 stage for 1 time, 3 turns. Recovers party's HP by 2000.\nIncreases own NP damage for 1 turn. (Activates first)(Activates first)This effect activates first before dealing damage.",
+    "description_jp": "自身に 無敵貫通を付与 (1T)\n 宝具威力アップ (1T/OC:20〜60%)\n+敵全体に強力な人類の脅威 特攻攻撃 (200%)\n+味方全体の 攻撃力アップ (3T/20%)\n NPチャージ (20%)\n OC1増加 (1回/3T)\n HP回復 (2000)",
+    "level": 0,
+    "upgrade": 0
   }
 ]

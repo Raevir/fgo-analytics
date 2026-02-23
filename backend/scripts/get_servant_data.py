@@ -555,7 +555,7 @@ class FGOServantScrapper:
             prompt="Select servant",
             list_description="Matching servants (best matches first):",
             choices_list=matches,
-            reverse=True,
+            reverse=True, 
             display_func=lambda cls: f"S: {cls['similarity']:.2f} - {cls['name']}"
         )
 

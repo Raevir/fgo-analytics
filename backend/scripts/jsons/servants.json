@@ -3292,5 +3292,18 @@
     "level": 0,
     "icon_url": "/media/icons/servant/S458A4IconRaw.webp",
     "portrait_url": "/media/portraits/servant/S458_Stage4.webp"
+  },
+  {
+    "external_id": 461,
+    "name_en": "Lord Logres",
+    "name_jp": "ロード・ログレス",
+    "class": "SABER",
+    "rarity": 5,
+    "bond_level": 0,
+    "bond_exp": 0,
+    "bond_craft_essence": 1,
+    "level": 0,
+    "icon_url": "/media/icons/servant/S461A4IconRaw.webp",
+    "portrait_url": "/media/portraits/servant/S461_Stage4.webp"
   }
 ]

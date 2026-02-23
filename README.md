@@ -8,25 +8,22 @@ A comprehensive web application for analyzing Fate/Grand Order (FGO) game data, 
 - **Advanced Filtering**: Filter servants by class, level, traits, and more
 - **Image Display**: View servant images directly in the table
 - **Data Analytics**: Track servant progression and statistics
-- **Responsive Design**: Works on desktop and mobile devices
 
 ## 🛠️ Technology Stack
 
-- **Frontend**: React 18 + TypeScript + Vite
+- **Frontend**: React 18 + TypeScript + Vite + Tailwind CSS
 - **Backend**: Node.js + Express + TypeScript
 - **Database**: SQLite3
-- **Styling**: Tailwind CSS + Headless UI
-- **Build Tool**: Vite
-- **Package Manager**: npm
 
 ## 📋 Requirements
 
-- Node.js 18+ 
+- Node.js 18+
 - npm 9+
 
 ## 🚀 Getting Started
 
 ### 1. Clone the repository
+
 ```bash
 git clone https://gitlab.com/Reavir/fgo-analytics.git
 cd fgo-analytics
@@ -35,11 +32,13 @@ cd fgo-analytics
 ### Run shell scripts
 
 ### 2. Install dependencies
+
 ```bash
 setup.bat
 ```
 
 ### 3. Run the app
+
 ```bash
 start.bat
 ```
@@ -47,6 +46,7 @@ start.bat
 ### Or manually
 
 ### 2. Install dependencies
+
 ```bash
 # Install backend dependencies
 cd backend
@@ -58,12 +58,14 @@ npm install
 ```
 
 ### 3. Set up the database
+
 ```bash
 cd ../backend
 npm run db:setup
 ```
 
 ### 4. Start the development servers
+
 ```bash
 # Start backend server (from backend directory)
 npm run dev
@@ -103,6 +105,7 @@ fgo-analytics/
 ## 🔧 Available Scripts
 
 ### Backend
+
 - `npm run dev` - Start development server with hot reload
 - `npm run build` - Build for production
 - `npm run start` - Start production server
@@ -110,6 +113,7 @@ fgo-analytics/
 - `npm run db:seed` - Seed database with sample data
 
 ### Frontend
+
 - `npm run dev` - Start development server
 - `npm run build` - Build for production
 - `npm run preview` - Preview production build

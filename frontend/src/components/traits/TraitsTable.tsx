@@ -127,6 +127,9 @@ const TraitsTable: React.FC<TraitsTableProps> = ({ traits, createTrait, updateTr
       await createTrait(newTrait);
       setNewTrait({
         name_en: '',
+        name_jp: '',
+        description_en: '',
+        description_jp: '',
         type: TraitType.NEUTRAL,
         target: TraitTarget.SELF
       });
@@ -160,62 +163,38 @@ const TraitsTable: React.FC<TraitsTableProps> = ({ traits, createTrait, updateTr
     return <ChevronUpIcon className="w-4 h-4 text-gray-500 opacity-50" />;
   };
 
-    const renderEditableField = (trait: Trait, field: string, value: any, type: 'text' | 'select' | 'textarea' | 'kanjiReading', options?: SelectOption[]) => {
+  const renderEditableField = (trait: Trait, field: string, value: any, type: 'text' | 'select' | 'textarea' | 'kanjiReading', options?: SelectOption[]) => {
     const isEditing = editingState.id === trait.id && editingState.field === field;
 
     if (isEditing) {
       return (
-        <div className="flex items-center gap-2">
-          {type === 'text' && (
-            <input
-              type="text"
-              value={editingState.value}
-              onChange={(e) => setEditingState(prev => ({ ...prev, value: e.target.value }))}
-              className="w-full px-2 py-1 text-sm bg-gray-700 border border-gray-500 rounded text-white focus:outline-none focus:ring-1 focus:ring-gold"
-              autoFocus
-            />
-          )}
-          {type === 'textarea' && (
-            <textarea
-              value={editingState.value}
-              onChange={(e) => setEditingState(prev => ({ ...prev, value: e.target.value }))}
-              className="w-full px-2 py-1 text-sm bg-gray-700 border border-gray-500 rounded text-white focus:outline-none focus:ring-1 focus:ring-gold"
-              rows={2}
-              autoFocus
-            />
-          )}
-          {type === 'select' && options && (
-            <CustomSelect
-              value={editingState.value}
-              onChange={(val) => setEditingState(prev => ({ ...prev, value: val }))}
-              options={options}
-              placeholder="Select..."
-            />
-          )}
-          <button
-            onClick={handleEditSave}
-            className="p-1 text-green-400 hover:text-green-300"
-            title="Save"
-          >
-            <CheckIcon className="w-4 h-4" />
-          </button>
-          <button
-            onClick={handleEditCancel}
-            className="p-1 text-red-400 hover:text-red-300"
-            title="Cancel"
-          >
-            <XMarkIcon className="w-4 h-4" />
-          </button>
+        <div>
+          <div>
+            {type === 'text' && (
+              <input type="text" value={editingState.value} onChange={e => setEditingState(prev => ({ ...prev, value: e.target.value }))} className="w-full px-2 py-1 text-sm bg-gray-700 border border-gray-500 rounded text-white focus:outline-none focus:ring-1 focus:ring-gold" autoFocus />
+            )}
+            {type === 'textarea' && (
+              <textarea value={editingState.value} onChange={e => setEditingState(prev => ({ ...prev, value: e.target.value }))} className="w-full px-2 py-1 text-sm bg-gray-700 border border-gray-500 rounded text-white focus:outline-none focus:ring-1 focus:ring-gold" rows={2} autoFocus />
+            )}
+            {type === 'select' && options && (
+              <CustomSelect value={editingState.value} onChange={val => setEditingState(prev => ({ ...prev, value: val }))} options={options} placeholder="Select..." />
+            )}
+          </div>
+          <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex flex-row">
+            <button onClick={handleEditSave} className="p-1 text-green-400 hover:text-green-300" title="Save">
+              <CheckIcon className="w-4 h-4" />
+            </button>
+            <button onClick={handleEditCancel} className="p-1 text-red-400 hover:text-red-300" title="Cancel">
+              <XMarkIcon className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       );
     }
 
     return (
-      <div
-        className="cursor-pointer hover:bg-gray-700/50 px-2 py-1 rounded transition-colors"
-        onClick={() => handleEditStart(trait.id, field, value)}
-        title="Click to edit"
-      >
+      <div className="cursor-pointer hover:bg-gray-700/50 px-2 py-1 rounded transition-colors"
+        onClick={() => handleEditStart(trait.id, field, value)} title="Click to edit">
         {type === 'select' && options ? (
           options.find(opt => opt.key === value)?.name || value
         ) : (
@@ -228,7 +207,7 @@ const TraitsTable: React.FC<TraitsTableProps> = ({ traits, createTrait, updateTr
   // Filter and sort traits
   const filteredAndSortedTraits = useMemo(() => {
     let filtered = traits.filter(trait => {
-            if (filters.name) {
+      if (filters.name) {
         const searchTerm = filters.name.toLowerCase();
         const matchesEn = trait.name_en.toLowerCase().includes(searchTerm);
         const matchesJp = trait.name_jp?.toLowerCase().includes(searchTerm);
@@ -294,7 +273,7 @@ const TraitsTable: React.FC<TraitsTableProps> = ({ traits, createTrait, updateTr
         <thead className="bg-gray-700 sticky -top-0.5 z-50">
           {/* Header row with sortable columns */}
           <tr>
-            <th className="px-4 py-3 text-left text-base font-medium text-gray-300 tracking-wider">
+            <th className="px-4 py-3 text-center text-base font-medium text-gray-300 uppercase tracking-wider">
               <button
                 onClick={() => handleSort('name_en')}
                 className="flex items-center uppercase gap-1 hover:text-gold transition-colors"
@@ -303,13 +282,13 @@ const TraitsTable: React.FC<TraitsTableProps> = ({ traits, createTrait, updateTr
                 {getSortIcon('name_en')}
               </button>
             </th>
-            <th className="px-4 py-3 text-left text-base font-medium text-gray-300 tracking-wider">
+            <th className="px-4 py-3 text-center text-base font-medium text-gray-300 uppercase tracking-wider">
               Name (JP)
             </th>
-            <th className="px-4 py-3 text-left text-base font-medium text-gray-300 tracking-wider">
+            <th className="px-4 py-3 text-center text-base font-medium text-gray-300 uppercase tracking-wider">
               Name (JP) Furigana
             </th>
-            <th className="px-4 py-3 text-left text-base font-medium text-gray-300 tracking-wider">
+            <th className="px-4 py-3 text-center text-base font-medium text-gray-300 uppercase tracking-wider">
               <button
                 onClick={() => handleSort('type')}
                 className="flex items-center uppercase gap-1 hover:text-gold transition-colors"
@@ -318,7 +297,7 @@ const TraitsTable: React.FC<TraitsTableProps> = ({ traits, createTrait, updateTr
                 {getSortIcon('type')}
               </button>
             </th>
-            <th className="px-4 py-3 text-left text-base font-medium text-gray-300 tracking-wider">
+            <th className="px-4 py-3 text-center text-base font-medium text-gray-300 uppercase tracking-wider">
               <button
                 onClick={() => handleSort('target')}
                 className="flex items-center uppercase gap-1 hover:text-gold transition-colors"
@@ -327,19 +306,19 @@ const TraitsTable: React.FC<TraitsTableProps> = ({ traits, createTrait, updateTr
                 {getSortIcon('target')}
               </button>
             </th>
-            <th className="px-4 py-3 text-left text-base font-medium text-gray-300 tracking-wider">
+            <th className="px-4 py-3 text-center text-base font-medium text-gray-300 uppercase tracking-wider">
               Description (EN)
             </th>
-            <th className="px-4 py-3 text-left text-base font-medium text-gray-300 tracking-wider">
+            <th className="px-4 py-3 text-center text-base font-medium text-gray-300 uppercase tracking-wider">
               Description (JP)
             </th>
-            <th className="px-4 py-3 text-left text-base font-medium text-gray-300 tracking-wider">
+            <th className="px-4 py-3 text-center text-base font-medium text-gray-300 uppercase tracking-wider">
               Description (JP) Furigana
             </th>
-            <th className="px-4 py-3 text-center text-base font-medium text-gray-300 tracking-wider">
+            <th className="px-4 py-3 text-center text-base font-medium text-gray-300 uppercase tracking-wider">
               Preview
             </th>
-            <th className="px-4 py-3 text-left text-base font-medium text-gray-300 uppercase tracking-wider">
+            <th className="px-4 py-3 text-center text-base font-medium text-gray-300 uppercase tracking-wider">
               Actions
             </th>
           </tr>
@@ -394,6 +373,7 @@ const TraitsTable: React.FC<TraitsTableProps> = ({ traits, createTrait, updateTr
             </th>
           </tr>
         </thead>
+
         <tbody>
           {/* New trait row */}
           {isAddingNew && (
@@ -486,13 +466,11 @@ const TraitsTable: React.FC<TraitsTableProps> = ({ traits, createTrait, updateTr
 
           {filteredAndSortedTraits.map((trait) => (
             <tr key={trait.id} className="border-b border-gray-800 hover:bg-gray-800/30">
-              {/* Name EN Column */}
-              <td className="px-4 py-3">
+              <td className="relative px-4 py-3">
                 {renderEditableField(trait, 'name_en', trait.name_en, 'text')}
               </td>
 
-              {/* Name JP Column */}
-              <td className="px-4 py-3">
+              <td className="relative px-4 py-3">
                 {renderEditableField(trait, 'name_jp', trait.name_jp, 'text')}
               </td>
 
@@ -500,18 +478,15 @@ const TraitsTable: React.FC<TraitsTableProps> = ({ traits, createTrait, updateTr
                 {renderEditableField(trait, 'type', trait.type, 'select', TRAIT_TYPE_LIST.map(type => ({ key: type.key, name: type.name })))}
               </td>
 
-              {/* Target Column */}
-              <td className="px-4 py-3">
+              <td className="relative px-4 py-3">
                 {renderEditableField(trait, 'target', trait.target, 'select', TRAIT_TARGET_LIST.map(target => ({ key: target.key, name: target.name })))}
               </td>
 
-              {/* Description EN Column */}
-              <td className="px-4 py-3">
+              <td className="relative px-4 py-3">
                 {renderEditableField(trait, 'description_en', trait.description_en, 'textarea')}
               </td>
 
-              {/* Description JP Column */}
-              <td className="px-4 py-3">
+              <td className="relative px-4 py-3">
                 {renderEditableField(trait, 'description_jp', trait.description_jp, 'textarea')}
               </td>
 

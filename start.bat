@@ -23,7 +23,7 @@ if "%1"=="--build" (
 if "%1"=="--stop" set STOP_SERVICES=true
 
 echo ========================================
-echo    FGO Analytics - Build & Run Script
+echo    FGO Analytics - Build and Run Script
 echo ========================================
 echo.
 echo Arguments detected:
