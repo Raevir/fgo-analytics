@@ -1,13 +1,18 @@
 // Brings the FGO game data in from Atlas Academy: run it by hand when the game adds servants.
 //
-//   npm run sync -- --dry-run          what would change, nothing written (needs no keys)
+//   npm run sync dry-run               what would change, nothing written (needs no keys)
 //   npm run sync                       servants new since the last sync, and ones now released in NA
-//   npm run sync -- --only=2,487       just these (numbers from the game's list), fetched again
-//   npm run sync -- --all              every servant again (after an update changed old ones)
-//   options: --limit=N, --skip-images, --refresh-images (upload images again even if stored)
+//   npm run sync only=2,487            just these (numbers from the game's list), fetched again
+//   npm run sync all                   every servant again (after an update changed old ones)
+//   options: limit=N, skip-images, refresh-images (upload images again even if stored)
 //
-// Writes to the hub's Supabase project with the service-role key, from modules/fgo/.env
-// (.env.example). Tables: rae-hub supabase/migrations/*_fgo.sql. Mapping: atlas.mjs.
+// Options are written without dashes: PowerShell drops the `--` of `npm run sync -- --only=...`,
+// and npm then takes `--only`, `--all` and `--dry-run` as its own settings. (`--only=2,487` still
+// works where it gets through, e.g. `node scripts/sync-atlas.mjs --only=2,487`.)
+//
+// Writes to the hub's Supabase project with the service-role key from modules/fgo/.env
+// (.env.example); the project's URL may come from the hub's .env instead (VITE_SUPABASE_URL).
+// Tables: rae-hub supabase/migrations/*_fgo.sql. Mapping: atlas.mjs.
 //
 // Politely: one Atlas request at a time with a pause between them, a plain User-Agent, and Atlas's
 // responses kept in .cache/ (by Atlas's data version, so a re-run fetches nothing new). Many
@@ -23,13 +28,26 @@ const BUCKET = "fgo-art";
 const BULK_FROM = 40;
 const PAUSE_MS = { api: 1000, image: 250 };
 
+const OPTIONS = ["dry-run", "only", "all", "limit", "skip-images", "refresh-images"];
+
+// `only=2,487`, `--only=2,487` or, as PowerShell passes a list, `only=2 487`.
 const args = Object.fromEntries(process.argv.slice(2).map(arg => {
-  const [key, value] = arg.replace(/^--/, "").split("=");
-  return [key, value ?? true];
+  const [key, ...value] = arg.replace(/^--?/, "").split("=");
+  if (!OPTIONS.includes(key)) {
+    console.error(`Unknown option "${arg}". Options: ${OPTIONS.join(", ")} (see the top of scripts/sync-atlas.mjs).`);
+    process.exit(1);
+  }
+  return [key, value.length ? value.join("=") : true];
 }));
 const dryRun = !!args["dry-run"];
-const only = typeof args.only === "string" ? new Set(args.only.split(",").map(Number)) : null;
+const only = typeof args.only === "string"
+  ? new Set(args.only.split(/[\s,]+/).filter(Boolean).map(Number))
+  : null;
 const limit = args.limit ? Number(args.limit) : Infinity;
+if (only && [...only].some(Number.isNaN)) {
+  console.error(`"only" takes numbers from the game's servant list, e.g. only=2,487.`);
+  process.exit(1);
+}
 
 // ---- Atlas, politely ------------------------------------------------------------------------------
 
@@ -82,10 +100,14 @@ async function storedImages(supabase, folder) {
 
 // ---- Run ------------------------------------------------------------------------------------------
 
-const url = process.env.SUPABASE_URL;
+const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!dryRun && (!url || !key)) {
-  console.error("Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in modules/fgo/.env (see .env.example), or use --dry-run.");
+  console.error(
+    !key
+      ? "Set SUPABASE_SERVICE_ROLE_KEY (the project's secret key) in modules/fgo/.env (see .env.example), or use dry-run."
+      : "Set SUPABASE_URL in modules/fgo/.env, or VITE_SUPABASE_URL in the hub's .env.",
+  );
   process.exit(1);
 }
 const supabase = url && key ? createClient(url, key, { auth: { persistSession: false } }) : null;

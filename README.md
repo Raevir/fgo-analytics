@@ -32,6 +32,10 @@ npm run dev          # the hub, with FGO in its navigation (only in development 
 
 Tests (the Atlas mapping): `npm test` in `modules/fgo`.
 
+On another machine: after `git submodule update --init` in the hub, `git switch module` here
+(submodules check out without a branch; the rebuild is on `module` until it's merged). For the
+sync, also this folder's `.env` (below); it isn't in git.
+
 ## Game data (Atlas Academy)
 
 Atlas Academy publishes the game's own data, read from the game's files: the same ids in the
@@ -43,15 +47,19 @@ hub's Supabase project, so the app never calls Atlas itself:
   translations of names; JP-only effect text stays Japanese for now;
 - faces, portraits and skill icons, shrunk to WebP and stored in the `fgo-art` bucket.
 
-Set-up, once: copy `.env.example` to `.env` and fill in the project's URL and **secret** key (it
-writes the game data, which signed-in users can only read). Then, in `modules/fgo`:
+Set-up, once: copy `.env.example` to `.env` and fill in the project's **secret** key (it writes the
+game data, which signed-in users can only read); the project's URL comes from the hub's `.env`.
+Then, in `modules/fgo`:
 
 ```bash
-npm run sync -- --dry-run        # what would change; needs no keys
-npm run sync                     # new servants, and ones newly released in NA
-npm run sync -- --only=2,487     # these again (numbers from the game's list)
-npm run sync -- --all            # everything again, e.g. after an update changed old servants
+npm run sync dry-run            # what would change; needs no keys
+npm run sync                    # new servants, and ones newly released in NA
+npm run sync only=2,487         # these again (numbers from the game's list)
+npm run sync all                # everything again, e.g. after an update changed old servants
 ```
+
+Options have no dashes: in PowerShell, `npm run sync -- --only=2,487` loses its `--`, and npm
+takes `--only` as one of its own settings.
 
 Run it when the game adds servants. It's polite to Atlas: one request at a time with a pause,
 responses kept in `.cache/` (re-runs fetch nothing new), and the bulk export files when many

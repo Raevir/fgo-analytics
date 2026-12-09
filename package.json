@@ -11,7 +11,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit -p .",
     "test": "vitest run",
-    "sync": "node --env-file-if-exists=.env scripts/sync-atlas.mjs"
+    "sync": "node --env-file-if-exists=../../.env --env-file-if-exists=.env scripts/sync-atlas.mjs"
   },
   "peerDependencies": {
     "@reavir/module-contract": "*",

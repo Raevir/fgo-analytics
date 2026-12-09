@@ -107,6 +107,11 @@ describe("mapServant: JP only", () => {
     expect(rows.skills.find(s => s.name_jp === "Re/Q B")?.name_en).toBeNull();
   });
 
+  it("keeps Atlas's priority as it is, even when it's as large as an id", () => {
+    // Not a smallint: the reason for migration 20261209100000_fgo_priority_integer.sql.
+    expect(rows.noblePhantasms[0]).toMatchObject({ id: 2501701, priority: 2501701 });
+  });
+
   it("still satisfies the tables' rule: an English name always has a source", () => {
     for (const row of [rows.servant, ...rows.skills, ...rows.noblePhantasms]) {
       expect(row.name_en === null).toBe(row.name_en_source === null);
