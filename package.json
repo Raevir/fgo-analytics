@@ -1,0 +1,27 @@
+{
+  "name": "@reavir/fgo",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "FGO: my servants and their progress, with game data from Atlas Academy. A Rae Hub module (hub only).",
+  "exports": {
+    "./manifest": "./src/manifest.tsx",
+    ".": "./src/index.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run",
+    "sync": "node --env-file-if-exists=.env scripts/sync-atlas.mjs"
+  },
+  "peerDependencies": {
+    "@reavir/module-contract": "*",
+    "@supabase/supabase-js": "^2.120.0",
+    "react": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.8",
+    "sharp": "^0.35.6",
+    "typescript": "~5.8.3",
+    "vitest": "^5.1.2"
+  }
+}

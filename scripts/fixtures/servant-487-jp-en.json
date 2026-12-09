@@ -1,0 +1,411 @@
+{
+ "id": 2501700,
+ "collectionNo": 487,
+ "name": "ダイナマイト利休",
+ "originalName": "ダイナマイト利休",
+ "className": "foreigner",
+ "rarity": 5,
+ "attribute": "human",
+ "gender": "female",
+ "cards": [
+  "3",
+  "1",
+  "2",
+  "2",
+  "2"
+ ],
+ "lvMax": 90,
+ "bondGrowth": [
+  4500,
+  24500,
+  27000,
+  29500,
+  40000,
+  150000,
+  600000,
+  940000,
+  1270000,
+  1680000,
+  2770000,
+  4000000,
+  5360000,
+  6860000,
+  8500000,
+  13500000
+ ],
+ "traits": [
+  {
+   "id": 2,
+   "name": "genderFemale"
+  },
+  {
+   "id": 117,
+   "name": "classForeigner"
+  },
+  {
+   "id": 202,
+   "name": "attributeHuman"
+  },
+  {
+   "id": 301,
+   "name": "alignmentChaotic"
+  },
+  {
+   "id": 308,
+   "name": "alignmentSummer"
+  },
+  {
+   "id": 405,
+   "name": "fiveStarServant"
+  },
+  {
+   "id": 1000,
+   "name": "servant"
+  },
+  {
+   "id": 2001,
+   "name": "humanoid"
+  },
+  {
+   "id": 2008,
+   "name": "weakToEnumaElish"
+  },
+  {
+   "id": 2631,
+   "name": "hominidaeServant"
+  },
+  {
+   "id": 2731,
+   "name": "existenceOutsideTheDomain"
+  },
+  {
+   "id": 2780,
+   "name": "hasCostume"
+  },
+  {
+   "id": 2838,
+   "name": "summerModeServant"
+  },
+  {
+   "id": 5000,
+   "name": "canBeInBattle"
+  },
+  {
+   "id": 2501700,
+   "name": "unknown"
+  }
+ ],
+ "extraAssets": {
+  "faces": {
+   "ascension": {
+    "1": "https://static.atlasacademy.io/JP/Faces/f_25017000.png",
+    "2": "https://static.atlasacademy.io/JP/Faces/f_25017001.png",
+    "3": "https://static.atlasacademy.io/JP/Faces/f_25017002.png",
+    "4": "https://static.atlasacademy.io/JP/Faces/f_25017003.png"
+   }
+  },
+  "charaGraph": {
+   "ascension": {
+    "1": "https://static.atlasacademy.io/JP/CharaGraph/2501700/2501700a@1.png",
+    "2": "https://static.atlasacademy.io/JP/CharaGraph/2501700/2501700a@2.png",
+    "3": "https://static.atlasacademy.io/JP/CharaGraph/2501700/2501700b@1.png",
+    "4": "https://static.atlasacademy.io/JP/CharaGraph/2501700/2501700b@2.png"
+   }
+  }
+ },
+ "skills": [
+  {
+   "id": 2727650,
+   "num": 1,
+   "priority": 1,
+   "name": "セクシー＆ビューティ EX",
+   "originalName": "セクシー＆ビューティ EX",
+   "ruby": "せくしー＆びゅーてぃー",
+   "detail": "自身のBusterカード性能をアップ(3ターン)＆攻撃力をアップ(3ターン)＆無敵状態を付与(2回・3ターン)",
+   "coolDown": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    7,
+    7,
+    7,
+    7,
+    6
+   ],
+   "icon": "https://static.atlasacademy.io/JP/SkillIcons/skill_00306.png",
+   "condLimitCount": 0,
+   "condQuestId": 0
+  },
+  {
+   "id": 2728550,
+   "num": 2,
+   "priority": 1,
+   "name": "悠遠なる黒 A",
+   "originalName": "悠遠なる黒 A",
+   "ruby": "ゆうえんなるくろ",
+   "detail": "敵全体のチャージを減らす ＋ 味方全体のNPを増やす ＋ 自身のNPを増やす＆「Buster攻撃時のダメージ前に対象に呪い状態を付与(3ターン)する状態」を付与(3ターン)＆〔呪い〕特攻状態を付与<対象の〔呪い〕状態が多いほど対象に対して特攻威力アップ(最大10個)>(3ターン)",
+   "coolDown": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    8,
+    8,
+    8,
+    8,
+    7
+   ],
+   "icon": "https://static.atlasacademy.io/JP/SkillIcons/skill_00513.png",
+   "condLimitCount": 1,
+   "condQuestId": 0
+  },
+  {
+   "id": 2729450,
+   "num": 3,
+   "priority": 1,
+   "name": "Re/Q B",
+   "originalName": "Re/Q B",
+   "ruby": "り/きゅう",
+   "detail": "味方単体のスキルチャージを1進める＆Busterカードのスター集中度をアップ(3ターン)＆クリティカル威力をアップ(3ターン) ＋ スターを獲得",
+   "coolDown": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    7,
+    7,
+    7,
+    7,
+    6
+   ],
+   "icon": "https://static.atlasacademy.io/JP/SkillIcons/skill_00609.png",
+   "condLimitCount": 3,
+   "condQuestId": 0
+  }
+ ],
+ "classPassive": [
+  {
+   "id": 2726350,
+   "num": 0,
+   "priority": 0,
+   "name": "領域外の生命（Re） C",
+   "originalName": "領域外の生命（Re） C",
+   "ruby": "りょういきがいのせいめい（り）",
+   "detail": "自身に毎ターンスター2個獲得状態を付与＆Busterカード性能を少しアップ",
+   "coolDown": [
+    0
+   ],
+   "icon": "https://static.atlasacademy.io/JP/SkillIcons/skill_00110.png",
+   "condLimitCount": 0,
+   "condQuestId": 0
+  },
+  {
+   "id": 2733450,
+   "num": 0,
+   "priority": 0,
+   "name": "一蓮托生 B",
+   "originalName": "一蓮托生 B",
+   "ruby": "いちれんたくしょう",
+   "detail": "自身の弱体耐性を少しアップ＆スター発生率を少しアップ",
+   "coolDown": [
+    0
+   ],
+   "icon": "https://static.atlasacademy.io/JP/SkillIcons/skill_00401.png",
+   "condLimitCount": 0,
+   "condQuestId": 0
+  },
+  {
+   "id": 2734550,
+   "num": 0,
+   "priority": 0,
+   "name": "和敬清寂 A",
+   "originalName": "和敬清寂 A",
+   "ruby": "わけいせいじゃく",
+   "detail": "自身の強化解除耐性をアップ＆宝具威力を少しアップ",
+   "coolDown": [
+    0
+   ],
+   "icon": "https://static.atlasacademy.io/JP/SkillIcons/skill_00416.png",
+   "condLimitCount": 0,
+   "condQuestId": 0
+  },
+  {
+   "id": 2725450,
+   "num": 0,
+   "priority": 0,
+   "name": "道具作成（抹茶ラテ） B",
+   "originalName": "道具作成（抹茶ラテ） B",
+   "ruby": "どうぐさくせい（まっちゃらて）",
+   "detail": "自身の弱体付与成功率を少しアップ＆クリティカル威力を少しアップ",
+   "coolDown": [
+    0
+   ],
+   "icon": "https://static.atlasacademy.io/JP/SkillIcons/skill_00103.png",
+   "condLimitCount": 0,
+   "condQuestId": 0
+  }
+ ],
+ "appendPassive": [
+  {
+   "num": 100,
+   "priority": 1,
+   "skill": {
+    "id": 3001000,
+    "num": 0,
+    "priority": 0,
+    "name": "Extra Attack Boost",
+    "originalName": "追撃技巧向上",
+    "ruby": "",
+    "detail": "自身のExtra Attackカードの性能を{{1:Value:m}}%アップする",
+    "coolDown": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "icon": "https://static.atlasacademy.io/JP/SkillIcons/skill_00301.png",
+    "condLimitCount": 0,
+    "condQuestId": 0
+   }
+  },
+  {
+   "num": 101,
+   "priority": 1,
+   "skill": {
+    "id": 3002000,
+    "num": 0,
+    "priority": 0,
+    "name": "Load Magical Energy",
+    "originalName": "魔力装填",
+    "ruby": "",
+    "detail": "自身のNPを{{1:Value:y}}%チャージした状態でバトルを開始する",
+    "coolDown": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "icon": "https://static.atlasacademy.io/JP/SkillIcons/skill_00601.png",
+    "condLimitCount": 0,
+    "condQuestId": 0
+   }
+  },
+  {
+   "num": 102,
+   "priority": 1,
+   "skill": {
+    "id": 3009000,
+    "num": 0,
+    "priority": 0,
+    "name": "Anti-Berserker (ATK Up)",
+    "originalName": "対バーサーカー攻撃適性",
+    "ruby": "",
+    "detail": "自身の〔バーサーカー〕クラスに対する攻撃力を{{1:Value:m}}%アップする",
+    "coolDown": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "icon": "https://static.atlasacademy.io/JP/SkillIcons/skill_00300.png",
+    "condLimitCount": 0,
+    "condQuestId": 0
+   }
+  },
+  {
+   "num": 103,
+   "priority": 1,
+   "skill": {
+    "id": 3033000,
+    "num": 0,
+    "priority": 0,
+    "name": "Special Attack Boost",
+    "originalName": "特撃技巧向上",
+    "ruby": "",
+    "detail": "自身のクリティカル威力を{{1:Value:m}}%アップする",
+    "coolDown": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "icon": "https://static.atlasacademy.io/JP/SkillIcons/skill_00303.png",
+    "condLimitCount": 0,
+    "condQuestId": 0
+   }
+  },
+  {
+   "num": 104,
+   "priority": 1,
+   "skill": {
+    "id": 3034000,
+    "num": 0,
+    "priority": 0,
+    "name": "Skill Reload",
+    "originalName": "スキル再装填",
+    "ruby": "",
+    "detail": "自身に「スキル使用後に使用したスキルのチャージを1進める状態」を付与(1回<Lv.6～9だと2回、Lv.10だと3回、スキルごとに1回限り>)",
+    "coolDown": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "icon": "https://static.atlasacademy.io/JP/SkillIcons/skill_00613.png",
+    "condLimitCount": 0,
+    "condQuestId": 0
+   }
+  }
+ ],
+ "noblePhantasms": [
+  {
+   "id": 2501701,
+   "priority": 2501701,
+   "name": "渾然一体",
+   "originalName": "渾然一体",
+   "ruby": "こんぜんいったい",
+   "rank": "C",
+   "type": "対人宝具",
+   "card": "2",
+   "detail": "敵単体の防御強化状態を解除＆超強力な〔人の力を持つ敵〕特攻攻撃<オーバーチャージで特攻威力アップ>＆Buster攻撃耐性をダウン(3ターン) ＋ スターを獲得",
+   "effectFlags": [
+    "attackEnemyOne"
+   ],
+   "condQuestId": 0
+  }
+ ]
+}

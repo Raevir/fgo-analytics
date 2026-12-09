@@ -1,119 +1,58 @@
-# FGO Analytics
+# FGO
 
-A comprehensive web application for analyzing Fate/Grand Order (FGO) game data, built with React, TypeScript, Node.js, and SQLite.
+My Fate/Grand Order servants and how far I've raised them, with the game's data from
+[Atlas Academy](https://atlasacademy.io). A module of [Rae Hub](https://gitlab.com/Reavir/rae-hub):
+it runs only inside the hub, at `/m/fgo`, signed in through the hub.
 
-## 🎮 Features
+> Being rebuilt (branch `module`). The old app (React + Express + SQLite, data scraped from the
+> Fandom wiki and appmedia.jp) is on `main` until the rebuild replaces it. Plan and progress:
+> rae-hub's `TODO.md`, "Plan: FGO as a module".
 
-- **Servant Management**: View and manage your FGO servants in an interactive table
-- **Advanced Filtering**: Filter servants by class, level, traits, and more
-- **Image Display**: View servant images directly in the table
-- **Data Analytics**: Track servant progression and statistics
+## Structure
 
-## 🛠️ Technology Stack
-
-- **Frontend**: React 18 + TypeScript + Vite + Tailwind CSS
-- **Backend**: Node.js + Express + TypeScript
-- **Database**: SQLite3
-
-## 📋 Requirements
-
-- Node.js 18+
-- npm 9+
-
-## 🚀 Getting Started
-
-### 1. Clone the repository
-
-```bash
-git clone https://gitlab.com/Reavir/fgo-analytics.git
-cd fgo-analytics
+```
+src/manifest.tsx        what the hub shows before opening the module (name, icon)
+src/index.tsx           the module's screen (ModuleProps: host services, path, the signed-in account)
+src/api/                reading the game data and my progress through the hub's Supabase client
+src/data/furigana.json  hand-made readings and meanings for the Japanese text (744 terms)
+scripts/sync-atlas.mjs  brings the game data in from Atlas Academy (run by hand)
+scripts/atlas.mjs       how Atlas's data maps onto the tables (tested: scripts/atlas.test.mjs)
 ```
 
-### Run shell scripts
+The database tables and the image bucket are in the hub: `supabase/migrations/*_fgo.sql`.
 
-### 2. Install dependencies
+## Running it
 
-```bash
-setup.bat
-```
-
-### 3. Run the app
+From the hub's folder, with this repository in `modules/fgo` (a submodule):
 
 ```bash
-start.bat
-```
-
-### Or manually
-
-### 2. Install dependencies
-
-```bash
-# Install backend dependencies
-cd backend
 npm install
-
-# Install frontend dependencies
-cd ../frontend
-npm install
+npm run dev          # the hub, with FGO in its navigation (only in development for now)
 ```
 
-### 3. Set up the database
+Tests (the Atlas mapping): `npm test` in `modules/fgo`.
+
+## Game data (Atlas Academy)
+
+Atlas Academy publishes the game's own data, read from the game's files: the same ids in the
+Japanese (JP) and English (NA) versions. The sync script copies what the module needs into the
+hub's Supabase project, so the app never calls Atlas itself:
+
+- servants, their skills (active, passive, append, with rank-ups), Noble Phantasms and traits;
+- Japanese text from JP; English from NA (official) where released, otherwise Atlas's community
+  translations of names; JP-only effect text stays Japanese for now;
+- faces, portraits and skill icons, shrunk to WebP and stored in the `fgo-art` bucket.
+
+Set-up, once: copy `.env.example` to `.env` and fill in the project's URL and **secret** key (it
+writes the game data, which signed-in users can only read). Then, in `modules/fgo`:
 
 ```bash
-cd ../backend
-npm run db:setup
+npm run sync -- --dry-run        # what would change; needs no keys
+npm run sync                     # new servants, and ones newly released in NA
+npm run sync -- --only=2,487     # these again (numbers from the game's list)
+npm run sync -- --all            # everything again, e.g. after an update changed old servants
 ```
 
-### 4. Start the development servers
-
-```bash
-# Start backend server (from backend directory)
-npm run dev
-
-# Start frontend server (from frontend directory, in new terminal)
-npm run dev
-```
-
-The application will be available at:
-
-- Frontend: http://localhost:40001
-- Backend API: http://localhost:40000
-
-## 📁 Project Structure
-
-```
-fgo-analytics/
-├── backend/                # Node.js + Express backend
-│   ├── public/             # Media files and resources
-│   ├── src/
-│   │   ├── database/       # Database handling
-│   │   ├── controllers/
-│   │   ├── routes/
-│   │   └── services/
-│   ├── database/           # SQLite database files
-│
-├── frontend/               # React frontend
-│   ├── src/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── ui/
-│   │   └── utils/
-│
-├── shared/                 # Common types and variables
-```
-
-## 🔧 Available Scripts
-
-### Backend
-
-- `npm run dev` - Start development server with hot reload
-- `npm run build` - Build for production
-- `npm run start` - Start production server
-- `npm run db:setup` - Initialize database and create tables
-- `npm run db:seed` - Seed database with sample data
-
-### Frontend
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
+Run it when the game adds servants. It's polite to Atlas: one request at a time with a pause,
+responses kept in `.cache/` (re-runs fetch nothing new), and the bulk export files when many
+servants are needed. Running it twice changes nothing.

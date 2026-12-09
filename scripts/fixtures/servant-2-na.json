@@ -1,0 +1,497 @@
+{
+ "id": 100100,
+ "collectionNo": 2,
+ "name": "Altria Pendragon",
+ "originalName": "Altria Pendragon",
+ "className": "saber",
+ "rarity": 5,
+ "attribute": "earth",
+ "gender": "female",
+ "cards": [
+  "3",
+  "1",
+  "1",
+  "2",
+  "2"
+ ],
+ "lvMax": 90,
+ "bondGrowth": [
+  3000,
+  9125,
+  15250,
+  21375,
+  27500,
+  310000,
+  610000,
+  930000,
+  1270000,
+  1640000,
+  2730000,
+  3960000,
+  5320000,
+  6820000,
+  8460000
+ ],
+ "traits": [
+  {
+   "id": 2,
+   "name": "genderFemale"
+  },
+  {
+   "id": 100,
+   "name": "classSaber"
+  },
+  {
+   "id": 201,
+   "name": "attributeEarth"
+  },
+  {
+   "id": 300,
+   "name": "alignmentLawful"
+  },
+  {
+   "id": 303,
+   "name": "alignmentGood"
+  },
+  {
+   "id": 405,
+   "name": "fiveStarServant"
+  },
+  {
+   "id": 1000,
+   "name": "servant"
+  },
+  {
+   "id": 2001,
+   "name": "humanoid"
+  },
+  {
+   "id": 2002,
+   "name": "dragon"
+  },
+  {
+   "id": 2007,
+   "name": "saberface"
+  },
+  {
+   "id": 2008,
+   "name": "weakToEnumaElish"
+  },
+  {
+   "id": 2009,
+   "name": "riding"
+  },
+  {
+   "id": 2010,
+   "name": "arthur"
+  },
+  {
+   "id": 2011,
+   "name": "skyOrEarthServant"
+  },
+  {
+   "id": 2037,
+   "name": "skyOrEarthExceptPseudoAndDemiServant"
+  },
+  {
+   "id": 2075,
+   "name": "saberClassServant"
+  },
+  {
+   "id": 2113,
+   "name": "king"
+  },
+  {
+   "id": 2631,
+   "name": "hominidaeServant"
+  },
+  {
+   "id": 2780,
+   "name": "hasCostume"
+  },
+  {
+   "id": 2795,
+   "name": "knightsOfTheRound"
+  },
+  {
+   "id": 2858,
+   "name": "standardClassServant"
+  },
+  {
+   "id": 2883,
+   "name": "FSNServant"
+  },
+  {
+   "id": 5000,
+   "name": "canBeInBattle"
+  },
+  {
+   "id": 100100,
+   "name": "unknown"
+  }
+ ],
+ "extraAssets": {
+  "faces": {
+   "ascension": {
+    "1": "https://static.atlasacademy.io/NA/Faces/f_1001000.png",
+    "2": "https://static.atlasacademy.io/NA/Faces/f_1001001.png",
+    "3": "https://static.atlasacademy.io/NA/Faces/f_1001002.png",
+    "4": "https://static.atlasacademy.io/NA/Faces/f_1001003.png"
+   }
+  },
+  "charaGraph": {
+   "ascension": {
+    "1": "https://static.atlasacademy.io/NA/CharaGraph/100100/100100a@1.png",
+    "2": "https://static.atlasacademy.io/NA/CharaGraph/100100/100100a@2.png",
+    "3": "https://static.atlasacademy.io/NA/CharaGraph/100100/100100b@1.png",
+    "4": "https://static.atlasacademy.io/NA/CharaGraph/100100/100100b@2.png"
+   }
+  }
+ },
+ "skills": [
+  {
+   "id": 5450,
+   "num": 1,
+   "priority": 1,
+   "name": "Charisma B",
+   "originalName": "Charisma B",
+   "ruby": "Charisma",
+   "detail": "Increase all allies' ATK (3 turns)",
+   "coolDown": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    6,
+    6,
+    6,
+    6,
+    5
+   ],
+   "icon": "https://static.atlasacademy.io/NA/SkillIcons/skill_00300.png",
+   "condLimitCount": 0,
+   "condQuestId": 0
+  },
+  {
+   "id": 92550,
+   "num": 2,
+   "priority": 1,
+   "name": "Mana Burst A",
+   "originalName": "Mana Burst A",
+   "ruby": "Mana Burst ",
+   "detail": "Increase your Buster Card effectiveness (1 turn)",
+   "coolDown": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    6,
+    6,
+    6,
+    6,
+    5
+   ],
+   "icon": "https://static.atlasacademy.io/NA/SkillIcons/skill_00306.png",
+   "condLimitCount": 1,
+   "condQuestId": 0
+  },
+  {
+   "id": 57550,
+   "num": 3,
+   "priority": 1,
+   "name": "Intuition A",
+   "originalName": "Intuition A",
+   "ruby": "Intuition ",
+   "detail": "Gain a large amount of Critical Stars ",
+   "coolDown": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    6,
+    6,
+    6,
+    6,
+    5
+   ],
+   "icon": "https://static.atlasacademy.io/NA/SkillIcons/skill_00603.png",
+   "condLimitCount": 3,
+   "condQuestId": 0
+  },
+  {
+   "id": 756450,
+   "num": 2,
+   "priority": 2,
+   "name": "Dragon's Core B",
+   "originalName": "Dragon's Core B",
+   "ruby": "Dragon's Core",
+   "detail": "Increase Buster Card effectiveness (1 turn) & NP Strength (1 turn) ▲ & change all Command Cards to Buster type (1 turn) ▲ for yourself",
+   "coolDown": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    6,
+    6,
+    6,
+    6,
+    5
+   ],
+   "icon": "https://static.atlasacademy.io/NA/SkillIcons/skill_00306.png",
+   "condLimitCount": 1,
+   "condQuestId": 94052299
+  },
+  {
+   "id": 501650,
+   "num": 3,
+   "priority": 2,
+   "name": "Shining Path EX",
+   "originalName": "Shining Path EX",
+   "ruby": "Shining Path",
+   "detail": "Increase NP Gauge ▲ & gain a large amount of C. Stars for yourself",
+   "coolDown": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    6,
+    6,
+    6,
+    6,
+    5
+   ],
+   "icon": "https://static.atlasacademy.io/NA/SkillIcons/skill_00601.png",
+   "condLimitCount": 3,
+   "condQuestId": 94026514
+  }
+ ],
+ "classPassive": [
+  {
+   "id": 34550,
+   "num": 0,
+   "priority": 0,
+   "name": "Magic Resistance A",
+   "originalName": "Magic Resistance A",
+   "ruby": "Magic Resistance ",
+   "detail": "Increase your Debuff Resist",
+   "coolDown": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "icon": "https://static.atlasacademy.io/NA/SkillIcons/skill_00100.png",
+   "condLimitCount": 0,
+   "condQuestId": 0
+  },
+  {
+   "id": 88450,
+   "num": 0,
+   "priority": 0,
+   "name": "Riding Skill B",
+   "originalName": "Riding Skill B",
+   "ruby": "Riding Skill ",
+   "detail": "Increase your Quick Card effectiveness",
+   "coolDown": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "icon": "https://static.atlasacademy.io/NA/SkillIcons/skill_00102.png",
+   "condLimitCount": 0,
+   "condQuestId": 0
+  }
+ ],
+ "appendPassive": [
+  {
+   "num": 100,
+   "priority": 1,
+   "skill": {
+    "id": 3001000,
+    "num": 0,
+    "priority": 0,
+    "name": "Extra Attack Boost",
+    "originalName": "Extra Attack Boost",
+    "ruby": "",
+    "detail": "Increase Extra Attack Card's effectiveness by {{1:Value:m}}% for yourself ",
+    "coolDown": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "icon": "https://static.atlasacademy.io/NA/SkillIcons/skill_00301.png",
+    "condLimitCount": 0,
+    "condQuestId": 0
+   }
+  },
+  {
+   "num": 101,
+   "priority": 1,
+   "skill": {
+    "id": 3002000,
+    "num": 0,
+    "priority": 0,
+    "name": "Load Magical Energy",
+    "originalName": "Load Magical Energy",
+    "ruby": "",
+    "detail": "Begin battle with NP charged at {{1:Value:y}}% for yourself ",
+    "coolDown": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "icon": "https://static.atlasacademy.io/NA/SkillIcons/skill_00601.png",
+    "condLimitCount": 0,
+    "condQuestId": 0
+   }
+  },
+  {
+   "num": 102,
+   "priority": 1,
+   "skill": {
+    "id": 3006000,
+    "num": 0,
+    "priority": 0,
+    "name": "Anti-Rider (ATK Up)",
+    "originalName": "Anti-Rider (ATK Up)",
+    "ruby": "",
+    "detail": "Increase ATK against [Rider] class by {{1:Value:m}}% for yourself ",
+    "coolDown": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "icon": "https://static.atlasacademy.io/NA/SkillIcons/skill_00300.png",
+    "condLimitCount": 0,
+    "condQuestId": 0
+   }
+  },
+  {
+   "num": 103,
+   "priority": 1,
+   "skill": {
+    "id": 3033000,
+    "num": 0,
+    "priority": 0,
+    "name": "Special Attack Boost",
+    "originalName": "Special Attack Boost",
+    "ruby": "",
+    "detail": "Increase Critical Strength by {{1:Value:m}}% for yourself",
+    "coolDown": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "icon": "https://static.atlasacademy.io/NA/SkillIcons/skill_00303.png",
+    "condLimitCount": 0,
+    "condQuestId": 0
+   }
+  },
+  {
+   "num": 104,
+   "priority": 1,
+   "skill": {
+    "id": 3034000,
+    "num": 0,
+    "priority": 0,
+    "name": "Skill Reload",
+    "originalName": "Skill Reload",
+    "ruby": "",
+    "detail": "Apply a state that \"reduces skill cooldown by 1 after using it\" (1 time <2 times at Lv. 6-9, 3 times at Lv. 10>, goes into effect only 1 time per skill)",
+    "coolDown": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "icon": "https://static.atlasacademy.io/NA/SkillIcons/skill_00613.png",
+    "condLimitCount": 0,
+    "condQuestId": 0
+   }
+  }
+ ],
+ "noblePhantasms": [
+  {
+   "id": 100101,
+   "priority": 101,
+   "name": "Excalibur",
+   "originalName": "Excalibur",
+   "ruby": " ",
+   "rank": "A",
+   "type": "Anti-Fortress",
+   "card": "2",
+   "detail": "Deal heavy damage to all enemies + Restore your NP Gauge <effect increases with Overcharge>",
+   "effectFlags": [
+    "attackEnemyAll"
+   ],
+   "condQuestId": 0
+  },
+  {
+   "id": 100102,
+   "priority": 102,
+   "name": "Excalibur",
+   "originalName": "Excalibur",
+   "ruby": " ",
+   "rank": "A++",
+   "type": "Anti-Fortress",
+   "card": "2",
+   "detail": "Deal heavy damage to all enemies ▲ + Restore your NP Gauge <effect increases with Overcharge>",
+   "effectFlags": [
+    "attackEnemyAll"
+   ],
+   "condQuestId": 91100102
+  }
+ ]
+}
