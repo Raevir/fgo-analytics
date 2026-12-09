@@ -98,6 +98,16 @@ async function storedImages(supabase, folder) {
   }
 }
 
+/** Each servant's folder, a few at a time: hundreds at once exhaust Storage's connections (429). */
+async function storedServantImages() {
+  const names = [];
+  for (let i = 0; i < servants.length; i += 8) {
+    const sets = await Promise.all(servants.slice(i, i + 8).map(s => storedImages(supabase, `servants/${s.id}`)));
+    sets.forEach(set => names.push(...set));
+  }
+  return names;
+}
+
 // ---- Run ------------------------------------------------------------------------------------------
 
 const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
@@ -182,7 +192,7 @@ if (!args["skip-images"]) {
   const { default: sharp } = await import("sharp");
   const stored = args["refresh-images"] ? new Set() : new Set([
     ...await storedImages(supabase, "skills"),
-    ...(await Promise.all(servants.map(s => storedImages(supabase, `servants/${s.id}`)))).flatMap(set => [...set]),
+    ...await storedServantImages(),
   ]);
   const missing = images.filter(image => !stored.has(image.path));
   console.log(`\nImages: ${images.length - missing.length} stored already, ${missing.length} to upload.`);
