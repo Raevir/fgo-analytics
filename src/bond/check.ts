@@ -1,0 +1,40 @@
+// The bond CE check: which of my servants each bond CE fits, and which servants are worth farming.
+import type { OwnedServant } from "../api/catalog";
+import type { BondCeDraft, ConditionGroup } from "../api/bondCes";
+
+/** The highest bond level (since the game's latest update; the database's limit too). */
+export const MAX_BOND = 16;
+/** From this level on, the next one needs a material to unlock before points count again. */
+export const LOCKED_FROM = 10;
+
+/** Whether a servant with these traits fits a CE: every group matches. No groups: fits no one. */
+export function fits(traits: Set<number> | undefined, conditions: ConditionGroup[]): boolean {
+  if (!traits || conditions.length === 0) return false;
+  return conditions.every(group => group.traits.length > 0 && (group.mode === "all"
+    ? group.traits.every(t => traits.has(t))
+    : group.traits.some(t => traits.has(t))));
+}
+
+/** At bond 16: nothing left to farm. */
+export const isMaxBond = (o: OwnedServant) => o.bond_level >= MAX_BOND;
+
+/** Bond 10-15 with every point of the level done: waiting for a material, so farming adds nothing. */
+export const isCapped = (o: OwnedServant) => o.bond_level >= LOCKED_FROM && o.bond_level < MAX_BOND && o.bond_points_left === 0;
+
+/**
+ * The seven bond CEs the old app had built in, matched to Atlas (numbers, icons, trait ids; each
+ * checked against its effect text, e.g. 〔混沌かつ七騎士〕 for Those from Chaldea).
+ */
+const SEVEN_KNIGHTS = [100, 101, 102, 103, 104, 105, 106];
+const face = (id: number) => `https://static.atlasacademy.io/JP/Faces/f_${id}.png`;
+export const STARTER_CES: BondCeDraft[] = ([
+  [1949, "From NFF with Love", "ＮＦＦから愛をこめて", 94074800, [{ mode: "any", traits: [2821] }]],
+  [2020, "Chaldea Morning", "カルデア・モーニング", 94077400, [{ mode: "any", traits: [2654] }]],
+  [2052, "Checking Reports", "レポートチェック", 94078500, [{ mode: "all", traits: [300, 303] }]],
+  [2209, "Needle of Sincerity", "至誠の一針", 94083900, [{ mode: "any", traits: [2780] }]],
+  [2233, "Blessed Bride", "幸せな花嫁へ", 94085900, [{ mode: "all", traits: [2, 300] }]],
+  [2437, "Foreign God", "異星の神", 94088000, [{ mode: "any", traits: [203, 304] }]],
+  [2509, "Those from Chaldea", "カルデアの者", 94089900, [{ mode: "all", traits: [301] }, { mode: "any", traits: SEVEN_KNIGHTS }]],
+] as [number, string, string, number, ConditionGroup[]][]).map(([collection_no, name_en, name_jp, faceId, conditions], position) => ({
+  collection_no, name_en, name_jp, face_url: face(faceId), conditions, position,
+}));

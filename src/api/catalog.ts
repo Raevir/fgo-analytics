@@ -23,6 +23,8 @@ export interface OwnedServant {
   ascension: number;
   np_level: number;
   bond_level: number;
+  /** Points still needed for the next bond level, as the game shows them ("Next"). */
+  bond_points_left: number;
 }
 
 /** The address of a file in the public `fgo-art` bucket (kept on the device by the hub's service worker). */
@@ -61,7 +63,7 @@ export function listServants(supabase: SupabaseClient): Promise<ServantSummary[]
 export function listOwned(supabase: SupabaseClient): Promise<OwnedServant[]> {
   return readAll((from, to) => supabase
     .from("fgo_owned_servants")
-    .select("servant_id, level, ascension, np_level, bond_level")
+    .select("servant_id, level, ascension, np_level, bond_level, bond_points_left")
     .order("servant_id")
     .range(from, to));
 }

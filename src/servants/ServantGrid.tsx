@@ -3,7 +3,7 @@
 import { memo } from "react";
 import type { OwnedServant, ServantSummary } from "../api/catalog";
 import { classInfo } from "./classes";
-import { displayName } from "./filter";
+import { displayName, type Lang } from "./filter";
 
 /** The game's frames: bronze for 0-2 stars, silver for 3, gold for 4 and 5. */
 const FRAME = ["ring-amber-800/80", "ring-amber-800/80", "ring-amber-800/80", "ring-slate-300/70", "ring-amber-400/80", "ring-amber-400/80"];
@@ -15,15 +15,17 @@ interface ServantGridProps {
   dimMissing: boolean;
   faceUrl: (path: string) => string;
   onSelect?: (servant: ServantSummary) => void;
+  /** For the names in tooltips. */
+  lang?: Lang;
 }
 
-export const ServantGrid = memo(function ServantGrid({ servants, owned, dimMissing, faceUrl, onSelect }: ServantGridProps) {
+export const ServantGrid = memo(function ServantGrid({ servants, owned, dimMissing, faceUrl, onSelect, lang = "en" }: ServantGridProps) {
   return (
     <ul className="grid grid-cols-[repeat(auto-fill,minmax(4.25rem,1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(5.25rem,1fr))] sm:gap-3">
       {servants.map(servant => {
         const mine = owned.get(servant.id);
         const cls = classInfo(servant.class_name);
-        const name = displayName(servant);
+        const name = displayName(servant, lang);
         const label = `#${servant.collection_no} ${name}, ${servant.rarity}★ ${cls.name}${mine ? `, level ${mine.level}` : ""}`;
         const Tile = onSelect ? "button" : "div";
         return (

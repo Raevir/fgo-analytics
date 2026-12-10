@@ -19,7 +19,7 @@
 // servants at once come from Atlas's bulk export files instead of one request each.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
-import { mapServant, playable } from "./atlas.mjs";
+import { mapCe, mapEffects, mapServant, playable, traitName } from "./atlas.mjs";
 
 const API = "https://api.atlasacademy.io";
 const USER_AGENT = "rae-hub-sync (personal FGO tracker)";
@@ -156,10 +156,22 @@ if (!targets.length) process.exit(0);
 // The servants' full data: bulk files for many, one request each for a few.
 let jpById = null;
 let naById = null;
+let jpCes = null;
+let naCes = null;
 if (targets.length > BULK_FROM) {
   console.log("Many servants: using Atlas's bulk export files (large, downloaded once per data version).");
   jpById = new Map((await atlasJson("/export/JP/nice_servant_lang_en.json", "JP", jpHash)).map(s => [s.id, s]));
   naById = new Map((await atlasJson("/export/NA/nice_servant.json", "NA", naHash)).map(s => [s.id, s]));
+  jpCes = new Map((await atlasJson("/export/JP/nice_equip_lang_en.json", "JP", jpHash)).map(e => [e.id, e]));
+  naCes = new Map((await atlasJson("/export/NA/nice_equip.json", "NA", naHash)).map(e => [e.id, e]));
+}
+
+/** A servant's bond CE, JP (with community English) and NA (null when not released there). */
+async function bondCeOf(jp, inNa) {
+  if (!jp.bondEquip) return { jpCe: null, naCe: null };
+  const jpCe = jpCes ? jpCes.get(jp.bondEquip) ?? null : await atlasJson(`/nice/JP/equip/${jp.bondEquip}?lang=en`, "JP", jpHash);
+  const naCe = !inNa ? null : naCes ? naCes.get(jp.bondEquip) ?? null : await atlasJson(`/nice/NA/equip/${jp.bondEquip}`, "NA", naHash);
+  return { jpCe, naCe };
 }
 
 const mapped = [];
@@ -170,9 +182,17 @@ for (const basic of targets) {
     : naById ? naById.get(basic.id) ?? null
     : await atlasJson(`/nice/NA/servant/${basic.id}`, "NA", naHash);
   const rows = mapServant(jp, na, namedTraits);
+  const { jpCe, naCe } = await bondCeOf(jp, !!na);
+  const bondCe = jpCe ? mapCe(jpCe, naCe) : null;
+  rows.servant.bond_ce_id = bondCe?.ce.id ?? null;
+  rows.ces = bondCe ? [bondCe.ce] : [];
+  if (bondCe?.image) rows.images.push(bondCe.image);
+  rows.effects = mapEffects(jp, jpCe, namedTraits);
+  // The traits effects aim at (Dragon, Burn...) need a name too, like the servants' own.
+  rows.traits.push(...rows.effects.map(e => ({ id: e.trait_id, key: namedTraits[e.trait_id], name_en: traitName(namedTraits[e.trait_id]) })));
   mapped.push(rows);
   const name = rows.servant.name_en ?? rows.servant.name_jp;
-  console.log(`  #${rows.servant.collection_no} ${name}${na ? "" : " (JP only)"}: ${rows.skills.length} skills, ${rows.noblePhantasms.length} NPs, ${rows.servantTraits.length} traits`);
+  console.log(`  #${rows.servant.collection_no} ${name}${na ? "" : " (JP only)"}: ${rows.skills.length} skills, ${rows.noblePhantasms.length} NPs, ${rows.servantTraits.length} traits, ${rows.effects.length} effects`);
 }
 
 // Everything to write, each row once (skills and traits are shared between servants).
@@ -180,10 +200,12 @@ const byId = rows => [...new Map(rows.map(row => [row.id, row])).values()];
 const servants = mapped.map(m => m.servant);
 const skills = byId(mapped.flatMap(m => m.skills));
 const traits = byId(mapped.flatMap(m => m.traits));
+const ces = byId(mapped.flatMap(m => m.ces));
+const effectCount = mapped.reduce((n, m) => n + m.effects.length, 0);
 const images = [...new Map(mapped.flatMap(m => m.images).map(image => [image.path, image])).values()];
 
 if (dryRun) {
-  console.log(`\nWould write ${servants.length} servants, ${skills.length} skills, ${traits.length} traits, and check ${images.length} images.`);
+  console.log(`\nWould write ${servants.length} servants, ${skills.length} skills, ${traits.length} traits, ${ces.length} bond CEs, ${effectCount} effects, and check ${images.length} images.`);
   process.exit(0);
 }
 
@@ -192,6 +214,7 @@ if (!args["skip-images"]) {
   const { default: sharp } = await import("sharp");
   const stored = args["refresh-images"] ? new Set() : new Set([
     ...await storedImages(supabase, "skills"),
+    ...await storedImages(supabase, "ces"),
     ...await storedServantImages(),
   ]);
   const missing = images.filter(image => !stored.has(image.path));
@@ -218,6 +241,7 @@ if (!args["skip-images"]) {
     if (failed.has(servant.portrait_path)) servant.portrait_path = null;
   }
   for (const skill of skills) if (failed.has(skill.icon_path)) skill.icon_path = null;
+  for (const ce of ces) if (failed.has(ce.face_path)) ce.face_path = null;
 }
 
 const ids = servants.map(s => s.id);
@@ -229,6 +253,8 @@ const inBatches = async (rows, write) => {
 
 // Traits keep a name once given (it may have been changed by hand); the rest is replaced.
 await inBatches(traits, batch => supabase.from("fgo_traits").upsert(batch, { onConflict: "id", ignoreDuplicates: true }));
+// Bond CEs before the servants that point at them.
+await inBatches(stamped(ces), batch => supabase.from("fgo_ces").upsert(batch, { onConflict: "id" }));
 await inBatches(stamped(servants), batch => supabase.from("fgo_servants").upsert(batch, { onConflict: "id" }));
 await inBatches(stamped(skills), batch => supabase.from("fgo_skills").upsert(batch, { onConflict: "id" }));
 
@@ -237,6 +263,7 @@ for (const [table, rows] of [
   ["fgo_servant_skills", mapped.flatMap(m => m.servantSkills)],
   ["fgo_noble_phantasms", stamped(mapped.flatMap(m => m.noblePhantasms))],
   ["fgo_servant_traits", mapped.flatMap(m => m.servantTraits)],
+  ["fgo_servant_effects", mapped.flatMap(m => m.effects)],
 ]) {
   for (let i = 0; i < ids.length; i += 200) {
     await check(await supabase.from(table).delete().in("servant_id", ids.slice(i, i + 200)));
@@ -249,4 +276,4 @@ await check(await supabase.from("fgo_sync_state").upsert([
   { region: "NA", atlas_hash: naHash, atlas_timestamp: info.NA.timestamp, synced_at: now },
 ]));
 
-console.log(`\nDone: ${servants.length} servants, ${skills.length} skills, ${traits.length} traits.`);
+console.log(`\nDone: ${servants.length} servants, ${skills.length} skills, ${traits.length} traits, ${ces.length} bond CEs, ${effectCount} effects.`);

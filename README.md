@@ -4,9 +4,22 @@ My Fate/Grand Order servants and how far I've raised them, with the game's data 
 [Atlas Academy](https://atlasacademy.io). A module of [Rae Hub](https://gitlab.com/Reavir/rae-hub):
 it runs only inside the hub, at `/m/fgo`, signed in through the hub.
 
-> Being rebuilt. The old app (React + Express + SQLite, data scraped from the Fandom wiki and
-> appmedia.jp) is in git history, before the rebuild. Plan and progress: rae-hub's `TODO.md`,
-> "Plan: FGO as a module".
+Rebuilt from an older app (React + Express + SQLite, data scraped from the Fandom wiki and
+appmedia.jp; in git history, before the rebuild). Plan and what's next: rae-hub's `TODO.md`,
+"Plan: FGO as a module".
+
+What it does:
+
+- **Servants**: every servant as a face icon; search (English, Japanese, number), class, rarity,
+  owned, trait (all / any of) and "Effective against" filters, sort. A servant's sheet: my progress
+  (level, ascension, NP, bond and its points, skill and append levels), skills, Noble Phantasm,
+  what it's effective against, its bond CE, traits. English or Japanese with furigana (F1).
+- **Effective against**: servants with something against an enemy's trait or state, from their
+  Noble Phantasm, skills, append skills, passives or bond CE: more damage (special attack, damage,
+  attack, critical, instant death, lowering the enemy's resistance) or protection (defence,
+  immunity, resistance), narrowed by kind if wanted.
+- **Bond CEs**: my bond CEs (added by number from Atlas, conditions as groups of traits) against
+  my servants still worth farming (bond 16 and those waiting for a material hidden).
 
 ## Structure
 
@@ -14,9 +27,12 @@ it runs only inside the hub, at `/m/fgo`, signed in through the hub.
 src/manifest.tsx        what the hub shows before opening the module (name, icon)
 src/index.tsx           the module's screen (ModuleProps: host services, path, the signed-in account)
 src/api/                reading the game data and my progress through the hub's Supabase client
-src/servants/           the servant list: icon grid, search, filters, sort (filter.ts is tested)
+src/servants/           the servant list (icon grid, search, filters, traits, sort; filter.ts is
+                        tested) and a servant's sheet (details, my progress, bond points)
+src/i18n/               English / Japanese (F1), furigana from src/data/furigana.json
+src/bond/               the bond CE check: my bond CEs (from Atlas by number) × my servants
 src/assets/class/       class icons
-src/ui/                 shared pieces (bottom sheet for phones)
+src/ui/                 shared pieces (bottom sheet for phones, dialog for desktop, stepper)
 src/data/furigana.json  hand-made readings and meanings for the Japanese text (744 terms)
 scripts/sync-atlas.mjs  brings the game data in from Atlas Academy (run by hand)
 scripts/atlas.mjs       how Atlas's data maps onto the tables (tested: scripts/atlas.test.mjs)
@@ -30,7 +46,7 @@ From the hub's folder, with this repository in `modules/fgo` (a submodule):
 
 ```bash
 npm install
-npm run dev          # the hub, with FGO in its navigation (only in development for now)
+npm run dev          # the hub, with FGO in its navigation
 ```
 
 Tests (the Atlas mapping): `npm test` in `modules/fgo`.

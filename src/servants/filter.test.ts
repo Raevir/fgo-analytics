@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { OwnedServant, ServantSummary } from "../api/catalog";
+import type { EffectIndex, EffectKind } from "../api/effects";
 import { DEFAULT_OPTIONS, listServants, matchesSearch, normalize } from "./filter";
 import { classInfo, classKey } from "./classes";
 
@@ -13,7 +14,7 @@ const jeanne = servant({ id: 500800, collection_no: 59, name_jp: "ジャンヌ�
 const olga = servant({ id: 3300100, collection_no: 444, name_jp: "オルガマリー", name_en: null, class_name: "unBeastOlgaMarie", rarity: 5, na_released: false });
 const all = [olga, jeanne, altria, mash];
 
-const owned = new Map<number, OwnedServant>([[altria.id, { servant_id: altria.id, level: 90, ascension: 4, np_level: 1, bond_level: 10 }]]);
+const owned = new Map<number, OwnedServant>([[altria.id, { servant_id: altria.id, level: 90, ascension: 4, np_level: 1, bond_level: 10, bond_points_left: 0 }]]);
 const numbers = (list: ServantSummary[]) => list.map(s => s.collection_no);
 
 describe("search", () => {
@@ -60,6 +61,35 @@ describe("listServants", () => {
     expect(numbers(listServants(all, owned, { ...DEFAULT_OPTIONS, rarities: [4] }))).toEqual([1]);
     expect(numbers(listServants(all, owned, { ...DEFAULT_OPTIONS, owned: "owned" }))).toEqual([2]);
     expect(numbers(listServants(all, owned, { ...DEFAULT_OPTIONS, owned: "missing" }))).toEqual([1, 59, 444]);
+  });
+
+  it("filters by traits, all or any of them, once they're loaded", () => {
+    const traits = new Map([[altria.id, new Set([1, 2])], [jeanne.id, new Set([2])], [mash.id, new Set([3])]]);
+    expect(numbers(listServants(all, owned, { ...DEFAULT_OPTIONS, traits: [1, 2] }, traits))).toEqual([2]);
+    expect(numbers(listServants(all, owned, { ...DEFAULT_OPTIONS, traits: [1, 2], traitMode: "any" }, traits))).toEqual([2, 59]);
+    // Not loaded yet: the trait filter waits instead of emptying the list.
+    expect(numbers(listServants(all, owned, { ...DEFAULT_OPTIONS, traits: [1] }, null))).toEqual([1, 2, 59, 444]);
+  });
+
+  it("filters by what servants are effective against, and how", () => {
+    const CHARM = 3015;
+    const index: EffectIndex = new Map([[CHARM, new Map<number, Set<EffectKind>>([
+      [altria.id, new Set<EffectKind>(["immune"])],
+      [jeanne.id, new Set<EffectKind>(["damage_up", "resist_up"])],
+    ])]]);
+    const pick = (effectiveKinds: EffectKind[]) =>
+      numbers(listServants(all, owned, { ...DEFAULT_OPTIONS, effective: [CHARM], effectiveKinds }, null, "en", index));
+    expect(pick([])).toEqual([2, 59]); // every kind
+    expect(pick(["immune"])).toEqual([2]);
+    expect(pick(["damage_up", "np_special"])).toEqual([59]);
+    expect(pick(["def_up"])).toEqual([]);
+    // Not loaded yet: that filter waits.
+    expect(numbers(listServants(all, owned, { ...DEFAULT_OPTIONS, effective: [CHARM] }, null, "en", null))).toEqual([1, 2, 59, 444]);
+  });
+
+  it("sorts names in the chosen language", () => {
+    const byName = listServants([altria, mash], owned, { ...DEFAULT_OPTIONS, sort: "name" }, null, "jp");
+    expect(numbers(byName)).toEqual([2, 1]); // ア before マ
   });
 
   it("sorts by class in the game's order, ties by number", () => {

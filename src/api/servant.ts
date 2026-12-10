@@ -1,0 +1,179 @@
+// One servant in full (skills, Noble Phantasms, traits) and saving my progress on it.
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { OwnedServant } from "./catalog";
+
+export interface Skill {
+  id: number;
+  name_jp: string;
+  name_en: string | null;
+  ruby: string | null;
+  detail_jp: string | null;
+  detail_en: string | null;
+  /** At skill levels 1-10; empty for passive skills. */
+  cooldown: number[];
+  icon_path: string | null;
+}
+
+/** One version of a skill slot: a slot can have several, its rank-ups (higher priority = later). */
+export interface SlotSkill extends Skill {
+  priority: number;
+  cond_ascension: number;
+  /** A rank-up unlocked by an interlude or rank-up quest (0: none). */
+  cond_quest_id: number;
+}
+
+export interface SkillSlot {
+  slot: number;
+  /** Oldest first; the last is the one in use once every quest is done. */
+  versions: SlotSkill[];
+}
+
+export interface NoblePhantasm {
+  id: number;
+  priority: number;
+  cond_quest_id: number;
+  name_jp: string;
+  name_en: string | null;
+  ruby: string | null;
+  rank: string | null;
+  type_jp: string | null;
+  type_en: string | null;
+  card: string;
+  detail_jp: string | null;
+  detail_en: string | null;
+}
+
+export interface ServantDetail {
+  id: number;
+  collection_no: number;
+  name_jp: string;
+  name_en: string | null;
+  class_name: string;
+  rarity: number;
+  attribute: string;
+  gender: string;
+  cards: string[];
+  lv_max: number;
+  /** Total bond points needed for each bond level, from level 1 (bond.ts). */
+  bond_growth: number[];
+  portrait_path: string | null;
+  face_path: string | null;
+  na_released: boolean;
+  active: SkillSlot[];
+  append: SkillSlot[];
+  passive: Skill[];
+  /** Oldest first; the last is the upgraded one. */
+  noblePhantasms: NoblePhantasm[];
+  traits: { id: number; name: string }[];
+}
+
+/** My levels for a servant's skills: active 1-10 (1 without a row), append 0-10 (0: not unlocked). */
+export interface SkillLevels {
+  active: number[];
+  append: number[];
+}
+
+export const DEFAULT_SKILLS: SkillLevels = { active: [1, 1, 1], append: [0, 0, 0, 0, 0] };
+
+function fail(error: { message: string; code?: string }): never {
+  throw Object.assign(new Error(error.message), { code: error.code });
+}
+
+type SkillRow = Omit<SlotSkill, keyof Skill> & { kind: "active" | "passive" | "append"; slot: number; fgo_skills: Skill };
+
+/** Groups a servant's skill rows into slots, rank-ups oldest first. */
+export function groupSlots(rows: SkillRow[], kind: "active" | "append"): SkillSlot[] {
+  const slots = new Map<number, SlotSkill[]>();
+  for (const row of rows.filter(r => r.kind === kind)) {
+    const version: SlotSkill = { ...row.fgo_skills, priority: row.priority, cond_ascension: row.cond_ascension, cond_quest_id: row.cond_quest_id };
+    slots.set(row.slot, [...(slots.get(row.slot) ?? []), version]);
+  }
+  return [...slots.entries()]
+    .sort(([a], [b]) => a - b)
+    .map(([slot, versions]) => ({ slot, versions: versions.sort((a, b) => a.priority - b.priority) }));
+}
+
+export async function loadServant(supabase: SupabaseClient, collectionNo: number): Promise<ServantDetail | null> {
+  const { data: servant, error } = await supabase
+    .from("fgo_servants")
+    .select("id, collection_no, name_jp, name_en, class_name, rarity, attribute, gender, cards, lv_max, bond_growth, portrait_path, face_path, na_released")
+    .eq("collection_no", collectionNo)
+    .maybeSingle();
+  if (error) fail(error);
+  if (!servant) return null;
+
+  const [skills, nps, traits] = await Promise.all([
+    supabase
+      .from("fgo_servant_skills")
+      .select("kind, slot, priority, cond_ascension, cond_quest_id, fgo_skills(id, name_jp, name_en, ruby, detail_jp, detail_en, cooldown, icon_path)")
+      .eq("servant_id", servant.id),
+    supabase
+      .from("fgo_noble_phantasms")
+      .select("id, priority, cond_quest_id, name_jp, name_en, ruby, rank, type_jp, type_en, card, detail_jp, detail_en")
+      .eq("servant_id", servant.id)
+      .order("priority"),
+    supabase
+      .from("fgo_servant_traits")
+      .select("fgo_traits(id, name_en)")
+      .eq("servant_id", servant.id),
+  ]);
+  if (skills.error) fail(skills.error);
+  if (nps.error) fail(nps.error);
+  if (traits.error) fail(traits.error);
+
+  const skillRows = skills.data as unknown as SkillRow[];
+  const traitRows = traits.data as unknown as { fgo_traits: { id: number; name_en: string } }[];
+  return {
+    ...servant,
+    active: groupSlots(skillRows, "active"),
+    append: groupSlots(skillRows, "append"),
+    passive: skillRows.filter(r => r.kind === "passive").sort((a, b) => a.slot - b.slot).map(r => r.fgo_skills),
+    noblePhantasms: nps.data,
+    traits: traitRows.map(t => ({ id: t.fgo_traits.id, name: t.fgo_traits.name_en })).sort((a, b) => a.name.localeCompare(b.name)),
+  };
+}
+
+export async function loadSkillLevels(supabase: SupabaseClient, servantId: number): Promise<SkillLevels> {
+  const { data, error } = await supabase
+    .from("fgo_owned_skills")
+    .select("kind, slot, level")
+    .eq("servant_id", servantId);
+  if (error) fail(error);
+  const levels: SkillLevels = { active: [...DEFAULT_SKILLS.active], append: [...DEFAULT_SKILLS.append] };
+  for (const row of data as { kind: "active" | "append"; slot: number; level: number }[]) {
+    const list = levels[row.kind];
+    if (row.slot >= 1 && row.slot <= list.length) list[row.slot - 1] = row.level;
+  }
+  return levels;
+}
+
+/** Saves a servant I own and its skill levels (adding it if it's new). */
+export async function saveOwned(supabase: SupabaseClient, userId: string, owned: OwnedServant, skills: SkillLevels): Promise<void> {
+  const { error } = await supabase.from("fgo_owned_servants").upsert({ ...owned, user_id: userId, updated_at: new Date().toISOString() });
+  if (error) fail(error);
+
+  // Active skills always have a row; append skills only once unlocked (level 0: no row).
+  const row = (kind: "active" | "append", i: number, level: number) => ({ user_id: userId, servant_id: owned.servant_id, kind, slot: i + 1, level });
+  const rows = [
+    ...skills.active.map((level, i) => row("active", i, level)),
+    ...skills.append.flatMap((level, i) => (level > 0 ? [row("append", i, level)] : [])),
+  ];
+  const locked = skills.append.flatMap((level, i) => (level === 0 ? [i + 1] : []));
+  const [upsert, removed] = await Promise.all([
+    supabase.from("fgo_owned_skills").upsert(rows),
+    locked.length > 0
+      ? supabase.from("fgo_owned_skills").delete().eq("servant_id", owned.servant_id).eq("kind", "append").in("slot", locked)
+      : Promise.resolve({ error: null }),
+  ]);
+  if (upsert.error) fail(upsert.error);
+  if (removed.error) fail(removed.error);
+}
+
+/** Removes a servant from mine (its skill levels go with it). */
+export async function removeOwned(supabase: SupabaseClient, servantId: number): Promise<void> {
+  const { error } = await supabase.from("fgo_owned_servants").delete().eq("servant_id", servantId);
+  if (error) fail(error);
+}
+
+/** Effect text as written, with Atlas's value placeholders ("{{1:Value:m}}") as "X". */
+export const effectText = (text: string | null) => text?.replace(/\{\{[^}]*\}\}/g, "X") ?? null;

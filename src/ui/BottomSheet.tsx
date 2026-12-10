@@ -2,6 +2,7 @@
 // (modules/calendar: src/components/layout/BottomSheet.tsx), copied: modules don't import each other.
 import { type PointerEvent as ReactPointerEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useScrollLock } from "./scrollLock";
 
 interface BottomSheetProps {
   title: string;
@@ -15,21 +16,6 @@ const SLIDE_MS = 200;
 const CLOSE_FRACTION = 0.3;
 /** ...or when let go moving down at least this fast (px per ms), as a flick. */
 const CLOSE_VELOCITY = 0.5;
-
-/** Stops the page behind from scrolling (<html> too: the hub sets `overflow-x: clip` there). */
-function useScrollLock() {
-  useEffect(() => {
-    const html = document.documentElement;
-    const body = document.body;
-    const saved = { html: html.style.overflow, body: body.style.overflow };
-    html.style.overflow = "hidden";
-    body.style.overflow = "hidden";
-    return () => {
-      html.style.overflow = saved.html;
-      body.style.overflow = saved.body;
-    };
-  }, []);
-}
 
 /**
  * Closed by dragging its top (the handle and title) down, tapping outside it, or Escape. The page

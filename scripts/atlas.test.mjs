@@ -3,7 +3,7 @@
 // JP-only, not yet translated by the community when saved).
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { cardName, mapServant, playable, skillIconPath, traitName } from "./atlas.mjs";
+import { cardName, effectsOf, mapCe, mapEffects, mapServant, playable, skillIconPath, traitName } from "./atlas.mjs";
 
 const fixture = name => JSON.parse(readFileSync(new URL(`./fixtures/${name}.json`, import.meta.url), "utf8"));
 const traits = fixture("nice-trait");
@@ -143,5 +143,77 @@ describe("helpers", () => {
       { collectionNo: 5, type: "enemyCollectionDetail" },
     ];
     expect(playable(list).map(s => s.collectionNo)).toEqual([2, 1]);
+  });
+});
+
+// Effects against traits, on real servants (trimmed to the fields read; fixtures/effects.json).
+describe("mapEffects", () => {
+  const fx = fixture("effects");
+  const named = rows => rows.map(e => `${e.source}:${e.kind}:${traits[e.trait_id]}${e.for_allies ? " (allies)" : ""}`);
+
+  it("finds a Noble Phantasm's special attack and skills' buffs against a trait", () => {
+    const { servant, bondCe } = fx.Siegfried;
+    const rows = named(mapEffects(servant, bondCe, traits));
+    expect(rows).toContain("np:np_special:dragon");
+    expect(rows).toContain("skill:damage_up:dragon");
+    expect(rows).toContain("skill:def_up:dragon");
+  });
+
+  it("reads the target from the key each damage function uses", () => {
+    expect(named(mapEffects(fx["Robin Hood"].servant, null, traits))).toContain("np:np_special:buffPoison"); // Target: a state
+    const musashi = mapEffects(fx["Miyamoto Musashi"].servant, null, traits).filter(e => e.kind === "np_special");
+    expect(musashi.length).toBeGreaterThan(0); // TargetList
+  });
+
+  it("includes the bond CE's effects, given to allies", () => {
+    const { servant, bondCe } = fx["Beni-Enma"];
+    expect(named(mapEffects(servant, bondCe, traits))).toEqual(expect.arrayContaining([
+      "bond_ce:damage_up:alignmentChaotic (allies)",
+      "bond_ce:damage_up:alignmentEvil (allies)",
+    ]));
+  });
+
+  it("keeps one row per source, kind and trait, for the table's key", () => {
+    const rows = mapEffects(fx.Siegfried.servant, fx.Siegfried.bondCe, traits);
+    const keys = rows.map(e => `${e.source}/${e.source_id}/${e.kind}/${e.trait_id}`);
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(rows.every(e => e.servant_id === fx.Siegfried.servant.id)).toBe(true);
+  });
+
+  it("skips traits Atlas hasn't named", () => {
+    expect(effectsOf([{ funcType: "damageNpIndividual", svals: [{ Target: 99999999 }], buffs: [] }], "np", 1, traits)).toEqual([]);
+  });
+});
+
+describe("mapCe", () => {
+  it("takes a bond CE's names, effect and icon", () => {
+    const { bondCe } = fx("Beni-Enma");
+    const { ce, image } = mapCe(bondCe, null);
+    expect(ce).toMatchObject({ id: bondCe.id, collection_no: bondCe.collectionNo, name_jp: bondCe.originalName, face_path: `ces/${bondCe.id}.webp` });
+    expect(ce.detail_jp).toBeTruthy();
+    expect(image.path).toBe(`ces/${bondCe.id}.webp`);
+  });
+});
+
+function fx(name) {
+  return fixture("effects")[name];
+}
+
+describe("effectsOf: protection, and buffs on enemies", () => {
+  const fn = (type, funcTargetType, ids) => ({ funcType: "addStateShort", funcTargetType, svals: [{}], buffs: [{ type, ckOpIndv: ids.map(id => ({ id })) }] });
+  const charm = Number(Object.keys(traits).find(id => traits[id] === "buffCharm"));
+  const negative = Number(Object.keys(traits).find(id => traits[id] === "buffNegativeEffect"));
+
+  it("counts immunity and resistance given to oneself or allies", () => {
+    expect(effectsOf([fn("avoidState", "self", [charm])], "skill", 1, traits)).toEqual([
+      { source: "skill", source_id: 1, kind: "immune", trait_id: charm, for_allies: false },
+    ]);
+    expect(effectsOf([fn("upTolerance", "ptAll", [negative])], "skill", 1, traits)[0]).toMatchObject({ kind: "resist_up", for_allies: true });
+  });
+
+  it("counts lowering resistance only when it's put on enemies", () => {
+    expect(effectsOf([fn("downTolerance", "enemy", [charm])], "skill", 1, traits)[0]).toMatchObject({ kind: "enemy_resist_down" });
+    expect(effectsOf([fn("downTolerance", "self", [negative])], "passive", 1, traits)).toEqual([]); // a drawback
+    expect(effectsOf([fn("upDamage", "enemy", [charm])], "skill", 1, traits)).toEqual([]);
   });
 });

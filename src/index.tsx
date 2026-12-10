@@ -1,13 +1,24 @@
 // FGO as a Rae Hub module: the hub draws this inside its frame, signed in already (`account`).
 // The start screen is the servant list: every servant as a face icon, like the game's own list,
 // with search, filters and sort (rae-hub/TODO.md, "Plan: FGO as a module", Phase 2).
-import { useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import type { ModuleProps } from "@reavir/module-contract";
 import { artUrl, isMissingTable, listOwned, listServants, type OwnedServant, type ServantSummary } from "./api/catalog";
 import { DEFAULT_OPTIONS, listServants as arrange, type ListOptions } from "./servants/filter";
 import { ServantGrid } from "./servants/ServantGrid";
 import { DesktopControls, PhoneControls } from "./servants/ListControls";
+import { ServantSheet } from "./servants/ServantSheet";
 import { useIsPhone } from "./ui/useIsPhone";
+import { getTraitData, type TraitData } from "./api/traits";
+import { getEffectData, type EffectData } from "./api/effects";
+import { LangProvider, useLang } from "./i18n/lang";
+import { BondPage } from "./bond/BondPage";
+
+/** My progress on the servant with this number, from the list. */
+function ownedFor(state: { servants: ServantSummary[]; owned: Map<number, OwnedServant> }, collectionNo: number) {
+  const servant = state.servants.find(s => s.collection_no === collectionNo);
+  return servant ? state.owned.get(servant.id) : undefined;
+}
 
 type State =
   | { status: "loading" }
@@ -44,10 +55,103 @@ const Code = ({ children }: { children: React.ReactNode }) => (
   <code className="rounded bg-white/[0.07] px-1.5 py-0.5 text-[13px] text-amber-200">{children}</code>
 );
 
-export default function FgoModule({ account }: ModuleProps) {
+type Page = "servants" | "bond";
+
+/**
+ * The module's addresses: "/" the servant list, "/bond" the bond CE check; either followed by
+ * "/servant/<number>" for a servant's sheet over it.
+ */
+function route(path: string): { page: Page; sheet: number | null } {
+  const match = /^(\/bond)?(?:\/servant\/(\d+))?\/?$/.exec(path);
+  if (!match) return { page: "servants", sheet: null };
+  return { page: match[1] ? "bond" : "servants", sheet: match[2] ? Number(match[2]) : null };
+}
+
+const PAGE_PATH: Record<Page, string> = { servants: "/m/fgo", bond: "/m/fgo/bond" };
+
+function Tabs({ page, onGo }: { page: Page; onGo: (page: Page) => void }) {
+  const tabs: { page: Page; label: string }[] = [{ page: "servants", label: "Servants" }, { page: "bond", label: "Bond CEs" }];
+  return (
+    <nav className="flex gap-1" aria-label="FGO">
+      {tabs.map(t => (
+        <button
+          key={t.page}
+          type="button"
+          aria-current={page === t.page ? "page" : undefined}
+          onClick={() => onGo(t.page)}
+          className={`h-9 rounded-lg px-3 text-sm font-medium transition-colors
+            ${page === t.page ? "bg-white/[0.1] text-white" : "text-gray-400 hover:bg-white/[0.05] hover:text-gray-200"}`}
+        >
+          {t.label}
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+export default function FgoModule(props: ModuleProps) {
+  return (
+    <LangProvider>
+      <FgoScreen {...props} />
+    </LangProvider>
+  );
+}
+
+function FgoScreen({ account, host, path }: ModuleProps) {
   const [state, setState] = useState<State>({ status: "loading" });
   const [options, setOptions] = useState(loadOptions);
   const phone = useIsPhone();
+  const { lang } = useLang();
+
+  // Traits: loaded when first wanted (the picker opens, or a saved trait filter is on).
+  const [traitData, setTraitData] = useState<TraitData | null>(null);
+  const [traitError, setTraitError] = useState<string | null>(null);
+  const wantTraits = useCallback(() => {
+    if (traitData) return;
+    setTraitError(null);
+    getTraitData(account.supabase).then(setTraitData).catch(error => setTraitError(error.message));
+  }, [account, traitData]);
+  useEffect(() => { if (options.traits.length > 0) wantTraits(); }, [options.traits.length, wantTraits]);
+
+  // What servants are effective against: loaded the same way, for the "Effective against" filter.
+  const [effectData, setEffectData] = useState<EffectData | null>(null);
+  const [effectError, setEffectError] = useState<string | null>(null);
+  const wantEffects = useCallback(() => {
+    if (effectData) return;
+    setEffectError(null);
+    getEffectData(account.supabase).then(setEffectData).catch(error => setEffectError(error.message));
+  }, [account, effectData]);
+  useEffect(() => { if (options.effective.length > 0) wantEffects(); }, [options.effective.length, wantEffects]);
+  const { page, sheet: sheetNo } = route(path);
+  const base = PAGE_PATH[page];
+  /** Whether the open sheet was opened from the page: closing it is then Back, not a new address. */
+  const openedHere = useRef(false);
+
+  const select = useCallback((servant: ServantSummary) => {
+    openedHere.current = true;
+    host.navigate(`${base}/servant/${servant.collection_no}`);
+  }, [host, base]);
+
+  const closeSheet = useCallback(() => {
+    if (openedHere.current) {
+      openedHere.current = false;
+      history.back();
+    } else {
+      host.navigate(base);
+    }
+  }, [host, base]);
+
+  const goTo = useCallback((next: Page) => host.navigate(PAGE_PATH[next]), [host]);
+
+  const ownedChanged = useCallback((servantId: number, owned: OwnedServant | null) => {
+    setState(s => {
+      if (s.status !== "ready") return s;
+      const next = new Map(s.owned);
+      if (owned) next.set(servantId, owned);
+      else next.delete(servantId);
+      return { ...s, owned: next };
+    });
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -71,8 +175,8 @@ export default function FgoModule({ account }: ModuleProps) {
   // Typing stays quick while the grid catches up.
   const deferred = useDeferredValue(options);
   const shown = useMemo(
-    () => (state.status === "ready" ? arrange(state.servants, state.owned, deferred) : []),
-    [state, deferred],
+    () => (state.status === "ready" ? arrange(state.servants, state.owned, deferred, traitData?.byServant ?? null, lang, effectData?.byTrait ?? null) : []),
+    [state, deferred, traitData, lang, effectData],
   );
   const faceUrl = useCallback((path: string) => artUrl(account.supabase, path), [account]);
 
@@ -102,11 +206,46 @@ export default function FgoModule({ account }: ModuleProps) {
       )}
 
       {state.status === "ready" && state.servants.length > 0 && (
+        <div className="pt-3 sm:pt-6">
+          <Tabs page={page} onGo={goTo} />
+        </div>
+      )}
+
+      {state.status === "ready" && state.servants.length > 0 && page === "bond" && (
+        <>
+          <h1 className="sr-only">FGO bond CEs</h1>
+          <BondPage
+            account={account}
+            host={host}
+            phone={phone}
+            servants={state.servants}
+            owned={state.owned}
+            traitData={traitData}
+            traitError={traitError}
+            onWantTraits={wantTraits}
+            faceUrl={faceUrl}
+            onSelect={select}
+          />
+        </>
+      )}
+
+      {state.status === "ready" && state.servants.length > 0 && page === "servants" && (
         <>
           {/* Stays in view while scrolling, below the hub's bar on phones. */}
-          <div className="sticky top-(--hub-top) z-10 -mx-4 border-b border-white/[0.06] bg-[#020618]/90 px-4 pt-3 pb-3 backdrop-blur sm:pt-6">
+          <div className="sticky top-(--hub-top) z-10 -mx-4 border-b border-white/[0.06] bg-[#020618]/90 px-4 pt-3 pb-3 backdrop-blur">
             <h1 className="sr-only">FGO servants</h1>
-            <Controls options={options} onChange={changeOptions} count={shown.length} />
+            <Controls
+              options={options}
+              onChange={changeOptions}
+              count={shown.length}
+              traits={traitData?.traits ?? null}
+              traitError={traitError}
+              onWantTraits={wantTraits}
+              targets={effectData?.targets ?? null}
+              effectIndex={effectData?.byTrait ?? null}
+              effectError={effectError}
+              onWantEffects={wantEffects}
+            />
           </div>
           <div className="pt-4">
             {shown.length > 0 ? (
@@ -115,12 +254,27 @@ export default function FgoModule({ account }: ModuleProps) {
                 owned={state.owned}
                 dimMissing={state.owned.size > 0}
                 faceUrl={faceUrl}
+                onSelect={select}
+                lang={lang}
               />
             ) : (
               <p className="py-10 text-center text-sm text-gray-400">No servants match.</p>
             )}
           </div>
         </>
+      )}
+
+      {state.status === "ready" && sheetNo !== null && (
+        <ServantSheet
+          key={sheetNo}
+          collectionNo={sheetNo}
+          account={account}
+          host={host}
+          phone={phone}
+          owned={ownedFor(state, sheetNo)}
+          onOwnedChange={ownedChanged}
+          onClose={closeSheet}
+        />
       )}
     </main>
   );

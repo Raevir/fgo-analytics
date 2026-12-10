@@ -155,6 +155,110 @@ export function mapServant(jp, na, namedTraits) {
   return { servant, skills: [...skills.values()], servantSkills, noblePhantasms, traits, servantTraits, images };
 }
 
+// ---- Effects against traits --------------------------------------------------------------------
+//
+// Read from Atlas's structured functions, not the effect text. A Noble Phantasm's special attack
+// names its target trait in its values (which key depends on the function); a buff names, in
+// `ckOpIndv`, the enemy traits or states it works against, or for protection, the kinds of debuff
+// it guards against (Charm, Burn, all debuffs...). Both count: "effective against" a Charm user
+// means dealing more to charmed enemies as much as not getting charmed.
+
+/** NP damage functions with a special attack, and where each keeps its target traits. */
+const NP_SPECIAL = {
+  damageNpIndividual: sv => [sv.Target],
+  damageNpStateIndividualFix: sv => [sv.Target], // against a state, e.g. Poison
+  damageNpIndividualSum: sv => sv.TargetList ?? [], // more damage per matching trait
+  damageNpAndOrCheckIndividuality: sv => sv.AndCheckIndividualityList ?? [],
+};
+
+/**
+ * Buffs that count, and on whom: "us" given to the servant or its allies, "enemy" put on enemies
+ * (the same buff on oneself is a drawback, e.g. a passive that lowers one's own debuff resistance).
+ */
+const BUFF_KINDS = {
+  upDamage: ["damage_up", "us"],
+  upDamageIndividuality: ["damage_up", "us"], // against enemies in a state, e.g. charmed
+  upDamageIndividualityActiveonly: ["damage_up", "us"],
+  upAtk: ["atk_up", "us"],
+  upCriticaldamage: ["crit_up", "us"],
+  upGrantInstantdeath: ["death_up", "us"],
+  upDefence: ["def_up", "us"],
+  avoidState: ["immune", "us"],
+  upTolerance: ["resist_up", "us"],
+  upToleranceSubstate: ["removal_resist", "us"],
+  downTolerance: ["enemy_resist_down", "enemy"],
+};
+
+/**
+ * The effects against traits in a list of Atlas functions.
+ * @returns rows without servant_id: { source, source_id, kind, trait_id, for_allies }
+ */
+export function effectsOf(functions, source, sourceId, namedTraits) {
+  const rows = [];
+  const add = (kind, traitId, forAllies) => {
+    const key = namedTraits[traitId];
+    if (!traitId || !key || key === "unknown") return;
+    const existing = rows.find(r => r.kind === kind && r.trait_id === traitId);
+    if (existing) existing.for_allies ||= forAllies;
+    else rows.push({ source, source_id: sourceId, kind, trait_id: traitId, for_allies: forAllies });
+  };
+  for (const fn of functions ?? []) {
+    const targets = NP_SPECIAL[fn.funcType];
+    if (targets) for (const id of targets(fn.svals?.[0] ?? {})) add("np_special", id, false);
+    const onEnemy = /^enemy/.test(fn.funcTargetType ?? "");
+    const forAllies = /^pt/.test(fn.funcTargetType ?? "");
+    for (const buff of fn.buffs ?? []) {
+      const [kind, on] = BUFF_KINDS[buff.type] ?? [];
+      if (!kind || (on === "enemy") !== onEnemy) continue;
+      // Resisting buff removal lists every kind of buff; the first ("all buffs") says it.
+      const traits = kind === "removal_resist" ? (buff.ckOpIndv ?? []).slice(0, 1) : (buff.ckOpIndv ?? []);
+      for (const trait of traits) add(kind, trait.id, on === "us" && forAllies);
+    }
+  }
+  return rows;
+}
+
+/** A CE's row and its icon. `jp` from the JP export with community English, `na` from NA's. */
+export function mapCe(jp, na) {
+  const faceUrl = jp.extraAssets?.faces?.equip ? Object.values(jp.extraAssets.faces.equip)[0] : null;
+  const facePath = `ces/${jp.id}.webp`;
+  return {
+    ce: {
+      id: jp.id,
+      collection_no: jp.collectionNo,
+      name_jp: jp.originalName ?? jp.name,
+      ...english(jp, na),
+      detail_jp: jp.skills?.[0]?.detail || null,
+      detail_en: na?.skills?.[0]?.detail?.trim() || null,
+      face_path: faceUrl ? facePath : null,
+    },
+    image: faceUrl ? { url: faceUrl, path: facePath, kind: "face" } : null,
+  };
+}
+
+/**
+ * Everything a servant is effective against: its Noble Phantasms (every version), skills (rank-ups
+ * too), passives, append skills and its bond CE (`bondCe`: the CE's JP data, or null).
+ */
+export function mapEffects(jp, bondCe, namedTraits) {
+  const rows = [
+    ...(jp.noblePhantasms ?? []).flatMap(np => effectsOf(np.functions, "np", np.id, namedTraits)),
+    ...(jp.skills ?? []).flatMap(s => effectsOf(s.functions, "skill", s.id, namedTraits)),
+    ...(jp.classPassive ?? []).flatMap(s => effectsOf(s.functions, "passive", s.id, namedTraits)),
+    ...(jp.appendPassive ?? []).flatMap(a => effectsOf(a.skill.functions, "append", a.skill.id, namedTraits)),
+    ...(bondCe?.skills ?? []).flatMap(s => effectsOf(s.functions, "bond_ce", bondCe.id, namedTraits)),
+  ];
+  // One row per (source, kind, trait): the table's key.
+  const unique = new Map();
+  for (const row of rows) {
+    const key = `${row.source}/${row.source_id}/${row.kind}/${row.trait_id}`;
+    const existing = unique.get(key);
+    if (existing) existing.for_allies ||= row.for_allies;
+    else unique.set(key, { servant_id: jp.id, ...row });
+  }
+  return [...unique.values()];
+}
+
 /** Servants that can be summoned (the game's list), from `basic_servant` exports. */
 export function playable(basicServants) {
   return basicServants.filter(s => s.collectionNo > 0 && (s.type === "normal" || s.type === "heroine"));
