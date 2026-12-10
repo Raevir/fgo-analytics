@@ -4,9 +4,9 @@ My Fate/Grand Order servants and how far I've raised them, with the game's data 
 [Atlas Academy](https://atlasacademy.io). A module of [Rae Hub](https://gitlab.com/Reavir/rae-hub):
 it runs only inside the hub, at `/m/fgo`, signed in through the hub.
 
-> Being rebuilt (branch `module`). The old app (React + Express + SQLite, data scraped from the
-> Fandom wiki and appmedia.jp) is on `main` until the rebuild replaces it. Plan and progress:
-> rae-hub's `TODO.md`, "Plan: FGO as a module".
+> Being rebuilt. The old app (React + Express + SQLite, data scraped from the Fandom wiki and
+> appmedia.jp) is in git history, before the rebuild. Plan and progress: rae-hub's `TODO.md`,
+> "Plan: FGO as a module".
 
 ## Structure
 
@@ -32,9 +32,9 @@ npm run dev          # the hub, with FGO in its navigation (only in development 
 
 Tests (the Atlas mapping): `npm test` in `modules/fgo`.
 
-On another machine: after `git submodule update --init` in the hub, `git switch module` here
-(submodules check out without a branch; the rebuild is on `module` until it's merged). For the
-sync, also this folder's `.env` (below); it isn't in git.
+On another machine: after `git submodule update --init` in the hub, `git switch main` here
+(submodules check out without a branch). For the sync, also this folder's `.env` (below); it
+isn't in git.
 
 ## Game data (Atlas Academy)
 
