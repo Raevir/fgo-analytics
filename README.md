@@ -14,6 +14,9 @@ it runs only inside the hub, at `/m/fgo`, signed in through the hub.
 src/manifest.tsx        what the hub shows before opening the module (name, icon)
 src/index.tsx           the module's screen (ModuleProps: host services, path, the signed-in account)
 src/api/                reading the game data and my progress through the hub's Supabase client
+src/servants/           the servant list: icon grid, search, filters, sort (filter.ts is tested)
+src/assets/class/       class icons
+src/ui/                 shared pieces (bottom sheet for phones)
 src/data/furigana.json  hand-made readings and meanings for the Japanese text (744 terms)
 scripts/sync-atlas.mjs  brings the game data in from Atlas Academy (run by hand)
 scripts/atlas.mjs       how Atlas's data maps onto the tables (tested: scripts/atlas.test.mjs)
