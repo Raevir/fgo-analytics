@@ -1,4 +1,5 @@
 // My bond CEs (rae-hub: supabase/migrations/*_fgo_bond_ces.sql), and looking a CE up on Atlas.
+import { track } from "@reavir/ui";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /** Every group must match; a group needs all, or any one, of its traits. */
@@ -67,7 +68,8 @@ interface AtlasFunction {
 
 /** Looks a CE up by its number on Atlas Academy's API (it allows calls from any page). */
 export async function lookUpCe(collectionNo: number): Promise<AtlasCe | null> {
-  const response = await fetch(`https://api.atlasacademy.io/nice/JP/equip/${collectionNo}?lang=en`);
+  // Counted for the hub's loading line, like the Supabase requests.
+  const response = await track(fetch(`https://api.atlasacademy.io/nice/JP/equip/${collectionNo}?lang=en`));
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Atlas Academy answered ${response.status}`);
   const ce = await response.json() as {
