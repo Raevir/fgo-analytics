@@ -17,31 +17,49 @@ import moonCancer from "../assets/class/moon_cancer.webp";
 import foreigner from "../assets/class/foreigner.webp";
 import pretender from "../assets/class/pretender.webp";
 import beast from "../assets/class/beast.webp";
+// A Grand Servant's class icon (from the old app).
+import grandSaber from "../assets/class/grand_saber.webp";
+import grandArcher from "../assets/class/grand_archer.webp";
+import grandLancer from "../assets/class/grand_lancer.webp";
+import grandRider from "../assets/class/grand_rider.webp";
+import grandCaster from "../assets/class/grand_caster.webp";
+import grandAssassin from "../assets/class/grand_assassin.webp";
+import grandBerserker from "../assets/class/grand_berserker.webp";
+import grandShielder from "../assets/class/grand_shielder.webp";
+import grandRuler from "../assets/class/grand_ruler.webp";
+import grandAvenger from "../assets/class/grand_avenger.webp";
+import grandAlterEgo from "../assets/class/grand_alter_ego.webp";
+import grandMoonCancer from "../assets/class/grand_moon_cancer.webp";
+import grandForeigner from "../assets/class/grand_foreigner.webp";
+import grandPretender from "../assets/class/grand_pretender.webp";
+import grandBeast from "../assets/class/grand_beast.webp";
 
 export interface ServantClass {
   /** The class as the filter uses it: Atlas's name, with every Beast as 'beast'. */
   key: string;
   name: string;
   icon: string;
+  /** The icon for my Grand Servant of the class. */
+  grandIcon: string;
 }
 
 /** In the game's order. */
 export const CLASSES: ServantClass[] = [
-  { key: "saber", name: "Saber", icon: saber },
-  { key: "archer", name: "Archer", icon: archer },
-  { key: "lancer", name: "Lancer", icon: lancer },
-  { key: "rider", name: "Rider", icon: rider },
-  { key: "caster", name: "Caster", icon: caster },
-  { key: "assassin", name: "Assassin", icon: assassin },
-  { key: "berserker", name: "Berserker", icon: berserker },
-  { key: "shielder", name: "Shielder", icon: shielder },
-  { key: "ruler", name: "Ruler", icon: ruler },
-  { key: "avenger", name: "Avenger", icon: avenger },
-  { key: "alterEgo", name: "Alter Ego", icon: alterEgo },
-  { key: "moonCancer", name: "Moon Cancer", icon: moonCancer },
-  { key: "foreigner", name: "Foreigner", icon: foreigner },
-  { key: "pretender", name: "Pretender", icon: pretender },
-  { key: "beast", name: "Beast", icon: beast },
+  { key: "saber", name: "Saber", icon: saber, grandIcon: grandSaber },
+  { key: "archer", name: "Archer", icon: archer, grandIcon: grandArcher },
+  { key: "lancer", name: "Lancer", icon: lancer, grandIcon: grandLancer },
+  { key: "rider", name: "Rider", icon: rider, grandIcon: grandRider },
+  { key: "caster", name: "Caster", icon: caster, grandIcon: grandCaster },
+  { key: "assassin", name: "Assassin", icon: assassin, grandIcon: grandAssassin },
+  { key: "berserker", name: "Berserker", icon: berserker, grandIcon: grandBerserker },
+  { key: "shielder", name: "Shielder", icon: shielder, grandIcon: grandShielder },
+  { key: "ruler", name: "Ruler", icon: ruler, grandIcon: grandRuler },
+  { key: "avenger", name: "Avenger", icon: avenger, grandIcon: grandAvenger },
+  { key: "alterEgo", name: "Alter Ego", icon: alterEgo, grandIcon: grandAlterEgo },
+  { key: "moonCancer", name: "Moon Cancer", icon: moonCancer, grandIcon: grandMoonCancer },
+  { key: "foreigner", name: "Foreigner", icon: foreigner, grandIcon: grandForeigner },
+  { key: "pretender", name: "Pretender", icon: pretender, grandIcon: grandPretender },
+  { key: "beast", name: "Beast", icon: beast, grandIcon: grandBeast },
 ];
 
 const BY_KEY = new Map(CLASSES.map((c, i) => [c.key, { ...c, order: i }]));
@@ -58,6 +76,7 @@ export function classInfo(className: string): ServantClass & { order: number } {
     key,
     name: key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, c => c.toUpperCase()),
     icon: beast,
+    grandIcon: grandBeast,
     order: CLASSES.length,
   };
 }

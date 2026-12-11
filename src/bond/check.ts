@@ -7,8 +7,12 @@ export const MAX_BOND = 16;
 /** From this level on, the next one needs a material to unlock before points count again. */
 export const LOCKED_FROM = 10;
 
-/** Whether a servant with these traits fits a CE: every group matches. No groups: fits no one. */
-export function fits(traits: Set<number> | undefined, conditions: ConditionGroup[]): boolean {
+/**
+ * Whether a servant with these traits fits a CE: every group matches. No groups: fits no one,
+ * unless the CE is for everyone (`forAll`: Chaldea Lunchtime, Teatime).
+ */
+export function fits(traits: Set<number> | undefined, conditions: ConditionGroup[], forAll = false): boolean {
+  if (forAll) return true;
   if (!traits || conditions.length === 0) return false;
   return conditions.every(group => group.traits.length > 0 && (group.mode === "all"
     ? group.traits.every(t => traits.has(t))
@@ -36,5 +40,6 @@ export const STARTER_CES: BondCeDraft[] = ([
   [2437, "Foreign God", "異星の神", 94088000, [{ mode: "any", traits: [203, 304] }]],
   [2509, "Those from Chaldea", "カルデアの者", 94089900, [{ mode: "all", traits: [301] }, { mode: "any", traits: SEVEN_KNIGHTS }]],
 ] as [number, string, string, number, ConditionGroup[]][]).map(([collection_no, name_en, name_jp, faceId, conditions], position) => ({
-  collection_no, name_en, name_jp, face_url: face(faceId), conditions, position,
+  // Their cost is looked up on Atlas when the list loads (BondPage).
+  collection_no, name_en, name_jp, face_url: face(faceId), conditions, position, cost: null, bonus: 20, support_bonus: null, for_all: false,
 }));

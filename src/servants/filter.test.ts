@@ -5,7 +5,7 @@ import { DEFAULT_OPTIONS, listServants, matchesSearch, normalize } from "./filte
 import { classInfo, classKey } from "./classes";
 
 const servant = (s: Partial<ServantSummary> & { id: number; collection_no: number }): ServantSummary => ({
-  name_jp: "名前", name_en: null, class_name: "saber", rarity: 5, face_path: null, portrait_path: null, na_released: true, ...s,
+  name_jp: "名前", name_en: null, class_name: "saber", rarity: 5, cost: 16, face_path: null, portrait_path: null, na_released: true, ...s,
 });
 
 const mash = servant({ id: 800100, collection_no: 1, name_jp: "マシュ・キリエライト", name_en: "Mash Kyrielight", class_name: "shielder", rarity: 4 });
@@ -14,7 +14,7 @@ const jeanne = servant({ id: 500800, collection_no: 59, name_jp: "ジャンヌ�
 const olga = servant({ id: 3300100, collection_no: 444, name_jp: "オルガマリー", name_en: null, class_name: "unBeastOlgaMarie", rarity: 5, na_released: false });
 const all = [olga, jeanne, altria, mash];
 
-const owned = new Map<number, OwnedServant>([[altria.id, { servant_id: altria.id, level: 90, ascension: 4, np_level: 1, bond_level: 10, bond_points_left: 0 }]]);
+const owned = new Map<number, OwnedServant>([[altria.id, { servant_id: altria.id, level: 90, ascension: 4, np_level: 1, bond_level: 10, bond_points_left: 0, grand: false }]]);
 const numbers = (list: ServantSummary[]) => list.map(s => s.collection_no);
 
 describe("search", () => {

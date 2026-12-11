@@ -35,6 +35,11 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
   const [nameEn, setNameEn] = useState(ce?.name_en ?? "");
   const [nameJp, setNameJp] = useState<string | null>(ce?.name_jp ?? null);
   const [faceUrl, setFaceUrl] = useState<string | null>(ce?.face_url ?? null);
+  const [cost, setCost] = useState<number | null>(ce?.cost ?? null);
+  const [bonus, setBonus] = useState(ce?.bonus ?? 20);
+  /** On a support; null: the same as `bonus`. */
+  const [supportBonus, setSupportBonus] = useState<number | null>(ce?.support_bonus ?? null);
+  const [forAll, setForAll] = useState(ce?.for_all ?? false);
   const [groups, setGroups] = useState<ConditionGroup[]>(ce?.conditions ?? []);
   const [lookup, setLookup] = useState<Lookup>({ status: "idle" });
 
@@ -49,6 +54,10 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
       setNameEn(found.name_en);
       setNameJp(found.name_jp);
       setFaceUrl(found.face_url);
+      setCost(found.cost);
+      setBonus(found.bonus);
+      setSupportBonus(found.support_bonus);
+      setForAll(found.for_all);
       // Atlas's conditions only where none are set yet: never over mine.
       if (groups.every(g => g.traits.length === 0) && found.conditions.length > 0) {
         setGroups(found.conditions);
@@ -66,8 +75,8 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
 
   const conditions = shownGroups.filter(g => g.traits.length > 0);
   const fitting = useMemo(
-    () => (byServant ? ownedIds.filter(id => fits(byServant.get(id), conditions)).length : null),
-    [byServant, ownedIds, conditions],
+    () => (byServant ? ownedIds.filter(id => fits(byServant.get(id), conditions, forAll)).length : null),
+    [byServant, ownedIds, conditions, forAll],
   );
 
   const save = () => {
@@ -79,6 +88,10 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
       face_url: faceUrl,
       conditions,
       position: ce?.position ?? nextPosition,
+      cost,
+      bonus,
+      support_bonus: supportBonus,
+      for_all: forAll,
     }, ce?.id ?? null);
   };
 
@@ -124,6 +137,36 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
         </div>
       </section>
 
+      <section className="flex flex-wrap items-end gap-x-5 gap-y-3">
+        <label className="space-y-1">
+          <span className="block text-xs font-semibold tracking-wide text-gray-400 uppercase">Bond</span>
+          <span className="flex items-center gap-1.5">
+            <input inputMode="numeric" value={bonus} onChange={e => setBonus(Number(e.target.value.replace(/\D/g, "")) || 0)} className="h-10 w-20 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-right text-sm text-gray-100 tabular-nums placeholder:text-gray-500 focus:border-amber-300/60 focus:outline-none" />
+            <span className="text-sm text-gray-400">%</span>
+          </span>
+        </label>
+        <label className="space-y-1">
+          <span className="block text-xs font-semibold tracking-wide text-gray-400 uppercase">On a support</span>
+          <span className="flex items-center gap-1.5">
+            <input
+              inputMode="numeric"
+              value={supportBonus ?? ""}
+              placeholder={String(bonus)}
+              onChange={e => { const v = e.target.value.replace(/\D/g, ""); setSupportBonus(v === "" ? null : Number(v)); }}
+              className="h-10 w-20 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-right text-sm text-gray-100 tabular-nums placeholder:text-gray-500 focus:border-amber-300/60 focus:outline-none"
+            />
+            <span className="text-sm text-gray-400">%</span>
+          </span>
+        </label>
+        <label className="flex h-10 items-center gap-2 text-sm text-gray-300">
+          <input type="checkbox" checked={forAll} onChange={e => setForAll(e.target.checked)} className="h-4 w-4 accent-amber-400" />
+          Every servant
+        </label>
+      </section>
+
+      {forAll ? (
+        <p className="text-sm text-gray-400">{fitting === null ? "Counting…" : `Fits all ${fitting} of your servants.`}</p>
+      ) : (
       <section className="space-y-2">
         <h3 className="text-xs font-semibold tracking-wide text-gray-400 uppercase">For servants with</h3>
         {shownGroups.map((group, i) => (
@@ -161,6 +204,7 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
             : fitting === null ? "Counting…" : `Fits ${fitting} of your ${ownedIds.length} servants.`}
         </p>
       </section>
+      )}
 
       <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-4">
         {ce && onDelete && (

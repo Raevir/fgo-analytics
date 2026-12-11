@@ -8,6 +8,8 @@ import { classInfo } from "./classes";
 import { displayName, type Lang } from "./filter";
 
 /** The game's frames: bronze for 0-2 stars, silver for 3, gold for 4 and 5. */
+/** My Grand Servant's frame: blue, as the game's. */
+const GRAND_FRAME = "ring-sky-400";
 const FRAME = ["ring-amber-800/80", "ring-amber-800/80", "ring-amber-800/80", "ring-slate-300/70", "ring-amber-400/80", "ring-amber-400/80"];
 
 /** The hover card's size, and the wait before it shows (so sweeping the mouse over the grid doesn't flash cards). */
@@ -66,7 +68,7 @@ export const ServantGrid = memo(function ServantGrid({ servants, owned, dimMissi
                 aria-label={label}
                 onMouseEnter={hoverCards ? e => enter(servant, e.currentTarget) : undefined}
                 onMouseLeave={hoverCards ? leave : undefined}
-                className={`relative block aspect-square w-full overflow-hidden rounded-xl bg-white/[0.04] ring-2 ${FRAME[servant.rarity] ?? FRAME[0]}
+                className={`relative block aspect-square w-full overflow-hidden rounded-xl bg-white/[0.04] ring-2 ${mine?.grand ? GRAND_FRAME : FRAME[servant.rarity] ?? FRAME[0]}
                   ${onSelect ? "cursor-pointer transition-transform hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300" : ""}
                   ${dimMissing && !mine ? "opacity-40 grayscale" : ""}`}
               >
@@ -82,7 +84,7 @@ export const ServantGrid = memo(function ServantGrid({ servants, owned, dimMissi
                 ) : (
                   <span className="flex h-full items-center justify-center text-xs text-gray-500">#{servant.collection_no}</span>
                 )}
-                <img src={cls.icon} alt="" className="absolute top-0.5 left-0.5 h-5 w-5 drop-shadow sm:h-7 sm:w-7" />
+                <img src={mine?.grand ? cls.grandIcon : cls.icon} alt="" className="absolute top-0.5 left-0.5 h-5 w-5 drop-shadow sm:h-7 sm:w-7" />
                 {mine && (
                   <span className="absolute right-0 bottom-0 rounded-tl-md bg-black/75 px-1 text-[11px] leading-4 font-semibold text-amber-200 tabular-nums sm:px-1.5 sm:text-sm sm:leading-5">
                     {mine.level}

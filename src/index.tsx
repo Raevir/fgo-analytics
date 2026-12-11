@@ -4,7 +4,7 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import type { ModuleProps } from "@reavir/module-contract";
 import { artUrl, isMissingTable, listOwned, listServants, type OwnedServant, type ServantSummary } from "./api/catalog";
-import { DEFAULT_OPTIONS, listServants as arrange, type ListOptions } from "./servants/filter";
+import { DEFAULT_OPTIONS, displayName, listServants as arrange, type ListOptions } from "./servants/filter";
 import { ServantGrid } from "./servants/ServantGrid";
 import { DesktopControls, PhoneControls } from "./servants/ListControls";
 import { ServantSheet } from "./servants/ServantSheet";
@@ -192,6 +192,22 @@ function FgoScreen({ account, host, path }: ModuleProps) {
     [state, servants, deferred, traitData, lang, effectData],
   );
   const shownIds = useMemo(() => new Set(shown.map(s => s.id)), [shown]);
+
+  // My Grand Servants (for the sheet's class rules), and taking it away from ones another replaces.
+  const grands = useMemo(() => {
+    if (state.status !== "ready") return [];
+    return servants.filter(s => state.owned.get(s.id)?.grand).map(s => ({ servantId: s.id, className: s.class_name, name: displayName(s, lang) }));
+  }, [state, servants, lang]);
+  const ungrand = useCallback((ids: number[]) => {
+    setState(st => {
+      if (st.status !== "ready") return st;
+      const next = new Map(st.owned);
+      for (const id of ids) { const o = next.get(id); if (o) next.set(id, { ...o, grand: false }); }
+      return { ...st, owned: next };
+    });
+    account.supabase.from("fgo_owned_servants").update({ grand: false }).in("servant_id", ids)
+      .then(({ error }) => { if (error) host.toast(`Couldn't change the Grand Servant: ${error.message}`, "error"); });
+  }, [account, host]);
   const faceUrl = useCallback((path: string) => artUrl(account.supabase, path), [account]);
 
   const Controls = phone ? PhoneControls : DesktopControls;
@@ -293,6 +309,8 @@ function FgoScreen({ account, host, path }: ModuleProps) {
           phone={phone}
           owned={ownedFor(state, sheetNo)}
           onOwnedChange={ownedChanged}
+          grands={grands}
+          onUngrand={ungrand}
           textEdits={textEdits}
           onTextEditsChange={setTextEdits}
           onClose={closeSheet}

@@ -12,6 +12,8 @@ export interface ServantSummary {
   name_en: string | null;
   class_name: string;
   rarity: number;
+  /** Its cost in a party (0 until synced with costs). */
+  cost: number;
   face_path: string | null;
   /** The full portrait, for the list's hover card on desktop. */
   portrait_path: string | null;
@@ -27,6 +29,8 @@ export interface OwnedServant {
   bond_level: number;
   /** Points still needed for the next bond level, as the game shows them ("Next"). */
   bond_points_left: number;
+  /** My Grand Servant of its class (src/servants/grand.ts has the rules). */
+  grand: boolean;
 }
 
 /** The address of a file in the public `fgo-art` bucket (kept on the device by the hub's service worker). */
@@ -56,7 +60,7 @@ async function readAll<T>(page: Page<T>): Promise<T[]> {
 export function listServants(supabase: SupabaseClient): Promise<ServantSummary[]> {
   return readAll((from, to) => supabase
     .from("fgo_servants")
-    .select("id, collection_no, name_jp, name_en, class_name, rarity, face_path, portrait_path, na_released")
+    .select("id, collection_no, name_jp, name_en, class_name, rarity, cost, face_path, portrait_path, na_released")
     .order("collection_no")
     .range(from, to));
 }
@@ -65,7 +69,7 @@ export function listServants(supabase: SupabaseClient): Promise<ServantSummary[]
 export function listOwned(supabase: SupabaseClient): Promise<OwnedServant[]> {
   return readAll((from, to) => supabase
     .from("fgo_owned_servants")
-    .select("servant_id, level, ascension, np_level, bond_level, bond_points_left")
+    .select("servant_id, level, ascension, np_level, bond_level, bond_points_left, grand")
     .order("servant_id")
     .range(from, to));
 }

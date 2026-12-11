@@ -16,6 +16,14 @@ export interface BondCe {
   face_url: string | null;
   conditions: ConditionGroup[];
   position: number;
+  /** Its cost in a party (12 for 5 stars, 9 for 4...); null until looked up on Atlas. */
+  cost: number | null;
+  /** Bond percent for each party member it fits (at max limit break). */
+  bonus: number;
+  /** Bond percent when a support holds it; null: the same as `bonus` (Chaldea Teatime: 15). */
+  support_bonus: number | null;
+  /** For every servant, whatever its traits (Chaldea Lunchtime); its conditions are then unused. */
+  for_all: boolean;
 }
 
 export type BondCeDraft = Omit<BondCe, "id">;
@@ -24,7 +32,7 @@ function fail(error: { message: string; code?: string }): never {
   throw Object.assign(new Error(error.message), { code: error.code });
 }
 
-const COLUMNS = "id, collection_no, name_en, name_jp, face_url, conditions, position";
+const COLUMNS = "id, collection_no, name_en, name_jp, face_url, conditions, position, cost, bonus, support_bonus, for_all";
 
 export async function listBondCes(supabase: SupabaseClient): Promise<BondCe[]> {
   const { data, error } = await supabase.from("fgo_bond_ces").select(COLUMNS).order("position").order("id");
@@ -59,11 +67,17 @@ export interface AtlasCe {
   conditions: ConditionGroup[];
   /** The effect as the game words it (Japanese). */
   detail: string | null;
+  cost: number;
+  bonus: number;
+  support_bonus: number | null;
+  for_all: boolean;
 }
 
 interface AtlasFunction {
   funcType: string;
   functvals?: { id: number }[];
+  /** For the bond-up effect, `RateCount`: the bond percent in tenths (200 = 20%). */
+  svals?: { RateCount?: number }[];
 }
 
 /** Looks a CE up by its number on Atlas Academy's API (it allows calls from any page). */
@@ -76,18 +90,56 @@ export async function lookUpCe(collectionNo: number): Promise<AtlasCe | null> {
     collectionNo: number;
     name: string;
     originalName: string;
+    cost: number;
     extraAssets?: { faces?: { equip?: Record<string, string> } };
     skills?: { detail?: string; functions: AtlasFunction[] }[];
   };
   const faces = ce.extraAssets?.faces?.equip;
   const bondUp = ce.skills?.flatMap(s => s.functions).find(f => f.funcType === "servantFriendshipUp");
   const traits = [...new Set(bondUp?.functvals?.map(t => t.id) ?? [])];
+  // At max limit break (the last skill): the bond percent, and on a support, the percent its text
+  // gives there ("サポート時は15%増やす"). A text naming no trait (〔…〕特性) is for everyone.
+  const maxed = ce.skills?.at(-1);
+  const rate = maxed?.functions.find(f => f.funcType === "servantFriendshipUp")?.svals?.at(-1)?.RateCount;
+  const bonus = rate ? rate / 10 : 20;
+  const supportMatch = /サポート時は(\d+)%/.exec(maxed?.detail ?? "");
+  const forAll = !!maxed?.detail && !/特性/.test(maxed.detail) && traits.length === 0;
   return {
     collection_no: ce.collectionNo,
     name_en: ce.name,
     name_jp: ce.originalName,
     face_url: faces ? (Object.values(faces)[0] ?? null) : null,
     conditions: traits.length > 0 ? [{ mode: "any", traits }] : [],
-    detail: ce.skills?.[0]?.detail ?? null,
+    detail: maxed?.detail ?? ce.skills?.[0]?.detail ?? null,
+    cost: ce.cost,
+    bonus,
+    support_bonus: supportMatch ? Number(supportMatch[1]) : null,
+    for_all: forAll,
   };
+}
+
+/** My settings for finding the bond CE party (fgo_bond_settings). */
+export interface BondSettings {
+  cost_limit: number;
+  /** Servants always in the party (fgo_servants ids). */
+  pinned: number[];
+  /** Servants never in it. */
+  excluded: number[];
+  /** A Grand Battle: Grands hold a second, free CE; the support can be a Grand with two. */
+  grand_battle: boolean;
+}
+
+export const DEFAULT_BOND_SETTINGS: BondSettings = { cost_limit: 117, pinned: [], excluded: [], grand_battle: false };
+
+export async function loadBondSettings(supabase: SupabaseClient): Promise<BondSettings> {
+  const { data, error } = await supabase.from("fgo_bond_settings").select("cost_limit, pinned, excluded, grand_battle").maybeSingle();
+  if (error) fail(error);
+  return (data as BondSettings | null) ?? DEFAULT_BOND_SETTINGS;
+}
+
+export async function saveBondSettings(supabase: SupabaseClient, userId: string, settings: BondSettings): Promise<void> {
+  const { error } = await supabase
+    .from("fgo_bond_settings")
+    .upsert({ user_id: userId, ...settings, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+  if (error) fail(error);
 }

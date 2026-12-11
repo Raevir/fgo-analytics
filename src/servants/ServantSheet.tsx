@@ -23,6 +23,7 @@ import { L, useLang } from "../i18n/lang";
 import { pointsForNext, totalPoints } from "./bond";
 import { MAX_BOND } from "../bond/check";
 import { classInfo } from "./classes";
+import { grandChange, type GrandServant } from "./grand";
 import { displayName } from "./filter";
 import { loadServantBondCe, loadServantEffects, type BondCeInfo, type Effect } from "../api/effects";
 import { groupEffects, KIND_LABEL, SOURCE_LABEL } from "./effects";
@@ -36,6 +37,10 @@ interface ServantSheetProps {
   owned: OwnedServant | undefined;
   /** Tells the list, so its level badges stay right. */
   onOwnedChange: (servantId: number, owned: OwnedServant | null) => void;
+  /** My Grand Servants now (for the class rules), with their names. */
+  grands: (GrandServant & { name: string })[];
+  /** Others that stop being Grand when this one becomes it (the Grand of its class). */
+  onUngrand: (servantIds: number[]) => void;
   /** My corrections to names and texts, loaded by the module (the list shows corrected names too). */
   textEdits: Map<string, TextEdit>;
   onTextEditsChange: (update: (edits: Map<string, TextEdit>) => Map<string, TextEdit>) => void;
@@ -59,7 +64,7 @@ type Load =
   | { status: "missing" }
   | { status: "error"; message: string };
 
-export function ServantSheet({ collectionNo, account, host, phone, owned, onOwnedChange, textEdits, onTextEditsChange, onClose }: ServantSheetProps) {
+export function ServantSheet({ collectionNo, account, host, phone, owned, onOwnedChange, grands, onUngrand, textEdits, onTextEditsChange, onClose }: ServantSheetProps) {
   const { supabase } = account;
   const { lang } = useLang();
   const [load, setLoad] = useState<Load>({ status: "loading" });
@@ -153,6 +158,7 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
     const fresh: OwnedServant = {
       servant_id: servant.id, level: 1, ascension: 0, np_level: 1, bond_level: 0,
       bond_points_left: pointsForNext(servant.bond_growth, 0) ?? 0,
+      grand: false,
     };
     skillsSetHere.current = true;
     setSkills(DEFAULT_SKILLS);
@@ -219,6 +225,21 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
           art={path => artUrl(supabase, path)}
           extras={extras}
           bond={owned && <BondView servant={load.servant} owned={owned} onChange={change} />}
+          grand={owned?.grand ?? false}
+          grandSwitch={owned && (
+            <GrandSwitch
+              servant={load.servant}
+              grand={owned.grand}
+              grands={grands}
+              onChange={on => {
+                if (!on) { change({ grand: false }); return; }
+                const result = grandChange({ servantId: load.servant.id, className: load.servant.class_name }, grands);
+                if (!result.ok) return;
+                change({ grand: true });
+                if (result.replaces.length) onUngrand(result.replaces);
+              }}
+            />
+          )}
           progress={
             owned ? (
               <Progress
@@ -297,8 +318,12 @@ function PortraitViewer({ src, onClose }: { src: string; onClose: () => void }) 
   );
 }
 
-function ServantBody({ servant, phone, art, bond, progress, extras }: {
+function ServantBody({ servant, phone, art, bond, progress, extras, grand, grandSwitch }: {
   servant: ServantDetail;
+  /** My Grand Servant of its class: the grand class icon. */
+  grand: boolean;
+  /** Edit mode: making it my Grand, or not. */
+  grandSwitch: ReactNode;
   phone: boolean;
   art: (path: string) => string;
   /** My bond with it, when it's mine: shown even with the progress folded. */
@@ -351,8 +376,8 @@ function ServantBody({ servant, phone, art, bond, progress, extras }: {
         ? servant.name_en && <p className="text-sm text-gray-400">{servant.name_en}</p>
         : servant.name_en && <p className="text-sm text-gray-400" lang="ja">{servant.name_jp}</p>}
       <p className="flex flex-wrap items-center gap-x-1.5 text-sm text-gray-300">
-        <img src={cls.icon} alt="" className="h-5 w-5" />
-        <span>{cls.name}</span>
+        <img src={grand ? cls.grandIcon : cls.icon} alt="" className={grand ? "h-6 w-6" : "h-5 w-5"} />
+        <span>{grand ? `Grand ${cls.name}` : cls.name}</span>
         <span className="text-amber-300">{"★".repeat(servant.rarity) || "0★"}</span>
         <span className="text-gray-500">#{servant.collection_no}</span>
       </p>
@@ -370,6 +395,7 @@ function ServantBody({ servant, phone, art, bond, progress, extras }: {
   );
 
   // Edit mode: correcting the servant's names (only those: a servant has no text of its own).
+  const grandRow = editMode && grandSwitch;
   const names = editMode && (
     namingOpen
       ? <EditForm kind="servant" item={servantItem} fields={NAME_FIELDS} onDone={() => setNamingOpen(false)} />
@@ -438,6 +464,7 @@ function ServantBody({ servant, phone, art, bond, progress, extras }: {
           )}
           <div className="min-w-0 flex-1">{identity}</div>
         </div>
+        {grandRow}
         {names}
         {sections}
         {viewing && servant.portrait_path && <PortraitViewer src={art(servant.portrait_path)} onClose={() => setViewing(false)} />}
@@ -451,6 +478,7 @@ function ServantBody({ servant, phone, art, bond, progress, extras }: {
       <aside className="sticky top-0 max-h-[calc(min(92dvh,60rem)-5rem)] space-y-4 self-start overflow-y-auto">
         {servant.portrait_path && <img src={art(servant.portrait_path)} alt="" className="w-full rounded-xl bg-white/[0.03]" />}
         {identity}
+        {grandRow}
         {names}
         <nav aria-label="Sections" className="grid grid-cols-2 gap-1">
           {SECTIONS.filter(s => present[s.id]).map(s => (
@@ -890,6 +918,39 @@ function LevelPicker({ kind, index }: { kind: keyof SkillLevels; index: number }
           {l === 0 ? "–" : l}
         </button>
       ))}
+    </div>
+  );
+}
+
+/**
+ * Edit mode: making a servant of mine my Grand of its class. Taking it replaces the Grand of its
+ * class; in an extra group already holding two Grands of other classes, it can't be taken (those two named).
+ */
+function GrandSwitch({ servant, grand, grands, onChange }: {
+  servant: ServantDetail;
+  grand: boolean;
+  grands: (GrandServant & { name: string })[];
+  onChange: (on: boolean) => void;
+}) {
+  const cls = classInfo(servant.class_name);
+  const change = grand ? null : grandChange({ servantId: servant.id, className: servant.class_name }, grands);
+  const blocked = change && !change.ok ? change : null;
+  const replaces = change && change.ok ? grands.filter(g => change.replaces.includes(g.servantId)) : [];
+  return (
+    <div className="space-y-1">
+      <button
+        type="button"
+        aria-pressed={grand}
+        disabled={!!blocked}
+        onClick={() => onChange(!grand)}
+        className={`inline-flex h-9 items-center gap-2 rounded-xl px-3 text-sm ring-1 transition-colors disabled:opacity-40
+          ${grand ? "bg-sky-400/20 text-sky-100 ring-sky-300/60" : "bg-white/[0.04] text-gray-300 ring-white/10 hover:bg-white/[0.08]"}`}
+      >
+        <img src={cls.grandIcon} alt="" className="h-5 w-5" />
+        Grand {cls.name}
+      </button>
+      {blocked && <p className="text-xs text-amber-200/80">{blocked.group}: {grands.filter(g => blocked.grands.includes(g.servantId)).map(g => g.name).join(", ")}</p>}
+      {replaces.length > 0 && <p className="text-xs text-gray-500">Now: {replaces.map(g => g.name).join(", ")}</p>}
     </div>
   );
 }

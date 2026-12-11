@@ -3,7 +3,7 @@ import type { OwnedServant } from "../api/catalog";
 import { fits, isCapped, isMaxBond, STARTER_CES } from "./check";
 
 const owned = (bond_level: number, bond_points_left: number): OwnedServant =>
-  ({ servant_id: 1, level: 90, ascension: 4, np_level: 1, bond_level, bond_points_left });
+  ({ servant_id: 1, level: 90, ascension: 4, np_level: 1, bond_level, bond_points_left, grand: false });
 
 describe("fits", () => {
   const chaldean = STARTER_CES.find(c => c.collection_no === 2509)!.conditions;

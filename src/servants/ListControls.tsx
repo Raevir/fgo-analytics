@@ -57,7 +57,7 @@ function Chip({ active, onClick, children, label }: { active: boolean; onClick: 
       aria-pressed={active}
       aria-label={label}
       title={label}
-      className={`flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-sm transition-colors
+      className={`flex h-12 min-w-12 items-center justify-center rounded-lg px-2 text-sm transition-colors
         ${active ? "bg-amber-400/20 text-amber-100 ring-1 ring-amber-300/60" : "bg-white/[0.04] text-gray-300 hover:bg-white/[0.08]"}`}
     >
       {children}
@@ -85,10 +85,11 @@ function SearchField({ value, onChange }: { value: string; onChange: (value: str
 
 function ClassChips({ options, onChange }: ControlsProps) {
   return (
-    <div className="flex flex-wrap gap-1.5">
+    // Phones: six to a row (a grid, so exactly six on any phone); from 640px, as many as fit.
+    <div className="grid grid-cols-6 gap-1.5 sm:flex sm:flex-wrap">
       {CLASSES.map(c => (
         <Chip key={c.key} label={c.name} active={options.classes.includes(c.key)} onClick={() => onChange({ ...options, classes: toggle(options.classes, c.key) })}>
-          <img src={c.icon} alt="" className="h-6 w-6" />
+          <img src={c.icon} alt="" className="h-10 w-10" />
         </Chip>
       ))}
     </div>
@@ -97,7 +98,8 @@ function ClassChips({ options, onChange }: ControlsProps) {
 
 function RarityChips({ options, onChange }: ControlsProps) {
   return (
-    <div className="flex flex-wrap gap-1.5">
+    // Phones: six to a row (a grid, so exactly six on any phone); from 640px, as many as fit.
+    <div className="grid grid-cols-6 gap-1.5 sm:flex sm:flex-wrap">
       {RARITIES.map(r => (
         <Chip key={r} label={`${r} star`} active={options.rarities.includes(r)} onClick={() => onChange({ ...options, rarities: toggle(options.rarities, r) })}>
           <span className="tabular-nums">{r}</span><span className="ml-0.5 text-amber-300">★</span>

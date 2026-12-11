@@ -93,6 +93,8 @@ export function mapServant(jp, na, namedTraits, triggered = {}) {
     gender: jp.gender,
     cards: jp.cards.map(cardName),
     lv_max: jp.lvMax,
+    // Its cost in a party (16 for 5 stars, 12 for 4... Mash 0).
+    cost: jp.cost ?? 0,
     bond_growth: jp.bondGrowth ?? [],
     face_path: faceUrl ? facePath : null,
     portrait_path: portraitUrl ? portraitPath : null,

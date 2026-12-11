@@ -36,7 +36,7 @@ describe("applyTextEdits", () => {
 describe("servant names", () => {
   const altria: ServantSummary = {
     id: 100100, collection_no: 2, name_jp: "アルトリア・ペンドラゴン", name_en: "Altria Pendragon",
-    class_name: "saber", rarity: 5, face_path: null, portrait_path: null, na_released: true,
+    class_name: "saber", rarity: 5, cost: 16, face_path: null, portrait_path: null, na_released: true,
   };
   const artoria: TextEdit = { kind: "servant", source_id: 100100, name_jp: null, name_en: "Artoria Pendragon", detail_jp: null, detail_en: null };
 
