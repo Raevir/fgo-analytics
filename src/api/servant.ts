@@ -1,6 +1,8 @@
 // One servant in full (skills, Noble Phantasms, traits) and saving my progress on it.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { OwnedServant } from "./catalog";
+import type { SkillValue } from "./skillValues";
+import type { TextFields } from "./textEdits";
 
 export interface Skill {
   id: number;
@@ -12,6 +14,10 @@ export interface Skill {
   /** At skill levels 1-10; empty for passive skills. */
   cooldown: number[];
   icon_path: string | null;
+  /** What it does, with its numbers, at its highest level (empty until synced with them). */
+  effect_values: SkillValue[];
+  /** Atlas's text, when I've corrected it (applyTextEdits). */
+  original?: TextFields;
 }
 
 /** One version of a skill slot: a slot can have several, its rank-ups (higher priority = later). */
@@ -41,6 +47,55 @@ export interface NoblePhantasm {
   card: string;
   detail_jp: string | null;
   detail_en: string | null;
+  /** Atlas's: 'attackEnemyAll', 'attackEnemyOne' or 'support'. */
+  effect_flags: string[];
+  /** What it does, with its numbers, from NP level 1 to what they reach (empty until synced with them). */
+  effect_values: SkillValue[];
+  /** Atlas's text, when I've corrected it (applyTextEdits). */
+  original?: TextFields;
+}
+
+/** A Noble Phantasm as shown: the newest version of its upgrade chain, and which upgrade it is. */
+export interface NpEntry {
+  np: NoblePhantasm;
+  /** 0 for the original, 1 for the first upgrade… */
+  upgrade: number;
+}
+
+const isPlaceholder = (np: NoblePhantasm) => /^[?？]+$/.test(np.name_jp);
+/** Oldest first; of two with the same priority, the one a quest unlocks is the later. */
+const byAge = (a: NoblePhantasm, b: NoblePhantasm) =>
+  a.priority - b.priority || Number(a.cond_quest_id > 0) - Number(b.cond_quest_id > 0);
+
+/**
+ * The Noble Phantasms to show: every different one (Mélusine's two, Space Ishtar's three cards,
+ * Barghest's area and single-target versions), each at its newest upgrade.
+ *
+ * Atlas lists every version. Versions with the same card and target are one chain when a quest
+ * unlocks any of them (Altria's Excalibur, Mash's story upgrades); otherwise each name in them is
+ * its own (Elisabeth's Báthory Megszégyelt and Veilmarsh Erzsébet). Placeholders for one not yet
+ * revealed ("???") are left out.
+ */
+export function npEntries(nps: NoblePhantasm[]): NpEntry[] {
+  const known = nps.filter(np => !isPlaceholder(np));
+  const shown = known.length ? known : nps;
+  const chains = new Map<string, NoblePhantasm[]>();
+  const byCardAndTarget = new Map<string, NoblePhantasm[]>();
+  for (const np of shown) {
+    const key = `${np.card}/${[...np.effect_flags].sort().join(",")}`;
+    byCardAndTarget.set(key, [...(byCardAndTarget.get(key) ?? []), np]);
+  }
+  for (const [key, group] of byCardAndTarget) {
+    if (group.some(np => np.cond_quest_id > 0)) chains.set(key, group);
+    else for (const np of group) chains.set(`${key}/${np.name_jp}`, [...(chains.get(`${key}/${np.name_jp}`) ?? []), np]);
+  }
+  const entries = [...chains.values()].map(chain => {
+    const versions = [...chain].sort(byAge);
+    return { np: versions.at(-1)!, upgrade: versions.length - 1, first: versions[0].priority };
+  });
+  // The main one first (its first version has the lowest priority above 0); alternates (priority 0) last.
+  const order = (p: number) => (p > 0 ? p : Number.MAX_SAFE_INTEGER);
+  return entries.sort((a, b) => order(a.first) - order(b.first)).map(({ np, upgrade }) => ({ np, upgrade }));
 }
 
 export interface ServantDetail {
@@ -62,7 +117,7 @@ export interface ServantDetail {
   active: SkillSlot[];
   append: SkillSlot[];
   passive: Skill[];
-  /** Oldest first; the last is the upgraded one. */
+  /** Every version Atlas lists, by priority; npEntries picks the ones to show. */
   noblePhantasms: NoblePhantasm[];
   traits: { id: number; name: string }[];
 }
@@ -105,11 +160,11 @@ export async function loadServant(supabase: SupabaseClient, collectionNo: number
   const [skills, nps, traits] = await Promise.all([
     supabase
       .from("fgo_servant_skills")
-      .select("kind, slot, priority, cond_ascension, cond_quest_id, fgo_skills(id, name_jp, name_en, ruby, detail_jp, detail_en, cooldown, icon_path)")
+      .select("kind, slot, priority, cond_ascension, cond_quest_id, fgo_skills(id, name_jp, name_en, ruby, detail_jp, detail_en, cooldown, icon_path, effect_values)")
       .eq("servant_id", servant.id),
     supabase
       .from("fgo_noble_phantasms")
-      .select("id, priority, cond_quest_id, name_jp, name_en, ruby, rank, type_jp, type_en, card, detail_jp, detail_en")
+      .select("id, priority, cond_quest_id, name_jp, name_en, ruby, rank, type_jp, type_en, card, detail_jp, detail_en, effect_flags, effect_values")
       .eq("servant_id", servant.id)
       .order("priority"),
     supabase

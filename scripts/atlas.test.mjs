@@ -3,7 +3,8 @@
 // JP-only, not yet translated by the community when saved).
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { cardName, effectsOf, mapCe, mapEffects, mapServant, playable, skillIconPath, traitName } from "./atlas.mjs";
+import { branchSkillIds, cardName, effectsOf, fillPlaceholders, mapCe, mapEffects, mapServant, playable, npValues, skillIconPath, skillValues, skillWithBranchesValues, traitName, triggeredSkillIds } from "./atlas.mjs";
+import { valueText } from "../src/api/skillValues.ts";
 
 const fixture = name => JSON.parse(readFileSync(new URL(`./fixtures/${name}.json`, import.meta.url), "utf8"));
 const traits = fixture("nice-trait");
@@ -215,5 +216,164 @@ describe("effectsOf: protection, and buffs on enemies", () => {
     expect(effectsOf([fn("downTolerance", "enemy", [charm])], "skill", 1, traits)[0]).toMatchObject({ kind: "enemy_resist_down" });
     expect(effectsOf([fn("downTolerance", "self", [negative])], "passive", 1, traits)).toEqual([]); // a drawback
     expect(effectsOf([fn("upDamage", "enemy", [charm])], "skill", 1, traits)).toEqual([]);
+  });
+});
+
+describe("skillValues: Altria's skills at their highest level", () => {
+  const data = fixture("skills-2");
+  const skill = name => data.skills.find(s => s.name.startsWith(name)) ?? data.classPassive.find(s => s.name.startsWith(name)) ?? data.appendPassive.find(s => s.name.startsWith(name));
+  const texts = name => skillValues(skill(name).functions, data.triggered).map(valueText);
+
+  it("reads per-mille buffs as percentages, with turns and targets", () => {
+    expect(texts("Charisma")).toEqual(["party: ATK Up 18% (3 turns)"]);
+    expect(texts("Intuition")).toEqual(["self: Stars 15", "self: Critical Hit Rate Up 20% (2 turns)"]);
+  });
+
+  it("reads NP gain per hundred and leaves out the enemy-only NP turn", () => {
+    expect(texts("Shining Path")).toEqual(["self: NP 30%", "self: Stars 15", "self: Critical Hit Rate Up 20% (2 turns)"]);
+  });
+
+  it("names the allies a part is only for, and shows what a trigger does", () => {
+    expect(texts("Knight of Utopia")).toEqual([
+      "party: ATK Up 30% (3 turns)",
+      "party: ATK Up 20% (3 turns, only Knights Of The Round)",
+      "self: Extra Attack Up 200% (3 turns)",
+      "self: Bonus Effect with Buster Attack → NP 10% (3 turns)",
+    ]);
+    expect(triggeredSkillIds(skill("Knight of Utopia").functions)).toEqual([970928]);
+  });
+
+  it("flags a trigger whose skill wasn't fetched", () => {
+    const rows = skillValues(skill("Knight of Utopia").functions, {});
+    expect(rows.at(-1)).toMatchObject({ unknown: true, from: [] });
+  });
+
+  it("shows no number for effects without one, and plain numbers where they count", () => {
+    expect(texts("Dragon's Core").at(-1)).toBe("self: Command Card Type Change (1 turn)");
+    expect(texts("Skill Reload")).toEqual(["self: Reduce Cooldown after Skill Use 1 (3 times)"]);
+  });
+
+  // Units checked against the old app's descriptions, which have the numbers written in.
+  const fn = (funcType, funcTargetType, buff, sv) => ({ funcType, funcTargetType, functvals: [], buffs: buff ? [{ name: buff[1], type: buff[0], ckOpIndv: [] }] : [], svals: [sv] });
+
+  it("shows no number for effects whose value is a trait or field id", () => {
+    const rows = skillValues([
+      fn("addStateShort", "self", ["fieldIndividuality", "Field Set [Sunlight]"], { Rate: 1000, Turn: 1, Value: 2038 }),
+      fn("addStateShort", "ptAll", ["addIndividuality", "Apply Trait [Good]"], { Rate: 1000, Turn: 1, Value: 303 }),
+    ]);
+    expect(rows.map(valueText)).toEqual(["self: Field Set [Sunlight] (1 turn)", "party: Apply Trait [Good] (1 turn)"]);
+  });
+
+  it("reads Star Gather per mille, and keeps the enemy NP charge down", () => {
+    const rows = skillValues([
+      fn("addStateShort", "self", ["upStarweight", "C. Star Gather Up"], { Rate: 1000, Turn: 3, Value: 50000 }),
+      fn("delayNpturn", "enemy", null, { Rate: 800, Value: 1 }),
+    ]);
+    expect(rows.map(valueText)).toEqual(["self: C. Star Gather Up 5000% (3 turns)", "one enemy: Enemy NP charge down 1 (80% chance)"]);
+  });
+
+  it("lists a function repeated word for word once", () => {
+    const taunt = fn("addState", "ptOne", ["upHate", "Target Focused"], { Rate: 5000, Turn: 1, Value: 3000 });
+    expect(skillValues([taunt, { ...taunt }]).map(valueText)).toEqual(["one ally: Target Focused 300% (1 turn)"]);
+  });
+
+  it("reads passives (one level, permanent) and append skills at level 10", () => {
+    expect(texts("Riding Skill")).toEqual(["self: Quick Up 8%"]);
+    expect(texts("Extra Attack Boost")).toEqual(["self: Extra Attack Up 50%"]);
+  });
+});
+
+describe("npValues", () => {
+  // As Atlas gives a Noble Phantasm's functions: svals by NP level 1-5, svals2-5 by overcharge.
+  const levels = (...values) => values.map(v => (typeof v === "object" ? v : { Rate: 1000, Value: v }));
+  const excalibur = [
+    { funcType: "damageNp", funcTargetType: "enemyAll", functvals: [], buffs: [], svals: levels(4000, 5000, 5500, 5750, 6000), svals5: levels(4000) },
+    { funcType: "gainNp", funcTargetType: "self", functvals: [], buffs: [], svals: levels(2000, 2000, 2000, 2000, 2000), svals5: levels(5000) },
+    { funcType: "hastenNpturn", funcTargetType: "self", functvals: [], buffs: [], svals: levels(1, 1, 1, 1, 1), svals5: levels(1) },
+  ];
+
+  it("gives each value from NP level 1, and the most it reaches by NP level or overcharge", () => {
+    expect(npValues(excalibur).map(valueText)).toEqual([
+      "all enemies: Damage 400%~600% (by NP level)",
+      "self: NP 20%~50% (by overcharge)",
+    ]);
+  });
+
+  it("makes a special attack an effect of its own, against its trait", () => {
+    const sv = (value, correction) => ({ Rate: 1000, Value: value, Correction: correction, Target: 2007 });
+    const rows = npValues([{
+      funcType: "damageNpIndividual", funcTargetType: "enemy", functvals: [], buffs: [],
+      svals: [sv(9000, 1500), sv(12000, 1500), sv(13500, 1500), sv(14250, 1500), sv(15000, 1500)],
+      svals5: [sv(9000, 2000)],
+    }], {}, { 2007: "dragon" });
+    expect(rows.map(valueText)).toEqual([
+      "one enemy: Damage 900%~1500% (by NP level)",
+      "one enemy: Special attack 150%~200% (by overcharge, against Dragon)",
+    ]);
+  });
+});
+
+describe("fillPlaceholders", () => {
+  const fns = [{ svals: [{ Value: 300 }, { Value: 500 }] }, { svals: [{ Value: 1000 }, { Value: 2000 }] }];
+
+  it("puts each function's number in, at the highest level, per mille (m) or per hundred (y)", () => {
+    expect(fillPlaceholders("自身のExtra Attackカードの性能を{{1:Value:m}}%アップする", fns)).toBe("自身のExtra Attackカードの性能を50%アップする");
+    expect(fillPlaceholders("Begin battle with NP charged at {{2:Value:y}}%", fns)).toBe("Begin battle with NP charged at 20%");
+  });
+
+  it("reads another level when told (a Noble Phantasm's first), and leaves one it can't read", () => {
+    expect(fillPlaceholders("{{1:Value:m}}%", fns, fn => fn.svals[0])).toBe("30%");
+    expect(fillPlaceholders("{{3:Value:m}}%", fns)).toBe("{{3:Value:m}}%");
+    expect(fillPlaceholders(null, fns)).toBeNull();
+  });
+});
+
+describe("pick-an-ally skills, counters and other special cases", () => {
+  const plain = (funcType, funcTargetType, value, more = {}) => ({ funcType, funcTargetType, functvals: [], buffs: [], svals: [{ Rate: 1000, Value: value, ...more }] });
+  const buff = (type, name, funcTargetType, sv) => ({ funcType: "addStateShort", funcTargetType, functvals: [], buffs: [{ type, name, ckOpIndv: [] }], svals: [sv] });
+
+  it("gives each pick's values under its own heading (Passionlip's Princess Order)", () => {
+    const skill = { functions: [], script: { condBranchSkillInfo: [
+      { condType: "isSelfTarget", condValue: [0], skillId: 970731 },
+      { condType: "isSelfTarget", condValue: [1], skillId: 970732 },
+    ] } };
+    expect(branchSkillIds(skill)).toEqual([970731, 970732]);
+    const triggered = {
+      970731: { functions: [plain("gainStar", "self", 20)] },
+      970732: { functions: [buff("upTolerance", "Debuff Resist Up", "self", { Rate: 1000, Turn: 3, Value: 1000 })] },
+    };
+    expect(skillWithBranchesValues(skill, triggered).map(r => `${r.branch} | ${valueText(r)}`)).toEqual([
+      "If another ally is chosen | self: Stars 20",
+      "If you choose yourself | self: Debuff Resist Up 100% (3 turns)",
+    ]);
+  });
+
+  it("shows what a counter's Noble Phantasm does, at its level (Bazett's Fragarach)", () => {
+    const fn = buff("counterFunction", "Fragarach Counter", "self", { Rate: 1000, Turn: 1, CounterId: 1001150, CounterLv: 2 });
+    expect(triggeredSkillIds([fn])).toEqual(["np/1001150"]);
+    const np = { functions: [{ ...plain("damageNp", "enemy", 0), svals: [{ Value: 600 }, { Value: 800 }, { Value: 900 }] }] };
+    expect(skillValues([fn], { "np/1001150": np }).map(valueText)).toEqual(["self: Fragarach Counter → Damage 80% (1 turn)"]);
+  });
+
+  it("fetches the skill a Noble Phantasm's trigger points at for every overcharge", () => {
+    const fn = { ...buff("selfturnendFunction", "Protection", "party", { Value: 962350 }), svals5: [{ Value: 962354 }] };
+    expect(triggeredSkillIds([fn])).toEqual([962350, 962354]);
+  });
+
+  it("reads a gauge's amount, and doesn't take a state with Function in its name for a trigger", () => {
+    expect(skillValues([plain("addBattlePoint", "self", undefined, { BattlePointValue: 2 })]).map(valueText)).toEqual(["self: Gauge up 2"]);
+    const plotArmor = buff("avoidFunctionExecuteSelf", "Plot Armor", "self", { Rate: 1000, Turn: 3 });
+    expect(triggeredSkillIds([plotArmor])).toEqual([]);
+    expect(skillValues([plotArmor]).map(valueText)).toEqual(["self: Plot Armor (3 turns)"]);
+  });
+});
+
+describe("triggers that name their skill in SkillID", () => {
+  it("reads SkillID and SkillLV (Hokusai's Pseudonym \"Iseidako\")", () => {
+    const fn = { funcType: "addStateShort", funcTargetType: "self", functvals: [], buffs: [{ type: "npattackPrevBuff", name: "Iseidako", ckOpIndv: [] }],
+      svals: [{ Rate: 1000, Turn: 3, Value: 4, SkillID: 961313, SkillLV: 2 }] };
+    expect(triggeredSkillIds([fn])).toEqual([961313]);
+    const skill = { functions: [{ funcType: "gainStar", funcTargetType: "self", functvals: [], buffs: [], svals: [{ Value: 5 }, { Value: 10 }, { Value: 15 }] }] };
+    expect(skillValues([fn], { 961313: skill }).map(valueText)).toEqual(["self: Iseidako → Stars 10 (3 turns)"]);
   });
 });

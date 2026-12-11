@@ -19,7 +19,7 @@
 // servants at once come from Atlas's bulk export files instead of one request each.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
-import { mapCe, mapEffects, mapServant, playable, traitName } from "./atlas.mjs";
+import { branchSkillIds, mapCe, mapEffects, mapServant, playable, traitName, triggeredSkillIds } from "./atlas.mjs";
 
 const API = "https://api.atlasacademy.io";
 const USER_AGENT = "rae-hub-sync (personal FGO tracker)";
@@ -174,6 +174,33 @@ async function bondCeOf(jp, inNa) {
   return { jpCe, naCe };
 }
 
+/**
+ * The skills a servant's skills and Noble Phantasms trigger (NP on each Buster attack…), the ones a
+ * pick-an-ally skill branches into, and the Noble Phantasms counters run ("np/<id>"), by id, for
+ * their values; and the ones those lead to, a few levels deep. Fetched once each (kept in .cache/).
+ */
+const triggeredSkills = new Map();
+async function triggeredBy(jp) {
+  // Noble Phantasms too: theirs read the same way.
+  const skills = [...(jp.skills ?? []), ...(jp.classPassive ?? []), ...(jp.appendPassive ?? []).map(a => a.skill), ...(jp.noblePhantasms ?? [])];
+  let ids = skills.flatMap(s => [...triggeredSkillIds(s.functions), ...branchSkillIds(s)]);
+  const found = {};
+  for (let depth = 0; depth < 3 && ids.length; depth++) {
+    const next = [];
+    for (const id of new Set(ids)) {
+      if (found[id]) continue;
+      const path = String(id).startsWith("np/") ? `/nice/JP/NP/${String(id).slice(3)}?lang=en` : `/nice/JP/skill/${id}?lang=en`;
+      if (!triggeredSkills.has(id)) triggeredSkills.set(id, await atlasJson(path, "JP", jpHash));
+      const skill = triggeredSkills.get(id);
+      if (!skill) continue;
+      found[id] = skill;
+      next.push(...triggeredSkillIds(skill.functions), ...branchSkillIds(skill));
+    }
+    ids = next;
+  }
+  return found;
+}
+
 const mapped = [];
 for (const basic of targets) {
   const jp = jpById ? jpById.get(basic.id) : await atlasJson(`/nice/JP/servant/${basic.id}?lang=en`, "JP", jpHash);
@@ -181,7 +208,7 @@ for (const basic of targets) {
   const na = !naIds.has(basic.id) ? null
     : naById ? naById.get(basic.id) ?? null
     : await atlasJson(`/nice/NA/servant/${basic.id}`, "NA", naHash);
-  const rows = mapServant(jp, na, namedTraits);
+  const rows = mapServant(jp, na, namedTraits, await triggeredBy(jp));
   const { jpCe, naCe } = await bondCeOf(jp, !!na);
   const bondCe = jpCe ? mapCe(jpCe, naCe) : null;
   rows.servant.bond_ce_id = bondCe?.ce.id ?? null;

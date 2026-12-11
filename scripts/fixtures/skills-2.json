@@ -1,0 +1,1787 @@
+{
+ "skills": [
+  {
+   "id": 5450,
+   "name": "Charisma B",
+   "functions": [
+    {
+     "funcType": "addStateShort",
+     "funcTargetType": "ptAll",
+     "functvals": [],
+     "buffs": [
+      {
+       "name": "ATK Up",
+       "type": "upAtk",
+       "ckOpIndv": []
+      }
+     ],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 90
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 99
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 108
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 117
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 126
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 135
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 144
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 153
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 162
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 180
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 92550,
+   "name": "Mana Burst A",
+   "functions": [
+    {
+     "funcType": "addStateShort",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [
+      {
+       "name": "Buster Up",
+       "type": "upCommandall",
+       "ckOpIndv": []
+      }
+     ],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 300
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 320
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 340
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 360
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 380
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 400
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 420
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 440
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 460
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 57550,
+   "name": "Intuition A",
+   "functions": [
+    {
+     "funcType": "gainStar",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Value": 5
+      },
+      {
+       "Rate": 1000,
+       "Value": 6
+      },
+      {
+       "Rate": 1000,
+       "Value": 7
+      },
+      {
+       "Rate": 1000,
+       "Value": 8
+      },
+      {
+       "Rate": 1000,
+       "Value": 9
+      },
+      {
+       "Rate": 1000,
+       "Value": 10
+      },
+      {
+       "Rate": 1000,
+       "Value": 11
+      },
+      {
+       "Rate": 1000,
+       "Value": 12
+      },
+      {
+       "Rate": 1000,
+       "Value": 13
+      },
+      {
+       "Rate": 1000,
+       "Value": 15
+      }
+     ]
+    },
+    {
+     "funcType": "addStateShort",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [
+      {
+       "name": "Critical Hit Rate Up",
+       "type": "upCriticalrate",
+       "ckOpIndv": []
+      }
+     ],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2695650,
+   "name": "Knight of Utopia EX",
+   "functions": [
+    {
+     "funcType": "addStateShort",
+     "funcTargetType": "ptAll",
+     "functvals": [],
+     "buffs": [
+      {
+       "name": "ATK Up",
+       "type": "upAtk",
+       "ckOpIndv": []
+      }
+     ],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 210
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 220
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 230
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 240
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 250
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 260
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 270
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 280
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 300
+      }
+     ]
+    },
+    {
+     "funcType": "addStateShort",
+     "funcTargetType": "ptAll",
+     "functvals": [
+      {
+       "id": 2795,
+       "name": "knightsOfTheRound"
+      }
+     ],
+     "buffs": [
+      {
+       "name": "ATK Up",
+       "type": "upAtk",
+       "ckOpIndv": []
+      }
+     ],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 100
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 110
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 120
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 130
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 140
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 150
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 160
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 170
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 180
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 200
+      }
+     ]
+    },
+    {
+     "funcType": "addStateShort",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [
+      {
+       "name": "Extra Attack Up",
+       "type": "upCommandall",
+       "ckOpIndv": []
+      }
+     ],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 1000
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 1100
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 1200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 1300
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 1400
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 1500
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 1600
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 1700
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 1800
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 2000
+      }
+     ]
+    },
+    {
+     "funcType": "addStateShort",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [
+      {
+       "name": "Bonus Effect with Buster Attack",
+       "type": "attackAfterFunction",
+       "ckOpIndv": []
+      }
+     ],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 970928,
+       "Value2": 1
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 970928,
+       "Value2": 1
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 970928,
+       "Value2": 1
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 970928,
+       "Value2": 1
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 970928,
+       "Value2": 1
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 970928,
+       "Value2": 1
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 970928,
+       "Value2": 1
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 970928,
+       "Value2": 1
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 970928,
+       "Value2": 1
+      },
+      {
+       "Rate": 1000,
+       "Turn": 3,
+       "Count": -1,
+       "Value": 970928,
+       "Value2": 1
+      }
+     ]
+    },
+    {
+     "funcType": "hastenNpturn",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Value": 1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 756450,
+   "name": "Dragon's Core B",
+   "functions": [
+    {
+     "funcType": "addStateShort",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [
+      {
+       "name": "Buster Up",
+       "type": "upCommandall",
+       "ckOpIndv": []
+      }
+     ],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 300
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 320
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 340
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 360
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 380
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 400
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 420
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 440
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 460
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 500
+      }
+     ]
+    },
+    {
+     "funcType": "addStateShort",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [
+      {
+       "name": "NP Strength Up",
+       "type": "upNpdamage",
+       "ckOpIndv": []
+      }
+     ],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 210
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 220
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 230
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 240
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 250
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 260
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 270
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 280
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 300
+      }
+     ]
+    },
+    {
+     "funcType": "addStateShort",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [
+      {
+       "name": "Command Card Type Change",
+       "type": "changeCommandCardType",
+       "ckOpIndv": []
+      }
+     ],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 2,
+       "MotionChange": 40
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 2,
+       "MotionChange": 40
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 2,
+       "MotionChange": 40
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 2,
+       "MotionChange": 40
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 2,
+       "MotionChange": 40
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 2,
+       "MotionChange": 40
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 2,
+       "MotionChange": 40
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 2,
+       "MotionChange": 40
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 2,
+       "MotionChange": 40
+      },
+      {
+       "Rate": 1000,
+       "Turn": 1,
+       "Count": -1,
+       "Value": 2,
+       "MotionChange": 40
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 501650,
+   "name": "Shining Path EX",
+   "functions": [
+    {
+     "funcType": "gainNp",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Value": 2000
+      },
+      {
+       "Rate": 1000,
+       "Value": 2100
+      },
+      {
+       "Rate": 1000,
+       "Value": 2200
+      },
+      {
+       "Rate": 1000,
+       "Value": 2300
+      },
+      {
+       "Rate": 1000,
+       "Value": 2400
+      },
+      {
+       "Rate": 1000,
+       "Value": 2500
+      },
+      {
+       "Rate": 1000,
+       "Value": 2600
+      },
+      {
+       "Rate": 1000,
+       "Value": 2700
+      },
+      {
+       "Rate": 1000,
+       "Value": 2800
+      },
+      {
+       "Rate": 1000,
+       "Value": 3000
+      }
+     ]
+    },
+    {
+     "funcType": "hastenNpturn",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Value": 1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1
+      }
+     ]
+    },
+    {
+     "funcType": "gainStar",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Value": 5
+      },
+      {
+       "Rate": 1000,
+       "Value": 6
+      },
+      {
+       "Rate": 1000,
+       "Value": 7
+      },
+      {
+       "Rate": 1000,
+       "Value": 8
+      },
+      {
+       "Rate": 1000,
+       "Value": 9
+      },
+      {
+       "Rate": 1000,
+       "Value": 10
+      },
+      {
+       "Rate": 1000,
+       "Value": 11
+      },
+      {
+       "Rate": 1000,
+       "Value": 12
+      },
+      {
+       "Rate": 1000,
+       "Value": 13
+      },
+      {
+       "Rate": 1000,
+       "Value": 15
+      }
+     ]
+    },
+    {
+     "funcType": "addStateShort",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [
+      {
+       "name": "Critical Hit Rate Up",
+       "type": "upCriticalrate",
+       "ckOpIndv": []
+      }
+     ],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": 2,
+       "Count": -1,
+       "Value": 200
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "classPassive": [
+  {
+   "id": 34550,
+   "name": "Magic Resistance A",
+   "functions": [
+    {
+     "funcType": "addState",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [
+      {
+       "name": "Debuff Resist Up",
+       "type": "upTolerance",
+       "ckOpIndv": [
+        {
+         "id": 3005,
+         "name": "buffNegativeEffect"
+        }
+       ]
+      }
+     ],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 200
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 200
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 88450,
+   "name": "Riding Skill B",
+   "functions": [
+    {
+     "funcType": "addStateShort",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [
+      {
+       "name": "Quick Up",
+       "type": "upCommandall",
+       "ckOpIndv": []
+      }
+     ],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 80
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 80
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 80
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 80
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 80
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 80
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 80
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 80
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 80
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 80
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "appendPassive": [
+  {
+   "id": 3001000,
+   "name": "Extra Attack Boost",
+   "functions": [
+    {
+     "funcType": "addStateShort",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [
+      {
+       "name": "Extra Attack Up",
+       "type": "upCommandall",
+       "ckOpIndv": []
+      }
+     ],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 300,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 320,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 340,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 360,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 380,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 400,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 420,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 440,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 460,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 500,
+       "ShowState": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3002000,
+   "name": "Load Magical Energy",
+   "functions": [
+    {
+     "funcType": "gainNp",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Value": 1000,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1100,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1200,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1300,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1400,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1500,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1600,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1700,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Value": 1800,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Value": 2000,
+       "ShowState": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3006000,
+   "name": "Anti-Rider (ATK Up)",
+   "functions": [
+    {
+     "funcType": "addStateShort",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [
+      {
+       "name": "ATK Up (Anti-Rider)",
+       "type": "upAtk",
+       "ckOpIndv": [
+        {
+         "id": 103,
+         "name": "classRider"
+        }
+       ]
+      }
+     ],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 200,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 210,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 220,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 230,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 240,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 250,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 260,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 270,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 280,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 300,
+       "ShowState": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3033000,
+   "name": "Special Attack Boost",
+   "functions": [
+    {
+     "funcType": "addStateShort",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [
+      {
+       "name": "Critical Strength Up",
+       "type": "upCriticaldamage",
+       "ckOpIndv": []
+      }
+     ],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 200,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 210,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 220,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 230,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 240,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 250,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 260,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 270,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 280,
+       "ShowState": -1
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": -1,
+       "Value": 300,
+       "ShowState": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3034000,
+   "name": "Skill Reload",
+   "functions": [
+    {
+     "funcType": "addState",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [
+      {
+       "name": "Reduce Cooldown after Skill Use",
+       "type": "shortenSkillAfterUseSkill",
+       "ckOpIndv": []
+      }
+     ],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": 1,
+       "Value": 1,
+       "ShowState": 1,
+       "ShortenMaxCountEachSkill": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": 1,
+       "Value": 1,
+       "ShowState": 1,
+       "ShortenMaxCountEachSkill": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": 1,
+       "Value": 1,
+       "ShowState": 1,
+       "ShortenMaxCountEachSkill": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": 1,
+       "Value": 1,
+       "ShowState": 1,
+       "ShortenMaxCountEachSkill": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": 1,
+       "Value": 1,
+       "ShowState": 1,
+       "ShortenMaxCountEachSkill": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": 2,
+       "Value": 1,
+       "ShowState": 1,
+       "ShortenMaxCountEachSkill": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": 2,
+       "Value": 1,
+       "ShowState": 1,
+       "ShortenMaxCountEachSkill": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": 2,
+       "Value": 1,
+       "ShowState": 1,
+       "ShortenMaxCountEachSkill": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": 2,
+       "Value": 1,
+       "ShowState": 1,
+       "ShortenMaxCountEachSkill": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "Rate": 1000,
+       "Turn": -1,
+       "Count": 3,
+       "Value": 1,
+       "ShowState": 1,
+       "ShortenMaxCountEachSkill": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "triggered": {
+  "970928": {
+   "id": 970928,
+   "name": "",
+   "functions": [
+    {
+     "funcType": "gainNp",
+     "funcTargetType": "self",
+     "functvals": [],
+     "buffs": [],
+     "svals": [
+      {
+       "Rate": 1000,
+       "Value": 1000
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

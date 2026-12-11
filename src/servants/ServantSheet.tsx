@@ -1,13 +1,19 @@
 // One servant: my progress on it (editable, saved as I go), then its skills, append skills, Noble
 // Phantasm and traits. A dialog on desktop, a bottom sheet on phones; its address is
 // /m/fgo/servant/<number>, so Back closes it and it can be linked to.
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, Fragment, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Account, HostServices } from "@reavir/module-contract";
 import { artUrl, type OwnedServant } from "../api/catalog";
 import {
-  DEFAULT_SKILLS, effectText, loadServant, loadSkillLevels, removeOwned, saveOwned,
+  DEFAULT_SKILLS, effectText, loadServant, loadSkillLevels, npEntries, removeOwned, saveOwned,
   type NoblePhantasm, type ServantDetail, type Skill, type SkillLevels, type SkillSlot,
 } from "../api/servant";
+import { amountText, notesText, textWithNumbers, triggeredText, type Placement, type SkillValue } from "../api/skillValues";
+import {
+  applyTextEdits, changedFields, loadTextEdits, saveTextEdit, TEXT_FIELDS, textEditKey,
+  type TextEdit, type TextFields, type TextKind,
+} from "../api/textEdits";
+import placements from "../data/skillTextPlacement.json";
 import { BottomSheet } from "../ui/BottomSheet";
 import { Dialog } from "../ui/Dialog";
 import { NumberField, Stepper } from "../ui/Stepper";
@@ -62,6 +68,34 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
       .catch(error => active && setLoad({ status: "error", message: error.message }));
     return () => { active = false; };
   }, [supabase, collectionNo]);
+
+  // My corrections to names and texts (fgo_text_edits): loaded once, applied to the servant shown.
+  const [textEdits, setTextEdits] = useState<Map<string, TextEdit>>(new Map());
+  useEffect(() => {
+    let active = true;
+    loadTextEdits(supabase)
+      .then(edits => active && setTextEdits(edits))
+      .catch(error => active && host.toast(`Couldn't load your text corrections: ${error.message}`, "error"));
+    return () => { active = false; };
+  }, [supabase, host]);
+
+  const textEditing = useMemo<TextEditing>(() => ({
+    save: async (kind, item, fields) => {
+      const edit: TextEdit = { kind, source_id: item.id, ...fields };
+      try {
+        await saveTextEdit(supabase, account.user.id, edit);
+      } catch (error) {
+        host.toast(`Couldn't save the correction: ${(error as Error).message}`, "error");
+        throw error;
+      }
+      setTextEdits(edits => {
+        const next = new Map(edits);
+        if (TEXT_FIELDS.some(f => fields[f])) next.set(textEditKey(kind, item.id), edit);
+        else next.delete(textEditKey(kind, item.id));
+        return next;
+      });
+    },
+  }), [supabase, account.user.id, host]);
 
   const servantId = load.status === "ready" ? load.servant.id : null;
 
@@ -165,8 +199,9 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
       {load.status === "missing" && <p className="p-6 text-sm text-gray-400">There's no servant #{collectionNo}.</p>}
       {load.status === "error" && <p className="p-6 text-sm text-rose-300">Couldn't load this servant: {load.message}</p>}
       {load.status === "ready" && (
+        <TextEditingContext.Provider value={textEditing}>
         <ServantBody
-          servant={load.servant}
+          servant={applyTextEdits(load.servant, textEdits)}
           phone={phone}
           art={path => artUrl(supabase, path)}
           extras={extras}
@@ -190,6 +225,7 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
             )
           }
         />
+        </TextEditingContext.Provider>
       )}
     </>
   );
@@ -208,7 +244,7 @@ function ServantBody({ servant, phone, art, progress, extras }: {
 }) {
   const { lang } = useLang();
   const cls = classInfo(servant.class_name);
-  const np = servant.noblePhantasms.at(-1);
+  const nps = npEntries(servant.noblePhantasms);
   return (
     <div className={phone ? "space-y-6" : "grid grid-cols-[15rem_1fr] gap-6 p-6"}>
       {/* Who: portrait on desktop, face on phones (the sheet's title already names them). */}
@@ -256,9 +292,9 @@ function ServantBody({ servant, phone, art, progress, extras }: {
           <div className="space-y-3">{servant.active.map(slot => <SlotView key={slot.slot} slot={slot} art={art} />)}</div>
         </Section>
 
-        {np && (
-          <Section title="Noble Phantasm">
-            <NpView np={np} upgraded={servant.noblePhantasms.length > 1} />
+        {nps.length > 0 && (
+          <Section title={nps.length > 1 ? "Noble Phantasms" : "Noble Phantasm"}>
+            <div className="space-y-4">{nps.map(e => <NpView key={e.np.id} np={e.np} upgrade={e.upgrade} numbered={servant.collection_no !== MASH} />)}</div>
           </Section>
         )}
 
@@ -384,22 +420,250 @@ function cooldownText(cooldown: number[]) {
   return first === last ? `CD ${first}` : `CD ${first}→${last}`;
 }
 
-function SkillView({ skill, art, badge }: { skill: Skill; art: (path: string) => string; badge?: ReactNode }) {
-  const detailEn = effectText(skill.detail_en);
-  const detailJp = effectText(skill.detail_jp);
+/**
+ * Where each effect's number goes in a skill's or Noble Phantasm's text, written by hand for those
+ * no rule fits (src/data/skillTextPlacement.json): by skill id ("np/<id>" for a Noble Phantasm), per
+ * language, for each effect the part of the text (from 0, split at ＋ ＆ + &) or null to leave it
+ * out of the text. See textWithNumbers.
+ */
+const PLACEMENTS = placements as Record<string, { jp?: Placement; en?: Placement }>;
+
+/** What the skill and Noble Phantasm views need of either. */
+interface TextItem {
+  id: number;
+  name_jp: string;
+  name_en: string | null;
+  detail_jp: string | null;
+  detail_en: string | null;
+  effect_values: SkillValue[];
+  original?: TextFields;
+}
+
+/** Saving my corrections to names and texts, from anywhere in the sheet. */
+interface TextEditing {
+  save: (kind: TextKind, item: TextItem, fields: TextFields) => Promise<void>;
+}
+
+const TextEditingContext = createContext<TextEditing | null>(null);
+
+/** The texts with numbers in them (where their parts line up with the effects). */
+function atlasTexts(kind: TextKind, item: TextItem): { en: string | null; jp: string | null } {
+  const atlas = item.original ?? item;
+  const placement = PLACEMENTS[kind === "np" ? `np/${item.id}` : String(item.id)];
+  const en = textWithNumbers(atlas.detail_en, item.effect_values, placement?.en);
+  const jp = textWithNumbers(atlas.detail_jp, item.effect_values, placement?.jp);
+  return { en: effectText(en?.text ?? atlas.detail_en), jp: effectText(jp?.text ?? atlas.detail_jp) };
+}
+
+/**
+ * The texts as the sheet shows them: Atlas's with the numbers put in, or my correction exactly as I
+ * wrote it (numbers and all: it was made from what the sheet showed, so nothing is put in again).
+ */
+function numberedTexts(kind: TextKind, item: TextItem): { en: string | null; jp: string | null } {
+  const atlas = atlasTexts(kind, item);
+  const corrected = (field: "detail_en" | "detail_jp") => !!item.original && item[field] !== item.original[field];
+  return {
+    en: corrected("detail_en") ? effectText(item.detail_en) : atlas.en,
+    jp: corrected("detail_jp") ? effectText(item.detail_jp) : atlas.jp,
+  };
+}
+
+/** Line icons for whom an effect is for: one person, one ally, a group; an enemy, all of them. */
+const TARGET_ICON = {
+  self: <><circle cx="12" cy="8" r="3.5" /><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7" /></>,
+  ally: <><circle cx="10" cy="8" r="3.5" /><path d="M3 20c0-3.9 3.1-7 7-7 1.6 0 3 .5 4.2 1.4M18 14v6M15 17h6" /></>,
+  group: <><circle cx="12" cy="7.5" r="3" /><circle cx="5.5" cy="10" r="2.3" /><circle cx="18.5" cy="10" r="2.3" /><path d="M7 20c0-2.8 2.2-5 5-5s5 2.2 5 5M1.5 19c0-2.2 1.8-4 4-4 .8 0 1.5.2 2.1.6M22.5 19c0-2.2-1.8-4-4-4-.8 0-1.5.2-2.1.6" /></>,
+  enemy: <><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="2" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" /></>,
+  enemies: <><circle cx="9" cy="12" r="5.5" /><circle cx="9" cy="12" r="1.5" /><path d="M9 4v2.5M9 17.5V20M1 12h2.5M14.5 12H16M17 6.5a5.5 5.5 0 0 1 0 11M20 4.5a8.5 8.5 0 0 1 0 15" /></>,
+};
+
+/** Each target: its icon and colour (cool for my side, rose for enemies). */
+const TARGET_STYLE: Record<string, [keyof typeof TARGET_ICON, string]> = {
+  self: ["self", "text-sky-300"],
+  "one ally": ["ally", "text-teal-300"],
+  "one other ally": ["ally", "text-teal-300"],
+  party: ["group", "text-emerald-300"],
+  "other allies": ["group", "text-emerald-300"],
+  "party incl. sub": ["group", "text-emerald-300"],
+  "one enemy": ["enemy", "text-rose-300"],
+  "all enemies": ["enemies", "text-rose-300"],
+  "other enemies": ["enemies", "text-rose-300"],
+};
+
+/** Who gets an effect: an icon in its side's colour, then the word. */
+function TargetLabel({ target }: { target: string | null }) {
+  if (!target) return <span />;
+  const [icon, colour] = TARGET_STYLE[target] ?? [null, "text-gray-500"];
+  return (
+    <span className={`inline-flex items-center gap-1 ${colour}`}>
+      {icon && (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="h-3 w-3 shrink-0" aria-hidden>
+          {TARGET_ICON[icon]}
+        </svg>
+      )}
+      <span className="opacity-80">{target}</span>
+    </span>
+  );
+}
+
+/** Every value, one effect a line, under the text: nothing lost to the text's wording. */
+function ValuesView({ values }: { values: SkillValue[] }) {
+  if (values.length === 0) return null;
+  return (
+    // Two columns: who gets it, as wide as this list's longest ("party", "self"), then the effect.
+    <ul className="grid grid-cols-[max-content_1fr] gap-x-2.5 gap-y-0.5 pt-1 text-xs leading-snug">
+      {values.map((row, i) => {
+        const amount = amountText(row);
+        const notes = notesText(row);
+        // A pick-an-ally skill: a heading before each pick's values ("If you choose yourself").
+        const branchStart = row.branch && row.branch !== values[i - 1]?.branch;
+        return (
+          <Fragment key={i}>
+          {branchStart && <li className="col-span-2 pt-1 text-[11px] font-medium text-gray-400">{row.branch}</li>}
+          <li className="contents text-gray-300">
+            <TargetLabel target={row.target} />
+            <span className="min-w-0 text-gray-300">
+              {row.label}
+              {amount && <span className="font-semibold text-white"> {amount}</span>}
+              {row.from.length > 0 && <span> → {triggeredText(row)}</span>}
+              {notes && <span className="text-gray-500"> ({notes})</span>}
+              {row.unknown && <span className="text-amber-300/80"> ?</span>}
+            </span>
+          </li>
+          </Fragment>
+        );
+      })}
+    </ul>
+  );
+}
+
+const EditedBadge = () => (
+  <span className="rounded bg-sky-400/15 px-1.5 text-[11px] text-sky-200" title="Name or text corrected by you">Edited</span>
+);
+
+function EditButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      title="Correct the name or text"
+      aria-label="Correct the name or text"
+      className="ml-auto self-center rounded-md p-1 text-gray-500 hover:bg-white/10 hover:text-gray-200"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5" aria-hidden>
+        <path d="M12 20h9" />
+        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+      </svg>
+    </button>
+  );
+}
+
+const FIELD_LABEL: Record<(typeof TEXT_FIELDS)[number], string> = {
+  name_en: "Name (EN)",
+  name_jp: "Name (JP)",
+  detail_en: "Text (EN)",
+  detail_jp: "Text (JP)",
+};
+
+/**
+ * Correcting a name or text in place. Blank keeps Atlas's; the original is shown under a field I've
+ * changed. "Atlas's text" removes every correction of this one.
+ */
+function EditForm({ kind, item, onDone }: { kind: TextKind; item: TextItem; onDone: () => void }) {
+  const editing = useContext(TextEditingContext);
+  // The texts as the sheet shows them, numbers and all, to correct; compared with Atlas's as the
+  // sheet would show it, so only what I actually change is saved (and saved as I wrote it).
+  const atlasNames = item.original ?? item;
+  const atlas = atlasTexts(kind, item);
+  const original: TextFields = { name_jp: atlasNames.name_jp, name_en: atlasNames.name_en, detail_jp: atlas.jp, detail_en: atlas.en };
+  const [values, setValues] = useState<TextFields>(() => {
+    const shown = numberedTexts(kind, item);
+    return { name_jp: item.name_jp, name_en: item.name_en, detail_jp: shown.jp, detail_en: shown.en };
+  });
+  const [saving, setSaving] = useState(false);
+  if (!editing) return null;
+  const save = (fields: TextFields) => {
+    setSaving(true);
+    editing.save(kind, item, fields).then(onDone, () => setSaving(false));
+  };
+  return (
+    <form
+      className="space-y-2 rounded-xl bg-white/[0.03] p-3 ring-1 ring-white/10"
+      onSubmit={e => { e.preventDefault(); save(changedFields(original, values)); }}
+    >
+      {TEXT_FIELDS.map(field => {
+        const changed = (values[field] ?? "") !== (original[field] ?? "");
+        const long = field.startsWith("detail");
+        const common = {
+          value: values[field] ?? "",
+          onChange: (e: { target: { value: string } }) => setValues(v => ({ ...v, [field]: e.target.value })),
+          lang: field.endsWith("jp") ? "ja" : undefined,
+          className: "w-full rounded-lg bg-black/30 px-2.5 py-1.5 text-sm text-gray-100 ring-1 ring-white/10 focus:ring-sky-400/60 focus:outline-none",
+        };
+        return (
+          <label key={field} className="block space-y-1">
+            <span className="text-xs text-gray-400">{FIELD_LABEL[field]}</span>
+            {long ? <textarea rows={3} {...common} /> : <input type="text" {...common} />}
+            {/* Atlas's text untouched, always (the reference for where a number belongs), and as the
+                sheet showed it with the numbers put in, once I've changed it. */}
+            {long && atlasNames[field] && (
+              <span className="block text-xs text-gray-500" lang={common.lang}>
+                <span className="text-gray-400">Original (Atlas): </span>{effectText(atlasNames[field])}
+              </span>
+            )}
+            {changed && original[field] && (long ? original[field] !== effectText(atlasNames[field]) : true) && (
+              <span className="block text-xs text-gray-500" lang={common.lang}>
+                <span className="text-gray-400">{long ? "Atlas with numbers: " : "Atlas: "}</span>{original[field]}
+              </span>
+            )}
+          </label>
+        );
+      })}
+      <div className="flex flex-wrap gap-2 pt-1">
+        <button type="submit" disabled={saving} className="rounded-lg bg-sky-400/20 px-3 py-1.5 text-sm font-medium text-sky-100 ring-1 ring-sky-300/40 hover:bg-sky-400/30 disabled:opacity-50">
+          Save
+        </button>
+        <button type="button" onClick={onDone} disabled={saving} className="rounded-lg px-3 py-1.5 text-sm text-gray-300 hover:bg-white/10">
+          Cancel
+        </button>
+        {item.original && (
+          <button
+            type="button"
+            disabled={saving}
+            onClick={() => save({ name_jp: null, name_en: null, detail_jp: null, detail_en: null })}
+            className="ml-auto rounded-lg px-3 py-1.5 text-sm text-gray-400 hover:bg-white/10 hover:text-gray-200"
+          >
+            Atlas's text
+          </button>
+        )}
+      </div>
+    </form>
+  );
+}
+
+function SkillView({ skill, art, badge, subtitle }: { skill: Skill; art: (path: string) => string; badge?: ReactNode; subtitle?: ReactNode }) {
+  const [editing, setEditing] = useState(false);
+  const { en: detailEn, jp: detailJp } = numberedTexts("skill", skill);
   const cd = cooldownText(skill.cooldown);
   return (
     <div className="flex gap-3">
       {skill.icon_path
         ? <img src={art(skill.icon_path)} alt="" loading="lazy" className="h-10 w-10 shrink-0 rounded-lg" />
         : <div className="h-10 w-10 shrink-0 rounded-lg bg-white/[0.05]" />}
-      <div className="min-w-0 space-y-0.5">
+      <div className="min-w-0 flex-1 space-y-0.5">
         <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
           <span className="font-medium text-white"><L en={skill.name_en} jp={skill.name_jp} /></span>
           {badge}
+          {skill.original && <EditedBadge />}
           {cd && <span className="text-xs text-gray-500">{cd}</span>}
+          {!editing && <EditButton onClick={() => setEditing(true)} />}
         </p>
-        {(detailEn || detailJp) && <p className="text-sm leading-snug text-gray-400"><L en={detailEn} jp={detailJp} /></p>}
+        {subtitle}
+        {editing
+          ? <EditForm kind="skill" item={skill} onDone={() => setEditing(false)} />
+          : (detailEn || detailJp) && <p className="text-sm leading-snug text-gray-400"><L en={detailEn} jp={detailJp} /></p>}
+        {/* Shown while editing too: the reference for the numbers. */}
+        <ValuesView values={skill.effect_values} />
       </div>
     </div>
   );
@@ -409,40 +673,65 @@ function SlotView({ slot, art }: { slot: SkillSlot; art: (path: string) => strin
   const latest = slot.versions.at(-1)!;
   const earlier = slot.versions.slice(0, -1);
   return (
-    <div className="space-y-1">
-      <SkillView
-        skill={latest}
-        art={art}
-        badge={earlier.length > 0 && <span className="rounded bg-amber-400/15 px-1.5 text-[11px] text-amber-200">Rank-up</span>}
-      />
-      {earlier.length > 0 && (
-        <p className="pl-13 text-xs text-gray-500">
-          Before: {earlier.map((s, i) => <span key={s.id}>{i > 0 && " → "}<L en={s.name_en} jp={s.name_jp} /></span>)}
+    <SkillView
+      skill={latest}
+      art={art}
+      badge={earlier.length > 0 && <span className="rounded bg-amber-400/15 px-1.5 text-[11px] text-amber-200">Rank-up {earlier.length}</span>}
+      // What it was before its rank-ups ("Charisma B"), under its name in the rank-up badge's colour: part of the
+      // title, not of what it does.
+      subtitle={earlier.length > 0 && (
+        <p className="text-[11px] text-amber-200/60">
+          {earlier.map((s, i) => <span key={s.id}>{i > 0 && " → "}<L en={s.name_en} jp={s.name_jp} /></span>)}
         </p>
       )}
-    </div>
+    />
   );
 }
 
-function NpView({ np, upgraded }: { np: NoblePhantasm; upgraded: boolean }) {
+/** Atlas's effect flags: whom a Noble Phantasm hits (or that it doesn't attack). */
+const NP_TARGET: Record<string, string> = { attackEnemyAll: "AoE", attackEnemyOne: "Single target", support: "Support" };
+
+/** Mash's Noble Phantasm is upgraded by the story, six times so far: "Upgraded", without the count. */
+const MASH = 1;
+
+function NpView({ np, upgrade, numbered }: { np: NoblePhantasm; upgrade: number; numbered: boolean }) {
+  const [editing, setEditing] = useState(false);
+  const target = np.effect_flags.map(f => NP_TARGET[f]).find(Boolean);
   const { lang } = useLang();
+  const { en: detailEn, jp: detailJp } = numberedTexts("np", np);
   return (
-    <div className="space-y-1">
+    <div className="flex gap-3">
+      {/* Its card where a skill has its icon, so the texts line up with the skills'. */}
+      <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[9px] font-bold tracking-wide uppercase ring-1 ${CARD_STYLE[np.card] ?? "bg-white/10"}`}>
+        {np.card}
+      </span>
+      <div className="min-w-0 flex-1 space-y-0.5">
       <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
-        <span className={`rounded px-1.5 text-[11px] leading-5 font-semibold uppercase ring-1 ${CARD_STYLE[np.card] ?? "bg-white/10"}`}>{np.card}</span>
         <span className="font-medium text-white"><L en={np.name_en} jp={np.name_jp} /></span>
         {np.rank && <span className="text-xs text-gray-400">{np.rank}</span>}
-        {upgraded && <span className="rounded bg-amber-400/15 px-1.5 text-[11px] text-amber-200">Upgraded</span>}
+        {target && <span className="text-xs text-gray-400">{target}</span>}
+        {upgrade > 0 && <span className="rounded bg-amber-400/15 px-1.5 text-[11px] text-amber-200">{numbered ? `Upgrade ${upgrade}` : "Upgraded"}</span>}
+        {np.original && <EditedBadge />}
+        {!editing && <EditButton onClick={() => setEditing(true)} />}
       </p>
-      {/* Its reading (the game's ruby, e.g. エクスカリバー), and the Japanese name in English mode. */}
-      {(np.ruby || np.name_en) && (
-        <p className="text-xs text-gray-500" lang="ja">
-          {lang === "en" && np.name_en ? np.name_jp : ""}
-          {np.ruby && np.ruby !== np.name_jp ? `${lang === "en" && np.name_en ? " " : ""}(${np.ruby})` : ""}
-        </p>
+      {editing ? (
+        <EditForm kind="np" item={np} onDone={() => setEditing(false)} />
+      ) : (
+        <>
+          {/* Its reading (the game's ruby, e.g. エクスカリバー), and the Japanese name in English mode. */}
+          {(np.ruby || np.name_en) && (
+            <p className="text-xs text-gray-500" lang="ja">
+              {lang === "en" && np.name_en ? np.name_jp : ""}
+              {np.ruby && np.ruby !== np.name_jp ? `${lang === "en" && np.name_en ? " " : ""}(${np.ruby})` : ""}
+            </p>
+          )}
+          {(np.type_en || np.type_jp) && <p className="text-xs text-gray-400"><L en={np.type_en} jp={np.type_jp} /></p>}
+          {(detailEn || detailJp) && <p className="text-sm leading-snug text-gray-400"><L en={detailEn} jp={detailJp} /></p>}
+        </>
       )}
-      {(np.type_en || np.type_jp) && <p className="text-xs text-gray-400"><L en={np.type_en} jp={np.type_jp} /></p>}
-      {(np.detail_en || np.detail_jp) && <p className="text-sm leading-snug text-gray-400"><L en={np.detail_en} jp={np.detail_jp} /></p>}
+      {/* Shown while editing too: the reference for the numbers. */}
+      <ValuesView values={np.effect_values} />
+      </div>
     </div>
   );
 }
