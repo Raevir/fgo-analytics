@@ -51,6 +51,9 @@ npm run dev          # the hub, with FGO in its navigation
 
 Tests (the Atlas mapping): `npm test` in `modules/fgo`.
 
+It runs only inside the hub: besides the module contract, it uses the components shared by the hub's
+modules (`@reavir/ui`, the hub's `packages/ui`: bottom sheet, edit button, scroll lock).
+
 On another machine: after `git submodule update --init` in the hub, `git switch main` here
 (submodules check out without a branch). For the sync, also this folder's `.env` (below); it
 isn't in git.

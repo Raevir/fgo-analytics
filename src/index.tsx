@@ -13,6 +13,7 @@ import { getTraitData, type TraitData } from "./api/traits";
 import { getEffectData, type EffectData } from "./api/effects";
 import { LangProvider, useLang } from "./i18n/lang";
 import { BondPage } from "./bond/BondPage";
+import { applyServantNames, loadTextEdits, type TextEdit } from "./api/textEdits";
 
 /** My progress on the servant with this number, from the list. */
 function ownedFor(state: { servants: ServantSummary[]; owned: Map<number, OwnedServant> }, collectionNo: number) {
@@ -122,6 +123,18 @@ function FgoScreen({ account, host, path }: ModuleProps) {
     getEffectData(account.supabase).then(setEffectData).catch(error => setEffectError(error.message));
   }, [account, effectData]);
   useEffect(() => { if (options.effective.length > 0) wantEffects(); }, [options.effective.length, wantEffects]);
+  // My corrections to names and texts: loaded once; servant names corrected everywhere (list,
+  // search, hover card, bond table), the rest in the sheet.
+  const [textEdits, setTextEdits] = useState<Map<string, TextEdit>>(new Map());
+  useEffect(() => {
+    let active = true;
+    loadTextEdits(account.supabase)
+      .then(edits => active && setTextEdits(edits))
+      .catch(error => active && host.toast(`Couldn't load your corrections: ${error.message}`, "error"));
+    return () => { active = false; };
+  }, [account, host]);
+  const servants = useMemo(() => (state.status === "ready" ? applyServantNames(state.servants, textEdits) : []), [state, textEdits]);
+
   const { page, sheet: sheetNo } = route(path);
   const base = PAGE_PATH[page];
   /** Whether the open sheet was opened from the page: closing it is then Back, not a new address. */
@@ -175,9 +188,10 @@ function FgoScreen({ account, host, path }: ModuleProps) {
   // Typing stays quick while the grid catches up.
   const deferred = useDeferredValue(options);
   const shown = useMemo(
-    () => (state.status === "ready" ? arrange(state.servants, state.owned, deferred, traitData?.byServant ?? null, lang, effectData?.byTrait ?? null) : []),
-    [state, deferred, traitData, lang, effectData],
+    () => (state.status === "ready" ? arrange(servants, state.owned, deferred, traitData?.byServant ?? null, lang, effectData?.byTrait ?? null) : []),
+    [state, servants, deferred, traitData, lang, effectData],
   );
+  const shownIds = useMemo(() => new Set(shown.map(s => s.id)), [shown]);
   const faceUrl = useCallback((path: string) => artUrl(account.supabase, path), [account]);
 
   const Controls = phone ? PhoneControls : DesktopControls;
@@ -211,6 +225,25 @@ function FgoScreen({ account, host, path }: ModuleProps) {
         </div>
       )}
 
+      {state.status === "ready" && state.servants.length > 0 && (
+        // The filters, for both pages (the bond table uses them too, as the old app did). Stays in
+        // view while scrolling, below the hub's bar on phones.
+        <div className="sticky top-(--hub-top) z-10 -mx-4 border-b border-white/[0.06] bg-[#020618]/90 px-4 pt-3 pb-3 backdrop-blur">
+          <Controls
+            options={options}
+            onChange={changeOptions}
+            count={shown.length}
+            traits={traitData?.traits ?? null}
+            traitError={traitError}
+            onWantTraits={wantTraits}
+            targets={effectData?.targets ?? null}
+            effectIndex={effectData?.byTrait ?? null}
+            effectError={effectError}
+            onWantEffects={wantEffects}
+          />
+        </div>
+      )}
+
       {state.status === "ready" && state.servants.length > 0 && page === "bond" && (
         <>
           <h1 className="sr-only">FGO bond CEs</h1>
@@ -218,35 +251,21 @@ function FgoScreen({ account, host, path }: ModuleProps) {
             account={account}
             host={host}
             phone={phone}
-            servants={state.servants}
+            servants={servants}
             owned={state.owned}
             traitData={traitData}
             traitError={traitError}
             onWantTraits={wantTraits}
             faceUrl={faceUrl}
             onSelect={select}
+            shownIds={shownIds}
           />
         </>
       )}
 
       {state.status === "ready" && state.servants.length > 0 && page === "servants" && (
         <>
-          {/* Stays in view while scrolling, below the hub's bar on phones. */}
-          <div className="sticky top-(--hub-top) z-10 -mx-4 border-b border-white/[0.06] bg-[#020618]/90 px-4 pt-3 pb-3 backdrop-blur">
-            <h1 className="sr-only">FGO servants</h1>
-            <Controls
-              options={options}
-              onChange={changeOptions}
-              count={shown.length}
-              traits={traitData?.traits ?? null}
-              traitError={traitError}
-              onWantTraits={wantTraits}
-              targets={effectData?.targets ?? null}
-              effectIndex={effectData?.byTrait ?? null}
-              effectError={effectError}
-              onWantEffects={wantEffects}
-            />
-          </div>
+          <h1 className="sr-only">FGO servants</h1>
           <div className="pt-4">
             {shown.length > 0 ? (
               <ServantGrid
@@ -256,6 +275,7 @@ function FgoScreen({ account, host, path }: ModuleProps) {
                 faceUrl={faceUrl}
                 onSelect={select}
                 lang={lang}
+                hoverCards={!phone}
               />
             ) : (
               <p className="py-10 text-center text-sm text-gray-400">No servants match.</p>
@@ -273,6 +293,8 @@ function FgoScreen({ account, host, path }: ModuleProps) {
           phone={phone}
           owned={ownedFor(state, sheetNo)}
           onOwnedChange={ownedChanged}
+          textEdits={textEdits}
+          onTextEditsChange={setTextEdits}
           onClose={closeSheet}
         />
       )}

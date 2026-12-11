@@ -99,6 +99,8 @@ export function npEntries(nps: NoblePhantasm[]): NpEntry[] {
 }
 
 export interface ServantDetail {
+  /** Atlas's names, when I've corrected them (applyTextEdits). */
+  originalNames?: { name_jp: string; name_en: string | null };
   id: number;
   collection_no: number;
   name_jp: string;

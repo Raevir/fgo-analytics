@@ -1,12 +1,19 @@
 // The servants as face icons, like the game's own list: the class in a corner, a frame in the
-// rarity's colour, my level on the ones I own; the ones I don't are dimmed.
-import { memo } from "react";
+// rarity's colour, my level on the ones I own; the ones I don't are dimmed. On desktop, hovering a
+// face shows the servant's portrait with both names under it, as the old app did.
+import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { OwnedServant, ServantSummary } from "../api/catalog";
 import { classInfo } from "./classes";
 import { displayName, type Lang } from "./filter";
 
 /** The game's frames: bronze for 0-2 stars, silver for 3, gold for 4 and 5. */
 const FRAME = ["ring-amber-800/80", "ring-amber-800/80", "ring-amber-800/80", "ring-slate-300/70", "ring-amber-400/80", "ring-amber-400/80"];
+
+/** The hover card's size, and the wait before it shows (so sweeping the mouse over the grid doesn't flash cards). */
+const CARD_WIDTH = 288;
+const CARD_HEIGHT = 480;
+const HOVER_DELAY_MS = 180;
 
 interface ServantGridProps {
   servants: ServantSummary[];
@@ -17,49 +24,111 @@ interface ServantGridProps {
   onSelect?: (servant: ServantSummary) => void;
   /** For the names in tooltips. */
   lang?: Lang;
+  /** Desktop: the portrait card on hover. */
+  hoverCards?: boolean;
 }
 
-export const ServantGrid = memo(function ServantGrid({ servants, owned, dimMissing, faceUrl, onSelect, lang = "en" }: ServantGridProps) {
+export const ServantGrid = memo(function ServantGrid({ servants, owned, dimMissing, faceUrl, onSelect, lang = "en", hoverCards = false }: ServantGridProps) {
+  const [hovered, setHovered] = useState<{ servant: ServantSummary; rect: DOMRect } | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const enter = useCallback((servant: ServantSummary, element: HTMLElement) => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setHovered({ servant, rect: element.getBoundingClientRect() }), HOVER_DELAY_MS);
+  }, []);
+  const leave = useCallback(() => {
+    if (timer.current) clearTimeout(timer.current);
+    setHovered(null);
+  }, []);
+  // Scrolling moves the tile away from the card: it goes.
+  useEffect(() => {
+    if (!hovered) return;
+    window.addEventListener("scroll", leave, { capture: true, passive: true });
+    return () => window.removeEventListener("scroll", leave, { capture: true });
+  }, [hovered, leave]);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+
   return (
-    <ul className="grid grid-cols-[repeat(auto-fill,minmax(4.25rem,1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(5.25rem,1fr))] sm:gap-3">
-      {servants.map(servant => {
-        const mine = owned.get(servant.id);
-        const cls = classInfo(servant.class_name);
-        const name = displayName(servant, lang);
-        const label = `#${servant.collection_no} ${name}, ${servant.rarity}★ ${cls.name}${mine ? `, level ${mine.level}` : ""}`;
-        const Tile = onSelect ? "button" : "div";
-        return (
-          <li key={servant.id}>
-            <Tile
-              {...(onSelect ? { type: "button" as const, onClick: () => onSelect(servant) } : {})}
-              title={label}
-              aria-label={label}
-              className={`relative block aspect-square w-full overflow-hidden rounded-xl bg-white/[0.04] ring-2 ${FRAME[servant.rarity] ?? FRAME[0]}
-                ${onSelect ? "cursor-pointer transition-transform hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300" : ""}
-                ${dimMissing && !mine ? "opacity-40 grayscale" : ""}`}
-            >
-              {servant.face_path ? (
-                <img
-                  src={faceUrl(servant.face_path)}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <span className="flex h-full items-center justify-center text-xs text-gray-500">#{servant.collection_no}</span>
-              )}
-              <img src={cls.icon} alt="" className="absolute top-0.5 left-0.5 h-5 w-5 drop-shadow sm:h-6 sm:w-6" />
-              {mine && (
-                <span className="absolute right-0 bottom-0 rounded-tl-md bg-black/75 px-1 text-[11px] leading-4 font-semibold text-amber-200 tabular-nums sm:text-xs">
-                  {mine.level}
-                </span>
-              )}
-            </Tile>
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(4.25rem,1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] sm:gap-3">
+        {servants.map(servant => {
+          const mine = owned.get(servant.id);
+          const cls = classInfo(servant.class_name);
+          const name = displayName(servant, lang);
+          const label = `#${servant.collection_no} ${name}, ${servant.rarity}★ ${cls.name}${mine ? `, level ${mine.level}` : ""}`;
+          const Tile = onSelect ? "button" : "div";
+          return (
+            <li key={servant.id}>
+              <Tile
+                {...(onSelect ? { type: "button" as const, onClick: () => { leave(); onSelect(servant); } } : {})}
+                // The card says who it is on desktop; the tooltip would sit on top of it.
+                title={hoverCards ? undefined : label}
+                aria-label={label}
+                onMouseEnter={hoverCards ? e => enter(servant, e.currentTarget) : undefined}
+                onMouseLeave={hoverCards ? leave : undefined}
+                className={`relative block aspect-square w-full overflow-hidden rounded-xl bg-white/[0.04] ring-2 ${FRAME[servant.rarity] ?? FRAME[0]}
+                  ${onSelect ? "cursor-pointer transition-transform hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300" : ""}
+                  ${dimMissing && !mine ? "opacity-40 grayscale" : ""}`}
+              >
+                {servant.face_path ? (
+                  <img
+                    src={faceUrl(servant.face_path)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <span className="flex h-full items-center justify-center text-xs text-gray-500">#{servant.collection_no}</span>
+                )}
+                <img src={cls.icon} alt="" className="absolute top-0.5 left-0.5 h-5 w-5 drop-shadow sm:h-7 sm:w-7" />
+                {mine && (
+                  <span className="absolute right-0 bottom-0 rounded-tl-md bg-black/75 px-1 text-[11px] leading-4 font-semibold text-amber-200 tabular-nums sm:px-1.5 sm:text-sm sm:leading-5">
+                    {mine.level}
+                  </span>
+                )}
+              </Tile>
+            </li>
+          );
+        })}
+      </ul>
+      {hovered && <HoverCard servant={hovered.servant} rect={hovered.rect} faceUrl={faceUrl} />}
+    </>
   );
 });
+
+/**
+ * The servant's portrait (the largest image kept) with its name in both languages, beside the tile:
+ * to its right, or its left when there's no room; kept inside the window.
+ */
+function HoverCard({ servant, rect, faceUrl }: { servant: ServantSummary; rect: DOMRect; faceUrl: (path: string) => string }) {
+  const gap = 12;
+  const fitsRight = rect.right + gap + CARD_WIDTH <= window.innerWidth - 8;
+  const left = fitsRight ? rect.right + gap : Math.max(8, rect.left - gap - CARD_WIDTH);
+  const top = Math.min(Math.max(8, rect.top + rect.height / 2 - CARD_HEIGHT / 2), window.innerHeight - CARD_HEIGHT - 8);
+  const cls = classInfo(servant.class_name);
+  return createPortal(
+    <div
+      role="tooltip"
+      style={{ left, top, width: CARD_WIDTH }}
+      className="pointer-events-none fixed z-200 overflow-hidden rounded-2xl border border-white/10 bg-gray-900 shadow-2xl"
+    >
+      {servant.portrait_path ? (
+        <img src={faceUrl(servant.portrait_path)} alt="" className="aspect-[512/724] w-full bg-white/[0.03] object-cover" />
+      ) : servant.face_path ? (
+        <img src={faceUrl(servant.face_path)} alt="" className="aspect-square w-full object-cover" />
+      ) : null}
+      <div className="space-y-0.5 px-3 py-2.5">
+        <p className="font-semibold text-white">{servant.name_en ?? servant.name_jp}</p>
+        {servant.name_en && <p className="text-sm text-gray-400" lang="ja">{servant.name_jp}</p>}
+        <p className="flex items-center gap-1 pt-0.5 text-xs text-gray-400">
+          <img src={cls.icon} alt="" className="h-4 w-4" />
+          {cls.name} <span className="text-amber-300">{"★".repeat(servant.rarity) || "0★"}</span>
+          <span className="text-gray-500">#{servant.collection_no}</span>
+        </p>
+      </div>
+    </div>,
+    document.body,
+  );
+}

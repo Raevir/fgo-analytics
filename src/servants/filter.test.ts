@@ -5,7 +5,7 @@ import { DEFAULT_OPTIONS, listServants, matchesSearch, normalize } from "./filte
 import { classInfo, classKey } from "./classes";
 
 const servant = (s: Partial<ServantSummary> & { id: number; collection_no: number }): ServantSummary => ({
-  name_jp: "名前", name_en: null, class_name: "saber", rarity: 5, face_path: null, na_released: true, ...s,
+  name_jp: "名前", name_en: null, class_name: "saber", rarity: 5, face_path: null, portrait_path: null, na_released: true, ...s,
 });
 
 const mash = servant({ id: 800100, collection_no: 1, name_jp: "マシュ・キリエライト", name_en: "Mash Kyrielight", class_name: "shielder", rarity: 4 });

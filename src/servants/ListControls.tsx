@@ -3,8 +3,7 @@
 import { useState, type ReactNode } from "react";
 import type { Trait } from "../api/traits";
 import { LangSwitch } from "../i18n/lang";
-import { BottomSheet } from "../ui/BottomSheet";
-import { Dialog } from "../ui/Dialog";
+import { BottomSheet } from "@reavir/ui";
 import { CLASSES } from "./classes";
 import { DEFAULT_OPTIONS, filterCount, isFiltered, type ListOptions, type OwnedFilter, type SortKey } from "./filter";
 import { TraitPicker } from "./TraitPicker";
@@ -163,32 +162,8 @@ const ResetButton = ({ options, onChange }: ControlsProps) => (
   </button>
 );
 
-/** The chosen traits, each removable, with the all/any rule. */
-function ChosenTraits({ options, onChange, traits }: ControlsProps & { traits: Trait[] | null }) {
-  if (options.traits.length === 0) return null;
-  const name = (id: number) => traits?.find(t => t.id === id)?.name ?? "…";
-  return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      <span className="text-xs text-gray-500">{options.traitMode === "all" ? "All of:" : "Any of:"}</span>
-      {options.traits.map(id => (
-        <button
-          key={id}
-          type="button"
-          onClick={() => onChange({ ...options, traits: options.traits.filter(t => t !== id) })}
-          aria-label={`Remove trait ${name(id)}`}
-          className="flex items-center gap-1 rounded-lg bg-amber-400/15 px-2 py-1 text-sm text-amber-100 ring-1 ring-amber-300/50 hover:bg-amber-400/25"
-        >
-          {name(id)} <span aria-hidden className="text-amber-300/80">×</span>
-        </button>
-      ))}
-    </div>
-  );
-}
-
-/** Desktop: everything in view above the grid; traits chosen in a dialog. */
+/** Desktop: everything in view above the grid, the trait filters typed and picked in place. */
 export function DesktopControls({ options, onChange, count, traits, traitError, onWantTraits, targets, effectIndex, effectError, onWantEffects }: ListControlsProps) {
-  const [picking, setPicking] = useState(false);
-  const [pickingEffective, setPickingEffective] = useState(false);
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-3">
@@ -200,33 +175,13 @@ export function DesktopControls({ options, onChange, count, traits, traitError, 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <ClassChips options={options} onChange={onChange} />
         <RarityChips options={options} onChange={onChange} />
-        <Chip active={options.traits.length > 0} onClick={() => { onWantTraits(); setPicking(true); }}>
-          Traits{options.traits.length > 0 && <span className="ml-1 tabular-nums">({options.traits.length})</span>}
-        </Chip>
-        <Chip active={options.effective.length > 0} onClick={() => { onWantEffects(); setPickingEffective(true); }}>
-          Effective against{options.effective.length > 0 && <span className="ml-1 tabular-nums">({options.effective.length})</span>}
-        </Chip>
         <span className="ml-auto text-sm text-gray-400 tabular-nums">{count} shown</span>
         {isFiltered(options) && <ResetButton options={options} onChange={onChange} />}
       </div>
-      <ChosenTraits options={options} onChange={onChange} traits={traits} />
-      <ChosenEffective options={options} onChange={onChange} targets={targets} />
-      {pickingEffective && (
-        <Dialog title="Effective against" onClose={() => setPickingEffective(false)}>
-          <div className="space-y-4 p-6">
-            <h2 className="pr-10 text-lg font-semibold">Effective against <span className="text-sm font-normal text-gray-400">· {count} servants shown</span></h2>
-            <EffectivePicker options={options} onChange={onChange} targets={targets} index={effectIndex} error={effectError} />
-          </div>
-        </Dialog>
-      )}
-      {picking && (
-        <Dialog title="Traits" onClose={() => setPicking(false)}>
-          <div className="space-y-4 p-6">
-            <h2 className="pr-10 text-lg font-semibold">Traits <span className="text-sm font-normal text-gray-400">· {count} servants shown</span></h2>
-            <ListTraitPicker options={options} onChange={onChange} traits={traits} error={traitError} />
-          </div>
-        </Dialog>
-      )}
+      <div className="grid grid-cols-2 gap-3">
+        <ListTraitPicker options={options} onChange={onChange} traits={traits} error={traitError} onWant={onWantTraits} />
+        <EffectivePicker options={options} onChange={onChange} targets={targets} index={effectIndex} error={effectError} onWant={onWantEffects} />
+      </div>
     </div>
   );
 }
@@ -277,12 +232,10 @@ export function PhoneControls({ options, onChange, count, traits, traitError, on
               <SortControl options={options} onChange={onChange} />
             </section>
             <section className="space-y-2">
-              <h3 className="text-xs font-semibold tracking-wide text-gray-400 uppercase">Effective against</h3>
-              <EffectivePicker options={options} onChange={onChange} targets={targets} index={effectIndex} error={effectError} />
+              <EffectivePicker options={options} onChange={onChange} targets={targets} index={effectIndex} error={effectError} onWant={onWantEffects} />
             </section>
             <section className="space-y-2">
-              <h3 className="text-xs font-semibold tracking-wide text-gray-400 uppercase">Traits</h3>
-              <ListTraitPicker options={options} onChange={onChange} traits={traits} error={traitError} />
+              <ListTraitPicker options={options} onChange={onChange} traits={traits} error={traitError} onWant={onWantTraits} />
             </section>
             {isFiltered(options) && <ResetButton options={options} onChange={onChange} />}
           </div>
@@ -292,9 +245,13 @@ export function PhoneControls({ options, onChange, count, traits, traitError, on
   );
 }
 
-/** The trait picker, bound to the list's options. */
-function ListTraitPicker({ options, onChange, traits, error }: ControlsProps & { traits: Trait[] | null; error: string | null }) {
+const PICKER_LABEL = "block text-xs font-semibold tracking-wide text-gray-400 uppercase";
+
+/** The trait filter, bound to the list's options. */
+function ListTraitPicker({ options, onChange, traits, error, onWant }: ControlsProps & { traits: Trait[] | null; error: string | null; onWant: () => void }) {
   return (
+    <div className="space-y-1.5">
+    <span className={PICKER_LABEL}>Traits</span>
     <TraitPicker
       selected={options.traits}
       onToggle={id => onChange({ ...options, traits: toggle(options.traits, id) })}
@@ -302,50 +259,37 @@ function ListTraitPicker({ options, onChange, traits, error }: ControlsProps & {
       onMode={traitMode => onChange({ ...options, traitMode })}
       traits={traits}
       error={error}
+      onWant={onWant}
+      placeholder="Type a trait: Dragon, Divine…"
     />
+    </div>
   );
 }
 
-/** "Effective against": enemy traits; servants with an effect against any of them. */
-function EffectivePicker({ options, onChange, targets, index, error }: ControlsProps & { targets: Trait[] | null; index: EffectIndex | null; error: string | null }) {
+/** What "Effective against" counts, for its tooltip. */
+const EFFECTIVE_HELP =
+  "Servants with something against any of these, from their Noble Phantasm, skills, append skills, passives or bond CE: " +
+  "more damage (a special attack, damage, attack or critical buffs), or protection (defence up, immunity or resistance " +
+  "to a debuff such as Charm or Burn). States (Buff Charm, Buff Burn…) work both ways: more damage to enemies in that " +
+  "state, or protection from it.";
+
+/** "Effective against": enemy traits; servants with an effect against any of them, narrowed by kind once chosen. */
+function EffectivePicker({ options, onChange, targets, index, error, onWant }: ControlsProps & { targets: Trait[] | null; index: EffectIndex | null; error: string | null; onWant: () => void }) {
   return (
-    <div className="space-y-3">
-      <p className="text-sm text-gray-400">
-        Servants with something against any of these, from their Noble Phantasm, skills, append skills, passives or bond
-        CE: more damage (a special attack, damage, attack or critical buffs), or protection (defence up, immunity or
-        resistance to a debuff such as Charm or Burn). States (Buff Charm, Buff Burn...) work both ways: more damage to
-        enemies in that state, or protection from it.
-      </p>
-      <KindChips options={options} onChange={onChange} index={index} />
+    <div className="space-y-1.5">
+      <span className={PICKER_LABEL} title={EFFECTIVE_HELP}>
+        Effective against <span className="cursor-help font-normal tracking-normal normal-case text-gray-500">· more damage or protection (?)</span>
+      </span>
       <TraitPicker
         selected={options.effective}
         onToggle={id => onChange({ ...options, effective: toggle(options.effective, id) })}
         traits={targets}
         error={error}
+        onWant={onWant}
+        tone="rose"
+        placeholder="Type an enemy trait or state: Dragon, Burn…"
       />
-    </div>
-  );
-}
-
-function ChosenEffective({ options, onChange, targets }: ControlsProps & { targets: Trait[] | null }) {
-  if (options.effective.length === 0) return null;
-  const name = (id: number) => targets?.find(t => t.id === id)?.name ?? "…";
-  return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      <span className="text-xs text-gray-500">
-        {options.effectiveKinds.length > 0 ? `${options.effectiveKinds.map(k => KIND_LABEL[k]).join(", ")} against any of:` : "Effective against any of:"}
-      </span>
-      {options.effective.map(id => (
-        <button
-          key={id}
-          type="button"
-          onClick={() => onChange({ ...options, effective: options.effective.filter(t => t !== id) })}
-          aria-label={`Remove ${name(id)}`}
-          className="flex items-center gap-1 rounded-lg bg-rose-400/15 px-2 py-1 text-sm text-rose-100 ring-1 ring-rose-300/50 hover:bg-rose-400/25"
-        >
-          {name(id)} <span aria-hidden className="text-rose-300/80">×</span>
-        </button>
-      ))}
+      {options.effective.length > 0 && <KindChips options={options} onChange={onChange} index={index} />}
     </div>
   );
 }

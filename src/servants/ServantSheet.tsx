@@ -10,13 +10,15 @@ import {
 } from "../api/servant";
 import { amountText, notesText, textWithNumbers, triggeredText, type Placement, type SkillValue } from "../api/skillValues";
 import {
-  applyTextEdits, changedFields, loadTextEdits, saveTextEdit, TEXT_FIELDS, textEditKey,
+  applyTextEdits, changedFields, saveTextEdit, TEXT_FIELDS, textEditKey,
   type TextEdit, type TextFields, type TextKind,
 } from "../api/textEdits";
 import placements from "../data/skillTextPlacement.json";
-import { BottomSheet } from "../ui/BottomSheet";
+import { BottomSheet, EditButton } from "@reavir/ui";
 import { Dialog } from "../ui/Dialog";
 import { NumberField, Stepper } from "../ui/Stepper";
+import { BondGems } from "../ui/BondCrystal";
+import { createPortal } from "react-dom";
 import { L, useLang } from "../i18n/lang";
 import { pointsForNext, totalPoints } from "./bond";
 import { MAX_BOND } from "../bond/check";
@@ -34,6 +36,9 @@ interface ServantSheetProps {
   owned: OwnedServant | undefined;
   /** Tells the list, so its level badges stay right. */
   onOwnedChange: (servantId: number, owned: OwnedServant | null) => void;
+  /** My corrections to names and texts, loaded by the module (the list shows corrected names too). */
+  textEdits: Map<string, TextEdit>;
+  onTextEditsChange: (update: (edits: Map<string, TextEdit>) => Map<string, TextEdit>) => void;
   onClose: () => void;
 }
 
@@ -54,11 +59,12 @@ type Load =
   | { status: "missing" }
   | { status: "error"; message: string };
 
-export function ServantSheet({ collectionNo, account, host, phone, owned, onOwnedChange, onClose }: ServantSheetProps) {
+export function ServantSheet({ collectionNo, account, host, phone, owned, onOwnedChange, textEdits, onTextEditsChange, onClose }: ServantSheetProps) {
   const { supabase } = account;
   const { lang } = useLang();
   const [load, setLoad] = useState<Load>({ status: "loading" });
   const [skills, setSkills] = useState<SkillLevels | null>(null);
+  const [editMode, setEditMode] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -69,15 +75,8 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
     return () => { active = false; };
   }, [supabase, collectionNo]);
 
-  // My corrections to names and texts (fgo_text_edits): loaded once, applied to the servant shown.
-  const [textEdits, setTextEdits] = useState<Map<string, TextEdit>>(new Map());
-  useEffect(() => {
-    let active = true;
-    loadTextEdits(supabase)
-      .then(edits => active && setTextEdits(edits))
-      .catch(error => active && host.toast(`Couldn't load your text corrections: ${error.message}`, "error"));
-    return () => { active = false; };
-  }, [supabase, host]);
+  // My corrections to names and texts (fgo_text_edits), from the module: applied to the servant shown.
+  const setTextEdits = onTextEditsChange;
 
   const textEditing = useMemo<TextEditing>(() => ({
     save: async (kind, item, fields) => {
@@ -95,7 +94,7 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
         return next;
       });
     },
-  }), [supabase, account.user.id, host]);
+  }), [supabase, account.user.id, host, setTextEdits]);
 
   const servantId = load.status === "ready" ? load.servant.id : null;
 
@@ -191,7 +190,20 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
       });
   };
 
-  const title = load.status === "ready" ? displayName(load.servant, lang) : `Servant #${collectionNo}`;
+  // With my corrections in (a servant's name too, so the title shows it).
+  const shown = useMemo(() => (load.status === "ready" ? applyTextEdits(load.servant, textEdits) : null), [load, textEdits]);
+  const title = shown ? displayName(shown, lang) : `Servant #${collectionNo}`;
+
+  const levels = owned ? skills : null;
+  const sheetMode: SheetMode = {
+    editMode,
+    levels,
+    setLevel: (kind, index, level) => {
+      if (!owned || !skills) return;
+      edit(owned, { ...skills, [kind]: skills[kind].map((l, j) => (j === index ? level : l)) });
+    },
+  };
+  const change = (patch: Partial<OwnedServant>) => { if (owned) edit({ ...owned, ...patch }, skills ?? DEFAULT_SKILLS); };
 
   const body = (
     <>
@@ -200,18 +212,19 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
       {load.status === "error" && <p className="p-6 text-sm text-rose-300">Couldn't load this servant: {load.message}</p>}
       {load.status === "ready" && (
         <TextEditingContext.Provider value={textEditing}>
+        <SheetModeContext.Provider value={sheetMode}>
         <ServantBody
-          servant={applyTextEdits(load.servant, textEdits)}
+          servant={shown!}
           phone={phone}
           art={path => artUrl(supabase, path)}
           extras={extras}
+          bond={owned && <BondView servant={load.servant} owned={owned} onChange={change} />}
           progress={
             owned ? (
               <Progress
                 servant={load.servant}
                 owned={owned}
-                skills={skills}
-                onChange={edit}
+                onChange={change}
                 onRemove={() => remove(load.servant)}
               />
             ) : (
@@ -225,189 +238,364 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
             )
           }
         />
+        </SheetModeContext.Provider>
         </TextEditingContext.Provider>
       )}
     </>
   );
 
+  // The edit switch: in the header, so it's in view wherever the sheet is scrolled to.
+  const editSwitch = load.status === "ready" && (
+    <EditButton look="square" pressed={editMode} onClick={() => setEditMode(m => !m)} label={editMode ? "Done editing" : "Edit"} />
+  );
+
   return phone
-    ? <BottomSheet title={title} onClose={onClose}>{body}</BottomSheet>
-    : <Dialog title={title} onClose={onClose}>{body}</Dialog>;
+    ? <BottomSheet title={title} onClose={onClose} headerAction={editSwitch}>{body}</BottomSheet>
+    : <Dialog title={title} onClose={onClose} wide headerAction={editSwitch}>{body}</Dialog>;
 }
 
-function ServantBody({ servant, phone, art, progress, extras }: {
+/**
+ * The sheet's edit mode, switched by the square edit button in its header (always in view), and my
+ * skill levels for the skills shown. Off, the sheet is read-only; on, the bond, progress and skill
+ * levels can be changed and each skill's or Noble Phantasm's text corrected.
+ */
+interface SheetMode {
+  editMode: boolean;
+  /** My levels, when the servant is mine and they've loaded; null otherwise. */
+  levels: SkillLevels | null;
+  setLevel: (kind: keyof SkillLevels, index: number, level: number) => void;
+}
+
+const SheetModeContext = createContext<SheetMode>({ editMode: false, levels: null, setLevel: () => {} });
+
+/** The sheet's sections, for the desktop's navigation (ids unique in the page). */
+const SECTIONS = [
+  { id: "progress", label: "Progress" },
+  { id: "effective", label: "Effective against" },
+  { id: "skills", label: "Skills" },
+  { id: "np", label: "Noble Phantasm" },
+  { id: "appends", label: "Append skills" },
+  { id: "passives", label: "Passive skills" },
+  { id: "bond-ce", label: "Bond CE" },
+  { id: "traits", label: "Traits" },
+] as const;
+type SectionId = (typeof SECTIONS)[number]["id"];
+const sectionDomId = (id: SectionId) => `fgo-sheet-${id}`;
+
+/** Phones: the portrait over everything, full width; any tap puts it away. */
+function PortraitViewer({ src, onClose }: { src: string; onClose: () => void }) {
+  return createPortal(
+    <div
+      role="dialog"
+      aria-label="Portrait"
+      onClick={onClose}
+      className="fixed inset-0 z-300 flex items-center justify-center bg-black/90"
+    >
+      <img src={src} alt="" className="max-h-full w-full object-contain" />
+    </div>,
+    document.body,
+  );
+}
+
+function ServantBody({ servant, phone, art, bond, progress, extras }: {
   servant: ServantDetail;
   phone: boolean;
   art: (path: string) => string;
+  /** My bond with it, when it's mine: shown even with the progress folded. */
+  bond: ReactNode;
   progress: ReactNode;
   extras: { effects: (Effect & { trait: string })[]; bondCe: BondCeInfo | null } | null;
 }) {
   const { lang } = useLang();
   const cls = classInfo(servant.class_name);
   const nps = npEntries(servant.noblePhantasms);
-  return (
-    <div className={phone ? "space-y-6" : "grid grid-cols-[15rem_1fr] gap-6 p-6"}>
-      {/* Who: portrait on desktop, face on phones (the sheet's title already names them). */}
-      <div className={phone ? "flex items-center gap-3" : "space-y-4"}>
-        {phone ? (
-          servant.face_path && <img src={art(servant.face_path)} alt="" className="h-16 w-16 rounded-xl" />
-        ) : (
-          servant.portrait_path && <img src={art(servant.portrait_path)} alt="" className="w-full rounded-xl bg-white/[0.03]" />
-        )}
-        <div className="min-w-0 space-y-1">
-          {!phone && <h2 className="pr-10 text-xl font-semibold text-white"><L en={servant.name_en} jp={servant.name_jp} /></h2>}
-          {/* The other language's name under it. */}
-          {lang === "jp"
-            ? servant.name_en && <p className="text-sm text-gray-400">{servant.name_en}</p>
-            : servant.name_en && <p className="text-sm text-gray-400" lang="ja">{servant.name_jp}</p>}
-          <p className="flex flex-wrap items-center gap-x-1.5 text-sm text-gray-300">
-            <img src={cls.icon} alt="" className="h-5 w-5" />
-            <span>{cls.name}</span>
-            <span className="text-amber-300">{"★".repeat(servant.rarity) || "0★"}</span>
-            <span className="text-gray-500">#{servant.collection_no}</span>
-          </p>
-          <p className="text-xs text-gray-500">
-            {capitalize(servant.attribute)} · {capitalize(servant.gender)}{servant.na_released ? "" : " · JP only"}
-          </p>
-          <div className="flex gap-1 pt-1">
-            {servant.cards.map((card, i) => (
-              <span key={i} className={`rounded px-1.5 text-[11px] leading-5 font-semibold uppercase ring-1 ${CARD_STYLE[card] ?? "bg-white/10"}`}>
-                {card[0]}
-              </span>
-            ))}
-          </div>
+  const [viewing, setViewing] = useState(false);
+  const { editMode } = useContext(SheetModeContext);
+  const [namingOpen, setNamingOpen] = useState(false);
+  useEffect(() => { if (!editMode) setNamingOpen(false); }, [editMode]);
+  // The servant as a correctable item: its names (Atlas's kept as the original when corrected).
+  const servantItem: TextItem = {
+    id: servant.id,
+    name_jp: servant.name_jp,
+    name_en: servant.name_en,
+    detail_jp: null,
+    detail_en: null,
+    effect_values: [],
+    original: servant.originalNames && { ...servant.originalNames, detail_jp: null, detail_en: null },
+  };
+
+  // The sections there are, for the navigation.
+  const present: Record<SectionId, boolean> = {
+    progress: true,
+    effective: !!extras && extras.effects.length > 0,
+    skills: true,
+    np: nps.length > 0,
+    appends: servant.append.length > 0,
+    passives: servant.passive.length > 0,
+    "bond-ce": !!extras?.bondCe,
+    traits: true,
+  };
+  const go = (id: SectionId) => document.getElementById(sectionDomId(id))?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  const identity = (
+    <div className="min-w-0 space-y-1">
+      {!phone && (
+        <h2 className="flex flex-wrap items-baseline gap-x-2 text-xl font-semibold text-white">
+          <L en={servant.name_en} jp={servant.name_jp} />
+          {servant.originalNames && <EditedBadge />}
+        </h2>
+      )}
+      {phone && servant.originalNames && <EditedBadge />}
+      {/* The other language's name under it. */}
+      {lang === "jp"
+        ? servant.name_en && <p className="text-sm text-gray-400">{servant.name_en}</p>
+        : servant.name_en && <p className="text-sm text-gray-400" lang="ja">{servant.name_jp}</p>}
+      <p className="flex flex-wrap items-center gap-x-1.5 text-sm text-gray-300">
+        <img src={cls.icon} alt="" className="h-5 w-5" />
+        <span>{cls.name}</span>
+        <span className="text-amber-300">{"★".repeat(servant.rarity) || "0★"}</span>
+        <span className="text-gray-500">#{servant.collection_no}</span>
+      </p>
+      <p className="text-xs text-gray-500">
+        {capitalize(servant.attribute)} · {capitalize(servant.gender)}{servant.na_released ? "" : " · JP only"}
+      </p>
+      <div className="flex gap-1 pt-1">
+        {servant.cards.map((card, i) => (
+          <span key={i} className={`rounded px-1.5 text-[11px] leading-5 font-semibold uppercase ring-1 ${CARD_STYLE[card] ?? "bg-white/10"}`}>
+            {card[0]}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+
+  // Edit mode: correcting the servant's names (only those: a servant has no text of its own).
+  const names = editMode && (
+    namingOpen
+      ? <EditForm kind="servant" item={servantItem} fields={NAME_FIELDS} onDone={() => setNamingOpen(false)} />
+      : <CorrectTextLink label="Correct name" onClick={() => setNamingOpen(true)} />
+  );
+
+  const sections = (
+    <div className="min-w-0 space-y-7">
+      <SheetSection id="progress">
+        {bond}
+        {progress}
+      </SheetSection>
+
+      {present.effective && extras && (
+        <SheetSection id="effective" title="Effective against">
+          <EffectsView servant={servant} effects={extras.effects} bondCe={extras.bondCe} />
+        </SheetSection>
+      )}
+
+      <SheetSection id="skills" title="Skills">
+        <div className="space-y-4">{servant.active.map((slot, i) => <SlotView key={slot.slot} slot={slot} art={art} kind="active" index={i} />)}</div>
+      </SheetSection>
+
+      {nps.length > 0 && (
+        <SheetSection id="np" title={nps.length > 1 ? "Noble Phantasms" : "Noble Phantasm"}>
+          <div className="space-y-4">{nps.map(e => <NpView key={e.np.id} np={e.np} upgrade={e.upgrade} numbered={servant.collection_no !== MASH} />)}</div>
+        </SheetSection>
+      )}
+
+      {servant.append.length > 0 && (
+        <SheetSection id="appends" title="Append skills">
+          <div className="space-y-4">{servant.append.map((slot, i) => <SlotView key={slot.slot} slot={slot} art={art} kind="append" index={i} />)}</div>
+        </SheetSection>
+      )}
+
+      {servant.passive.length > 0 && (
+        <SheetSection id="passives" title="Passive skills">
+          <div className="space-y-4">{servant.passive.map(skill => <SkillView key={skill.id} skill={skill} art={art} />)}</div>
+        </SheetSection>
+      )}
+
+      {extras?.bondCe && (
+        <SheetSection id="bond-ce" title="Bond CE">
+          <BondCeView ce={extras.bondCe} art={art} servantName={displayName(servant, lang)} />
+        </SheetSection>
+      )}
+
+      <SheetSection id="traits" title="Traits">
+        <div className="flex flex-wrap gap-1.5">
+          {servant.traits.map(t => (
+            <span key={t.id} className="rounded-md bg-white/[0.05] px-2 py-0.5 text-xs text-gray-300">{t.name}</span>
+          ))}
         </div>
+      </SheetSection>
+    </div>
+  );
+
+  if (phone) {
+    return (
+      <div className="space-y-6">
+        <div className="flex items-start gap-3">
+          {servant.face_path && (
+            <button type="button" onClick={() => setViewing(true)} aria-label="Show the portrait" className="shrink-0">
+              <img src={art(servant.face_path)} alt="" className="h-16 w-16 rounded-xl" />
+            </button>
+          )}
+          <div className="min-w-0 flex-1">{identity}</div>
+        </div>
+        {names}
+        {sections}
+        {viewing && servant.portrait_path && <PortraitViewer src={art(servant.portrait_path)} onClose={() => setViewing(false)} />}
       </div>
+    );
+  }
 
-      <div className="min-w-0 space-y-6">
-        <Section title="My progress">{progress}</Section>
-
-        {extras && extras.effects.length > 0 && (
-          <Section title="Effective against">
-            <EffectsView servant={servant} effects={extras.effects} bondCe={extras.bondCe} />
-          </Section>
-        )}
-
-        <Section title="Skills">
-          <div className="space-y-3">{servant.active.map(slot => <SlotView key={slot.slot} slot={slot} art={art} />)}</div>
-        </Section>
-
-        {nps.length > 0 && (
-          <Section title={nps.length > 1 ? "Noble Phantasms" : "Noble Phantasm"}>
-            <div className="space-y-4">{nps.map(e => <NpView key={e.np.id} np={e.np} upgrade={e.upgrade} numbered={servant.collection_no !== MASH} />)}</div>
-          </Section>
-        )}
-
-        {servant.append.length > 0 && (
-          <Section title="Append skills">
-            <div className="space-y-3">{servant.append.map(slot => <SlotView key={slot.slot} slot={slot} art={art} />)}</div>
-          </Section>
-        )}
-
-        {servant.passive.length > 0 && (
-          <Section title="Passive skills">
-            <div className="space-y-3">{servant.passive.map(skill => <SkillView key={skill.id} skill={skill} art={art} />)}</div>
-          </Section>
-        )}
-
-        {extras?.bondCe && (
-          <Section title="Bond CE">
-            <BondCeView ce={extras.bondCe} art={art} servantName={displayName(servant, lang)} />
-          </Section>
-        )}
-
-        <Section title="Traits">
-          <div className="flex flex-wrap gap-1.5">
-            {servant.traits.map(t => (
-              <span key={t.id} className="rounded-md bg-white/[0.05] px-2 py-0.5 text-xs text-gray-300">{t.name}</span>
-            ))}
-          </div>
-        </Section>
-      </div>
+  return (
+    <div className="grid grid-cols-[20rem_1fr] gap-8 px-6 pt-14 pb-6">
+      {/* Who, and where to go: stays in view while the sections scroll. */}
+      <aside className="sticky top-0 max-h-[calc(min(92dvh,60rem)-5rem)] space-y-4 self-start overflow-y-auto">
+        {servant.portrait_path && <img src={art(servant.portrait_path)} alt="" className="w-full rounded-xl bg-white/[0.03]" />}
+        {identity}
+        {names}
+        <nav aria-label="Sections" className="grid grid-cols-2 gap-1">
+          {SECTIONS.filter(s => present[s.id]).map(s => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => go(s.id)}
+              className="truncate rounded-lg bg-white/[0.03] px-2 py-1.5 text-left text-xs text-gray-300 hover:bg-white/[0.08] hover:text-white"
+            >
+              {s.id === "np" && nps.length > 1 ? "Noble Phantasms" : s.label}
+            </button>
+          ))}
+        </nav>
+      </aside>
+      {sections}
     </div>
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function SheetSection({ id, title, children }: { id: SectionId; title?: string; children: ReactNode }) {
   return (
-    <section className="space-y-2">
-      <h3 className="text-xs font-semibold tracking-wide text-gray-400 uppercase">{title}</h3>
+    <section id={sectionDomId(id)} className="scroll-mt-4 space-y-2">
+      {title && <h3 className="text-xs font-semibold tracking-wide text-gray-400 uppercase">{title}</h3>}
       {children}
     </section>
   );
 }
 
-function Progress({ servant, owned, skills, onChange, onRemove }: {
+/** Bond as the game shows it: the level of the cap, its gems, and how far to the next. */
+function BondView({ servant, owned, onChange }: {
   servant: ServantDetail;
   owned: OwnedServant;
-  skills: SkillLevels | null;
-  onChange: (owned: OwnedServant, skills: SkillLevels) => void;
-  onRemove: () => void;
+  onChange: (patch: Partial<OwnedServant>) => void;
 }) {
-  const levels = skills ?? DEFAULT_SKILLS;
-  const set = (patch: Partial<OwnedServant>) => onChange({ ...owned, ...patch }, levels);
+  const { editMode: editing } = useContext(SheetModeContext);
   const nextFor = (level: number) => (level >= MAX_BOND ? null : pointsForNext(servant.bond_growth, level));
   const next = nextFor(owned.bond_level);
+  const done = next === null ? null : next - owned.bond_points_left;
+  const progress = next === null ? 100 : next > 0 ? (100 * (done ?? 0)) / next : 0;
   const total = totalPoints(servant.bond_growth, owned.bond_level, next === null ? 0 : owned.bond_points_left);
-  const setSkill = (kind: keyof SkillLevels, i: number, level: number) =>
-    onChange(owned, { ...levels, [kind]: levels[kind].map((l, j) => (j === i ? level : l)) });
-  const name = (slot: SkillSlot | undefined, fallback: string) => {
-    const skill = slot?.versions.at(-1);
-    return skill ? (skill.name_en ?? skill.name_jp) : fallback;
-  };
-
+  // A new level starts with all its points to go, as in the game.
+  const pick = (level: number) => onChange({ bond_level: level, bond_points_left: nextFor(level) ?? 0 });
   return (
-    <div className="space-y-4 rounded-xl bg-white/[0.03] p-3">
-      <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
-        <Stepper label="Level" hint={`Max ${servant.lv_max}`} value={owned.level} min={1} max={120} onChange={level => set({ level })} />
-        <Stepper label="Ascension" value={owned.ascension} min={0} max={4} onChange={ascension => set({ ascension })} />
-        <Stepper label="NP level" value={owned.np_level} min={1} max={5} onChange={np_level => set({ np_level })} />
-        <Stepper
-          label="Bond"
-          hint={total !== null ? `${total.toLocaleString()} points` : undefined}
-          value={owned.bond_level}
-          min={0}
-          max={MAX_BOND}
-          // A new level starts with all its points to go, as in the game.
-          onChange={bond_level => set({ bond_level, bond_points_left: nextFor(bond_level) ?? 0 })}
-        />
-        {next !== null && (
-          <NumberField
-            label="Next"
-            hint={`of ${next.toLocaleString()}`}
-            value={owned.bond_points_left}
-            min={0}
-            max={next}
-            onChange={bond_points_left => set({ bond_points_left })}
-          />
-        )}
+    <div className="space-y-3 rounded-xl bg-white/[0.03] p-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        {/* "Lv. 10 / 16" and the gems, as the game shows them; in edit mode, tap a gem to set the level. */}
+        <div className="flex items-center gap-3">
+          {/* Room for two digits either way, so the gems don't move when the level does. */}
+          <p className="w-14 shrink-0 leading-none">
+            <span className="block text-[10px] font-semibold tracking-wide text-gray-500 uppercase">Bond</span>
+            <span className="text-2xl font-bold text-white tabular-nums">{owned.bond_level}</span>
+            <span className="text-sm text-gray-500 tabular-nums">/{MAX_BOND}</span>
+          </p>
+          <BondGems level={owned.bond_level} progress={progress} onPick={editing ? pick : undefined} size="h-6 w-6" />
+        </div>
+        <div className="min-w-40 flex-1 space-y-1">
+          {/* The same lines at every level (full at the highest), so the card keeps its height. */}
+          <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+            <div className="h-full rounded-full bg-amber-300/80" style={{ width: `${progress}%` }} />
+          </div>
+          {next !== null ? (
+            <p className="text-xs text-gray-400 tabular-nums">
+              {owned.bond_points_left.toLocaleString()} to bond {owned.bond_level + 1} <span className="text-gray-600">of {next.toLocaleString()}</span>
+            </p>
+          ) : (
+            <p className="text-xs text-amber-200/80">Highest bond</p>
+          )}
+          {total !== null && <p className="text-xs text-gray-500 tabular-nums">{total.toLocaleString()} points in all</p>}
+        </div>
       </div>
-      {skills === null ? (
-        <p className="text-sm text-gray-500">Loading skill levels…</p>
-      ) : (
-        <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
-          {levels.active.map((level, i) => (
-            <Stepper key={`a${i}`} label={`Skill ${i + 1}`} hint={name(servant.active[i], "")} value={level} min={1} max={10} onChange={l => setSkill("active", i, l)} />
-          ))}
-          {levels.append.map((level, i) => (
-            <Stepper
-              key={`p${i}`}
-              label={`Append ${i + 1}`}
-              hint={name(servant.append[i], "")}
-              value={level}
+      {editing && (
+        <div className="border-t border-white/[0.06] pt-3">
+          {next !== null ? (
+            <NumberField
+              label="Next"
+              hint={`of ${next.toLocaleString()}`}
+              value={owned.bond_points_left}
               min={0}
-              max={10}
-              format={l => (l === 0 ? "–" : String(l))}
-              onChange={l => setSkill("append", i, l)}
+              max={next}
+              onChange={bond_points_left => onChange({ bond_points_left })}
             />
-          ))}
+          ) : (
+            // At the highest bond there's nothing to go: the field stays, empty, so nothing moves.
+            <NumberField label="Next" hint="highest bond" value={0} min={0} max={0} onChange={() => {}} disabled />
+          )}
         </div>
       )}
-      <div className="flex justify-end">
-        <button type="button" onClick={onRemove} className="rounded-lg px-3 py-1.5 text-sm text-rose-300 hover:bg-rose-500/10">
-          Remove from my servants
-        </button>
-      </div>
+    </div>
+  );
+}
+
+/**
+ * The rest of my progress (level, ascension, NP level), folded by default under a one-line
+ * summary; editable in edit mode (and unfolded for it), with removing the servant there too.
+ */
+function Progress({ servant, owned, onChange, onRemove }: {
+  servant: ServantDetail;
+  owned: OwnedServant;
+  onChange: (patch: Partial<OwnedServant>) => void;
+  onRemove: () => void;
+}) {
+  const { editMode: editing } = useContext(SheetModeContext);
+  const [folded, setFolded] = useState(true);
+  // Unfolded while editing: that's when it's wanted.
+  const open = editing || !folded;
+  const setOpen = (f: (o: boolean) => boolean) => setFolded(!f(open));
+  const summary = `Level ${owned.level} · Ascension ${owned.ascension} · NP ${owned.np_level}`;
+  return (
+    <div className="rounded-xl bg-white/[0.03]">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(o => !o)}
+        className="flex w-full items-center gap-2 px-3 py-2.5 text-left"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className={`h-3.5 w-3.5 shrink-0 text-gray-400 transition-transform ${open ? "rotate-90" : ""}`} aria-hidden>
+          <path d="m9 6 6 6-6 6" />
+        </svg>
+        <span className="text-xs font-semibold tracking-wide text-gray-400 uppercase">My progress</span>
+        <span className="min-w-0 truncate text-sm text-gray-300 tabular-nums">{summary}</span>
+      </button>
+      {open && (
+        <div className="space-y-3 px-3 pb-3">
+          {editing ? (
+            <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
+              <Stepper label="Level" hint={`Max ${servant.lv_max}`} value={owned.level} min={1} max={120} onChange={level => onChange({ level })} />
+              <Stepper label="Ascension" value={owned.ascension} min={0} max={4} onChange={ascension => onChange({ ascension })} />
+              <Stepper label="NP level" value={owned.np_level} min={1} max={5} onChange={np_level => onChange({ np_level })} />
+            </div>
+          ) : (
+            <dl className="grid grid-cols-3 gap-2 text-sm">
+              <div><dt className="text-xs text-gray-500">Level</dt><dd className="font-semibold text-white tabular-nums">{owned.level} <span className="text-xs font-normal text-gray-500">/ {servant.lv_max}</span></dd></div>
+              <div><dt className="text-xs text-gray-500">Ascension</dt><dd className="font-semibold text-white tabular-nums">{owned.ascension}</dd></div>
+              <div><dt className="text-xs text-gray-500">NP level</dt><dd className="font-semibold text-white tabular-nums">{owned.np_level}</dd></div>
+            </dl>
+          )}
+          {editing && (
+            <div className="flex items-center justify-end">
+              <button type="button" onClick={onRemove} className="rounded-lg px-3 py-1.5 text-sm text-rose-300 hover:bg-rose-500/10">
+                Remove from my servants
+              </button>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -541,23 +729,6 @@ const EditedBadge = () => (
   <span className="rounded bg-sky-400/15 px-1.5 text-[11px] text-sky-200" title="Name or text corrected by you">Edited</span>
 );
 
-function EditButton({ onClick }: { onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      title="Correct the name or text"
-      aria-label="Correct the name or text"
-      className="ml-auto self-center rounded-md p-1 text-gray-500 hover:bg-white/10 hover:text-gray-200"
-    >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5" aria-hidden>
-        <path d="M12 20h9" />
-        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
-      </svg>
-    </button>
-  );
-}
-
 const FIELD_LABEL: Record<(typeof TEXT_FIELDS)[number], string> = {
   name_en: "Name (EN)",
   name_jp: "Name (JP)",
@@ -569,7 +740,7 @@ const FIELD_LABEL: Record<(typeof TEXT_FIELDS)[number], string> = {
  * Correcting a name or text in place. Blank keeps Atlas's; the original is shown under a field I've
  * changed. "Atlas's text" removes every correction of this one.
  */
-function EditForm({ kind, item, onDone }: { kind: TextKind; item: TextItem; onDone: () => void }) {
+function EditForm({ kind, item, onDone, fields = TEXT_FIELDS }: { kind: TextKind; item: TextItem; onDone: () => void; fields?: readonly (typeof TEXT_FIELDS)[number][] }) {
   const editing = useContext(TextEditingContext);
   // The texts as the sheet shows them, numbers and all, to correct; compared with Atlas's as the
   // sheet would show it, so only what I actually change is saved (and saved as I wrote it).
@@ -591,7 +762,7 @@ function EditForm({ kind, item, onDone }: { kind: TextKind; item: TextItem; onDo
       className="space-y-2 rounded-xl bg-white/[0.03] p-3 ring-1 ring-white/10"
       onSubmit={e => { e.preventDefault(); save(changedFields(original, values)); }}
     >
-      {TEXT_FIELDS.map(field => {
+      {fields.map(field => {
         const changed = (values[field] ?? "") !== (original[field] ?? "");
         const long = field.startsWith("detail");
         const common = {
@@ -641,8 +812,20 @@ function EditForm({ kind, item, onDone }: { kind: TextKind; item: TextItem; onDo
   );
 }
 
-function SkillView({ skill, art, badge, subtitle }: { skill: Skill; art: (path: string) => string; badge?: ReactNode; subtitle?: ReactNode }) {
+function SkillView({ skill, art, badge, subtitle, level, levelPicker }: {
+  skill: Skill;
+  art: (path: string) => string;
+  badge?: ReactNode;
+  subtitle?: ReactNode;
+  /** My level of it, shown in the title line. */
+  level?: ReactNode;
+  /** Edit mode: choosing my level of it, under its name. */
+  levelPicker?: ReactNode;
+}) {
+  const { editMode } = useContext(SheetModeContext);
   const [editing, setEditing] = useState(false);
+  // Leaving edit mode closes a correction left open.
+  useEffect(() => { if (!editMode) setEditing(false); }, [editMode]);
   const { en: detailEn, jp: detailJp } = numberedTexts("skill", skill);
   const cd = cooldownText(skill.cooldown);
   return (
@@ -656,12 +839,14 @@ function SkillView({ skill, art, badge, subtitle }: { skill: Skill; art: (path: 
           {badge}
           {skill.original && <EditedBadge />}
           {cd && <span className="text-xs text-gray-500">{cd}</span>}
-          {!editing && <EditButton onClick={() => setEditing(true)} />}
+          {!editMode && level && <span className="ml-auto self-center">{level}</span>}
         </p>
         {subtitle}
+        {editMode && levelPicker}
         {editing
           ? <EditForm kind="skill" item={skill} onDone={() => setEditing(false)} />
           : (detailEn || detailJp) && <p className="text-sm leading-snug text-gray-400"><L en={detailEn} jp={detailJp} /></p>}
+        {editMode && !editing && <CorrectTextLink onClick={() => setEditing(true)} />}
         {/* Shown while editing too: the reference for the numbers. */}
         <ValuesView values={skill.effect_values} />
       </div>
@@ -669,13 +854,67 @@ function SkillView({ skill, art, badge, subtitle }: { skill: Skill; art: (path: 
   );
 }
 
-function SlotView({ slot, art }: { slot: SkillSlot; art: (path: string) => string }) {
+/** My level of a skill: "Lv 10", or "Locked" for an append skill not unlocked. */
+function LevelBadge({ kind, index }: { kind: keyof SkillLevels; index: number }) {
+  const { levels } = useContext(SheetModeContext);
+  const level = levels?.[kind][index];
+  if (level === undefined) return null;
+  return kind === "append" && level === 0
+    ? <span className="rounded-md bg-white/[0.04] px-1.5 text-xs text-gray-500">Locked</span>
+    : <span className={`rounded-md px-1.5 text-xs font-semibold tabular-nums ${level === 10 ? "bg-amber-400/15 text-amber-200" : "bg-white/[0.06] text-gray-200"}`}>Lv {level}</span>;
+}
+
+/** Edit mode: my level of a skill, chosen from one row (– for an append skill not unlocked, 1-10). */
+function LevelPicker({ kind, index }: { kind: keyof SkillLevels; index: number }) {
+  const { levels, setLevel } = useContext(SheetModeContext);
+  const level = levels?.[kind][index];
+  if (level === undefined) return null;
+  const choices = kind === "append" ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const name = `${kind === "append" ? "Append skill" : "Skill"} ${index + 1} level`;
+  return (
+    // One row of equal buttons, however narrow the screen: the numbers say what it is.
+    <div className="flex max-w-md gap-1 py-1" role="radiogroup" aria-label={name}>
+      {choices.map(l => (
+        <button
+          key={l}
+          type="button"
+          role="radio"
+          aria-checked={level === l}
+          aria-label={l === 0 ? "Not unlocked" : `Level ${l}`}
+          onClick={() => setLevel(kind, index, l)}
+          className={`h-7 min-w-0 flex-1 rounded-md text-xs font-semibold tabular-nums transition-colors
+            ${level === l
+              ? l === 10 ? "bg-amber-400/25 text-amber-100 ring-1 ring-amber-300/60" : "bg-sky-400/25 text-sky-100 ring-1 ring-sky-300/60"
+              : "bg-white/[0.04] text-gray-400 hover:bg-white/[0.1] hover:text-gray-100"}`}
+        >
+          {l === 0 ? "–" : l}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Edit mode: opens the correction of a skill's or Noble Phantasm's name and text. */
+function CorrectTextLink({ onClick, label = "Correct name or text" }: { onClick: () => void; label?: string }) {
+  return (
+    <button type="button" onClick={onClick} className="text-xs text-sky-300 hover:text-sky-200 hover:underline">
+      {label}
+    </button>
+  );
+}
+
+/** A servant's correction: its names only. */
+const NAME_FIELDS = ["name_en", "name_jp"] as const;
+
+function SlotView({ slot, art, kind, index }: { slot: SkillSlot; art: (path: string) => string; kind: keyof SkillLevels; index: number }) {
   const latest = slot.versions.at(-1)!;
   const earlier = slot.versions.slice(0, -1);
   return (
     <SkillView
       skill={latest}
       art={art}
+      level={<LevelBadge kind={kind} index={index} />}
+      levelPicker={<LevelPicker kind={kind} index={index} />}
       badge={earlier.length > 0 && <span className="rounded bg-amber-400/15 px-1.5 text-[11px] text-amber-200">Rank-up {earlier.length}</span>}
       // What it was before its rank-ups ("Charisma B"), under its name in the rank-up badge's colour: part of the
       // title, not of what it does.
@@ -695,7 +934,9 @@ const NP_TARGET: Record<string, string> = { attackEnemyAll: "AoE", attackEnemyOn
 const MASH = 1;
 
 function NpView({ np, upgrade, numbered }: { np: NoblePhantasm; upgrade: number; numbered: boolean }) {
+  const { editMode } = useContext(SheetModeContext);
   const [editing, setEditing] = useState(false);
+  useEffect(() => { if (!editMode) setEditing(false); }, [editMode]);
   const target = np.effect_flags.map(f => NP_TARGET[f]).find(Boolean);
   const { lang } = useLang();
   const { en: detailEn, jp: detailJp } = numberedTexts("np", np);
@@ -712,7 +953,6 @@ function NpView({ np, upgrade, numbered }: { np: NoblePhantasm; upgrade: number;
         {target && <span className="text-xs text-gray-400">{target}</span>}
         {upgrade > 0 && <span className="rounded bg-amber-400/15 px-1.5 text-[11px] text-amber-200">{numbered ? `Upgrade ${upgrade}` : "Upgraded"}</span>}
         {np.original && <EditedBadge />}
-        {!editing && <EditButton onClick={() => setEditing(true)} />}
       </p>
       {editing ? (
         <EditForm kind="np" item={np} onDone={() => setEditing(false)} />
@@ -727,6 +967,7 @@ function NpView({ np, upgrade, numbered }: { np: NoblePhantasm; upgrade: number;
           )}
           {(np.type_en || np.type_jp) && <p className="text-xs text-gray-400"><L en={np.type_en} jp={np.type_jp} /></p>}
           {(detailEn || detailJp) && <p className="text-sm leading-snug text-gray-400"><L en={detailEn} jp={detailJp} /></p>}
+          {editMode && <CorrectTextLink onClick={() => setEditing(true)} />}
         </>
       )}
       {/* Shown while editing too: the reference for the numbers. */}
@@ -750,21 +991,27 @@ function EffectsView({ servant, effects, bondCe }: { servant: ServantDetail; eff
     return name ?? SOURCE_LABEL[source];
   };
   const groups = groupEffects(effects, nameOf);
+  // A table: the enemy trait on the left (above, on phones), then one line per source: where it
+  // comes from in a column of its own, its name, and what it does as tags.
   return (
-    <ul className="space-y-2">
+    <ul className="grid gap-x-4 gap-y-3 sm:grid-cols-[max-content_1fr]">
       {groups.map(g => (
-        <li key={g.traitId} className="text-sm">
-          <span className="mr-2 rounded-md bg-rose-400/15 px-2 py-0.5 font-medium text-rose-100">{g.trait}</span>
-          <span className="text-gray-300">
+        <li key={g.traitId} className="contents">
+          <span className="self-start justify-self-start rounded-md bg-rose-400/15 px-2 py-0.5 text-sm font-medium text-rose-100">{g.trait}</span>
+          <div className="min-w-0 space-y-1 border-b border-white/[0.04] pb-3 sm:border-0 sm:pb-0">
             {g.lines.map((line, i) => (
-              <span key={i}>
-                {i > 0 && <span className="text-gray-600"> · </span>}
-                <span className="text-gray-500">{SOURCE_LABEL[line.source]}</span> {line.name}:{" "}
-                {line.kinds.map(k => KIND_LABEL[k]).join(", ")}
-                {line.forAllies && <span className="text-gray-500"> (allies too)</span>}
-              </span>
+              <div key={i} className="flex items-baseline gap-2 text-sm">
+                <span className="w-[6.5rem] shrink-0 text-xs text-gray-500">{SOURCE_LABEL[line.source]}</span>
+                <span className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-1">
+                  <span className="text-gray-200">{line.name}</span>
+                  {line.kinds.map(k => (
+                    <span key={k} className="rounded bg-white/[0.06] px-1.5 text-xs text-gray-300">{KIND_LABEL[k]}</span>
+                  ))}
+                  {line.forAllies && <span className="rounded bg-emerald-400/10 px-1.5 text-xs text-emerald-200">allies too</span>}
+                </span>
+              </div>
             ))}
-          </span>
+          </div>
         </li>
       ))}
     </ul>

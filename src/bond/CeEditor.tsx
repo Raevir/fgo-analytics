@@ -4,9 +4,9 @@
 import { useMemo, useState } from "react";
 import { lookUpCe, type BondCe, type BondCeDraft, type ConditionGroup } from "../api/bondCes";
 import type { Trait } from "../api/traits";
-import { BottomSheet } from "../ui/BottomSheet";
+import { BottomSheet } from "@reavir/ui";
 import { Dialog } from "../ui/Dialog";
-import { ModeSwitch, TraitPicker } from "../servants/TraitPicker";
+import { TraitPicker } from "../servants/TraitPicker";
 import { fits } from "./check";
 
 interface CeEditorProps {
@@ -37,8 +37,6 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
   const [faceUrl, setFaceUrl] = useState<string | null>(ce?.face_url ?? null);
   const [groups, setGroups] = useState<ConditionGroup[]>(ce?.conditions ?? []);
   const [lookup, setLookup] = useState<Lookup>({ status: "idle" });
-  /** The group whose trait picker is open. */
-  const [picking, setPicking] = useState<number | null>(ce ? null : 0);
 
   const look = async () => {
     const n = Number.parseInt(number, 10);
@@ -54,7 +52,6 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
       // Atlas's conditions only where none are set yet: never over mine.
       if (groups.every(g => g.traits.length === 0) && found.conditions.length > 0) {
         setGroups(found.conditions);
-        setPicking(null);
       }
       setLookup({ status: "found", detail: found.detail });
     } catch (error) {
@@ -64,9 +61,8 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
 
   const shownGroups = groups.length > 0 ? groups : [{ mode: "any" as const, traits: [] }];
   const setGroup = (i: number, group: ConditionGroup) => setGroups(shownGroups.map((g, j) => (j === i ? group : g)));
-  const removeGroup = (i: number) => { setGroups(shownGroups.filter((_, j) => j !== i)); setPicking(null); };
-  const addGroup = () => { setGroups([...shownGroups, { mode: "any", traits: [] }]); setPicking(shownGroups.length); };
-  const traitName = (id: number) => traits?.find(t => t.id === id)?.name ?? `Trait ${id}`;
+  const removeGroup = (i: number) => setGroups(shownGroups.filter((_, j) => j !== i));
+  const addGroup = () => setGroups([...shownGroups, { mode: "any", traits: [] }]);
 
   const conditions = shownGroups.filter(g => g.traits.length > 0);
   const fitting = useMemo(
@@ -134,48 +130,23 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
           <div key={i}>
             {i > 0 && <p className="py-1 text-center text-xs font-semibold text-gray-500 uppercase">and</p>}
             <div className="space-y-2 rounded-xl bg-white/[0.03] p-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <ModeSwitch mode={group.mode} onMode={mode => setGroup(i, { ...group, mode })} />
-                <button
-                  type="button"
-                  onClick={() => setPicking(picking === i ? null : i)}
-                  className="h-9 rounded-lg px-3 text-sm text-amber-200 hover:bg-white/[0.06]"
-                >
-                  {picking === i ? "Done" : "Choose traits"}
-                </button>
-                {shownGroups.length > 1 && (
-                  <button type="button" onClick={() => removeGroup(i)} className="ml-auto h-9 rounded-lg px-3 text-sm text-rose-300 hover:bg-rose-500/10">
+              {/* Type and pick the group's traits; all or any of them. */}
+              <TraitPicker
+                selected={group.traits}
+                onToggle={id => setGroup(i, {
+                  ...group,
+                  traits: group.traits.includes(id) ? group.traits.filter(t => t !== id) : [...group.traits, id],
+                })}
+                mode={group.mode}
+                onMode={mode => setGroup(i, { ...group, mode })}
+                traits={traits}
+                error={traitError}
+              />
+              {shownGroups.length > 1 && (
+                <div className="flex justify-end">
+                  <button type="button" onClick={() => removeGroup(i)} className="h-8 rounded-lg px-3 text-sm text-rose-300 hover:bg-rose-500/10">
                     Remove group
                   </button>
-                )}
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {group.traits.length === 0 && <span className="text-sm text-gray-500">No traits yet.</span>}
-                {group.traits.map(id => (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => setGroup(i, { ...group, traits: group.traits.filter(t => t !== id) })}
-                    aria-label={`Remove ${traitName(id)}`}
-                    className="flex items-center gap-1 rounded-lg bg-amber-400/15 px-2 py-1 text-sm text-amber-100 ring-1 ring-amber-300/50 hover:bg-amber-400/25"
-                  >
-                    {traitName(id)} <span aria-hidden className="text-amber-300/80">×</span>
-                  </button>
-                ))}
-              </div>
-              {picking === i && (
-                <div className="max-h-72 overflow-y-auto rounded-lg border border-white/[0.06] p-2">
-                  <TraitPicker
-                    selected={group.traits}
-                    onToggle={id => setGroup(i, {
-                      ...group,
-                      traits: group.traits.includes(id) ? group.traits.filter(t => t !== id) : [...group.traits, id],
-                    })}
-                    mode={group.mode}
-                    onMode={mode => setGroup(i, { ...group, mode })}
-                    traits={traits}
-                    error={traitError}
-                  />
                 </div>
               )}
             </div>

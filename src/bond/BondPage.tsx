@@ -21,6 +21,8 @@ interface BondPageProps {
   onWantTraits: () => void;
   faceUrl: (path: string) => string;
   onSelect: (servant: ServantSummary) => void;
+  /** The servants the list's filters let through: the table shows only those. */
+  shownIds: Set<number>;
 }
 
 type SortKey = "total" | "bond" | "name" | number;
@@ -32,7 +34,7 @@ function loadHide(): { max: boolean; capped: boolean } {
   try { return { max: true, capped: true, ...JSON.parse(localStorage.getItem(HIDE_KEY) ?? "{}") }; } catch { return { max: true, capped: true }; }
 }
 
-export function BondPage({ account, host, phone, servants, owned, traitData, traitError, onWantTraits, faceUrl, onSelect }: BondPageProps) {
+export function BondPage({ account, host, phone, servants, owned, traitData, traitError, onWantTraits, faceUrl, onSelect, shownIds }: BondPageProps) {
   const { supabase } = account;
   const { lang } = useLang();
   const [ces, setCes] = useState<BondCe[] | null>(null);
@@ -40,6 +42,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
   const [editing, setEditing] = useState<BondCe | "new" | null>(null);
   const [hide, setHideState] = useState(loadHide);
   const [sort, setSort] = useState<{ key: SortKey; descending: boolean }>({ key: "total", descending: true });
+  const [cesOpen, setCesOpen] = useState(false);
 
   useEffect(() => { onWantTraits(); }, [onWantTraits]);
 
@@ -109,7 +112,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
   const rows = useMemo(() => {
     if (!traitData || !ces) return [];
     const list = [...owned.values()]
-      .filter(o => !(hide.max && isMaxBond(o)) && !(hide.capped && isCapped(o)))
+      .filter(o => shownIds.has(o.servant_id) && !(hide.max && isMaxBond(o)) && !(hide.capped && isCapped(o)))
       .flatMap(o => {
         const servant = byId.get(o.servant_id);
         if (!servant) return [];
@@ -128,7 +131,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
       const c = typeof va === "string" ? va.localeCompare(vb as string) : va - (vb as number);
       return sign * c || b.fit.size - a.fit.size || a.servant.collection_no - b.servant.collection_no;
     });
-  }, [traitData, ces, owned, hide, byId, sort, lang]);
+  }, [traitData, ces, owned, hide, byId, sort, lang, shownIds]);
 
   const sortBy = (key: SortKey) => setSort(s => ({ key, descending: s.key === key ? !s.descending : key !== "name" }));
   const arrow = (key: SortKey) => (sort.key === key ? (sort.descending ? " ↓" : " ↑") : "");
@@ -144,7 +147,20 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
 
       {/* My CEs */}
       <section className="space-y-2">
-        <h2 className="text-xs font-semibold tracking-wide text-gray-400 uppercase">My bond CEs</h2>
+        {/* Collapsed until wanted: the table is what's looked at most. Open when there are none yet. */}
+        <h2>
+          <button
+            type="button"
+            aria-expanded={cesOpen}
+            onClick={() => setCesOpen(o => !o)}
+            className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-gray-400 uppercase hover:text-gray-200"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className={`h-3.5 w-3.5 transition-transform ${cesOpen ? "rotate-90" : ""}`} aria-hidden>
+              <path d="m9 6 6 6-6 6" />
+            </svg>
+            My bond CEs{ces && ces.length > 0 && <span className="font-normal tracking-normal text-gray-500 normal-case tabular-nums"> · {ces.length}</span>}
+          </button>
+        </h2>
         {loadError && (
           <p className="text-sm text-rose-300">
             Couldn't load your bond CEs: {loadError}. (Is the migration <code>20261210120000_fgo_bond_ces.sql</code> applied?)
@@ -164,7 +180,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
             </div>
           </div>
         )}
-        {ces !== null && ces.length > 0 && (
+        {ces !== null && ces.length > 0 && cesOpen && (
           <div className="flex flex-wrap gap-2">
             {ces.map(ce => (
               <button

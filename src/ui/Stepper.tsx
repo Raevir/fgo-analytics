@@ -16,7 +16,8 @@ interface StepperProps {
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 
 /** A typed number without buttons, for big numbers (bond points). Settled when the field is left. */
-export function NumberField({ label, hint, value, min, max, onChange }: Omit<StepperProps, "format">) {
+/** A number to type; `disabled` keeps it in place (showing "–") when there's nothing to type. */
+export function NumberField({ label, hint, value, min, max, onChange, disabled = false }: Omit<StepperProps, "format"> & { disabled?: boolean }) {
   const [draft, setDraft] = useState<string | null>(null);
   useEffect(() => setDraft(null), [value]);
   const commit = () => {
@@ -34,12 +35,13 @@ export function NumberField({ label, hint, value, min, max, onChange }: Omit<Ste
       <input
         inputMode="numeric"
         aria-label={label}
-        value={draft ?? value.toLocaleString()}
+        value={disabled ? "–" : draft ?? value.toLocaleString()}
+        disabled={disabled}
         onFocus={e => { setDraft(String(value)); requestAnimationFrame(() => e.target.select()); }}
         onChange={e => setDraft(e.target.value.replace(/\D/g, ""))}
         onBlur={commit}
         onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }}
-        className="h-9 w-[7.25rem] rounded-xl bg-white/[0.04] px-3 text-right text-sm font-semibold text-white tabular-nums focus:ring-1 focus:ring-amber-300/60 focus:outline-none"
+        className="h-9 w-[7.25rem] rounded-xl bg-white/[0.04] px-3 text-right text-sm font-semibold text-white tabular-nums focus:ring-1 focus:ring-amber-300/60 focus:outline-none disabled:text-gray-500"
       />
     </div>
   );
@@ -82,3 +84,4 @@ export function Stepper({ label, value, min, max, onChange, format, hint }: Step
     </div>
   );
 }
+
