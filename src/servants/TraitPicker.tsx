@@ -30,7 +30,7 @@ const TONE = {
   rose: "bg-rose-400/15 text-rose-100 ring-rose-300/50 hover:bg-rose-400/25",
 };
 
-export function TraitPicker({ selected, onToggle, mode, onMode, traits, error, onWant, placeholder = "Type a trait", tone = "amber" }: TraitPickerProps) {
+export function TraitPicker({ selected, onToggle, mode, onMode, traits, error, onWant, placeholder = "Trait", tone = "amber" }: TraitPickerProps) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [highlight, setHighlight] = useState(0);
@@ -103,7 +103,7 @@ export function TraitPicker({ selected, onToggle, mode, onMode, traits, error, o
               onFocus={() => { onWant?.(); setOpen(true); }}
               onChange={e => { setQuery(e.target.value); setOpen(true); }}
               onKeyDown={onKeyDown}
-              className="h-7 min-w-24 flex-1 bg-transparent px-1 text-sm text-gray-100 placeholder:text-gray-500 focus:outline-none"
+              className="h-7 min-w-24 flex-1 bg-transparent px-1 text-base text-gray-100 sm:text-sm placeholder:text-gray-500 focus:outline-none"
             />
           </div>
 

@@ -29,7 +29,7 @@ export function NumberField({ label, hint, value, min, max, onChange, disabled =
   return (
     <div className="flex items-center justify-between gap-2">
       <span className="min-w-0">
-        <span className="block truncate text-sm text-gray-300">{label}</span>
+        <span className="block truncate text-sm text-gray-300 sm:text-base">{label}</span>
         {hint && <span className="block truncate text-xs text-gray-500" title={hint}>{hint}</span>}
       </span>
       <input
@@ -41,7 +41,7 @@ export function NumberField({ label, hint, value, min, max, onChange, disabled =
         onChange={e => setDraft(e.target.value.replace(/\D/g, ""))}
         onBlur={commit}
         onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }}
-        className="h-9 w-[7.25rem] rounded-xl bg-white/[0.04] px-3 text-right text-sm font-semibold text-white tabular-nums focus:ring-1 focus:ring-amber-300/60 focus:outline-none disabled:text-gray-500"
+        className="h-9 w-[7.25rem] rounded-xl bg-white/[0.04] px-3 text-right text-base font-semibold sm:text-sm text-white tabular-nums focus:ring-1 focus:ring-amber-300/60 focus:outline-none disabled:text-gray-500"
       />
     </div>
   );
@@ -64,7 +64,7 @@ export function Stepper({ label, value, min, max, onChange, format, hint }: Step
   return (
     <div className="flex items-center justify-between gap-2">
       <span className="min-w-0">
-        <span className="block truncate text-sm text-gray-300">{label}</span>
+        <span className="block truncate text-sm text-gray-300 sm:text-base">{label}</span>
         {hint && <span className="block truncate text-xs text-gray-500" title={hint}>{hint}</span>}
       </span>
       <div className="flex items-center rounded-xl bg-white/[0.04]">
@@ -77,7 +77,7 @@ export function Stepper({ label, value, min, max, onChange, format, hint }: Step
           onChange={e => setDraft(e.target.value.replace(/\D/g, ""))}
           onBlur={commit}
           onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }}
-          className="h-9 w-10 bg-transparent text-center text-sm font-semibold text-white tabular-nums focus:outline-none"
+          className="h-9 w-10 bg-transparent text-center text-base font-semibold sm:text-sm text-white tabular-nums focus:outline-none"
         />
         <button type="button" className={button} disabled={value >= max} onClick={() => onChange(value + 1)} aria-label={`${label}: more`}>+</button>
       </div>

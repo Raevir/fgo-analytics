@@ -35,11 +35,21 @@ describe("farming", () => {
     expect(isMaxBond(owned(15, 0))).toBe(false);
   });
 
-  it("bond 10-15 with no points to go waits for a material", () => {
-    expect(isCapped(owned(10, 0))).toBe(true);
-    expect(isCapped(owned(15, 0))).toBe(true);
-    expect(isCapped(owned(12, 5000))).toBe(false);
-    expect(isCapped(owned(9, 0))).toBe(false);
-    expect(isCapped(owned(16, 0))).toBe(false);
+  // Totals per level from 1: level 10 → 11 takes 1,000,000 points, 12 → 13 another 1,000,000.
+  const growth = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1_000_010, 2_000_010, 3_000_010, 4_000_010, 5_000_010, 6_000_010];
+
+  it("bond 10-15 with all of the next level's points to go waits for a Lantern", () => {
+    expect(isCapped(owned(10, 1_000_000), growth)).toBe(true);
+    expect(isCapped(owned(12, 1_000_000), growth)).toBe(true);
+    expect(isCapped(owned(12, 999_999), growth)).toBe(false);
+    expect(isCapped(owned(12, 5000), growth)).toBe(false);
+  });
+
+  it("no points to go at 10-15 waits too; below 10 and at 16 never", () => {
+    expect(isCapped(owned(10, 0), growth)).toBe(true);
+    expect(isCapped(owned(15, 0), growth)).toBe(true);
+    expect(isCapped(owned(9, 1), growth)).toBe(false);
+    expect(isCapped(owned(9, 0), growth)).toBe(false);
+    expect(isCapped(owned(16, 0), growth)).toBe(false);
   });
 });

@@ -1,5 +1,5 @@
 // The module's language: English (the default) or Japanese with furigana. F1 switches while the
-// module is open, as in the old app; the toolbar has a button too (phones have no F1). Remembered
+// module is open, as in the old app; the filters have it too (phones have no F1). Remembered
 // on the device. The furigana dictionary loads the first time Japanese is shown.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Lang } from "../servants/filter";
@@ -81,24 +81,4 @@ export function L({ en, jp }: { en: string | null | undefined; jp: string | null
   if (lang === "jp" && jp) return <JpText text={jp} />;
   if (en) return <>{en}</>;
   return jp ? <span lang="ja">{jp}</span> : null;
-}
-
-/** The EN / JP switch. */
-export function LangSwitch() {
-  const { lang, setLang } = useLang();
-  return (
-    <div className="inline-flex shrink-0 rounded-xl bg-white/[0.04] p-1" role="group" aria-label="Language (F1)" title="Language (F1)">
-      {(["en", "jp"] as const).map(l => (
-        <button
-          key={l}
-          type="button"
-          aria-pressed={lang === l}
-          onClick={() => setLang(l)}
-          className={`h-8 rounded-lg px-2.5 text-sm transition-colors ${lang === l ? "bg-white/[0.12] text-white" : "text-gray-400 hover:text-gray-200"}`}
-        >
-          {l === "en" ? "EN" : "JP"}
-        </button>
-      ))}
-    </div>
-  );
 }

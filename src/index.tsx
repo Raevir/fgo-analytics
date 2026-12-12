@@ -4,9 +4,9 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import type { ModuleProps } from "@reavir/module-contract";
 import { artUrl, isMissingTable, listOwned, listServants, type OwnedServant, type ServantSummary } from "./api/catalog";
-import { DEFAULT_OPTIONS, displayName, listServants as arrange, type ListOptions } from "./servants/filter";
+import { DEFAULT_OPTIONS, displayName, listServants as arrange, matchesSearch, type ListOptions } from "./servants/filter";
 import { ServantGrid } from "./servants/ServantGrid";
-import { DesktopControls, PhoneControls } from "./servants/ListControls";
+import { DesktopFilters, PhoneFilters, SearchField } from "./servants/ListControls";
 import { ServantSheet } from "./servants/ServantSheet";
 import { useIsPhone } from "./ui/useIsPhone";
 import { getTraitData, type TraitData } from "./api/traits";
@@ -43,18 +43,14 @@ function saveOptions({ search: _, ...rest }: ListOptions) {
   try { localStorage.setItem(OPTIONS_KEY, JSON.stringify(rest)); } catch { /* private mode: not remembered */ }
 }
 
-function Notice({ title, children }: { title: string; children: React.ReactNode }) {
+function Notice({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
     <div className="mt-6 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5">
       <h2 className="font-semibold text-white">{title}</h2>
-      <div className="mt-1 text-sm leading-relaxed text-gray-400">{children}</div>
+      {children && <div className="mt-1 text-sm leading-relaxed text-gray-400">{children}</div>}
     </div>
   );
 }
-
-const Code = ({ children }: { children: React.ReactNode }) => (
-  <code className="rounded bg-white/[0.07] px-1.5 py-0.5 text-[13px] text-amber-200">{children}</code>
-);
 
 type Page = "servants" | "bond";
 
@@ -187,11 +183,17 @@ function FgoScreen({ account, host, path }: ModuleProps) {
 
   // Typing stays quick while the grid catches up.
   const deferred = useDeferredValue(options);
-  const shown = useMemo(
-    () => (state.status === "ready" ? arrange(servants, state.owned, deferred, traitData?.byServant ?? null, lang, effectData?.byTrait ?? null) : []),
-    [state, servants, deferred, traitData, lang, effectData],
+  // What the filters let through (sorted), for both pages: the grid, and who may be in the bond
+  // party. The search is the servant page's own, on top.
+  const { search: _search, ...filterOptions } = deferred;
+  const filterKey = JSON.stringify(filterOptions);
+  const filtered = useMemo(
+    () => (state.status === "ready" ? arrange(servants, state.owned, { ...JSON.parse(filterKey), search: "" }, traitData?.byServant ?? null, lang, effectData?.byTrait ?? null) : []),
+    [state, servants, filterKey, traitData, lang, effectData],
   );
-  const shownIds = useMemo(() => new Set(shown.map(s => s.id)), [shown]);
+  const allowedIds = useMemo(() => new Set(filtered.map(s => s.id)), [filtered]);
+  const shown = useMemo(() => filtered.filter(s => matchesSearch(s, deferred.search)), [filtered, deferred.search]);
+  const wantData = useCallback(() => { wantTraits(); wantEffects(); }, [wantTraits, wantEffects]);
 
   // My Grand Servants (for the sheet's class rules), and taking it away from ones another replaces.
   const grands = useMemo(() => {
@@ -210,10 +212,21 @@ function FgoScreen({ account, host, path }: ModuleProps) {
   }, [account, host]);
   const faceUrl = useCallback((path: string) => artUrl(account.supabase, path), [account]);
 
-  const Controls = phone ? PhoneControls : DesktopControls;
+  const filterProps = {
+    options,
+    onChange: changeOptions,
+    countLabel: `${filtered.length} servants`,
+    traits: traitData?.traits ?? null,
+    traitError,
+    targets: effectData?.targets ?? null,
+    effectIndex: effectData?.byTrait ?? null,
+    effectError,
+    onWantData: wantData,
+  };
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 pb-[calc(var(--safe-bottom)+2rem)]">
+    // Up to 1440px of content on a 1440 screen; wider screens (to 2560) get up to 1920px.
+    <main className="mx-auto w-full max-w-6xl px-4 pb-[calc(var(--safe-bottom)+2rem)] min-[90rem]:max-w-[90rem] 2xl:px-8 min-[120rem]:max-w-[120rem]">
       {state.status !== "ready" && (
         <h1 className="pt-6 text-[28px] font-semibold tracking-tight text-white sm:pt-10">FGO</h1>
       )}
@@ -223,40 +236,29 @@ function FgoScreen({ account, host, path }: ModuleProps) {
       {state.status === "error" && <Notice title="Couldn't load the servants">{state.message}</Notice>}
 
       {state.status === "no-tables" && (
-        <Notice title="The database isn't set up yet">
-          Apply the FGO migration in the hub (<Code>npx supabase db push</Code>), then bring the game data in from
-          Atlas Academy: <Code>npm run sync</Code> in <Code>modules/fgo</Code>.
-        </Notice>
+        <Notice title="The database isn't set up yet" />
       )}
 
       {state.status === "ready" && state.servants.length === 0 && (
-        <Notice title="No servants yet">
-          Bring the game data in from Atlas Academy: <Code>npm run sync</Code> in <Code>modules/fgo</Code>.
-        </Notice>
+        <Notice title="No servants yet" />
       )}
 
+      {/* Desktop: the filters, for both pages, pulled down from the strip at the top (F2). */}
+      {state.status === "ready" && state.servants.length > 0 && !phone && <DesktopFilters {...filterProps} />}
+
       {state.status === "ready" && state.servants.length > 0 && (
-        <div className="pt-3 sm:pt-6">
+        // Desktop: below the filters' strip and its chevron.
+        <div className="flex items-center justify-between gap-3 pt-3 sm:pt-12">
           <Tabs page={page} onGo={goTo} />
+          {phone && <PhoneFilters {...filterProps} />}
         </div>
       )}
 
-      {state.status === "ready" && state.servants.length > 0 && (
-        // The filters, for both pages (the bond table uses them too, as the old app did). Stays in
-        // view while scrolling, below the hub's bar on phones.
-        <div className="sticky top-(--hub-top) z-10 -mx-4 border-b border-white/[0.06] bg-[#020618]/90 px-4 pt-3 pb-3 backdrop-blur">
-          <Controls
-            options={options}
-            onChange={changeOptions}
-            count={shown.length}
-            traits={traitData?.traits ?? null}
-            traitError={traitError}
-            onWantTraits={wantTraits}
-            targets={effectData?.targets ?? null}
-            effectIndex={effectData?.byTrait ?? null}
-            effectError={effectError}
-            onWantEffects={wantEffects}
-          />
+      {state.status === "ready" && state.servants.length > 0 && page === "servants" && (
+        // The search, in view while scrolling (below the hub's bar on phones).
+        <div className="sticky top-(--hub-top) z-10 -mx-4 flex items-center gap-3 border-b border-white/[0.06] bg-[#020618]/90 px-4 py-2 backdrop-blur">
+          <SearchField value={options.search} onChange={search => changeOptions({ ...options, search })} />
+          <span className="shrink-0 text-sm text-gray-400 tabular-nums sm:text-base">{shown.length} shown</span>
         </div>
       )}
 
@@ -274,7 +276,7 @@ function FgoScreen({ account, host, path }: ModuleProps) {
             onWantTraits={wantTraits}
             faceUrl={faceUrl}
             onSelect={select}
-            shownIds={shownIds}
+            allowedIds={allowedIds}
           />
         </>
       )}

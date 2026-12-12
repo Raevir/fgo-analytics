@@ -52,7 +52,7 @@ export const ServantGrid = memo(function ServantGrid({ servants, owned, dimMissi
 
   return (
     <>
-      <ul className="grid grid-cols-[repeat(auto-fill,minmax(4.25rem,1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] sm:gap-3">
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(4.25rem,1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] sm:gap-3 min-[120rem]:grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))]">
         {servants.map(servant => {
           const mine = owned.get(servant.id);
           const cls = classInfo(servant.class_name);

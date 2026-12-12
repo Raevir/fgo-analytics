@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bestParty, PARTY_SIZE, supportCes, type Party, type PartyCe, type PartyServant } from "./party";
+import { bestParties, bestParty, PARTY_SIZE, supportCes, type Party, type PartyCe, type PartyServant } from "./party";
 
 const servant = (id: number, cost: number, fits: number[], grand = false): PartyServant => ({ id, cost, fits: new Set(fits), grand });
 /** A CE; with a bonus of 1 the score counts fits, as most cases below do. */
@@ -27,12 +27,27 @@ describe("bestParty", () => {
     expect(bestParty([servant(10, 16, [1])], [ce(1, 9)], 20)).toMatchObject({ ces: [], own: 0, support: { ces: [{ id: 1, fits: 1, bonus: 1 }], bonus: 1 }, score: 1, cost: 16 });
   });
 
-  it("takes the cheaper of two equally good parties", () => {
-    const candidates = [servant(10, 16, [1]), servant(11, 7, [1])];
-    // Both together, CE 1 held and on the support: 4 for 32.
-    expect(bestParty(candidates, [ce(1, 9)], 117)).toMatchObject({ score: 4, cost: 32 });
-    // Room for one and its CE: the cheaper one (2 for 16).
-    expect(bestParty(candidates, [ce(1, 9)], 20)).toMatchObject({ servants: [11], score: 2, cost: 16 });
+  it("takes the dearer of two equally good parties", () => {
+    const candidates = [servant(10, 12, [1]), servant(11, 7, [1])];
+    // Both together, CE 1 held and on the support: 4 for 24.
+    expect(bestParty(candidates, [ce(1, 5)], 117)).toMatchObject({ score: 4, cost: 24 });
+    // Room for one and its CE: either earns 2; the dearer one (17 of 17).
+    expect(bestParty(candidates, [ce(1, 5)], 17)).toMatchObject({ servants: [10], score: 2, cost: 17 });
+  });
+
+  it("fills the party within the cost, even with servants no CE fits", () => {
+    const candidates = [servant(10, 7, [1]), servant(11, 16, []), servant(12, 12, [])];
+    expect(bestParty(candidates, [ce(1, 5)], 40)).toMatchObject({ servants: expect.arrayContaining([10, 11, 12]), score: 2, cost: 40 });
+  });
+
+  it("counts no support when told not to: the party's own CEs only", () => {
+    const party = bestParty([servant(10, 16, [1]), servant(11, 7, [1])], [ce(1, 9)], 117, { support: false });
+    expect(party).toMatchObject({ ces: [1], support: null, own: 2, score: 2, cost: 32 });
+  });
+
+  it("holds no CE that fits no one in the party, cost or not", () => {
+    const party = bestParty([servant(10, 7, [1])], [ce(1, 5), ce(2, 12)], 117);
+    expect(party).toMatchObject({ ces: [1], cost: 12 });
   });
 
   it("prefers a party sharing a CE, for the support's duplicate", () => {
@@ -114,6 +129,7 @@ function bruteForce(servants: PartyServant[], ces: PartyCe[], limit: number, pin
     // In a Grand Battle each Grand holds a second CE, free: the dearest ones go there.
     const grands = grandBattle ? team.filter(s => s.grand).length : 0;
     for (const set of sets(ces, team.length + grands)) {
+      if (!set.every(c => team.some(s => s.fits.has(c.id)))) continue;
       const free = set.map(c => c.cost).sort((a, b) => b - a).slice(0, grands).reduce((n, c) => n + c, 0);
       const cost = team.reduce((n, s) => n + s.cost, 0) + set.reduce((n, c) => n + c.cost, 0) - free;
       if (cost > limit) continue;
@@ -123,12 +139,72 @@ function bruteForce(servants: PartyServant[], ces: PartyCe[], limit: number, pin
       const supportSets = sets(ces, grandBattle ? 2 : 1);
       const support = Math.max(0, ...supportSets.map(pair => pair.reduce((n, c) => n + adds(c), 0)));
       const total = own + support;
-      if (!best || total > best.score || (total === best.score && cost < best.cost)) {
+      if (!best || total > best.score || (total === best.score && cost > best.cost)) {
         best = { servants: team.map(s => s.id), ces: set.map(c => c.id), support: null, score: total, own, cost };
       }
     }
   }
   return best;
+}
+
+describe("bestParties", () => {
+  it("lists the best party for each set of CEs, best first, the first being bestParty's", () => {
+    const candidates = [servant(10, 16, [1, 2]), servant(11, 7, [1]), servant(12, 12, [2, 3])];
+    const ces = [ce(1, 9, 10), ce(2, 12, 10), ce(3, 5, 5)];
+    const list = bestParties(candidates, ces, 117, { support: false }, 10);
+    expect(list[0]).toEqual(bestParty(candidates, ces, 117, { support: false }));
+    const sets = list.map(p => [...p.ces].sort().join());
+    expect(new Set(sets).size).toBe(sets.length);
+    for (let i = 1; i < list.length; i++) {
+      const [a, b] = [list[i - 1], list[i]];
+      expect(a.score > b.score || (a.score === b.score && a.cost >= b.cost)).toBe(true);
+    }
+  });
+
+  it("is empty when the pinned servants are over the cost", () => {
+    expect(bestParties([servant(10, 16, [1])], [ce(1, 9)], 10, { pinned: [10] })).toEqual([]);
+  });
+
+  // The ten best sets' scores and costs, against every party tried.
+  it("finds what trying every party finds", () => {
+    let seed = 11;
+    const random = (n: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
+    const costs = [0, 3, 4, 7, 12, 16];
+    for (let round = 0; round < 40; round++) {
+      const ceList: PartyCe[] = Array.from({ length: 2 + random(4) }, (_, i) => ce(i + 1, [5, 9, 12][random(3)], [10, 20][random(2)], [5, 15, 20][random(3)]));
+      const servants = Array.from({ length: 3 + random(5) }, (_, i) =>
+        servant(100 + i, costs[random(costs.length)], ceList.filter(() => random(2) === 0).map(c => c.id), random(3) === 0));
+      const limit = 20 + random(80);
+      const options = { grandBattle: round % 2 === 1, support: round % 3 !== 0 };
+      const found = bestParties(servants, ceList, limit, options, 5).map(p => [p.score, p.cost]);
+      const expected = bruteForceTop(servants, ceList, limit, options.grandBattle, options.support, 5);
+      expect(found, `round ${round}`).toEqual(expected);
+    }
+  });
+});
+
+/** Per set of CEs held, its best (score, cost) by trying every party; the `count` best, best first. */
+function bruteForceTop(servants: PartyServant[], ces: PartyCe[], limit: number, grandBattle: boolean, withSupport: boolean, count: number): number[][] {
+  const sets = <T,>(items: T[], max: number): T[][] =>
+    items.reduce<T[][]>((all, item) => [...all, ...all.filter(s => s.length < max).map(s => [...s, item])], [[]]);
+  const bySet = new Map<string, number[]>();
+  for (const team of sets(servants, PARTY_SIZE)) {
+    const grands = grandBattle ? team.filter(s => s.grand).length : 0;
+    for (const set of sets(ces, team.length + grands)) {
+      if (!set.every(c => team.some(s => s.fits.has(c.id)))) continue;
+      const free = set.map(c => c.cost).sort((a, b) => b - a).slice(0, grands).reduce((n, c) => n + c, 0);
+      const cost = team.reduce((n, s) => n + s.cost, 0) + set.reduce((n, c) => n + c.cost, 0) - free;
+      if (cost > limit) continue;
+      const own = team.reduce((n, s) => n + set.filter(c => s.fits.has(c.id)).reduce((b, c) => b + c.bonus, 0), 0);
+      const adds = (c: PartyCe) => team.filter(s => s.fits.has(c.id)).length * c.supportBonus;
+      const support = withSupport ? Math.max(0, ...sets(ces, grandBattle ? 2 : 1).map(pair => pair.reduce((n, c) => n + adds(c), 0))) : 0;
+      const key = set.map(c => c.id).sort().join();
+      const was = bySet.get(key);
+      const score = own + support;
+      if (!was || score > was[0] || (score === was[0] && cost > was[1])) bySet.set(key, [score, cost]);
+    }
+  }
+  return [...bySet.values()].sort((a, b) => b[0] - a[0] || b[1] - a[1]).slice(0, count);
 }
 
 describe("supportCes", () => {

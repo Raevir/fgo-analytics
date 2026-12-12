@@ -4,7 +4,9 @@
 // one the party already has (a duplicate there counts again), and costs nothing (it's a friend's).
 // So the score is the bond percent each CE gives each servant it fits, added up: the party's own,
 // plus the support's (whose CE may give a different percent there: Chaldea Teatime). A tie goes to
-// the cheaper party; then to the one with fewer CEs.
+// the dearer party (the cost limit used as fully as it can be: stronger servants, a fuller party;
+// every member earns bond), then to the one with fewer CEs. A CE the party holds must fit someone in
+// it: one that fits no one would only add cost.
 //
 // In a Grand Battle, my Grand Servants hold a second CE in a slot that costs nothing (so a party
 // with g of them holds g more CEs, and its g dearest CEs are free), and a Grand support carries two
@@ -60,6 +62,8 @@ export interface PartyOptions {
   pinned?: number[];
   /** A Grand Battle: Grands hold a second, free CE; the support can be a Grand with two CEs. */
   grandBattle?: boolean;
+  /** Whether to count a support's CE (default: yes). Without it, the party's own CEs only. */
+  support?: boolean;
 }
 
 /** The sets of `size` or fewer of `items`, the empty one included. */
@@ -76,11 +80,11 @@ function subsets<T>(items: T[], size: number): T[][] {
   return result;
 }
 
-/** Better: a higher score, then a lower cost, then fewer CEs. */
+/** Better: a higher score, then a higher cost (within the limit), then fewer CEs. */
 function better(a: Party, b: Party | null): boolean {
   if (!b) return true;
   if (a.score !== b.score) return a.score > b.score;
-  if (a.cost !== b.cost) return a.cost < b.cost;
+  if (a.cost !== b.cost) return a.cost > b.cost;
   return a.ces.length < b.ces.length;
 }
 
@@ -90,20 +94,31 @@ function better(a: Party, b: Party | null): boolean {
  * @param candidates  my servants that may be in it (pinned ones included)
  */
 export function bestParty(candidates: PartyServant[], ces: PartyCe[], costLimit: number, options: PartyOptions = {}): Party | null {
+  return bestParties(candidates, ces, costLimit, options, 1)[0] ?? null;
+}
+
+/**
+ * The best parties with different sets of CEs held, best first: for each set of CEs, its best
+ * servants; the `count` best of those. Empty when even the pinned servants don't fit the cost (or
+ * more than five are pinned).
+ */
+export function bestParties(candidates: PartyServant[], ces: PartyCe[], costLimit: number, options: PartyOptions = {}, count = 10): Party[] {
   const pinned = options.pinned ?? [];
   const grandBattle = options.grandBattle ?? false;
   const isGrand = (s: PartyServant) => grandBattle && !!s.grand;
   const must = candidates.filter(s => pinned.includes(s.id));
-  if (must.length > PARTY_SIZE) return null;
+  if (must.length > PARTY_SIZE) return [];
   const mustCost = must.reduce((sum, s) => sum + s.cost, 0);
-  if (mustCost > costLimit) return null;
+  if (mustCost > costLimit) return [];
   const mustGrands = must.filter(isGrand).length;
   const free = candidates.filter(s => !pinned.includes(s.id));
   const slots = PARTY_SIZE - must.length;
   // How many CEs a party can hold: one each, and a second on each Grand in a Grand Battle.
   const mostCes = grandBattle ? PARTY_SIZE * 2 : PARTY_SIZE;
   // The support: none, one CE (any of mine, a duplicate too), or in a Grand Battle two different ones.
-  const supportChoices: PartyCe[][] = [[], ...ces.map(c => [c]), ...(grandBattle ? subsets(ces, 2).filter(p => p.length === 2) : [])];
+  const supportChoices: PartyCe[][] = options.support === false
+    ? [[]]
+    : [[], ...ces.map(c => [c]), ...(grandBattle ? subsets(ces, 2).filter(p => p.length === 2) : [])];
 
   // Each CE a bit, each servant the CEs it fits as bits.
   const bit = new Map(ces.map((ce, i) => [ce.id, 1 << i]));
@@ -111,9 +126,12 @@ export function bestParty(candidates: PartyServant[], ces: PartyCe[], costLimit:
   const freeMasks = free.map(s => ({ s, mask: maskOf(s), grand: isGrand(s) }));
   const mustMasks = must.map(maskOf);
 
-  let best: Party | null = null;
+  // The best parties so far, one per set of CEs, best first; the last one is the one to beat.
+  const top: Party[] = [];
+  const toBeat = () => (top.length < count ? null : top[count - 1]);
   // Larger sets first: a strong party early lets the ceilings below skip most of the rest.
   for (const set of subsets(ces, mostCes).sort((a, b) => b.length - a.length)) {
+    let setBest: Party | null = null;
     const ceCost = set.reduce((sum, c) => sum + c.cost, 0);
     // The free slots take the dearest CEs: with g Grands, the g dearest cost nothing.
     const dearest = set.map(c => c.cost).sort((a, b) => b - a);
@@ -127,10 +145,11 @@ export function bestParty(candidates: PartyServant[], ces: PartyCe[], costLimit:
     for (const support of supportChoices) {
       const supportBonus = support.reduce((n, c) => n + c.supportBonus, 0);
       // At most every CE's bonus (the set's, and the support's) per servant: when even that can't
-      // beat the best party found, nothing here can. (Equal can't win either when the pinned
-      // servants and the CEs alone cost as much as it.)
+      // beat the one to beat, nothing here can. (Equal can't win either once that one costs the
+      // whole limit: none can cost more.)
       const most = PARTY_SIZE * (setBonus + supportBonus);
-      if (best && (most < best.score || (most === best.score && mustCost + ceCost - discount(PARTY_SIZE) >= best.cost))) continue;
+      const bar = toBeat();
+      if (bar && (most < bar.score || (most === bar.score && bar.cost >= costLimit))) continue;
       const supportBits = support.map(c => ({ bit: bit.get(c.id)!, bonus: c.supportBonus }));
       // A servant's worth here: the bonuses of the party's CEs it fits, and the support's it fits.
       const worth = (mask: number) => ownWorth(mask) + supportBits.reduce((n, b) => n + (mask & b.bit ? b.bonus : 0), 0);
@@ -149,7 +168,7 @@ export function bestParty(candidates: PartyServant[], ces: PartyCe[], costLimit:
 
       // The most this could reach (the best servants, as if cost didn't matter).
       const ceiling = mustValue + items.map(i => i.v).sort((a, b) => b - a).slice(0, slots).reduce((n, v) => n + v, 0);
-      if (best && (ceiling < best.score || (ceiling === best.score && mustCost + ceCost - discount(PARTY_SIZE) >= best.cost))) continue;
+      if (bar && (ceiling < bar.score || (ceiling === bar.score && bar.cost >= costLimit))) continue;
 
       // Knapsack: for each (how many chosen, how many Grands among them, total cost), the most value.
       type Cell = { v: number; picks: PartyServant[] };
@@ -183,6 +202,8 @@ export function bestParty(candidates: PartyServant[], ces: PartyCe[], costLimit:
             const cost = mustCost + c + ceCost - freeCost;
             if (cost > costLimit) continue;
             const members = [...must, ...cell.picks];
+            // Every CE held fits someone here.
+            if (!set.every(ce => members.some(s => s.fits.has(ce.id)))) continue;
             const supportCes: SupportCe[] = support
               .map(ce => {
                 const fits = members.filter(s => s.fits.has(ce.id)).length;
@@ -198,13 +219,19 @@ export function bestParty(candidates: PartyServant[], ces: PartyCe[], costLimit:
               own: mustValue + cell.v - supportPercent,
               cost,
             };
-            if (better(party, best)) best = party;
+            if (better(party, setBest)) setBest = party;
           }
         }
       }
     }
+    // This set's best, in its place among the others.
+    if (setBest && better(setBest, toBeat())) {
+      const at = top.findIndex(p => better(setBest!, p));
+      top.splice(at < 0 ? top.length : at, 0, setBest);
+      if (top.length > count) top.pop();
+    }
   }
-  return best;
+  return top;
 }
 
 /**

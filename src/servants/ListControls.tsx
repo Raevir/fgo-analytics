@@ -1,74 +1,225 @@
-// The servant list's search, filters, sort and language. On desktop they sit in a bar above the
-// grid (traits in a dialog); on phones the search stays in the bar and the rest opens in a sheet.
-import { useState, type ReactNode } from "react";
+// The module's filters, sort and language, as the calendar's: dropdowns in a grid (CustomSelect).
+// On desktop they're in a panel pulled down from the top of the page (PullDownPanel, F2); on phones
+// in a sheet from a Filters button. Both pages use them: the servant grid, and the bond CE page
+// (where they decide who may be in the party). Each page has its own search field (SearchField):
+// it only finds, and isn't part of the filters.
+import { useCallback, useState } from "react";
+import { BottomSheet, CustomSelect, PullDownPanel, type SelectOption } from "@reavir/ui";
 import type { Trait } from "../api/traits";
-import { LangSwitch } from "../i18n/lang";
-import { BottomSheet } from "@reavir/ui";
+import { useLang } from "../i18n/lang";
 import { CLASSES } from "./classes";
 import { DEFAULT_OPTIONS, filterCount, isFiltered, type ListOptions, type OwnedFilter, type SortKey } from "./filter";
-import { TraitPicker } from "./TraitPicker";
 import { DEAL_KINDS, PROTECT_KINDS, type EffectIndex, type EffectKind } from "../api/effects";
 import { KIND_LABEL } from "./effects";
 
-const RARITIES = [5, 4, 3, 2, 1, 0];
-
-const OWNED: { value: OwnedFilter; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "owned", label: "Owned" },
-  { value: "missing", label: "Missing" },
+const CLASS_OPTIONS: SelectOption[] = CLASSES.map(c => ({ key: c.key, name: c.name, icon: c.icon }));
+const RARITY_OPTIONS: SelectOption<number>[] = [5, 4, 3, 2, 1, 0].map(r => ({ key: r, name: `${r}★` }));
+const OWNED_OPTIONS: SelectOption<OwnedFilter>[] = [
+  { key: "all", name: "Owned and missing" },
+  { key: "owned", name: "Owned" },
+  { key: "missing", name: "Missing" },
+];
+const MODE_OPTIONS: SelectOption<"all" | "any">[] = [
+  { key: "all", name: "Has all of them" },
+  { key: "any", name: "Has any of them" },
+];
+const SORT_OPTIONS: SelectOption<SortKey>[] = [
+  { key: "number", name: "By No." },
+  { key: "rarity", name: "By rarity" },
+  { key: "class", name: "By class" },
+  { key: "name", name: "By name" },
+  { key: "level", name: "By level" },
+];
+const ORDER_OPTIONS: SelectOption<"asc" | "desc">[] = [
+  { key: "asc", name: "Ascending" },
+  { key: "desc", name: "Descending" },
+];
+const LANG_OPTIONS: SelectOption<"en" | "jp">[] = [
+  { key: "en", name: "English" },
+  { key: "jp", name: "Japanese" },
 ];
 
-const SORTS: { value: SortKey; label: string }[] = [
-  { value: "number", label: "No." },
-  { value: "rarity", label: "Rarity" },
-  { value: "class", label: "Class" },
-  { value: "name", label: "Name" },
-  { value: "level", label: "Level" },
-];
-
-interface ControlsProps {
+export interface FilterProps {
   options: ListOptions;
   onChange: (options: ListOptions) => void;
-}
-
-export interface ListControlsProps extends ControlsProps {
-  count: number;
+  /** What the filters let through, e.g. "475 servants". */
+  countLabel: string;
   /** The traits to choose from; null until loaded. */
   traits: Trait[] | null;
   traitError: string | null;
-  /** Asks for the traits to be loaded (the first time the picker opens). */
-  onWantTraits: () => void;
   /** The enemy traits servants have effects against; null until loaded. */
   targets: Trait[] | null;
   /** Which servants have which kinds of effect against each trait: for the kinds' counts. */
   effectIndex: EffectIndex | null;
   effectError: string | null;
-  /** Asks for the effect data to be loaded (the first time its picker opens). */
-  onWantEffects: () => void;
+  /** Asks for the traits and effects to be loaded (the first time the filters open). */
+  onWantData: () => void;
 }
 
-const toggle = <T,>(list: T[], value: T) => (list.includes(value) ? list.filter(v => v !== value) : [...list, value]);
+/** The dropdowns, in the calendar's grid: four across from 640px, two on phones. */
+export function FilterBar({ options, onChange, countLabel, traits, traitError, targets, effectIndex, effectError }: Omit<FilterProps, "onWantData">) {
+  const { lang, setLang } = useLang();
+  const set = (patch: Partial<ListOptions>) => onChange({ ...options, ...patch });
+  const traitOptions = (traits ?? []).map(t => ({ key: t.id, name: t.name }));
+  const targetOptions = (targets ?? []).map(t => ({ key: t.id, name: t.name }));
+  const kindCount = (kind: EffectKind) => {
+    if (!effectIndex || options.effective.length === 0) return null;
+    const servants = new Set<number>();
+    for (const t of options.effective) for (const [id, kinds] of effectIndex.get(t) ?? []) if (kinds.has(kind)) servants.add(id);
+    return servants.size;
+  };
+  const kindOptions: SelectOption<EffectKind>[] = [...DEAL_KINDS, ...PROTECT_KINDS].map(kind => {
+    const n = kindCount(kind);
+    return { key: kind, name: `${DEAL_KINDS.includes(kind) ? "Deals" : "Protects"}: ${KIND_LABEL[kind]}${n === null ? "" : ` · ${n}`}` };
+  });
+  const list = <T,>(v: T[] | T | null) => (v === null ? [] : Array.isArray(v) ? v : [v]);
 
-function Chip({ active, onClick, children, label }: { active: boolean; onClick: () => void; children: ReactNode; label?: string }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      aria-label={label}
-      title={label}
-      className={`flex h-12 min-w-12 items-center justify-center rounded-lg px-2 text-sm transition-colors
-        ${active ? "bg-amber-400/20 text-amber-100 ring-1 ring-amber-300/60" : "bg-white/[0.04] text-gray-300 hover:bg-white/[0.08]"}`}
-    >
-      {children}
-    </button>
+    <div className="flex flex-wrap items-center gap-3">
+      <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-4">
+        <CustomSelect
+          multiple
+          label="Classes"
+          placeholder="Every class"
+          options={CLASS_OPTIONS}
+          value={options.classes}
+          onChange={v => set({ classes: list(v) })}
+          className="col-span-2"
+        />
+        <CustomSelect<number>
+          multiple
+          label="Rarities"
+          placeholder="Every rarity"
+          options={RARITY_OPTIONS}
+          value={options.rarities}
+          onChange={v => set({ rarities: list(v) })}
+          className="col-span-1"
+        />
+        <CustomSelect<OwnedFilter>
+          label="Owned"
+          options={OWNED_OPTIONS}
+          value={options.owned}
+          onChange={v => set({ owned: (v as OwnedFilter | null) ?? "all" })}
+          className="col-span-1"
+        />
+
+        <CustomSelect<number>
+          multiple
+          label="Traits"
+          placeholder={traitError ? `Traits: ${traitError}` : traits ? "Traits" : "Traits (loading…)"}
+          options={traitOptions}
+          value={options.traits}
+          onChange={v => set({ traits: list(v) })}
+          className="col-span-2"
+        />
+        <CustomSelect<"all" | "any">
+          label="Trait match"
+          options={MODE_OPTIONS}
+          value={options.traitMode}
+          onChange={v => set({ traitMode: (v as "all" | "any" | null) ?? "all" })}
+          className="col-span-1"
+        />
+        <CustomSelect<"en" | "jp">
+          label="Language"
+          options={LANG_OPTIONS}
+          value={lang}
+          onChange={v => v && setLang(v as "en" | "jp")}
+          className="col-span-1"
+        />
+
+        <CustomSelect<number>
+          multiple
+          label="Effective against"
+          placeholder={effectError ? `Effective against: ${effectError}` : targets ? "Effective against" : "Effective against (loading…)"}
+          options={targetOptions}
+          value={options.effective}
+          onChange={v => set({ effective: list(v) })}
+          className="col-span-2"
+        />
+        <CustomSelect<EffectKind>
+          multiple
+          label="Kinds of effect"
+          placeholder="Every kind of effect"
+          options={kindOptions}
+          value={options.effectiveKinds}
+          onChange={v => set({ effectiveKinds: list(v) })}
+          className="col-span-2"
+        />
+
+        <CustomSelect<SortKey>
+          label="Sort"
+          options={SORT_OPTIONS}
+          value={options.sort}
+          onChange={v => v && set({ sort: v as SortKey })}
+          className="col-span-1"
+        />
+        <CustomSelect<"asc" | "desc">
+          label="Order"
+          options={ORDER_OPTIONS}
+          value={options.descending ? "desc" : "asc"}
+          onChange={v => v && set({ descending: v === "desc" })}
+          className="col-span-1"
+        />
+      </div>
+
+      {isFiltered(options) && (
+        <button
+          type="button"
+          onClick={() => onChange({ ...DEFAULT_OPTIONS, search: options.search, sort: options.sort, descending: options.descending })}
+          className="h-11 rounded-lg bg-rose-500/15 px-4 text-sm font-medium text-rose-200 ring-1 ring-rose-400/40 hover:bg-rose-500/25 sm:h-9"
+        >
+          Reset
+        </button>
+      )}
+      <span className="ml-auto text-sm text-gray-200 tabular-nums">{countLabel}</span>
+    </div>
   );
 }
 
-function SearchField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+/** Desktop: the filters in the panel pulled down from the top. */
+export function DesktopFilters({ onWantData, ...props }: FilterProps) {
+  const [open, setOpen] = useState(false);
+  const change = useCallback((next: boolean) => { if (next) onWantData(); setOpen(next); }, [onWantData]);
+  return (
+    <PullDownPanel open={open} onOpenChange={change} className="top-(--hub-top) left-(--hub-left)" label="Filters">
+      <div className="mx-auto max-w-6xl">
+        <FilterBar {...props} />
+      </div>
+    </PullDownPanel>
+  );
+}
+
+/** Phones: a Filters button; the filters in a sheet. */
+export function PhoneFilters({ onWantData, ...props }: FilterProps) {
+  const [open, setOpen] = useState(false);
+  const active = filterCount(props.options);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => { onWantData(); setOpen(true); }}
+        className={`flex h-11 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-sm
+          ${active ? "border-amber-300/60 text-amber-100" : "border-white/10 text-gray-200"}`}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="h-4 w-4" aria-hidden>
+          <path d="M4 6h16M7 12h10M10 18h4" />
+        </svg>
+        Filters{active > 0 && <span className="tabular-nums">({active})</span>}
+      </button>
+      {open && (
+        <BottomSheet title="Filters" onClose={() => setOpen(false)}>
+          <FilterBar {...props} />
+        </BottomSheet>
+      )}
+    </>
+  );
+}
+
+/** A page's search: finds servants by name or number. */
+export function SearchField({ value, onChange, label = "Search" }: { value: string; onChange: (value: string) => void; label?: string }) {
   return (
     <label className="relative block min-w-0 flex-1">
-      <span className="sr-only">Search servants</span>
+      <span className="sr-only">{label}</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-500" aria-hidden>
         <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
       </svg>
@@ -76,270 +227,11 @@ function SearchField({ value, onChange }: { value: string; onChange: (value: str
         type="search"
         value={value}
         onChange={e => onChange(e.target.value)}
-        placeholder="Name or No."
-        className="h-10 w-full rounded-xl border border-white/10 bg-white/[0.04] pr-3 pl-9 text-sm text-gray-100 placeholder:text-gray-500 focus:border-amber-300/60 focus:outline-none"
+        onKeyDown={e => { if (e.key === "Escape" && value) { e.stopPropagation(); onChange(""); } }}
+        placeholder={label}
+        // 16px on phones: iOS Safari zooms into smaller text fields.
+        className="h-11 w-full rounded-xl border border-white/10 bg-white/[0.04] pr-3 pl-9 text-base text-gray-100 placeholder:text-gray-500 focus:border-amber-300/60 focus:outline-none"
       />
     </label>
-  );
-}
-
-function ClassChips({ options, onChange }: ControlsProps) {
-  return (
-    // Phones: six to a row (a grid, so exactly six on any phone); from 640px, as many as fit.
-    <div className="grid grid-cols-6 gap-1.5 sm:flex sm:flex-wrap">
-      {CLASSES.map(c => (
-        <Chip key={c.key} label={c.name} active={options.classes.includes(c.key)} onClick={() => onChange({ ...options, classes: toggle(options.classes, c.key) })}>
-          <img src={c.icon} alt="" className="h-10 w-10" />
-        </Chip>
-      ))}
-    </div>
-  );
-}
-
-function RarityChips({ options, onChange }: ControlsProps) {
-  return (
-    // Phones: six to a row (a grid, so exactly six on any phone); from 640px, as many as fit.
-    <div className="grid grid-cols-6 gap-1.5 sm:flex sm:flex-wrap">
-      {RARITIES.map(r => (
-        <Chip key={r} label={`${r} star`} active={options.rarities.includes(r)} onClick={() => onChange({ ...options, rarities: toggle(options.rarities, r) })}>
-          <span className="tabular-nums">{r}</span><span className="ml-0.5 text-amber-300">★</span>
-        </Chip>
-      ))}
-    </div>
-  );
-}
-
-function OwnedSwitch({ options, onChange }: ControlsProps) {
-  return (
-    <div className="inline-flex rounded-xl bg-white/[0.04] p-1" role="group" aria-label="Owned">
-      {OWNED.map(o => (
-        <button
-          key={o.value}
-          type="button"
-          aria-pressed={options.owned === o.value}
-          onClick={() => onChange({ ...options, owned: o.value })}
-          className={`h-8 rounded-lg px-3 text-sm transition-colors ${options.owned === o.value ? "bg-white/[0.12] text-white" : "text-gray-400 hover:text-gray-200"}`}
-        >
-          {o.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-function SortControl({ options, onChange }: ControlsProps) {
-  return (
-    <div className="flex items-center gap-1">
-      <label className="sr-only" htmlFor="fgo-sort">Sort by</label>
-      <select
-        id="fgo-sort"
-        value={options.sort}
-        onChange={e => onChange({ ...options, sort: e.target.value as SortKey })}
-        className="h-10 rounded-xl border border-white/10 bg-gray-900 px-3 text-sm text-gray-100 focus:border-amber-300/60 focus:outline-none"
-      >
-        {SORTS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
-      </select>
-      <button
-        type="button"
-        onClick={() => onChange({ ...options, descending: !options.descending })}
-        aria-label={options.descending ? "Descending; switch to ascending" : "Ascending; switch to descending"}
-        title={options.descending ? "Descending" : "Ascending"}
-        className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-gray-300 hover:bg-white/[0.06]"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={`h-4 w-4 transition-transform ${options.descending ? "rotate-180" : ""}`} aria-hidden>
-          <path d="M12 19V5M6 11l6-6 6 6" />
-        </svg>
-      </button>
-    </div>
-  );
-}
-
-const ResetButton = ({ options, onChange }: ControlsProps) => (
-  <button
-    type="button"
-    onClick={() => onChange({ ...DEFAULT_OPTIONS, search: options.search, sort: options.sort, descending: options.descending })}
-    className="h-9 rounded-lg px-3 text-sm text-amber-200 hover:bg-white/[0.06]"
-  >
-    Clear filters
-  </button>
-);
-
-/** Desktop: everything in view above the grid, the trait filters typed and picked in place. */
-export function DesktopControls({ options, onChange, count, traits, traitError, onWantTraits, targets, effectIndex, effectError, onWantEffects }: ListControlsProps) {
-  return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-3">
-        <SearchField value={options.search} onChange={search => onChange({ ...options, search })} />
-        <OwnedSwitch options={options} onChange={onChange} />
-        <SortControl options={options} onChange={onChange} />
-        <LangSwitch />
-      </div>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <ClassChips options={options} onChange={onChange} />
-        <RarityChips options={options} onChange={onChange} />
-        <span className="ml-auto text-sm text-gray-400 tabular-nums">{count} shown</span>
-        {isFiltered(options) && <ResetButton options={options} onChange={onChange} />}
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        <ListTraitPicker options={options} onChange={onChange} traits={traits} error={traitError} onWant={onWantTraits} />
-        <EffectivePicker options={options} onChange={onChange} targets={targets} index={effectIndex} error={effectError} onWant={onWantEffects} />
-      </div>
-    </div>
-  );
-}
-
-/** Phones: the search and a Filters button; the filters, traits, sort and language in a sheet. */
-export function PhoneControls({ options, onChange, count, traits, traitError, onWantTraits, targets, effectIndex, effectError, onWantEffects }: ListControlsProps) {
-  const [open, setOpen] = useState(false);
-  const active = filterCount(options);
-  return (
-    <>
-      <div className="flex items-center gap-2">
-        <SearchField value={options.search} onChange={search => onChange({ ...options, search })} />
-        <button
-          type="button"
-          onClick={() => { onWantTraits(); onWantEffects(); setOpen(true); }}
-          className={`relative flex h-10 items-center gap-1.5 rounded-xl border px-3 text-sm
-            ${active ? "border-amber-300/60 text-amber-100" : "border-white/10 text-gray-200"}`}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="h-4 w-4" aria-hidden>
-            <path d="M4 6h16M7 12h10M10 18h4" />
-          </svg>
-          Filters{active > 0 && <span className="tabular-nums">({active})</span>}
-        </button>
-      </div>
-      {open && (
-        <BottomSheet title={`Filters · ${count} shown`} onClose={() => setOpen(false)}>
-          <div className="space-y-5">
-            <section className="flex items-end justify-between gap-3">
-              <div className="space-y-2">
-                <h3 className="text-xs font-semibold tracking-wide text-gray-400 uppercase">Owned</h3>
-                <OwnedSwitch options={options} onChange={onChange} />
-              </div>
-              <div className="space-y-2">
-                <h3 className="text-xs font-semibold tracking-wide text-gray-400 uppercase">Language</h3>
-                <LangSwitch />
-              </div>
-            </section>
-            <section className="space-y-2">
-              <h3 className="text-xs font-semibold tracking-wide text-gray-400 uppercase">Class</h3>
-              <ClassChips options={options} onChange={onChange} />
-            </section>
-            <section className="space-y-2">
-              <h3 className="text-xs font-semibold tracking-wide text-gray-400 uppercase">Rarity</h3>
-              <RarityChips options={options} onChange={onChange} />
-            </section>
-            <section className="space-y-2">
-              <h3 className="text-xs font-semibold tracking-wide text-gray-400 uppercase">Sort</h3>
-              <SortControl options={options} onChange={onChange} />
-            </section>
-            <section className="space-y-2">
-              <EffectivePicker options={options} onChange={onChange} targets={targets} index={effectIndex} error={effectError} onWant={onWantEffects} />
-            </section>
-            <section className="space-y-2">
-              <ListTraitPicker options={options} onChange={onChange} traits={traits} error={traitError} onWant={onWantTraits} />
-            </section>
-            {isFiltered(options) && <ResetButton options={options} onChange={onChange} />}
-          </div>
-        </BottomSheet>
-      )}
-    </>
-  );
-}
-
-const PICKER_LABEL = "block text-xs font-semibold tracking-wide text-gray-400 uppercase";
-
-/** The trait filter, bound to the list's options. */
-function ListTraitPicker({ options, onChange, traits, error, onWant }: ControlsProps & { traits: Trait[] | null; error: string | null; onWant: () => void }) {
-  return (
-    <div className="space-y-1.5">
-    <span className={PICKER_LABEL}>Traits</span>
-    <TraitPicker
-      selected={options.traits}
-      onToggle={id => onChange({ ...options, traits: toggle(options.traits, id) })}
-      mode={options.traitMode}
-      onMode={traitMode => onChange({ ...options, traitMode })}
-      traits={traits}
-      error={error}
-      onWant={onWant}
-      placeholder="Type a trait: Dragon, Divine…"
-    />
-    </div>
-  );
-}
-
-/** What "Effective against" counts, for its tooltip. */
-const EFFECTIVE_HELP =
-  "Servants with something against any of these, from their Noble Phantasm, skills, append skills, passives or bond CE: " +
-  "more damage (a special attack, damage, attack or critical buffs), or protection (defence up, immunity or resistance " +
-  "to a debuff such as Charm or Burn). States (Buff Charm, Buff Burn…) work both ways: more damage to enemies in that " +
-  "state, or protection from it.";
-
-/** "Effective against": enemy traits; servants with an effect against any of them, narrowed by kind once chosen. */
-function EffectivePicker({ options, onChange, targets, index, error, onWant }: ControlsProps & { targets: Trait[] | null; index: EffectIndex | null; error: string | null; onWant: () => void }) {
-  return (
-    <div className="space-y-1.5">
-      <span className={PICKER_LABEL} title={EFFECTIVE_HELP}>
-        Effective against <span className="cursor-help font-normal tracking-normal normal-case text-gray-500">· more damage or protection (?)</span>
-      </span>
-      <TraitPicker
-        selected={options.effective}
-        onToggle={id => onChange({ ...options, effective: toggle(options.effective, id) })}
-        traits={targets}
-        error={error}
-        onWant={onWant}
-        tone="rose"
-        placeholder="Type an enemy trait or state: Dragon, Burn…"
-      />
-      {options.effective.length > 0 && <KindChips options={options} onChange={onChange} index={index} />}
-    </div>
-  );
-}
-
-/**
- * Which kinds of effect count: none chosen, every kind. With traits chosen, each shows how many
- * servants it would match.
- */
-function KindChips({ options, onChange, index }: ControlsProps & { index: EffectIndex | null }) {
-  const count = (kind: EffectKind) => {
-    if (!index || options.effective.length === 0) return null;
-    const servants = new Set<number>();
-    for (const t of options.effective) for (const [id, kinds] of index.get(t) ?? []) if (kinds.has(kind)) servants.add(id);
-    return servants.size;
-  };
-  const row = (label: string, kinds: EffectKind[]) => (
-    <div className="flex flex-wrap items-center gap-1.5">
-      <span className="w-20 shrink-0 text-xs text-gray-500">{label}</span>
-      {kinds.map(kind => {
-        const n = count(kind);
-        const on = options.effectiveKinds.includes(kind);
-        return (
-          <button
-            key={kind}
-            type="button"
-            aria-pressed={on}
-            onClick={() => onChange({ ...options, effectiveKinds: toggle(options.effectiveKinds, kind) })}
-            className={`rounded-lg px-2 py-1 text-sm transition-colors
-              ${on ? "bg-rose-400/20 text-rose-100 ring-1 ring-rose-300/60" : "bg-white/[0.04] text-gray-300 hover:bg-white/[0.08]"}
-              ${n === 0 && !on ? "opacity-40" : ""}`}
-          >
-            {KIND_LABEL[kind]}{n !== null && <span className="ml-1 text-xs text-gray-500 tabular-nums">{" "}{n}</span>}
-          </button>
-        );
-      })}
-    </div>
-  );
-  return (
-    <div className="space-y-1.5">
-      {row("Deal more", DEAL_KINDS)}
-      {row("Protect", PROTECT_KINDS)}
-      <p className="text-xs text-gray-500">
-        {options.effectiveKinds.length === 0 ? "Every kind counts; choose some to narrow it." : (
-          <button type="button" onClick={() => onChange({ ...options, effectiveKinds: [] })} className="text-rose-200 hover:underline">
-            Every kind again
-          </button>
-        )}
-      </p>
-    </div>
   );
 }

@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 import { lookUpCe, type BondCe, type BondCeDraft, type ConditionGroup } from "../api/bondCes";
 import type { Trait } from "../api/traits";
-import { BottomSheet } from "@reavir/ui";
+import { BottomSheet, Switch } from "@reavir/ui";
 import { Dialog } from "../ui/Dialog";
 import { TraitPicker } from "../servants/TraitPicker";
 import { fits } from "./check";
@@ -27,7 +27,7 @@ interface CeEditorProps {
 
 type Lookup = { status: "idle" | "loading" | "missing" } | { status: "found"; detail: string | null } | { status: "error"; message: string };
 
-const input = "h-10 w-full min-w-0 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-sm text-gray-100 placeholder:text-gray-500 focus:border-amber-300/60 focus:outline-none";
+const input = "h-11 sm:h-10 w-full min-w-0 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-base text-gray-100 placeholder:text-gray-500 focus:border-amber-300/60 sm:text-sm focus:outline-none";
 
 export function CeEditor({ ce, nextPosition, traits, traitError, byServant, ownedIds, phone, onSave, onDelete, onClose }: CeEditorProps) {
   const [number, setNumber] = useState(ce?.collection_no ? String(ce.collection_no) : "");
@@ -109,14 +109,13 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
             value={number}
             onChange={e => setNumber(e.target.value.replace(/\D/g, ""))}
             onKeyDown={e => { if (e.key === "Enter") look(); }}
-            placeholder="e.g. 2052"
             className={`${input} max-w-36`}
           />
           <button
             type="button"
             onClick={look}
             disabled={!number || lookup.status === "loading"}
-            className="h-10 shrink-0 rounded-xl bg-white/[0.08] px-4 text-sm text-gray-100 hover:bg-white/[0.12] disabled:opacity-40"
+            className="h-11 shrink-0 rounded-xl bg-white/[0.08] sm:h-10 px-4 text-sm text-gray-100 hover:bg-white/[0.12] disabled:opacity-40"
           >
             {lookup.status === "loading" ? "Looking up…" : "Look up on Atlas"}
           </button>
@@ -141,7 +140,7 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
         <label className="space-y-1">
           <span className="block text-xs font-semibold tracking-wide text-gray-400 uppercase">Bond</span>
           <span className="flex items-center gap-1.5">
-            <input inputMode="numeric" value={bonus} onChange={e => setBonus(Number(e.target.value.replace(/\D/g, "")) || 0)} className="h-10 w-20 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-right text-sm text-gray-100 tabular-nums placeholder:text-gray-500 focus:border-amber-300/60 focus:outline-none" />
+            <input inputMode="numeric" value={bonus} onChange={e => setBonus(Number(e.target.value.replace(/\D/g, "")) || 0)} className="h-10 w-20 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-right text-base text-gray-100 tabular-nums sm:text-sm placeholder:text-gray-500 focus:border-amber-300/60 focus:outline-none" />
             <span className="text-sm text-gray-400">%</span>
           </span>
         </label>
@@ -153,15 +152,12 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
               value={supportBonus ?? ""}
               placeholder={String(bonus)}
               onChange={e => { const v = e.target.value.replace(/\D/g, ""); setSupportBonus(v === "" ? null : Number(v)); }}
-              className="h-10 w-20 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-right text-sm text-gray-100 tabular-nums placeholder:text-gray-500 focus:border-amber-300/60 focus:outline-none"
+              className="h-10 w-20 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-right text-base text-gray-100 tabular-nums sm:text-sm placeholder:text-gray-500 focus:border-amber-300/60 focus:outline-none"
             />
             <span className="text-sm text-gray-400">%</span>
           </span>
         </label>
-        <label className="flex h-10 items-center gap-2 text-sm text-gray-300">
-          <input type="checkbox" checked={forAll} onChange={e => setForAll(e.target.checked)} className="h-4 w-4 accent-amber-400" />
-          Every servant
-        </label>
+        <Switch checked={forAll} onChange={setForAll}>Every servant</Switch>
       </section>
 
       {forAll ? (
@@ -187,7 +183,7 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
               />
               {shownGroups.length > 1 && (
                 <div className="flex justify-end">
-                  <button type="button" onClick={() => removeGroup(i)} className="h-8 rounded-lg px-3 text-sm text-rose-300 hover:bg-rose-500/10">
+                  <button type="button" onClick={() => removeGroup(i)} className="h-11 rounded-lg px-3 text-sm text-rose-300 sm:h-8 hover:bg-rose-500/10">
                     Remove group
                   </button>
                 </div>
@@ -195,13 +191,11 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
             </div>
           </div>
         ))}
-        <button type="button" onClick={addGroup} className="h-9 rounded-lg px-3 text-sm text-amber-200 hover:bg-white/[0.06]">
+        <button type="button" onClick={addGroup} className="h-11 rounded-lg px-3 text-sm text-amber-200 sm:h-9 hover:bg-white/[0.06]">
           + And another group
         </button>
         <p className="text-sm text-gray-400">
-          {conditions.length === 0
-            ? "Choose at least one trait."
-            : fitting === null ? "Counting…" : `Fits ${fitting} of your ${ownedIds.length} servants.`}
+          {conditions.length > 0 && (fitting === null ? "Counting…" : `Fits ${fitting} of your ${ownedIds.length} servants.`)}
         </p>
       </section>
       )}

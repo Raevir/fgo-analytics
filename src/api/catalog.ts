@@ -18,6 +18,8 @@ export interface ServantSummary {
   /** The full portrait, for the list's hover card on desktop. */
   portrait_path: string | null;
   na_released: boolean;
+  /** Total bond points for each level from 1 (servant.ts, bond.ts). */
+  bond_growth: number[];
 }
 
 /** How far I've raised a servant I own. */
@@ -60,7 +62,7 @@ async function readAll<T>(page: Page<T>): Promise<T[]> {
 export function listServants(supabase: SupabaseClient): Promise<ServantSummary[]> {
   return readAll((from, to) => supabase
     .from("fgo_servants")
-    .select("id, collection_no, name_jp, name_en, class_name, rarity, cost, face_path, portrait_path, na_released")
+    .select("id, collection_no, name_jp, name_en, class_name, rarity, cost, face_path, portrait_path, na_released, bond_growth")
     .order("collection_no")
     .range(from, to));
 }

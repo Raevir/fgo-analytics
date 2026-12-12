@@ -1,10 +1,11 @@
 // The bond CE check: which of my servants each bond CE fits, and which servants are worth farming.
 import type { OwnedServant } from "../api/catalog";
+import { pointsForNext } from "../servants/bond";
 import type { BondCeDraft, ConditionGroup } from "../api/bondCes";
 
 /** The highest bond level (since the game's latest update; the database's limit too). */
 export const MAX_BOND = 16;
-/** From this level on, the next one needs a material to unlock before points count again. */
+/** From this level on, the next one needs a Lantern of Chaldea to unlock before points count. */
 export const LOCKED_FROM = 10;
 
 /**
@@ -22,8 +23,15 @@ export function fits(traits: Set<number> | undefined, conditions: ConditionGroup
 /** At bond 16: nothing left to farm. */
 export const isMaxBond = (o: OwnedServant) => o.bond_level >= MAX_BOND;
 
-/** Bond 10-15 with every point of the level done: waiting for a material, so farming adds nothing. */
-export const isCapped = (o: OwnedServant) => o.bond_level >= LOCKED_FROM && o.bond_level < MAX_BOND && o.bond_points_left === 0;
+/**
+ * Bond 10-15 waiting for a Lantern of Chaldea, so farming adds nothing: until it's used the game
+ * counts no points, so all of the next level's are still to go (or none, entered as 0).
+ * @param growth the servant's `bond_growth`
+ */
+export function isCapped(o: OwnedServant, growth: number[]): boolean {
+  if (o.bond_level < LOCKED_FROM || o.bond_level >= MAX_BOND) return false;
+  return o.bond_points_left === 0 || o.bond_points_left === pointsForNext(growth, o.bond_level);
+}
 
 /**
  * The seven bond CEs the old app had built in, matched to Atlas (numbers, icons, trait ids; each

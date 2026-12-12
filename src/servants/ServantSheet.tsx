@@ -14,7 +14,7 @@ import {
   type TextEdit, type TextFields, type TextKind,
 } from "../api/textEdits";
 import placements from "../data/skillTextPlacement.json";
-import { BottomSheet, EditButton } from "@reavir/ui";
+import { BottomSheet, EditButton, Switch } from "@reavir/ui";
 import { Dialog } from "../ui/Dialog";
 import { NumberField, Stepper } from "../ui/Stepper";
 import { BondGems } from "../ui/BondCrystal";
@@ -473,9 +473,9 @@ function ServantBody({ servant, phone, art, bond, progress, extras, grand, grand
   }
 
   return (
-    <div className="grid grid-cols-[20rem_1fr] gap-8 px-6 pt-14 pb-6">
+    <div className="grid grid-cols-[20rem_1fr] gap-8 px-6 pt-14 pb-6 min-[120rem]:grid-cols-[26rem_1fr] min-[120rem]:gap-12 min-[120rem]:px-10">
       {/* Who, and where to go: stays in view while the sections scroll. */}
-      <aside className="sticky top-0 max-h-[calc(min(92dvh,60rem)-5rem)] space-y-4 self-start overflow-y-auto">
+      <aside className="sticky top-0 max-h-[calc(min(92dvh,60rem)-5rem)] space-y-4 self-start overflow-y-auto min-[90rem]:max-h-[calc(92dvh-5rem)]">
         {servant.portrait_path && <img src={art(servant.portrait_path)} alt="" className="w-full rounded-xl bg-white/[0.03]" />}
         {identity}
         {grandRow}
@@ -522,31 +522,31 @@ function BondView({ servant, owned, onChange }: {
   // A new level starts with all its points to go, as in the game.
   const pick = (level: number) => onChange({ bond_level: level, bond_points_left: nextFor(level) ?? 0 });
   return (
-    <div className="space-y-3 rounded-xl bg-white/[0.03] p-3">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <div className="space-y-3 rounded-xl bg-white/[0.03] p-3 sm:p-4">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         {/* "Lv. 10 / 16" and the gems, as the game shows them; in edit mode, tap a gem to set the level. */}
         <div className="flex items-center gap-3">
           {/* Room for two digits either way, so the gems don't move when the level does. */}
-          <p className="w-14 shrink-0 leading-none">
-            <span className="block text-[10px] font-semibold tracking-wide text-gray-500 uppercase">Bond</span>
-            <span className="text-2xl font-bold text-white tabular-nums">{owned.bond_level}</span>
-            <span className="text-sm text-gray-500 tabular-nums">/{MAX_BOND}</span>
+          <p className="w-14 shrink-0 leading-none sm:w-20">
+            <span className="block text-[10px] font-semibold tracking-wide text-gray-500 uppercase sm:text-xs">Bond</span>
+            <span className="text-2xl font-bold text-white tabular-nums sm:text-4xl">{owned.bond_level}</span>
+            <span className="text-sm text-gray-500 tabular-nums sm:text-base">/{MAX_BOND}</span>
           </p>
-          <BondGems level={owned.bond_level} progress={progress} onPick={editing ? pick : undefined} size="h-6 w-6" />
+          <BondGems level={owned.bond_level} progress={progress} onPick={editing ? pick : undefined} size="h-6 w-6 sm:h-8 sm:w-8" bigSize="h-12 w-12 sm:h-16 sm:w-16" />
         </div>
         <div className="min-w-40 flex-1 space-y-1">
           {/* The same lines at every level (full at the highest), so the card keeps its height. */}
-          <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+          <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06] sm:h-2">
             <div className="h-full rounded-full bg-amber-300/80" style={{ width: `${progress}%` }} />
           </div>
           {next !== null ? (
-            <p className="text-xs text-gray-400 tabular-nums">
+            <p className="text-xs text-gray-400 tabular-nums sm:text-sm">
               {owned.bond_points_left.toLocaleString()} to bond {owned.bond_level + 1} <span className="text-gray-600">of {next.toLocaleString()}</span>
             </p>
           ) : (
-            <p className="text-xs text-amber-200/80">Highest bond</p>
+            <p className="text-xs text-amber-200/80 sm:text-sm">Highest bond</p>
           )}
-          {total !== null && <p className="text-xs text-gray-500 tabular-nums">{total.toLocaleString()} points in all</p>}
+          {total !== null && <p className="text-xs text-gray-500 tabular-nums sm:text-sm">{total.toLocaleString()} points in all</p>}
         </div>
       </div>
       {editing && (
@@ -754,7 +754,7 @@ function ValuesView({ values }: { values: SkillValue[] }) {
 }
 
 const EditedBadge = () => (
-  <span className="rounded bg-sky-400/15 px-1.5 text-[11px] text-sky-200" title="Name or text corrected by you">Edited</span>
+  <span className="rounded bg-sky-400/15 px-1.5 text-[11px] text-sky-200">Edited</span>
 );
 
 const FIELD_LABEL: Record<(typeof TEXT_FIELDS)[number], string> = {
@@ -797,7 +797,7 @@ function EditForm({ kind, item, onDone, fields = TEXT_FIELDS }: { kind: TextKind
           value: values[field] ?? "",
           onChange: (e: { target: { value: string } }) => setValues(v => ({ ...v, [field]: e.target.value })),
           lang: field.endsWith("jp") ? "ja" : undefined,
-          className: "w-full rounded-lg bg-black/30 px-2.5 py-1.5 text-sm text-gray-100 ring-1 ring-white/10 focus:ring-sky-400/60 focus:outline-none",
+          className: "w-full rounded-lg bg-black/30 px-2.5 py-1.5 text-base text-gray-100 ring-1 sm:text-sm ring-white/10 focus:ring-sky-400/60 focus:outline-none",
         };
         return (
           <label key={field} className="block space-y-1">
@@ -938,17 +938,12 @@ function GrandSwitch({ servant, grand, grands, onChange }: {
   const replaces = change && change.ok ? grands.filter(g => change.replaces.includes(g.servantId)) : [];
   return (
     <div className="space-y-1">
-      <button
-        type="button"
-        aria-pressed={grand}
-        disabled={!!blocked}
-        onClick={() => onChange(!grand)}
-        className={`inline-flex h-9 items-center gap-2 rounded-xl px-3 text-sm ring-1 transition-colors disabled:opacity-40
-          ${grand ? "bg-sky-400/20 text-sky-100 ring-sky-300/60" : "bg-white/[0.04] text-gray-300 ring-white/10 hover:bg-white/[0.08]"}`}
-      >
-        <img src={cls.grandIcon} alt="" className="h-5 w-5" />
-        Grand {cls.name}
-      </button>
+      <Switch tone="sky" checked={grand} disabled={!!blocked} onChange={onChange}>
+        <span className="flex items-center gap-1.5">
+          <img src={cls.grandIcon} alt="" className="h-6 w-6" />
+          My Grand {cls.name}
+        </span>
+      </Switch>
       {blocked && <p className="text-xs text-amber-200/80">{blocked.group}: {grands.filter(g => blocked.grands.includes(g.servantId)).map(g => g.name).join(", ")}</p>}
       {replaces.length > 0 && <p className="text-xs text-gray-500">Now: {replaces.map(g => g.name).join(", ")}</p>}
     </div>

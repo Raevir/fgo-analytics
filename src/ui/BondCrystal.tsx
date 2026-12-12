@@ -80,6 +80,8 @@ interface BondGemsProps {
   onPick?: (level: number) => void;
   /** Each gem's size (Tailwind classes). */
   size?: string;
+  /** The big gem's size (Tailwind classes). */
+  bigSize?: string;
 }
 
 /**
@@ -87,7 +89,7 @@ interface BondGemsProps {
  * picking, the big gem stays on the left as the switch between the two groups beside it (both five
  * wide and two rows tall, so nothing moves); a tap on it changes the view, not the level.
  */
-export function BondGems({ level, progress, onPick, size = "h-5 w-5" }: BondGemsProps) {
+export function BondGems({ level, progress, onPick, size = "h-5 w-5", bigSize = "h-12 w-12" }: BondGemsProps) {
   // Past 10: at 11 or more, or at 10 with points toward 11.
   const pastTenReached = level > 10 || (level === 10 && progress > 0);
   const [showPastTen, setShowPastTen] = useState(pastTenReached);
@@ -124,10 +126,10 @@ export function BondGems({ level, progress, onPick, size = "h-5 w-5" }: BondGems
   // gem in a fixed spot on the left, standing for the ten (lit once past them), and one group of
   // gems beside it in a box two rows tall and five gems wide (11-16 leave room for 1-10's).
   const showing = onPick ? showPastTen : pastTenReached;
-  const bigGem = <BondGem level={10} fill={pastTenReached ? 100 : 0} prismatic className="h-12 w-12" />;
+  const bigGem = <BondGem level={10} fill={pastTenReached ? 100 : 0} prismatic className={bigSize} />;
   // Where the big gem leads while picking; kept (invisible) otherwise, so the height stays.
   const caption = (
-    <span className={`w-12 text-center text-[10px] text-gray-400 tabular-nums ${onPick ? "" : "invisible"}`} aria-hidden={!onPick}>
+    <span className={`min-w-12 text-center text-[10px] text-gray-400 tabular-nums ${onPick ? "" : "invisible"}`} aria-hidden={!onPick}>
       {showPastTen ? "1–10" : "11–16"}
     </span>
   );
