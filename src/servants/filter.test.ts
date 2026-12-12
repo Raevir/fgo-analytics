@@ -100,6 +100,18 @@ describe("listServants", () => {
     expect(numbers(listServants(all, owned, { ...DEFAULT_OPTIONS, sort: "level", descending: true }))).toEqual([2, 1, 59, 444]);
   });
 
+  it("sorts by NP level and by bond, unowned lowest", () => {
+    const mine = new Map<number, OwnedServant>([
+      [altria.id, { servant_id: altria.id, level: 90, ascension: 4, np_level: 1, bond_level: 10, bond_points_left: 500, grand: false }],
+      [jeanne.id, { servant_id: jeanne.id, level: 80, ascension: 4, np_level: 5, bond_level: 10, bond_points_left: 100, grand: false }],
+      [mash.id, { servant_id: mash.id, level: 80, ascension: 4, np_level: 3, bond_level: 0, bond_points_left: 1000, grand: false }],
+    ]);
+    const grown = [altria, jeanne, mash].map(s => ({ ...s, bond_growth: Array.from({ length: 16 }, (_, i) => 1000 * (i + 1)) }));
+    expect(numbers(listServants([olga, ...grown], mine, { ...DEFAULT_OPTIONS, sort: "np", descending: true }))).toEqual([59, 1, 2, 444]);
+    // Both bond 10: Jeanne has fewer points to go.
+    expect(numbers(listServants([olga, ...grown], mine, { ...DEFAULT_OPTIONS, sort: "bond", descending: true }))).toEqual([59, 2, 1, 444]);
+  });
+
   it("sorts by rarity descending", () => {
     expect(numbers(listServants(all, owned, { ...DEFAULT_OPTIONS, sort: "rarity", descending: true }))).toEqual([2, 59, 444, 1]);
   });

@@ -1,5 +1,5 @@
 // A number with − and + buttons, for levels: tap the buttons, or type the number.
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 interface StepperProps {
   label: string;
@@ -15,8 +15,13 @@ interface StepperProps {
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 
-/** A typed number without buttons, for big numbers (bond points). Settled when the field is left. */
-/** A number to type; `disabled` keeps it in place (showing "–") when there's nothing to type. */
+/** "1090000" as "1 090 000": a space every three digits. */
+const grouped = (digits: string) => digits.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+/**
+ * A typed number without buttons, for big numbers (bond points), in groups of three digits while
+ * typing too. Settled when the field is left; `disabled` keeps it in place (showing "–").
+ */
 export function NumberField({ label, hint, value, min, max, onChange, disabled = false }: Omit<StepperProps, "format"> & { disabled?: boolean }) {
   const [draft, setDraft] = useState<string | null>(null);
   useEffect(() => setDraft(null), [value]);
@@ -26,19 +31,35 @@ export function NumberField({ label, hint, value, min, max, onChange, disabled =
     setDraft(null);
     if (Number.isFinite(n) && clamp(n, min, max) !== value) onChange(clamp(n, min, max));
   };
+  // The spaces move as digits come and go: the caret stays after the same digit.
+  const input = useRef<HTMLInputElement>(null);
+  const caretDigits = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const el = input.current;
+    if (caretDigits.current === null || !el) return;
+    let pos = 0;
+    for (let seen = 0; pos < el.value.length && seen < caretDigits.current; pos++) if (/\d/.test(el.value[pos])) seen++;
+    el.setSelectionRange(pos, pos);
+    caretDigits.current = null;
+  });
   return (
     <div className="flex items-center justify-between gap-2">
       <span className="min-w-0">
         <span className="block truncate text-sm text-gray-300 sm:text-base">{label}</span>
-        {hint && <span className="block truncate text-xs text-gray-500" title={hint}>{hint}</span>}
+        {hint && <span className="block truncate text-xs sm:text-sm text-gray-500" title={hint}>{hint}</span>}
       </span>
       <input
         inputMode="numeric"
         aria-label={label}
-        value={disabled ? "–" : draft ?? value.toLocaleString()}
+        ref={input}
+        value={disabled ? "–" : grouped(draft ?? String(value))}
         disabled={disabled}
         onFocus={e => { setDraft(String(value)); requestAnimationFrame(() => e.target.select()); }}
-        onChange={e => setDraft(e.target.value.replace(/\D/g, ""))}
+        onChange={e => {
+          const text = e.target.value;
+          caretDigits.current = text.slice(0, e.target.selectionStart ?? text.length).replace(/\D/g, "").length;
+          setDraft(text.replace(/\D/g, ""));
+        }}
         onBlur={commit}
         onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }}
         className="h-9 w-[7.25rem] rounded-xl bg-white/[0.04] px-3 text-right text-base font-semibold sm:text-sm text-white tabular-nums focus:ring-1 focus:ring-amber-300/60 focus:outline-none disabled:text-gray-500"
@@ -65,7 +86,7 @@ export function Stepper({ label, value, min, max, onChange, format, hint }: Step
     <div className="flex items-center justify-between gap-2">
       <span className="min-w-0">
         <span className="block truncate text-sm text-gray-300 sm:text-base">{label}</span>
-        {hint && <span className="block truncate text-xs text-gray-500" title={hint}>{hint}</span>}
+        {hint && <span className="block truncate text-xs sm:text-sm text-gray-500" title={hint}>{hint}</span>}
       </span>
       <div className="flex items-center rounded-xl bg-white/[0.04]">
         <button type="button" className={button} disabled={value <= min} onClick={() => onChange(value - 1)} aria-label={`${label}: less`}>−</button>

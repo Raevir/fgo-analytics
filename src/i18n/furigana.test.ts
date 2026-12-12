@@ -8,9 +8,16 @@ const index = buildIndex({
   新: { reading: "しん" },
   攻撃力: { reading: "こうげきりょく", meaning: "attack" },
   アップ: { reading: "あっぷ" },
+  毎ターン: { parts: [["毎", "まい"], ["ターン"]], meaning: "every" },
+  ターン毎: { parts: [["ターン"], ["毎", "ごと"]], meaning: "every" },
 });
 
 describe("segment", () => {
+  it("takes a generated word's pieces as they are, the longest entry first", () => {
+    expect(segment("毎ターン", index)).toEqual([{ base: "毎", reading: "まい", meaning: "every" }, { text: "ターン" }]);
+    expect(segment("3ターン毎", index)).toEqual([{ text: "3ターン" }, { base: "毎", reading: "ごと", meaning: "every" }]);
+  });
+
   it("takes the longest match and gives each kanji its own reading when split", () => {
     expect(segment("新しい", index)).toEqual([
       { base: "新", reading: "あたら", meaning: "new" },

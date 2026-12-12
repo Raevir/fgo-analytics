@@ -11,7 +11,9 @@
   "scripts": {
     "typecheck": "tsc --noEmit -p .",
     "test": "vitest run",
-    "sync": "node --env-file-if-exists=../../.env --env-file-if-exists=.env scripts/sync-atlas.mjs"
+    "sync": "node --env-file-if-exists=../../.env --env-file-if-exists=.env scripts/sync-atlas.mjs",
+    "furigana-report": "node --env-file-if-exists=../../.env --env-file-if-exists=.env scripts/furigana-report.mjs",
+    "furigana-texts": "node --env-file-if-exists=../../.env --env-file-if-exists=.env scripts/furigana-texts.mjs"
   },
   "peerDependencies": {
     "@reavir/module-contract": "*",
@@ -21,6 +23,7 @@
   },
   "devDependencies": {
     "@types/react": "^19.1.8",
+    "kuromoji": "^0.1.2",
     "sharp": "^0.35.6",
     "typescript": "~5.8.3",
     "vitest": "^5.1.2"

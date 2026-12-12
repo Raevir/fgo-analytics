@@ -19,7 +19,7 @@ import { Dialog } from "../ui/Dialog";
 import { NumberField, Stepper } from "../ui/Stepper";
 import { BondGems } from "../ui/BondCrystal";
 import { createPortal } from "react-dom";
-import { L, useLang } from "../i18n/lang";
+import { JpName, L, useLang } from "../i18n/lang";
 import { pointsForNext, totalPoints } from "./bond";
 import { MAX_BOND } from "../bond/check";
 import { classInfo } from "./classes";
@@ -27,6 +27,9 @@ import { grandChange, type GrandServant } from "./grand";
 import { displayName } from "./filter";
 import { loadServantBondCe, loadServantEffects, type BondCeInfo, type Effect } from "../api/effects";
 import { groupEffects, KIND_LABEL, SOURCE_LABEL } from "./effects";
+
+/** The highest level, with Holy Grails (every servant). */
+const MAX_LEVEL = 120;
 
 interface ServantSheetProps {
   collectionNo: number;
@@ -71,6 +74,19 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
   const [skills, setSkills] = useState<SkillLevels | null>(null);
   const [editMode, setEditMode] = useState(false);
 
+  // Correction forms open in edit mode: each saves itself when the sheet closes or edit mode ends.
+  const [openForms] = useState(() => new Set<() => void>());
+  /** Settles what's being typed (a number field commits when left) and saves the open correction forms. */
+  const settle = useCallback(() => {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    for (const save of [...openForms]) save();
+  }, [openForms]);
+  const toggleEdit = useCallback(() => {
+    if (editMode) settle();
+    setEditMode(m => !m);
+  }, [editMode, settle]);
+  const close = useCallback(() => { settle(); onClose(); }, [settle, onClose]);
+
   useEffect(() => {
     let active = true;
     setLoad({ status: "loading" });
@@ -102,6 +118,20 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
   }), [supabase, account.user.id, host, setTextEdits]);
 
   const servantId = load.status === "ready" ? load.servant.id : null;
+
+  // T switches edit mode, except while typing in a field.
+  const ready = load.status === "ready";
+  useEffect(() => {
+    if (!ready) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() !== "t" || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (e.target instanceof HTMLElement && e.target.closest("input, textarea, select, [contenteditable='true']")) return;
+      e.preventDefault();
+      toggleEdit();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [ready, toggleEdit]);
 
   // What it's effective against, and its bond CE: shown once they arrive (empty before the sync
   // has filled them).
@@ -199,6 +229,14 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
   // With my corrections in (a servant's name too, so the title shows it).
   const shown = useMemo(() => (load.status === "ready" ? applyTextEdits(load.servant, textEdits) : null), [load, textEdits]);
   const title = shown ? displayName(shown, lang) : `Servant #${collectionNo}`;
+  // Both names in the title bar, the chosen language's first, with furigana over the Japanese one.
+  const english = shown?.name_en ? <span key="en" className="font-semibold text-white">{shown.name_en}</span> : null;
+  const japanese = shown && <JpName key="jp" text={shown.name_jp} parts={shown.name_furigana} className="font-medium text-gray-100" />;
+  const heading = shown && (
+    <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xl leading-snug sm:text-2xl min-[120rem]:text-3xl">
+      {lang === "jp" ? [japanese, english] : [english, japanese]}
+    </span>
+  );
 
   const levels = owned ? skills : null;
   const sheetMode: SheetMode = {
@@ -213,11 +251,12 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
 
   const body = (
     <>
-      {load.status === "loading" && <p className="p-6 text-sm text-gray-400">Loading…</p>}
-      {load.status === "missing" && <p className="p-6 text-sm text-gray-400">There's no servant #{collectionNo}.</p>}
-      {load.status === "error" && <p className="p-6 text-sm text-rose-300">Couldn't load this servant: {load.message}</p>}
+      {load.status === "loading" && <p className="p-6 text-sm sm:text-base text-gray-400">Loading…</p>}
+      {load.status === "missing" && <p className="p-6 text-sm sm:text-base text-gray-400">There's no servant #{collectionNo}.</p>}
+      {load.status === "error" && <p className="p-6 text-sm sm:text-base text-rose-300">Couldn't load this servant: {load.message}</p>}
       {load.status === "ready" && (
         <TextEditingContext.Provider value={textEditing}>
+        <OpenFormsContext.Provider value={openForms}>
         <SheetModeContext.Provider value={sheetMode}>
         <ServantBody
           servant={shown!}
@@ -243,7 +282,6 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
           progress={
             owned ? (
               <Progress
-                servant={load.servant}
                 owned={owned}
                 onChange={change}
                 onRemove={() => remove(load.servant)}
@@ -252,7 +290,7 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
               <button
                 type="button"
                 onClick={() => add(load.servant)}
-                className="w-full rounded-xl bg-amber-400/15 py-3 text-sm font-semibold text-amber-100 ring-1 ring-amber-300/50 hover:bg-amber-400/25"
+                className="w-full rounded-xl bg-amber-400/15 py-3 text-sm sm:text-base font-semibold text-amber-100 ring-1 ring-amber-300/50 hover:bg-amber-400/25"
               >
                 Add to my servants
               </button>
@@ -260,6 +298,7 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
           }
         />
         </SheetModeContext.Provider>
+        </OpenFormsContext.Provider>
         </TextEditingContext.Provider>
       )}
     </>
@@ -267,12 +306,12 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
 
   // The edit switch: in the header, so it's in view wherever the sheet is scrolled to.
   const editSwitch = load.status === "ready" && (
-    <EditButton look="square" pressed={editMode} onClick={() => setEditMode(m => !m)} label={editMode ? "Done editing" : "Edit"} />
+    <EditButton look="square" pressed={editMode} onClick={toggleEdit} label={editMode ? "Done editing" : "Edit"} />
   );
 
   return phone
-    ? <BottomSheet title={title} onClose={onClose} headerAction={editSwitch}>{body}</BottomSheet>
-    : <Dialog title={title} onClose={onClose} wide headerAction={editSwitch}>{body}</Dialog>;
+    ? <BottomSheet title={title} heading={heading} onClose={close} headerAction={editSwitch}>{body}</BottomSheet>
+    : <Dialog title={title} heading={heading} onClose={close} wide headerAction={editSwitch}>{body}</Dialog>;
 }
 
 /**
@@ -364,29 +403,20 @@ function ServantBody({ servant, phone, art, bond, progress, extras, grand, grand
 
   const identity = (
     <div className="min-w-0 space-y-1">
-      {!phone && (
-        <h2 className="flex flex-wrap items-baseline gap-x-2 text-xl font-semibold text-white">
-          <L en={servant.name_en} jp={servant.name_jp} />
-          {servant.originalNames && <EditedBadge />}
-        </h2>
-      )}
-      {phone && servant.originalNames && <EditedBadge />}
-      {/* The other language's name under it. */}
-      {lang === "jp"
-        ? servant.name_en && <p className="text-sm text-gray-400">{servant.name_en}</p>
-        : servant.name_en && <p className="text-sm text-gray-400" lang="ja">{servant.name_jp}</p>}
-      <p className="flex flex-wrap items-center gap-x-1.5 text-sm text-gray-300">
-        <img src={grand ? cls.grandIcon : cls.icon} alt="" className={grand ? "h-6 w-6" : "h-5 w-5"} />
+      {/* The name is in the title bar (the dialog's or the sheet's). */}
+      {servant.originalNames && <EditedBadge />}
+      <p className="flex flex-wrap items-center gap-x-1.5 text-sm text-gray-300 sm:gap-x-2 sm:text-lg">
+        <img src={grand ? cls.grandIcon : cls.icon} alt="" className={grand ? "h-7 w-7 sm:h-11 sm:w-11" : "h-6 w-6 sm:h-10 sm:w-10"} />
         <span>{grand ? `Grand ${cls.name}` : cls.name}</span>
         <span className="text-amber-300">{"★".repeat(servant.rarity) || "0★"}</span>
         <span className="text-gray-500">#{servant.collection_no}</span>
       </p>
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-gray-500 sm:text-base">
         {capitalize(servant.attribute)} · {capitalize(servant.gender)}{servant.na_released ? "" : " · JP only"}
       </p>
       <div className="flex gap-1 pt-1">
         {servant.cards.map((card, i) => (
-          <span key={i} className={`rounded px-1.5 text-[11px] leading-5 font-semibold uppercase ring-1 ${CARD_STYLE[card] ?? "bg-white/10"}`}>
+          <span key={i} className={`rounded px-1.5 text-xs leading-5 font-semibold uppercase ring-1 sm:px-2 sm:text-base sm:leading-7 ${CARD_STYLE[card] ?? "bg-white/10"}`}>
             {card[0]}
           </span>
         ))}
@@ -446,7 +476,7 @@ function ServantBody({ servant, phone, art, bond, progress, extras, grand, grand
       <SheetSection id="traits" title="Traits">
         <div className="flex flex-wrap gap-1.5">
           {servant.traits.map(t => (
-            <span key={t.id} className="rounded-md bg-white/[0.05] px-2 py-0.5 text-xs text-gray-300">{t.name}</span>
+            <span key={t.id} className="rounded-md bg-white/[0.05] px-2 py-0.5 text-xs sm:text-sm text-gray-300">{t.name}</span>
           ))}
         </div>
       </SheetSection>
@@ -473,9 +503,11 @@ function ServantBody({ servant, phone, art, bond, progress, extras, grand, grand
   }
 
   return (
-    <div className="grid grid-cols-[20rem_1fr] gap-8 px-6 pt-14 pb-6 min-[120rem]:grid-cols-[26rem_1fr] min-[120rem]:gap-12 min-[120rem]:px-10">
+    // The portrait at its own width (512px) where there's room: from 1280px wide; at 1920 and up the
+    // sheet is zoomed 1.15×, so its column is 512px ÷ 1.15.
+    <div className="grid grid-cols-[20rem_1fr] gap-8 px-6 py-6 min-[80rem]:grid-cols-[32rem_1fr] min-[120rem]:grid-cols-[27.8rem_1fr] min-[120rem]:gap-12 min-[120rem]:px-10">
       {/* Who, and where to go: stays in view while the sections scroll. */}
-      <aside className="sticky top-0 max-h-[calc(min(92dvh,60rem)-5rem)] space-y-4 self-start overflow-y-auto min-[90rem]:max-h-[calc(92dvh-5rem)]">
+      <aside className="sticky top-6 max-h-[calc(min(92dvh,60rem)-7rem)] space-y-4 self-start overflow-y-auto min-[90rem]:max-h-[calc(92dvh-7rem)]">
         {servant.portrait_path && <img src={art(servant.portrait_path)} alt="" className="w-full rounded-xl bg-white/[0.03]" />}
         {identity}
         {grandRow}
@@ -486,7 +518,7 @@ function ServantBody({ servant, phone, art, bond, progress, extras, grand, grand
               key={s.id}
               type="button"
               onClick={() => go(s.id)}
-              className="truncate rounded-lg bg-white/[0.03] px-2 py-1.5 text-left text-xs text-gray-300 hover:bg-white/[0.08] hover:text-white"
+              className="truncate rounded-lg bg-white/[0.03] px-2 py-1.5 text-left text-xs text-gray-300 hover:bg-white/[0.08] hover:text-white sm:px-3 sm:py-2 sm:text-base"
             >
               {s.id === "np" && nps.length > 1 ? "Noble Phantasms" : s.label}
             </button>
@@ -501,7 +533,7 @@ function ServantBody({ servant, phone, art, bond, progress, extras, grand, grand
 function SheetSection({ id, title, children }: { id: SectionId; title?: string; children: ReactNode }) {
   return (
     <section id={sectionDomId(id)} className="scroll-mt-4 space-y-2">
-      {title && <h3 className="text-xs font-semibold tracking-wide text-gray-400 uppercase">{title}</h3>}
+      {title && <h3 className="text-xs sm:text-sm font-semibold tracking-wide text-gray-400 uppercase">{title}</h3>}
       {children}
     </section>
   );
@@ -528,7 +560,7 @@ function BondView({ servant, owned, onChange }: {
         <div className="flex items-center gap-3">
           {/* Room for two digits either way, so the gems don't move when the level does. */}
           <p className="w-14 shrink-0 leading-none sm:w-20">
-            <span className="block text-[10px] font-semibold tracking-wide text-gray-500 uppercase sm:text-xs">Bond</span>
+            <span className="block text-xs font-semibold tracking-wide text-gray-500 uppercase sm:text-sm">Bond</span>
             <span className="text-2xl font-bold text-white tabular-nums sm:text-4xl">{owned.bond_level}</span>
             <span className="text-sm text-gray-500 tabular-nums sm:text-base">/{MAX_BOND}</span>
           </p>
@@ -540,13 +572,13 @@ function BondView({ servant, owned, onChange }: {
             <div className="h-full rounded-full bg-amber-300/80" style={{ width: `${progress}%` }} />
           </div>
           {next !== null ? (
-            <p className="text-xs text-gray-400 tabular-nums sm:text-sm">
+            <p className="text-xs text-gray-400 tabular-nums sm:text-base">
               {owned.bond_points_left.toLocaleString()} to bond {owned.bond_level + 1} <span className="text-gray-600">of {next.toLocaleString()}</span>
             </p>
           ) : (
-            <p className="text-xs text-amber-200/80 sm:text-sm">Highest bond</p>
+            <p className="text-xs text-amber-200/80 sm:text-base">Highest bond</p>
           )}
-          {total !== null && <p className="text-xs text-gray-500 tabular-nums sm:text-sm">{total.toLocaleString()} points in all</p>}
+          {total !== null && <p className="text-xs text-gray-500 tabular-nums sm:text-base">{total.toLocaleString()} points in all</p>}
         </div>
       </div>
       {editing && (
@@ -574,8 +606,7 @@ function BondView({ servant, owned, onChange }: {
  * The rest of my progress (level, ascension, NP level), folded by default under a one-line
  * summary; editable in edit mode (and unfolded for it), with removing the servant there too.
  */
-function Progress({ servant, owned, onChange, onRemove }: {
-  servant: ServantDetail;
+function Progress({ owned, onChange, onRemove }: {
   owned: OwnedServant;
   onChange: (patch: Partial<OwnedServant>) => void;
   onRemove: () => void;
@@ -597,27 +628,27 @@ function Progress({ servant, owned, onChange, onRemove }: {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className={`h-3.5 w-3.5 shrink-0 text-gray-400 transition-transform ${open ? "rotate-90" : ""}`} aria-hidden>
           <path d="m9 6 6 6-6 6" />
         </svg>
-        <span className="text-xs font-semibold tracking-wide text-gray-400 uppercase">My progress</span>
-        <span className="min-w-0 truncate text-sm text-gray-300 tabular-nums">{summary}</span>
+        <span className="text-xs sm:text-sm font-semibold tracking-wide text-gray-400 uppercase">My progress</span>
+        <span className="min-w-0 truncate text-sm sm:text-base text-gray-300 tabular-nums">{summary}</span>
       </button>
       {open && (
         <div className="space-y-3 px-3 pb-3">
           {editing ? (
             <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
-              <Stepper label="Level" hint={`Max ${servant.lv_max}`} value={owned.level} min={1} max={120} onChange={level => onChange({ level })} />
+              <Stepper label="Level" hint={`Max ${MAX_LEVEL}`} value={owned.level} min={1} max={MAX_LEVEL} onChange={level => onChange({ level })} />
               <Stepper label="Ascension" value={owned.ascension} min={0} max={4} onChange={ascension => onChange({ ascension })} />
               <Stepper label="NP level" value={owned.np_level} min={1} max={5} onChange={np_level => onChange({ np_level })} />
             </div>
           ) : (
-            <dl className="grid grid-cols-3 gap-2 text-sm">
-              <div><dt className="text-xs text-gray-500">Level</dt><dd className="font-semibold text-white tabular-nums">{owned.level} <span className="text-xs font-normal text-gray-500">/ {servant.lv_max}</span></dd></div>
-              <div><dt className="text-xs text-gray-500">Ascension</dt><dd className="font-semibold text-white tabular-nums">{owned.ascension}</dd></div>
-              <div><dt className="text-xs text-gray-500">NP level</dt><dd className="font-semibold text-white tabular-nums">{owned.np_level}</dd></div>
+            <dl className="grid grid-cols-3 gap-2 text-sm sm:text-base">
+              <div><dt className="text-xs sm:text-sm text-gray-500">Level</dt><dd className="font-semibold text-white tabular-nums">{owned.level} <span className="text-xs sm:text-sm font-normal text-gray-500">/ {MAX_LEVEL}</span></dd></div>
+              <div><dt className="text-xs sm:text-sm text-gray-500">Ascension</dt><dd className="font-semibold text-white tabular-nums">{owned.ascension}</dd></div>
+              <div><dt className="text-xs sm:text-sm text-gray-500">NP level</dt><dd className="font-semibold text-white tabular-nums">{owned.np_level}</dd></div>
             </dl>
           )}
           {editing && (
             <div className="flex items-center justify-end">
-              <button type="button" onClick={onRemove} className="rounded-lg px-3 py-1.5 text-sm text-rose-300 hover:bg-rose-500/10">
+              <button type="button" onClick={onRemove} className="rounded-lg px-3 py-1.5 text-sm sm:text-base text-rose-300 hover:bg-rose-500/10">
                 Remove from my servants
               </button>
             </div>
@@ -661,6 +692,9 @@ interface TextEditing {
 }
 
 const TextEditingContext = createContext<TextEditing | null>(null);
+
+/** The sheet's open correction forms, each a way to save it (when the sheet closes or edit mode ends). */
+const OpenFormsContext = createContext<Set<() => void> | null>(null);
 
 /** The texts with numbers in them (where their parts line up with the effects). */
 function atlasTexts(kind: TextKind, item: TextItem): { en: string | null; jp: string | null } {
@@ -727,7 +761,7 @@ function ValuesView({ values }: { values: SkillValue[] }) {
   if (values.length === 0) return null;
   return (
     // Two columns: who gets it, as wide as this list's longest ("party", "self"), then the effect.
-    <ul className="grid grid-cols-[max-content_1fr] gap-x-2.5 gap-y-0.5 pt-1 text-xs leading-snug">
+    <ul className="grid grid-cols-[max-content_1fr] gap-x-2.5 gap-y-0.5 pt-1 text-xs sm:text-sm leading-snug">
       {values.map((row, i) => {
         const amount = amountText(row);
         const notes = notesText(row);
@@ -735,7 +769,7 @@ function ValuesView({ values }: { values: SkillValue[] }) {
         const branchStart = row.branch && row.branch !== values[i - 1]?.branch;
         return (
           <Fragment key={i}>
-          {branchStart && <li className="col-span-2 pt-1 text-[11px] font-medium text-gray-400">{row.branch}</li>}
+          {branchStart && <li className="col-span-2 pt-1 text-xs sm:text-sm font-medium text-gray-400">{row.branch}</li>}
           <li className="contents text-gray-300">
             <TargetLabel target={row.target} />
             <span className="min-w-0 text-gray-300">
@@ -754,7 +788,7 @@ function ValuesView({ values }: { values: SkillValue[] }) {
 }
 
 const EditedBadge = () => (
-  <span className="rounded bg-sky-400/15 px-1.5 text-[11px] text-sky-200">Edited</span>
+  <span className="rounded bg-sky-400/15 px-1.5 text-xs sm:text-sm text-sky-200">Edited</span>
 );
 
 const FIELD_LABEL: Record<(typeof TEXT_FIELDS)[number], string> = {
@@ -780,6 +814,22 @@ function EditForm({ kind, item, onDone, fields = TEXT_FIELDS }: { kind: TextKind
     return { name_jp: item.name_jp, name_en: item.name_en, detail_jp: shown.jp, detail_en: shown.en };
   });
   const [saving, setSaving] = useState(false);
+  // Saved without Save when the sheet closes or edit mode ends, if anything was changed.
+  const forms = useContext(OpenFormsContext);
+  const [start] = useState(values);
+  const saveOnLeave = useRef(() => {});
+  useEffect(() => {
+    saveOnLeave.current = () => {
+      if (!editing || saving || !fields.some(f => (values[f] ?? "") !== (start[f] ?? ""))) return;
+      editing.save(kind, item, changedFields(original, values)).catch(() => {});
+    };
+  });
+  useEffect(() => {
+    if (!forms) return;
+    const run = () => saveOnLeave.current();
+    forms.add(run);
+    return () => { forms.delete(run); };
+  }, [forms]);
   if (!editing) return null;
   const save = (fields: TextFields) => {
     setSaving(true);
@@ -801,17 +851,17 @@ function EditForm({ kind, item, onDone, fields = TEXT_FIELDS }: { kind: TextKind
         };
         return (
           <label key={field} className="block space-y-1">
-            <span className="text-xs text-gray-400">{FIELD_LABEL[field]}</span>
+            <span className="text-xs sm:text-sm text-gray-400">{FIELD_LABEL[field]}</span>
             {long ? <textarea rows={3} {...common} /> : <input type="text" {...common} />}
             {/* Atlas's text untouched, always (the reference for where a number belongs), and as the
                 sheet showed it with the numbers put in, once I've changed it. */}
             {long && atlasNames[field] && (
-              <span className="block text-xs text-gray-500" lang={common.lang}>
+              <span className="block text-xs sm:text-sm text-gray-500" lang={common.lang}>
                 <span className="text-gray-400">Original (Atlas): </span>{effectText(atlasNames[field])}
               </span>
             )}
             {changed && original[field] && (long ? original[field] !== effectText(atlasNames[field]) : true) && (
-              <span className="block text-xs text-gray-500" lang={common.lang}>
+              <span className="block text-xs sm:text-sm text-gray-500" lang={common.lang}>
                 <span className="text-gray-400">{long ? "Atlas with numbers: " : "Atlas: "}</span>{original[field]}
               </span>
             )}
@@ -819,10 +869,10 @@ function EditForm({ kind, item, onDone, fields = TEXT_FIELDS }: { kind: TextKind
         );
       })}
       <div className="flex flex-wrap gap-2 pt-1">
-        <button type="submit" disabled={saving} className="rounded-lg bg-sky-400/20 px-3 py-1.5 text-sm font-medium text-sky-100 ring-1 ring-sky-300/40 hover:bg-sky-400/30 disabled:opacity-50">
+        <button type="submit" disabled={saving} className="rounded-lg bg-sky-400/20 px-3 py-1.5 text-sm sm:text-base font-medium text-sky-100 ring-1 ring-sky-300/40 hover:bg-sky-400/30 disabled:opacity-50">
           Save
         </button>
-        <button type="button" onClick={onDone} disabled={saving} className="rounded-lg px-3 py-1.5 text-sm text-gray-300 hover:bg-white/10">
+        <button type="button" onClick={onDone} disabled={saving} className="rounded-lg px-3 py-1.5 text-sm sm:text-base text-gray-300 hover:bg-white/10">
           Cancel
         </button>
         {item.original && (
@@ -830,7 +880,7 @@ function EditForm({ kind, item, onDone, fields = TEXT_FIELDS }: { kind: TextKind
             type="button"
             disabled={saving}
             onClick={() => save({ name_jp: null, name_en: null, detail_jp: null, detail_en: null })}
-            className="ml-auto rounded-lg px-3 py-1.5 text-sm text-gray-400 hover:bg-white/10 hover:text-gray-200"
+            className="ml-auto rounded-lg px-3 py-1.5 text-sm sm:text-base text-gray-400 hover:bg-white/10 hover:text-gray-200"
           >
             Atlas's text
           </button>
@@ -862,18 +912,18 @@ function SkillView({ skill, art, badge, subtitle, level, levelPicker }: {
         ? <img src={art(skill.icon_path)} alt="" loading="lazy" className="h-10 w-10 shrink-0 rounded-lg" />
         : <div className="h-10 w-10 shrink-0 rounded-lg bg-white/[0.05]" />}
       <div className="min-w-0 flex-1 space-y-0.5">
-        <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
+        <p className="flex flex-wrap items-baseline gap-x-2 text-sm sm:text-base">
           <span className="font-medium text-white"><L en={skill.name_en} jp={skill.name_jp} /></span>
           {badge}
           {skill.original && <EditedBadge />}
-          {cd && <span className="text-xs text-gray-500">{cd}</span>}
+          {cd && <span className="text-xs sm:text-sm text-gray-500">{cd}</span>}
           {!editMode && level && <span className="ml-auto self-center">{level}</span>}
         </p>
         {subtitle}
         {editMode && levelPicker}
         {editing
           ? <EditForm kind="skill" item={skill} onDone={() => setEditing(false)} />
-          : (detailEn || detailJp) && <p className="text-sm leading-snug text-gray-400"><L en={detailEn} jp={detailJp} /></p>}
+          : (detailEn || detailJp) && <p className="text-sm sm:text-base leading-snug text-gray-400"><L en={detailEn} jp={detailJp} /></p>}
         {editMode && !editing && <CorrectTextLink onClick={() => setEditing(true)} />}
         {/* Shown while editing too: the reference for the numbers. */}
         <ValuesView values={skill.effect_values} />
@@ -888,8 +938,8 @@ function LevelBadge({ kind, index }: { kind: keyof SkillLevels; index: number })
   const level = levels?.[kind][index];
   if (level === undefined) return null;
   return kind === "append" && level === 0
-    ? <span className="rounded-md bg-white/[0.04] px-1.5 text-xs text-gray-500">Locked</span>
-    : <span className={`rounded-md px-1.5 text-xs font-semibold tabular-nums ${level === 10 ? "bg-amber-400/15 text-amber-200" : "bg-white/[0.06] text-gray-200"}`}>Lv {level}</span>;
+    ? <span className="rounded-md bg-white/[0.04] px-1.5 text-xs sm:text-sm text-gray-500">Locked</span>
+    : <span className={`rounded-md px-1.5 text-xs sm:text-sm font-semibold tabular-nums ${level === 10 ? "bg-amber-400/15 text-amber-200" : "bg-white/[0.06] text-gray-200"}`}>Lv {level}</span>;
 }
 
 /** Edit mode: my level of a skill, chosen from one row (– for an append skill not unlocked, 1-10). */
@@ -910,7 +960,7 @@ function LevelPicker({ kind, index }: { kind: keyof SkillLevels; index: number }
           aria-checked={level === l}
           aria-label={l === 0 ? "Not unlocked" : `Level ${l}`}
           onClick={() => setLevel(kind, index, l)}
-          className={`h-7 min-w-0 flex-1 rounded-md text-xs font-semibold tabular-nums transition-colors
+          className={`h-7 min-w-0 flex-1 rounded-md text-xs sm:text-sm font-semibold tabular-nums transition-colors
             ${level === l
               ? l === 10 ? "bg-amber-400/25 text-amber-100 ring-1 ring-amber-300/60" : "bg-sky-400/25 text-sky-100 ring-1 ring-sky-300/60"
               : "bg-white/[0.04] text-gray-400 hover:bg-white/[0.1] hover:text-gray-100"}`}
@@ -940,12 +990,12 @@ function GrandSwitch({ servant, grand, grands, onChange }: {
     <div className="space-y-1">
       <Switch tone="sky" checked={grand} disabled={!!blocked} onChange={onChange}>
         <span className="flex items-center gap-1.5">
-          <img src={cls.grandIcon} alt="" className="h-6 w-6" />
+          <img src={cls.grandIcon} alt="" className="h-7 w-7 sm:h-10 sm:w-10" />
           My Grand {cls.name}
         </span>
       </Switch>
-      {blocked && <p className="text-xs text-amber-200/80">{blocked.group}: {grands.filter(g => blocked.grands.includes(g.servantId)).map(g => g.name).join(", ")}</p>}
-      {replaces.length > 0 && <p className="text-xs text-gray-500">Now: {replaces.map(g => g.name).join(", ")}</p>}
+      {blocked && <p className="text-xs text-amber-200/80 sm:text-base">{blocked.group}: {grands.filter(g => blocked.grands.includes(g.servantId)).map(g => g.name).join(", ")}</p>}
+      {replaces.length > 0 && <p className="text-xs text-gray-500 sm:text-base">Now: {replaces.map(g => g.name).join(", ")}</p>}
     </div>
   );
 }
@@ -953,7 +1003,7 @@ function GrandSwitch({ servant, grand, grands, onChange }: {
 /** Edit mode: opens the correction of a skill's or Noble Phantasm's name and text. */
 function CorrectTextLink({ onClick, label = "Correct name or text" }: { onClick: () => void; label?: string }) {
   return (
-    <button type="button" onClick={onClick} className="text-xs text-sky-300 hover:text-sky-200 hover:underline">
+    <button type="button" onClick={onClick} className="text-xs text-sky-300 hover:text-sky-200 hover:underline sm:text-base">
       {label}
     </button>
   );
@@ -971,11 +1021,11 @@ function SlotView({ slot, art, kind, index }: { slot: SkillSlot; art: (path: str
       art={art}
       level={<LevelBadge kind={kind} index={index} />}
       levelPicker={<LevelPicker kind={kind} index={index} />}
-      badge={earlier.length > 0 && <span className="rounded bg-amber-400/15 px-1.5 text-[11px] text-amber-200">Rank-up {earlier.length}</span>}
+      badge={earlier.length > 0 && <span className="rounded bg-amber-400/15 px-1.5 text-xs sm:text-sm text-amber-200">Rank-up {earlier.length}</span>}
       // What it was before its rank-ups ("Charisma B"), under its name in the rank-up badge's colour: part of the
       // title, not of what it does.
       subtitle={earlier.length > 0 && (
-        <p className="text-[11px] text-amber-200/60">
+        <p className="text-xs sm:text-sm text-amber-200/60">
           {earlier.map((s, i) => <span key={s.id}>{i > 0 && " → "}<L en={s.name_en} jp={s.name_jp} /></span>)}
         </p>
       )}
@@ -1003,11 +1053,11 @@ function NpView({ np, upgrade, numbered }: { np: NoblePhantasm; upgrade: number;
         {np.card}
       </span>
       <div className="min-w-0 flex-1 space-y-0.5">
-      <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
+      <p className="flex flex-wrap items-baseline gap-x-2 text-sm sm:text-base">
         <span className="font-medium text-white"><L en={np.name_en} jp={np.name_jp} /></span>
-        {np.rank && <span className="text-xs text-gray-400">{np.rank}</span>}
-        {target && <span className="text-xs text-gray-400">{target}</span>}
-        {upgrade > 0 && <span className="rounded bg-amber-400/15 px-1.5 text-[11px] text-amber-200">{numbered ? `Upgrade ${upgrade}` : "Upgraded"}</span>}
+        {np.rank && <span className="text-xs sm:text-sm text-gray-400">{np.rank}</span>}
+        {target && <span className="text-xs sm:text-sm text-gray-400">{target}</span>}
+        {upgrade > 0 && <span className="rounded bg-amber-400/15 px-1.5 text-xs sm:text-sm text-amber-200">{numbered ? `Upgrade ${upgrade}` : "Upgraded"}</span>}
         {np.original && <EditedBadge />}
       </p>
       {editing ? (
@@ -1016,13 +1066,13 @@ function NpView({ np, upgrade, numbered }: { np: NoblePhantasm; upgrade: number;
         <>
           {/* Its reading (the game's ruby, e.g. エクスカリバー), and the Japanese name in English mode. */}
           {(np.ruby || np.name_en) && (
-            <p className="text-xs text-gray-500" lang="ja">
+            <p className="text-xs sm:text-sm text-gray-500" lang="ja">
               {lang === "en" && np.name_en ? np.name_jp : ""}
               {np.ruby && np.ruby !== np.name_jp ? `${lang === "en" && np.name_en ? " " : ""}(${np.ruby})` : ""}
             </p>
           )}
-          {(np.type_en || np.type_jp) && <p className="text-xs text-gray-400"><L en={np.type_en} jp={np.type_jp} /></p>}
-          {(detailEn || detailJp) && <p className="text-sm leading-snug text-gray-400"><L en={detailEn} jp={detailJp} /></p>}
+          {(np.type_en || np.type_jp) && <p className="text-xs sm:text-sm text-gray-400"><L en={np.type_en} jp={np.type_jp} /></p>}
+          {(detailEn || detailJp) && <p className="text-sm sm:text-base leading-snug text-gray-400"><L en={detailEn} jp={detailJp} /></p>}
           {editMode && <CorrectTextLink onClick={() => setEditing(true)} />}
         </>
       )}
@@ -1053,17 +1103,17 @@ function EffectsView({ servant, effects, bondCe }: { servant: ServantDetail; eff
     <ul className="grid gap-x-4 gap-y-3 sm:grid-cols-[max-content_1fr]">
       {groups.map(g => (
         <li key={g.traitId} className="contents">
-          <span className="self-start justify-self-start rounded-md bg-rose-400/15 px-2 py-0.5 text-sm font-medium text-rose-100">{g.trait}</span>
+          <span className="self-start justify-self-start rounded-md bg-rose-400/15 px-2 py-0.5 text-sm sm:text-base font-medium text-rose-100">{g.trait}</span>
           <div className="min-w-0 space-y-1 border-b border-white/[0.04] pb-3 sm:border-0 sm:pb-0">
             {g.lines.map((line, i) => (
-              <div key={i} className="flex items-baseline gap-2 text-sm">
-                <span className="w-[6.5rem] shrink-0 text-xs text-gray-500">{SOURCE_LABEL[line.source]}</span>
+              <div key={i} className="flex items-baseline gap-2 text-sm sm:text-base">
+                <span className="w-[6.5rem] shrink-0 text-xs sm:text-sm text-gray-500">{SOURCE_LABEL[line.source]}</span>
                 <span className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-1">
                   <span className="text-gray-200">{line.name}</span>
                   {line.kinds.map(k => (
-                    <span key={k} className="rounded bg-white/[0.06] px-1.5 text-xs text-gray-300">{KIND_LABEL[k]}</span>
+                    <span key={k} className="rounded bg-white/[0.06] px-1.5 text-xs sm:text-sm text-gray-300">{KIND_LABEL[k]}</span>
                   ))}
-                  {line.forAllies && <span className="rounded bg-emerald-400/10 px-1.5 text-xs text-emerald-200">allies too</span>}
+                  {line.forAllies && <span className="rounded bg-emerald-400/10 px-1.5 text-xs sm:text-sm text-emerald-200">allies too</span>}
                 </span>
               </div>
             ))}
@@ -1083,8 +1133,8 @@ function BondCeView({ ce, art, servantName }: { ce: BondCeInfo; art: (path: stri
         ? <img src={art(ce.face_path)} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-lg bg-white/[0.04]" />
         : <div className="h-14 w-14 shrink-0 rounded-lg bg-white/[0.05]" />}
       <div className="min-w-0 space-y-0.5">
-        <p className="text-sm font-medium text-white"><L en={ce.name_en} jp={ce.name_jp} /> <span className="text-xs font-normal text-gray-500">#{ce.collection_no}</span></p>
-        {(ce.detail_en || ce.detail_jp) && <p className="text-sm leading-snug text-gray-400"><L en={text(ce.detail_en)} jp={text(ce.detail_jp)} /></p>}
+        <p className="text-sm sm:text-base font-medium text-white"><L en={ce.name_en} jp={ce.name_jp} /> <span className="text-xs sm:text-sm font-normal text-gray-500">#{ce.collection_no}</span></p>
+        {(ce.detail_en || ce.detail_jp) && <p className="text-sm sm:text-base leading-snug text-gray-400"><L en={text(ce.detail_en)} jp={text(ce.detail_jp)} /></p>}
       </div>
     </div>
   );

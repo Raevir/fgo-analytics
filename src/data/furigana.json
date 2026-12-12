@@ -75,10 +75,6 @@
     "reading": "か",
     "meaning": "section"
   },
-  "型": {
-    "reading": "かた",
-    "meaning": "type"
-  },
   "顔": {
     "reading": "かお",
     "meaning": "face"
@@ -379,10 +375,6 @@
     "reading": "せ|かい",
     "meaning": "world"
   },
-  "中": {
-    "reading": "なか",
-    "meaning": "inside"
-  },
   "乙女": {
     "reading": "おと|め",
     "meaning": "maiden; young girl"
@@ -435,10 +427,6 @@
     "reading": "い|ぶき",
     "meaning": "Ibuki"
   },
-  "使い": {
-    "reading": "つかい",
-    "meaning": "user"
-  },
   "信力": {
     "reading": "しん|りょく",
     "meaning": "power of faith"
@@ -487,10 +475,6 @@
     "reading": "ぜん|たい",
     "meaning": "all"
   },
-  "八野": {
-    "reading": "や|の",
-    "meaning": "Eight Fields"
-  },
   "兮": {
     "reading": "けい",
     "meaning": "(exclamatory particle)"
@@ -523,10 +507,6 @@
     "reading": "ぼん|ち",
     "meaning": "ordinary wisdom"
   },
-  "刃": {
-    "reading": "やいば",
-    "meaning": "blade"
-  },
   "刻": {
     "reading": "こく",
     "meaning": "moment"
@@ -542,10 +522,6 @@
   "劇場": {
     "reading": "げき|じょう",
     "meaning": "theater"
-  },
-  "力": {
-    "reading": "ちから",
-    "meaning": "force"
   },
   "力抜山": {
     "reading": "りき|ばつ|ざん",
@@ -699,10 +675,6 @@
     "reading": "じ|ごく",
     "meaning": "hell"
   },
-  "城": {
-    "reading": "じょう",
-    "meaning": "castle"
-  },
   "境界": {
     "reading": "きょう|かい",
     "meaning": "border; boundary"
@@ -714,10 +686,6 @@
   "夏休み": {
     "reading": "なつ|やす|み",
     "meaning": "summer vacation"
-  },
-  "夜闇": {
-    "reading": "よ|やみ",
-    "meaning": "dead of night"
   },
   "夢": {
     "reading": "ゆめ",
@@ -762,14 +730,6 @@
   "太歳": {
     "reading": "たい|さい",
     "meaning": "Grand Duke Jupiter (Taisui)"
-  },
-  "女": {
-    "reading": "おんな",
-    "meaning": "female"
-  },
-  "女性": {
-    "reading": "おんな",
-    "meaning": "woman"
   },
   "妄想": {
     "reading": "もう|そう",
@@ -822,10 +782,6 @@
   "宝典": {
     "reading": "ほう|てん",
     "meaning": "thesaurus"
-  },
-  "宮": {
-    "reading": "きゅう",
-    "meaning": "palace"
   },
   "宵闇": {
     "reading": "よい|やみ",
@@ -1035,17 +991,9 @@
     "reading": "あわ|れみ|たまえ",
     "meaning": "have mercy on me"
   },
-  "憤怒": {
-    "reading": "ふん|ぬ",
-    "meaning": "fury; rage"
-  },
   "憤炎": {
     "reading": "ふん|えん",
     "meaning": "raging flames"
-  },
-  "我": {
-    "reading": "われ",
-    "meaning": "I"
   },
   "戴冠式": {
     "reading": "たい|かん|しき",
@@ -1147,10 +1095,6 @@
     "reading": "ひる|ね",
     "meaning": "nap"
   },
-  "時": {
-    "reading": "とき",
-    "meaning": "time"
-  },
   "曲": {
     "reading": "きょく",
     "meaning": "song"
@@ -1214,10 +1158,6 @@
   "檻": {
     "reading": "おり",
     "meaning": "cage"
-  },
-  "歌": {
-    "reading": "うた",
-    "meaning": "song"
   },
   "歓喜": {
     "reading": "かん|き",
@@ -1443,10 +1383,6 @@
     "reading": "もう|しゅう|げき",
     "meaning": "Ferocious Assault"
   },
-  "獣": {
-    "reading": "じゅう",
-    "meaning": "beast"
-  },
   "獲得": {
     "reading": "かく|とく",
     "meaning": "gain"
@@ -1454,10 +1390,6 @@
   "王": {
     "reading": "おう",
     "meaning": "King"
-  },
-  "冠": {
-    "reading": "かん",
-    "meaning": "crown"
   },
   "王勇": {
     "reading": "おう|ゆう",
@@ -1539,10 +1471,6 @@
     "reading": "かみ",
     "meaning": "god"
   },
-  "神威": {
-    "reading": "かむ|い",
-    "meaning": "divine might"
-  },
   "神性": {
     "reading": "しん|せい",
     "meaning": "Divinity"
@@ -1599,10 +1527,6 @@
     "reading": "ぼう|し",
     "meaning": "spun thread"
   },
-  "終": {
-    "reading": "しゅう",
-    "meaning": "end"
-  },
   "終局": {
     "reading": "しゅう|きょく",
     "meaning": "end; final stage"
@@ -1650,10 +1574,6 @@
   "羽扇": {
     "reading": "う|せん",
     "meaning": "Feather Fan"
-  },
-  "者": {
-    "reading": "もの",
-    "meaning": "person"
   },
   "耐性": {
     "reading": "たいせい",
@@ -1754,10 +1674,6 @@
   "覇道剣": {
     "reading": "は|どう|けん",
     "meaning": "tyrannical blade"
-  },
-  "角": {
-    "reading": "つの",
-    "meaning": "horn"
   },
   "解除": {
     "reading": "かい|じょ",
@@ -1923,10 +1839,6 @@
     "reading": "さと|み",
     "meaning": "Satomi (family name)"
   },
-  "重光": {
-    "reading": "じゅう|こう",
-    "meaning": "profound brilliance"
-  },
   "重機動": {
     "reading": "じゅう|き|どう",
     "meaning": "heavy mobile"
@@ -2046,10 +1958,6 @@
   "響け": {
     "reading": "ひびけ",
     "meaning": "resound (imperative)"
-  },
-  "頭上": {
-    "reading": "とう|じょう",
-    "meaning": "on the head; overhead"
   },
   "駆ける": {
     "reading": "か|ける",
@@ -2183,10 +2091,6 @@
     "reading": "せんとう",
     "meaning": "battle"
   },
-  "戦": {
-    "reading": "いくさ",
-    "meaning": "war"
-  },
   "語らい": {
     "reading": "かたらい",
     "meaning": "talk"
@@ -2198,14 +2102,6 @@
   "十": {
     "reading": "じゅう",
     "meaning": "ten"
-  },
-  "歩": {
-    "reading": "ぽ",
-    "meaning": "step"
-  },
-  "殺": {
-    "reading": "ころせ",
-    "meaning": "murder"
   },
   "一人": {
     "reading": "ひとり",
@@ -2263,10 +2159,6 @@
     "reading": "りくとう",
     "meaning": null
   },
-  "兵法": {
-    "reading": "へいほう",
-    "meaning": "art of war"
-  },
   "陣地": {
     "reading": "じんち",
     "meaning": "encampment"
@@ -2299,17 +2191,9 @@
     "reading": "しんぺん",
     "meaning": "miracle"
   },
-  "生": {
-    "reading": "なま",
-    "meaning": "raw"
-  },
   "銃": {
     "reading": "じゅう",
     "meaning": "gun"
-  },
-  "陽": {
-    "reading": "よう",
-    "meaning": "day"
   },
   "落ちる": {
     "reading": "おちる",
@@ -2346,10 +2230,6 @@
   "心眼": {
     "reading": "しんがん",
     "meaning": "the mind's eye"
-  },
-  "撃剣": {
-    "reading": "げきけん",
-    "meaning": "fencing"
   },
   "矯捷": {
     "reading": "矯捷",
@@ -2395,18 +2275,6 @@
     "reading": "であう",
     "meaning": "to meet (by chance)"
   },
-  "陰陽": {
-    "reading": "おんみょう",
-    "meaning": "cosmic dual forces"
-  },
-  "魚": {
-    "reading": "さかな",
-    "meaning": "fish"
-  },
-  "透": {
-    "reading": "とう",
-    "meaning": "transparent"
-  },
   "化": {
     "reading": "か",
     "meaning": "change to ..."
@@ -2443,10 +2311,6 @@
     "reading": "すず",
     "meaning": "bell (often globular)"
   },
-  "如き": {
-    "reading": "ごとき",
-    "meaning": "like"
-  },
   "女神": {
     "reading": "めがみ",
     "meaning": "goddess"
@@ -2454,14 +2318,6 @@
   "核": {
     "reading": "かく",
     "meaning": "stone (of a fruit)"
-  },
-  "焦": {
-    "reading": "こげ",
-    "meaning": "focus"
-  },
-  "骨": {
-    "reading": "こつ",
-    "meaning": "bone"
   },
   "牡丹": {
     "reading": "ぼたん",
@@ -2474,10 +2330,6 @@
   "英主": {
     "reading": "えいしゅ",
     "meaning": "great ruler"
-  },
-  "女帝": {
-    "reading": "じょてい",
-    "meaning": "empress"
   },
   "燕青": {
     "reading": "えんせい",
@@ -2699,10 +2551,6 @@
     "reading": "こわ",
     "meaning": "to be broken"
   },
-  "音": {
-    "reading": "おと",
-    "meaning": "sound"
-  },
   "霹靂": {
     "reading": "へき|れき",
     "meaning": "thunder"
@@ -2719,10 +2567,6 @@
     "reading": "そう",
     "meaning": "report to the emperor"
   },
-  "八幡": {
-    "reading": "はちまん",
-    "meaning": "Hachiman (god of war)"
-  },
   "祈願": {
     "reading": "きがん",
     "meaning": "prayer (for something)"
@@ -2730,10 +2574,6 @@
   "大妖": {
     "reading": "たいよう",
     "meaning": "great demon"
-  },
-  "射": {
-    "reading": "しゃ",
-    "meaning": "archery"
   },
   "貫": {
     "reading": "ぬき",
@@ -2759,17 +2599,9 @@
     "reading": "ふた|つ",
     "meaning": "two"
   },
-  "玉": {
-    "reading": "たま",
-    "meaning": "ball"
-  },
   "撃ちて": {
     "reading": "う|ちて",
     "meaning": "shooter"
-  },
-  "候": {
-    "reading": "そうろう",
-    "meaning": "season"
   },
   "刺し": {
     "reading": "さし",
@@ -2807,10 +2639,6 @@
     "reading": "こわ",
     "meaning": "to be broken"
   },
-  "極": {
-    "reading": "きょく",
-    "meaning": "pole"
-  },
   "破魔": {
     "reading": "は|ま",
     "meaning": "exorcism"
@@ -2834,10 +2662,6 @@
   "无二": {
     "reading": "无二",
     "meaning": null
-  },
-  "打": {
-    "reading": "うち",
-    "meaning": "dozen"
   },
   "優雅": {
     "reading": "ゆう|が",

@@ -1,8 +1,13 @@
 // Furigana for the Japanese text, from the hand-made dictionary (src/data/furigana.json: 744 terms
-// with readings and meanings). Longest match first, as in the old app. A reading split with "|"
-// gives each character its own (送り仮名 stay plain): "新しい" → 新(あたら) し い.
+// with readings and meanings) and the one generated from the game's texts (furigana-words.json,
+// scripts/furigana-texts.mjs: each word already split, `parts`); the hand-made one wins. Longest
+// match first, as in the old app. A reading split with "|" gives each character its own (送り仮名
+// stay plain): "新しい" → 新(あたら) し い.
 export interface DictEntry {
-  reading: string;
+  /** Hand-made: the reading, split with "|". */
+  reading?: string;
+  /** Generated: the word as [text, reading?] pieces, each kanji with its own reading. */
+  parts?: [string, string?][];
   /** Null in the dictionary for names (e.g. 彦斎). */
   meaning?: string | null;
 }
@@ -17,7 +22,7 @@ export type FuriganaIndex = Map<string, [string, DictEntry][]>;
 export function buildIndex(dict: Record<string, DictEntry>): FuriganaIndex {
   const index: FuriganaIndex = new Map();
   for (const [term, entry] of Object.entries(dict)) {
-    if (!term || !entry?.reading) continue;
+    if (!term || !(entry?.reading || entry?.parts)) continue;
     const first = term[0];
     index.set(first, [...(index.get(first) ?? []), [term, entry]]);
   }
@@ -45,14 +50,16 @@ export function segment(text: string, index: FuriganaIndex): Segment[] {
       continue;
     }
     const [term, entry] = match;
-    const reading = entry.reading;
     const meaning = entry.meaning ?? undefined;
     i += term.length;
     if (KANA.test(term)) {
       plain(term);
       continue;
     }
-    for (const piece of align(term, reading)) {
+    const pieces = entry.parts && entry.parts.map(p => p[0]).join("") === term
+      ? entry.parts.map(([text, reading]) => ({ text, reading: reading ?? null }))
+      : align(term, entry.reading ?? "");
+    for (const piece of pieces) {
       if (piece.reading === null) plain(piece.text);
       else out.push({ base: piece.text, reading: piece.reading, meaning });
     }

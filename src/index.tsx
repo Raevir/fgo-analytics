@@ -47,7 +47,7 @@ function Notice({ title, children }: { title: string; children?: React.ReactNode
   return (
     <div className="mt-6 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5">
       <h2 className="font-semibold text-white">{title}</h2>
-      {children && <div className="mt-1 text-sm leading-relaxed text-gray-400">{children}</div>}
+      {children && <div className="mt-1 text-sm sm:text-base leading-relaxed text-gray-400">{children}</div>}
     </div>
   );
 }
@@ -76,7 +76,7 @@ function Tabs({ page, onGo }: { page: Page; onGo: (page: Page) => void }) {
           type="button"
           aria-current={page === t.page ? "page" : undefined}
           onClick={() => onGo(t.page)}
-          className={`h-9 rounded-lg px-3 text-sm font-medium transition-colors
+          className={`h-9 rounded-lg px-3 text-sm sm:text-base font-medium transition-colors
             ${page === t.page ? "bg-white/[0.1] text-white" : "text-gray-400 hover:bg-white/[0.05] hover:text-gray-200"}`}
         >
           {t.label}
@@ -231,7 +231,7 @@ function FgoScreen({ account, host, path }: ModuleProps) {
         <h1 className="pt-6 text-[28px] font-semibold tracking-tight text-white sm:pt-10">FGO</h1>
       )}
 
-      {state.status === "loading" && <p className="mt-2 text-sm text-gray-400">Loading servants…</p>}
+      {state.status === "loading" && <p className="mt-2 text-sm sm:text-base text-gray-400">Loading servants…</p>}
 
       {state.status === "error" && <Notice title="Couldn't load the servants">{state.message}</Notice>}
 
@@ -256,7 +256,7 @@ function FgoScreen({ account, host, path }: ModuleProps) {
 
       {state.status === "ready" && state.servants.length > 0 && page === "servants" && (
         // The search, in view while scrolling (below the hub's bar on phones).
-        <div className="sticky top-(--hub-top) z-10 -mx-4 flex items-center gap-3 border-b border-white/[0.06] bg-[#020618]/90 px-4 py-2 backdrop-blur">
+        <div className="sticky top-(--hub-top) z-10 -mx-4 flex items-center gap-3 border-b border-white/[0.06] bg-[#020618]/90 px-4 py-2 backdrop-blur sm:top-8 sm:pt-6">
           <SearchField value={options.search} onChange={search => changeOptions({ ...options, search })} />
           <span className="shrink-0 text-sm text-gray-400 tabular-nums sm:text-base">{shown.length} shown</span>
         </div>
@@ -296,7 +296,7 @@ function FgoScreen({ account, host, path }: ModuleProps) {
                 hoverCards={!phone}
               />
             ) : (
-              <p className="py-10 text-center text-sm text-gray-400">No servants match.</p>
+              <p className="py-10 text-center text-sm sm:text-base text-gray-400">No servants match.</p>
             )}
           </div>
         </>

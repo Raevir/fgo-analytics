@@ -46,6 +46,10 @@ src/data/skillTextPlacement.json  where a skill's numbers go in its text, for sk
 scripts/sync-atlas.mjs  brings the game data in from Atlas Academy (run by hand)
 scripts/atlas.mjs       how Atlas's data maps onto the tables, values included (tested:
                         scripts/atlas.test.mjs)
+scripts/furigana.mjs    servant names' furigana split per kanji, by the EDRDG's dictionaries
+                        (tested: scripts/furigana.test.mjs); my corrections in NAME_FURIGANA_FIXES
+scripts/furigana-report.mjs  every name's furigana on one page, the ones to check first:
+                        `npm run furigana-report` (writes .cache/furigana-report.html)
 scripts/preview-skills.mjs  a servant's skills and Noble Phantasms with their values, straight from
                         Atlas (nothing written): `node scripts/preview-skills.mjs <number>`
 ```
@@ -83,7 +87,11 @@ hub's Supabase project, so the app never calls Atlas itself:
 - Japanese text from JP, Atlas's number placeholders filled in; English from NA (official) where
   released, otherwise Atlas's community translations of names; JP-only effect text stays
   Japanese (my corrections can give it English: they're mine, and a sync never touches them);
-- faces, portraits and skill icons, shrunk to WebP and stored in the `fgo-art` bucket.
+- faces, portraits and skill icons, shrunk to WebP and stored in the `fgo-art` bucket;
+- each Japanese name's reading (Atlas's `ruby`), split over its kanji for furigana with the
+  dictionaries of the [EDRDG](https://www.edrdg.org) (JMdict, JMnedict and KANJIDIC2, under
+  [their licence](https://www.edrdg.org/edrdg/licence.html), CC BY-SA 4.0), as split by
+  [JmdictFurigana](https://github.com/Doublevil/JmdictFurigana); downloaded once into `.cache/dict/`.
 
 Set-up, once: copy `.env.example` to `.env` and fill in the project's **secret** key (it writes the
 game data, which signed-in users can only read); the project's URL comes from the hub's `.env`.

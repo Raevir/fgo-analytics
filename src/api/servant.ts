@@ -105,6 +105,8 @@ export interface ServantDetail {
   collection_no: number;
   name_jp: string;
   name_en: string | null;
+  /** The Japanese name split for furigana per kanji: [text, reading?] covering it; null without kanji, or until synced. */
+  name_furigana: [string, string?][] | null;
   class_name: string;
   rarity: number;
   attribute: string;
@@ -159,7 +161,7 @@ export async function loadServant(supabase: SupabaseClient, collectionNo: number
   if (error) fail(error);
   if (!servant) return null;
 
-  const [skills, nps, traits] = await Promise.all([
+  const [skills, nps, traits, reading] = await Promise.all([
     supabase
       .from("fgo_servant_skills")
       .select("kind, slot, priority, cond_ascension, cond_quest_id, fgo_skills(id, name_jp, name_en, ruby, detail_jp, detail_en, cooldown, icon_path, effect_values)")
@@ -173,6 +175,9 @@ export async function loadServant(supabase: SupabaseClient, collectionNo: number
       .from("fgo_servant_traits")
       .select("fgo_traits(id, name_en)")
       .eq("servant_id", servant.id),
+    // On its own, so the sheet shows the name without furigana rather than failing where the
+    // column isn't there yet (migration 20261212140000_fgo_servant_name_furigana.sql).
+    supabase.from("fgo_servants").select("name_furigana").eq("id", servant.id).maybeSingle(),
   ]);
   if (skills.error) fail(skills.error);
   if (nps.error) fail(nps.error);
@@ -182,6 +187,7 @@ export async function loadServant(supabase: SupabaseClient, collectionNo: number
   const traitRows = traits.data as unknown as { fgo_traits: { id: number; name_en: string } }[];
   return {
     ...servant,
+    name_furigana: reading.error ? null : (reading.data as { name_furigana: [string, string?][] | null } | null)?.name_furigana ?? null,
     active: groupSlots(skillRows, "active"),
     append: groupSlots(skillRows, "append"),
     passive: skillRows.filter(r => r.kind === "passive").sort((a, b) => a.slot - b.slot).map(r => r.fgo_skills),

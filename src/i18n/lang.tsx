@@ -1,9 +1,9 @@
 // The module's language: English (the default) or Japanese with furigana. F1 switches while the
 // module is open, as in the old app; the filters have it too (phones have no F1). Remembered
-// on the device. The furigana dictionary loads the first time Japanese is shown.
+// on the device. The furigana dictionaries load the first time Japanese is shown.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Lang } from "../servants/filter";
-import { buildIndex, segment, type FuriganaIndex } from "./furigana";
+import { buildIndex, segment, type DictEntry, type FuriganaIndex, type Segment } from "./furigana";
 
 const LANG_KEY = "fgo:lang";
 
@@ -21,7 +21,9 @@ function savedLang(): Lang {
 }
 
 let dictionary: Promise<FuriganaIndex> | null = null;
-const loadDictionary = () => (dictionary ??= import("../data/furigana.json").then(m => buildIndex(m.default)));
+// The words generated from the game's texts, with my hand-made ones over them.
+const loadDictionary = () => (dictionary ??= Promise.all([import("../data/furigana-words.json"), import("../data/furigana.json")])
+  .then(([words, hand]) => buildIndex({ ...(words.default as unknown as Record<string, DictEntry>), ...hand.default })));
 
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(savedLang);
@@ -56,6 +58,22 @@ export function LangProvider({ children }: { children: ReactNode }) {
 
 export const useLang = () => useContext(Context);
 
+/**
+ * Plain text and words with their reading over them (60% of the text's size, never under 11px),
+ * and the meaning on hover where the dictionary has one. `spaced`: a hair between words.
+ */
+function Rubies({ parts, spaced = false }: { parts: Segment[]; spaced?: boolean }) {
+  return (
+    <>
+      {parts.map((p, i) => ("text" in p ? <span key={i}>{p.text}</span> : (
+        <ruby key={i} title={p.meaning} className={spaced ? "mx-px" : undefined}>
+          {p.base}<rp>(</rp><rt className="text-[max(0.6em,11px)] font-normal tracking-normal opacity-75">{p.reading}</rt><rp>)</rp>
+        </ruby>
+      )))}
+    </>
+  );
+}
+
 /** Japanese text with furigana over the words the dictionary knows; the meaning on hover. */
 export function JpText({ text }: { text: string }) {
   const { furigana } = useLang();
@@ -63,13 +81,20 @@ export function JpText({ text }: { text: string }) {
   return (
     // Room above each line for the readings, only where there are some.
     <span lang="ja" className={parts.some(p => "base" in p) ? "leading-[2.1]" : undefined}>
-      {parts.map((p, i) => ("text" in p ? <span key={i}>{p.text}</span> : (
-        <ruby key={i} title={p.meaning} className="mx-px">
-          {p.base}<rt className="text-[0.62em] text-current opacity-70">{p.reading}</rt>
-        </ruby>
-      )))}
+      <Rubies parts={parts} spaced />
     </span>
   );
+}
+
+/**
+ * A Japanese name with furigana over each kanji, as the sync split it (`parts`: [text, reading?],
+ * scripts/furigana.mjs). Plain without them, or when they aren't this name (one I've corrected).
+ */
+export function JpName({ text, parts, className }: { text: string; parts: [string, string?][] | null | undefined; className?: string }) {
+  const segments: Segment[] = parts && parts.map(p => p[0]).join("") === text
+    ? parts.map(([base, reading]) => (reading ? { base, reading } : { text: base }))
+    : [{ text }];
+  return <span lang="ja" className={className}><Rubies parts={segments} /></span>;
 }
 
 /**

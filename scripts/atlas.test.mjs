@@ -27,7 +27,7 @@ describe("mapServant: released in NA", () => {
       cards: ["quick", "arts", "arts", "buster", "buster"],
       na_released: true,
       face_path: "servants/100100/face.webp",
-      portrait_path: "servants/100100/portrait.webp",
+      portrait_path: "servants/100100/portrait-512.webp",
     });
     expect(rows.servant.bond_growth.length).toBeGreaterThanOrEqual(10);
   });
@@ -92,7 +92,7 @@ describe("mapServant: released in NA", () => {
   it("lists each image once: face, portrait and every skill icon", () => {
     const paths = rows.images.map(i => i.path);
     expect(paths).toContain("servants/100100/face.webp");
-    expect(paths).toContain("servants/100100/portrait.webp");
+    expect(paths).toContain("servants/100100/portrait-512.webp");
     expect(new Set(paths).size).toBe(paths.length);
     expect(rows.images.find(i => i.kind === "face")?.url).toMatch(/f_1001003\.png$/); // the 4th ascension
   });
@@ -106,6 +106,13 @@ describe("mapServant: JP only", () => {
     expect(rows.skills.every(s => s.detail_en === null)).toBe(true);
     // A name written in Latin letters in JP ("Re/Q B") isn't a translation.
     expect(rows.skills.find(s => s.name_jp === "Re/Q B")?.name_en).toBeNull();
+  });
+
+  it("keeps the name's reading when it has kanji, with the fixes for ones that don't fit", () => {
+    expect(mapServant({ ...rikyuJp, ruby: "ダイナマイトリキュウ" }, null, traits).servant.ruby).toBe("ダイナマイトリキュウ");
+    expect(mapServant({ ...rikyuJp, ruby: "ダイナマイト利休" }, null, traits).servant.ruby).toBeNull();
+    expect(mapServant({ ...rikyuJp, collectionNo: 140, ruby: "ダイナマイト利休" }, null, traits).servant.ruby).toBe("ヴラドサンセイ");
+    expect(mapServant({ ...altriaJp, ruby: "アルトリア・ペンドラゴン" }, altriaNa, traits).servant.ruby).toBeNull();
   });
 
   it("keeps Atlas's priority as it is, even when it's as large as an id", () => {

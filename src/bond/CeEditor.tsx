@@ -98,10 +98,8 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
   const title = ce ? `Change ${ce.name_en}` : "Add a bond CE";
   const body = (
     <div className={`space-y-5 ${phone ? "" : "p-6"}`}>
-      {!phone && <h2 className="pr-10 text-lg font-semibold">{title}</h2>}
-
       <section className="space-y-2">
-        <label className="text-xs font-semibold tracking-wide text-gray-400 uppercase" htmlFor="ce-number">CE number</label>
+        <label className="text-xs sm:text-sm font-semibold tracking-wide text-gray-400 uppercase" htmlFor="ce-number">CE number</label>
         <div className="flex gap-2">
           <input
             id="ce-number"
@@ -115,14 +113,14 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
             type="button"
             onClick={look}
             disabled={!number || lookup.status === "loading"}
-            className="h-11 shrink-0 rounded-xl bg-white/[0.08] sm:h-10 px-4 text-sm text-gray-100 hover:bg-white/[0.12] disabled:opacity-40"
+            className="h-11 shrink-0 rounded-xl bg-white/[0.08] sm:h-10 px-4 text-sm sm:text-base text-gray-100 hover:bg-white/[0.12] disabled:opacity-40"
           >
             {lookup.status === "loading" ? "Looking up…" : "Look up on Atlas"}
           </button>
         </div>
-        {lookup.status === "missing" && <p className="text-sm text-rose-300">Atlas has no CE {number}.</p>}
-        {lookup.status === "error" && <p className="text-sm text-rose-300">Couldn't reach Atlas: {lookup.message}</p>}
-        {lookup.status === "found" && lookup.detail && <p className="text-sm text-gray-400" lang="ja">{lookup.detail}</p>}
+        {lookup.status === "missing" && <p className="text-sm sm:text-base text-rose-300">Atlas has no CE {number}.</p>}
+        {lookup.status === "error" && <p className="text-sm sm:text-base text-rose-300">Couldn't reach Atlas: {lookup.message}</p>}
+        {lookup.status === "found" && lookup.detail && <p className="text-sm sm:text-base text-gray-400" lang="ja">{lookup.detail}</p>}
       </section>
 
       <section className="flex items-center gap-3">
@@ -132,20 +130,20 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
         <div className="min-w-0 flex-1 space-y-1">
           <label className="sr-only" htmlFor="ce-name">Name</label>
           <input id="ce-name" value={nameEn} onChange={e => setNameEn(e.target.value)} placeholder="Name" className={input} />
-          {nameJp && <p className="truncate text-xs text-gray-500" lang="ja">{nameJp}</p>}
+          {nameJp && <p className="truncate text-xs sm:text-sm text-gray-500" lang="ja">{nameJp}</p>}
         </div>
       </section>
 
       <section className="flex flex-wrap items-end gap-x-5 gap-y-3">
         <label className="space-y-1">
-          <span className="block text-xs font-semibold tracking-wide text-gray-400 uppercase">Bond</span>
+          <span className="block text-xs sm:text-sm font-semibold tracking-wide text-gray-400 uppercase">Bond</span>
           <span className="flex items-center gap-1.5">
             <input inputMode="numeric" value={bonus} onChange={e => setBonus(Number(e.target.value.replace(/\D/g, "")) || 0)} className="h-10 w-20 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-right text-base text-gray-100 tabular-nums sm:text-sm placeholder:text-gray-500 focus:border-amber-300/60 focus:outline-none" />
-            <span className="text-sm text-gray-400">%</span>
+            <span className="text-sm sm:text-base text-gray-400">%</span>
           </span>
         </label>
         <label className="space-y-1">
-          <span className="block text-xs font-semibold tracking-wide text-gray-400 uppercase">On a support</span>
+          <span className="block text-xs sm:text-sm font-semibold tracking-wide text-gray-400 uppercase">On a support</span>
           <span className="flex items-center gap-1.5">
             <input
               inputMode="numeric"
@@ -154,20 +152,20 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
               onChange={e => { const v = e.target.value.replace(/\D/g, ""); setSupportBonus(v === "" ? null : Number(v)); }}
               className="h-10 w-20 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-right text-base text-gray-100 tabular-nums sm:text-sm placeholder:text-gray-500 focus:border-amber-300/60 focus:outline-none"
             />
-            <span className="text-sm text-gray-400">%</span>
+            <span className="text-sm sm:text-base text-gray-400">%</span>
           </span>
         </label>
         <Switch checked={forAll} onChange={setForAll}>Every servant</Switch>
       </section>
 
       {forAll ? (
-        <p className="text-sm text-gray-400">{fitting === null ? "Counting…" : `Fits all ${fitting} of your servants.`}</p>
+        <p className="text-sm sm:text-base text-gray-400">{fitting === null ? "Counting…" : `Fits all ${fitting} of your servants.`}</p>
       ) : (
       <section className="space-y-2">
-        <h3 className="text-xs font-semibold tracking-wide text-gray-400 uppercase">For servants with</h3>
+        <h3 className="text-xs sm:text-sm font-semibold tracking-wide text-gray-400 uppercase">For servants with</h3>
         {shownGroups.map((group, i) => (
           <div key={i}>
-            {i > 0 && <p className="py-1 text-center text-xs font-semibold text-gray-500 uppercase">and</p>}
+            {i > 0 && <p className="py-1 text-center text-xs sm:text-sm font-semibold text-gray-500 uppercase">and</p>}
             <div className="space-y-2 rounded-xl bg-white/[0.03] p-3">
               {/* Type and pick the group's traits; all or any of them. */}
               <TraitPicker
@@ -183,7 +181,7 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
               />
               {shownGroups.length > 1 && (
                 <div className="flex justify-end">
-                  <button type="button" onClick={() => removeGroup(i)} className="h-11 rounded-lg px-3 text-sm text-rose-300 sm:h-8 hover:bg-rose-500/10">
+                  <button type="button" onClick={() => removeGroup(i)} className="h-11 rounded-lg px-3 text-sm sm:text-base text-rose-300 sm:h-8 hover:bg-rose-500/10">
                     Remove group
                   </button>
                 </div>
@@ -191,10 +189,10 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
             </div>
           </div>
         ))}
-        <button type="button" onClick={addGroup} className="h-11 rounded-lg px-3 text-sm text-amber-200 sm:h-9 hover:bg-white/[0.06]">
+        <button type="button" onClick={addGroup} className="h-11 rounded-lg px-3 text-sm sm:text-base text-amber-200 sm:h-9 hover:bg-white/[0.06]">
           + And another group
         </button>
-        <p className="text-sm text-gray-400">
+        <p className="text-sm sm:text-base text-gray-400">
           {conditions.length > 0 && (fitting === null ? "Counting…" : `Fits ${fitting} of your ${ownedIds.length} servants.`)}
         </p>
       </section>
@@ -202,18 +200,18 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
 
       <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-4">
         {ce && onDelete && (
-          <button type="button" onClick={() => onDelete(ce)} className="h-10 rounded-xl px-3 text-sm text-rose-300 hover:bg-rose-500/10">
+          <button type="button" onClick={() => onDelete(ce)} className="h-10 rounded-xl px-3 text-sm sm:text-base text-rose-300 hover:bg-rose-500/10">
             Delete
           </button>
         )}
-        <button type="button" onClick={onClose} className="ml-auto h-10 rounded-xl px-4 text-sm text-gray-300 hover:bg-white/[0.06]">
+        <button type="button" onClick={onClose} className="ml-auto h-10 rounded-xl px-4 text-sm sm:text-base text-gray-300 hover:bg-white/[0.06]">
           Cancel
         </button>
         <button
           type="button"
           onClick={save}
           disabled={!nameEn.trim()}
-          className="h-10 rounded-xl bg-amber-400/20 px-5 text-sm font-semibold text-amber-100 ring-1 ring-amber-300/60 hover:bg-amber-400/30 disabled:opacity-40"
+          className="h-10 rounded-xl bg-amber-400/20 px-5 text-sm sm:text-base font-semibold text-amber-100 ring-1 ring-amber-300/60 hover:bg-amber-400/30 disabled:opacity-40"
         >
           Save
         </button>

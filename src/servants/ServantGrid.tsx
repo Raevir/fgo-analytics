@@ -1,11 +1,14 @@
 // The servants as face icons, like the game's own list: the class in a corner, a frame in the
-// rarity's colour, my level on the ones I own; the ones I don't are dimmed. On desktop, hovering a
+// rarity's colour, and on the ones I own my level, NP level (from 2) and bond (amber when it waits for a
+// Lantern of Chaldea); the ones I don't are dimmed. On desktop, hovering a
 // face shows the servant's portrait with both names under it, as the old app did.
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { OwnedServant, ServantSummary } from "../api/catalog";
 import { classInfo } from "./classes";
 import { displayName, type Lang } from "./filter";
+import { BondGem } from "../ui/BondCrystal";
+import { isCapped, MAX_BOND } from "../bond/check";
 
 /** The game's frames: bronze for 0-2 stars, silver for 3, gold for 4 and 5. */
 /** My Grand Servant's frame: blue, as the game's. */
@@ -16,6 +19,9 @@ const FRAME = ["ring-amber-800/80", "ring-amber-800/80", "ring-amber-800/80", "r
 const CARD_WIDTH = 288;
 const CARD_HEIGHT = 480;
 const HOVER_DELAY_MS = 180;
+
+/** A badge in a corner of the tile; the corner's rounding and the background come with each one. */
+const BADGE = "absolute rounded-md px-1 text-xs leading-4 font-semibold tabular-nums sm:px-1.5 sm:text-sm sm:leading-5";
 
 interface ServantGridProps {
   servants: ServantSummary[];
@@ -57,7 +63,7 @@ export const ServantGrid = memo(function ServantGrid({ servants, owned, dimMissi
           const mine = owned.get(servant.id);
           const cls = classInfo(servant.class_name);
           const name = displayName(servant, lang);
-          const label = `#${servant.collection_no} ${name}, ${servant.rarity}★ ${cls.name}${mine ? `, level ${mine.level}` : ""}`;
+          const label = `#${servant.collection_no} ${name}, ${servant.rarity}★ ${cls.name}${mine ? `, level ${mine.level}, NP ${mine.np_level}, bond ${mine.bond_level}` : ""}`;
           const Tile = onSelect ? "button" : "div";
           return (
             <li key={servant.id}>
@@ -82,13 +88,24 @@ export const ServantGrid = memo(function ServantGrid({ servants, owned, dimMissi
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <span className="flex h-full items-center justify-center text-xs text-gray-500">#{servant.collection_no}</span>
+                  <span className="flex h-full items-center justify-center text-xs sm:text-sm text-gray-500">#{servant.collection_no}</span>
                 )}
-                <img src={mine?.grand ? cls.grandIcon : cls.icon} alt="" className="absolute top-0.5 left-0.5 h-5 w-5 drop-shadow sm:h-7 sm:w-7" />
+                <img src={mine?.grand ? cls.grandIcon : cls.icon} alt="" className="absolute top-0.5 left-0.5 h-6 w-6 drop-shadow sm:h-8 sm:w-8 min-[120rem]:h-10 min-[120rem]:w-10" />
                 {mine && (
-                  <span className="absolute right-0 bottom-0 rounded-tl-md bg-black/75 px-1 text-[11px] leading-4 font-semibold text-amber-200 tabular-nums sm:px-1.5 sm:text-sm sm:leading-5">
-                    {mine.level}
-                  </span>
+                  <>
+                    {mine.np_level > 1 && (
+                      <span className={`${BADGE} top-0 right-0 rounded-t-none rounded-r-none ${mine.np_level >= 5 ? "bg-amber-400 text-gray-950" : "bg-black/75 text-gray-100"}`}>
+                        NP{mine.np_level}
+                      </span>
+                    )}
+                    <span className={`${BADGE} bottom-0 left-0 flex items-center gap-0.5 rounded-b-none rounded-l-none bg-black/75 ${isCapped(mine, servant.bond_growth) ? "text-amber-300" : mine.bond_level >= MAX_BOND ? "text-emerald-300" : "text-gray-100"}`}>
+                      <BondGem level={Math.max(1, mine.bond_level)} fill={mine.bond_level > 0 ? 100 : 0} prismatic={mine.bond_level > 10} className="size-3 sm:size-4" />
+                      {mine.bond_level}
+                    </span>
+                    <span className={`${BADGE} right-0 bottom-0 rounded-r-none rounded-b-none bg-black/75 text-amber-200`}>
+                      {mine.level}
+                    </span>
+                  </>
                 )}
               </Tile>
             </li>
@@ -123,8 +140,8 @@ function HoverCard({ servant, rect, faceUrl }: { servant: ServantSummary; rect: 
       ) : null}
       <div className="space-y-0.5 px-3 py-2.5">
         <p className="font-semibold text-white">{servant.name_en ?? servant.name_jp}</p>
-        {servant.name_en && <p className="text-sm text-gray-400" lang="ja">{servant.name_jp}</p>}
-        <p className="flex items-center gap-1 pt-0.5 text-xs text-gray-400">
+        {servant.name_en && <p className="text-sm sm:text-base text-gray-400" lang="ja">{servant.name_jp}</p>}
+        <p className="flex items-center gap-1 pt-0.5 text-xs sm:text-sm text-gray-400">
           <img src={cls.icon} alt="" className="h-4 w-4" />
           {cls.name} <span className="text-amber-300">{"★".repeat(servant.rarity) || "0★"}</span>
           <span className="text-gray-500">#{servant.collection_no}</span>

@@ -2,10 +2,11 @@
 // ~500 rows, loaded once).
 import type { OwnedServant, ServantSummary } from "../api/catalog";
 import { classInfo, classKey } from "./classes";
+import { totalPoints } from "./bond";
 import type { EffectIndex, EffectKind } from "../api/effects";
 
 export type OwnedFilter = "all" | "owned" | "missing";
-export type SortKey = "number" | "rarity" | "class" | "name" | "level";
+export type SortKey = "number" | "rarity" | "class" | "name" | "level" | "np" | "bond";
 export type Lang = "en" | "jp";
 
 export interface ListOptions {
@@ -106,6 +107,11 @@ export function listServants(
     && (o.effective.length === 0 || effectiveBy === null || isEffective(effectiveBy, s.id, o.effective, o.effectiveKinds)));
 
   const byNumber = (a: ServantSummary, b: ServantSummary) => a.collection_no - b.collection_no;
+  const bondRank = (s: ServantSummary) => owned.get(s.id)?.bond_level ?? -1;
+  const bondPoints = (s: ServantSummary) => {
+    const o = owned.get(s.id);
+    return o ? totalPoints(s.bond_growth, o.bond_level, o.bond_points_left) ?? 0 : 0;
+  };
   const compare: Record<SortKey, (a: ServantSummary, b: ServantSummary) => number> = {
     number: byNumber,
     rarity: (a, b) => a.rarity - b.rarity,
@@ -113,6 +119,9 @@ export function listServants(
     name: (a, b) => displayName(a, lang).localeCompare(displayName(b, lang), lang === "jp" ? "ja" : "en"),
     // Servants I don't own sort below level 1.
     level: (a, b) => (owned.get(a.id)?.level ?? 0) - (owned.get(b.id)?.level ?? 0),
+    np: (a, b) => (owned.get(a.id)?.np_level ?? 0) - (owned.get(b.id)?.np_level ?? 0),
+    // Below bond 0; within a level, the one with more points toward the next first.
+    bond: (a, b) => bondRank(a) - bondRank(b) || bondPoints(a) - bondPoints(b),
   };
   const sign = o.descending ? -1 : 1;
   // Ties by number, always ascending, so the order is stable and predictable.

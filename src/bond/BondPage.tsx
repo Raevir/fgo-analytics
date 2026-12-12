@@ -13,7 +13,9 @@
 // in view, the list on the right.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Account, HostServices } from "@reavir/module-contract";
-import { Switch } from "@reavir/ui";
+import { IconToggle, Switch } from "@reavir/ui";
+import lantern from "../assets/items/lantern.png";
+import { BondGem } from "../ui/BondCrystal";
 import type { OwnedServant, ServantSummary } from "../api/catalog";
 import {
   createBondCes, DEFAULT_BOND_SETTINGS, deleteBondCe, listBondCes, loadBondSettings, lookUpCe, saveBondSettings, updateBondCe,
@@ -291,19 +293,19 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
         </button>
       </h2>
       {loadError && (
-        <p className="text-sm text-rose-300">
+        <p className="text-sm sm:text-base text-rose-300">
           Couldn't load your bond CEs: {loadError}
         </p>
       )}
       {!loadError && ces === null && <p className="text-sm text-gray-400 sm:text-base">Loading…</p>}
       {ces !== null && ces.length === 0 && (
         <div className="space-y-3 rounded-xl bg-white/[0.03] p-4">
-          <p className="text-sm text-gray-300">No bond CEs yet.</p>
+          <p className="text-sm sm:text-base text-gray-300">No bond CEs yet.</p>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={addStarters} className="h-11 rounded-xl bg-amber-400/20 px-4 text-sm font-semibold text-amber-100 ring-1 ring-amber-300/60 hover:bg-amber-400/30 sm:h-10">
+            <button type="button" onClick={addStarters} className="h-11 rounded-xl bg-amber-400/20 px-4 text-sm sm:text-base font-semibold text-amber-100 ring-1 ring-amber-300/60 hover:bg-amber-400/30 sm:h-10">
               Add the old app's seven
             </button>
-            <button type="button" onClick={() => setEditing("new")} className="h-11 rounded-xl bg-white/[0.06] px-4 text-sm text-gray-100 hover:bg-white/[0.1] sm:h-10">
+            <button type="button" onClick={() => setEditing("new")} className="h-11 rounded-xl bg-white/[0.06] px-4 text-sm sm:text-base text-gray-100 hover:bg-white/[0.1] sm:h-10">
               Add a CE
             </button>
           </div>
@@ -335,14 +337,14 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
               type="button"
               onClick={() => setEditing(ce)}
               title={`Change ${ce.name_en}`}
-              className="flex items-center gap-2 rounded-xl bg-white/[0.04] py-1 pr-3 pl-1 text-left text-sm text-gray-200 hover:bg-white/[0.08]"
+              className="flex items-center gap-2 rounded-xl bg-white/[0.04] py-1 pr-3 pl-1 text-left text-sm sm:text-base text-gray-200 hover:bg-white/[0.08]"
             >
               <CeIcon ce={ce} className="h-8 w-8" />
               <span className="max-w-40 truncate"><L en={ce.name_en} jp={ce.name_jp} /></span>
-              {ce.cost !== null && <span className="text-xs text-gray-500 tabular-nums">{ce.cost}</span>}
+              {ce.cost !== null && <span className="text-xs sm:text-sm text-gray-500 tabular-nums">{ce.cost}</span>}
             </button>
           ))}
-          <button type="button" onClick={() => setEditing("new")} className="h-10 rounded-xl px-3 text-sm text-amber-200 hover:bg-white/[0.06]">
+          <button type="button" onClick={() => setEditing("new")} className="h-10 rounded-xl px-3 text-sm sm:text-base text-amber-200 hover:bg-white/[0.06]">
             + Add a CE
           </button>
         </div>
@@ -370,7 +372,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
       <div className="space-y-1.5 border-t border-white/[0.06] pt-3">
         <p className={HEADING}>Excluded</p>
         {excludedServants.length === 0 ? (
-          <p className="text-xs text-gray-500 sm:text-sm">None</p>
+          <p className="text-xs text-gray-500 sm:text-base">None</p>
         ) : (
           <div className="flex flex-wrap gap-1.5">
             {excludedServants.map(s => (
@@ -422,21 +424,25 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
   const list = (
     <section className="space-y-3" aria-label="My servants">
       {/* The search stays in view while scrolling, below the hub's bar on phones. */}
-      <div className="sticky top-(--hub-top) z-10 -mx-4 flex items-center gap-3 border-b border-white/[0.06] bg-[#020618]/90 px-4 py-2 backdrop-blur xl:top-0 xl:mx-0 xl:rounded-b-xl xl:px-0">
+      <div className="sticky top-(--hub-top) z-10 -mx-4 flex items-center gap-3 border-b border-white/[0.06] bg-[#020618]/90 px-4 py-2 backdrop-blur sm:top-8 sm:pt-6 xl:mx-0 xl:rounded-b-xl xl:px-0">
         <SearchField value={search} onChange={setSearch} label="Find a servant" />
         <span className="shrink-0 text-sm text-gray-400 tabular-nums sm:text-base">
           {searching ? `${shownRows.length} found` : <>{rows.length} in the running{hiddenCount > 0 && <span className="hidden sm:inline">, {hiddenCount} filtered out</span>}</>}
         </span>
       </div>
-      <div className="flex flex-wrap gap-x-6">
-        <Switch className="sm:text-base" checked={filter.hideMax} onChange={hideMax => setFilter({ ...filter, hideMax })}>Hide bond {MAX_BOND}</Switch>
-        <Switch className="sm:text-base" checked={filter.hideCapped} onChange={hideCapped => setFilter({ ...filter, hideCapped })}>No Lantern of Chaldea</Switch>
+      <div className="flex gap-2">
+        <IconToggle label={`Hide bond ${MAX_BOND}`} pressed={filter.hideMax} onChange={hideMax => setFilter({ ...filter, hideMax })}>
+          <BondGem level={11} fill={100} prismatic className="size-6 sm:size-7" />
+        </IconToggle>
+        <IconToggle label="No Lantern of Chaldea" pressed={filter.hideCapped} onChange={hideCapped => setFilter({ ...filter, hideCapped })}>
+          <img src={lantern} alt="" className="size-7 sm:size-8" />
+        </IconToggle>
       </div>
 
       {owned.size === 0 ? (
         <p className="text-sm text-gray-400 sm:text-base">No servants of yours yet.</p>
       ) : traitError ? (
-        <p className="text-sm text-rose-300">Couldn't load the traits: {traitError}</p>
+        <p className="text-sm sm:text-base text-rose-300">Couldn't load the traits: {traitError}</p>
       ) : !traitData ? (
         <p className="text-sm text-gray-400 sm:text-base">Loading traits…</p>
       ) : shownRows.length === 0 ? (
@@ -469,7 +475,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
       {ces !== null && ces.length > 0 ? (
         <div className="space-y-5 xl:grid xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] xl:items-start xl:gap-8 xl:space-y-0 2xl:grid-cols-[minmax(0,32rem)_minmax(0,1fr)]">
           {/* Wide screens: stays in view while the list scrolls. */}
-          <div className="space-y-5 xl:sticky xl:top-4 xl:max-h-[calc(100dvh-2rem)] xl:overflow-y-auto xl:overscroll-contain xl:pr-1">
+          <div className="space-y-5 xl:sticky xl:top-12 xl:max-h-[calc(100dvh-4rem)] xl:overflow-y-auto xl:overscroll-contain xl:pr-1">
             {cesSection}
             {setup}
             {partySection}
@@ -535,9 +541,9 @@ function ServantRow({ row, ces, inParty, phone, lang, faceUrl, onSelect, onPin, 
         <span className="min-w-0">
           <span className="flex items-baseline gap-2">
             <span className="truncate text-sm text-gray-100 sm:text-base">{name}</span>
-            {inParty && <span className="shrink-0 rounded bg-sky-400/15 px-1.5 text-[11px] text-sky-200 sm:text-xs">In party</span>}
+            {inParty && <span className="shrink-0 rounded bg-sky-400/15 px-1.5 text-xs text-sky-200 sm:text-sm">In party</span>}
           </span>
-          <span className="block text-xs text-gray-400 tabular-nums sm:text-sm">
+          <span className="block text-xs text-gray-400 tabular-nums sm:text-base">
             Bond {o.bond_level}
             {isCapped(o, servant.bond_growth) ? " · needs a Lantern" : o.bond_level < MAX_BOND && o.bond_points_left > 0 ? ` · ${o.bond_points_left.toLocaleString()} to go` : ""}
             <span className="text-gray-600"> · cost {servant.cost}</span>
@@ -605,7 +611,7 @@ function PartyView({ parties, picked, onPick, phone, rows, ces, listedCes, ceByI
           <span className="flex items-center gap-1.5" aria-hidden>
             {parties.map((_, i) => <span key={i} className={`h-1.5 rounded-full transition-all ${i === picked ? "w-4 bg-sky-300" : "w-1.5 bg-white/20"}`} />)}
           </span>
-          <span className="text-sm font-semibold text-gray-200 tabular-nums">{picked + 1} / {parties.length}</span>
+          <span className="text-sm sm:text-base font-semibold text-gray-200 tabular-nums">{picked + 1} / {parties.length}</span>
         </div>
       )}
 
@@ -642,7 +648,7 @@ function PartyView({ parties, picked, onPick, phone, rows, ces, listedCes, ceByI
               <CeIcon ce={ce} className="size-8 sm:size-9" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm text-gray-100 sm:text-base">{ce.name_en}</span>
-                <span className="block text-xs text-gray-400 sm:text-sm">{used ? "Fits" : "Unused · fits"} {n}</span>
+                <span className="block text-xs text-gray-400 sm:text-base">{used ? "Fits" : "Unused · fits"} {n}</span>
               </span>
               <span className={`shrink-0 text-sm font-semibold tabular-nums sm:text-base ${total > 0 ? "text-emerald-300" : "text-gray-600"}`}>+{total}%</span>
             </li>
@@ -691,7 +697,7 @@ function Combinations({ parties, picked, onPick, ceById, costLimit }: {
               </span>
               <span className="shrink-0 text-right tabular-nums">
                 <span className="block text-sm font-semibold text-emerald-300 sm:text-base">+{p.score}%</span>
-                <span className="block text-xs text-gray-500 sm:text-sm">{p.cost}/{costLimit}</span>
+                <span className="block text-xs text-gray-500 sm:text-base">{p.cost}/{costLimit}</span>
               </span>
             </button>
           </li>
@@ -705,7 +711,7 @@ function Combinations({ parties, picked, onPick, ceById, costLimit }: {
 function Stat({ label, value, of, strong = false }: { label: string; value: string; of?: number; strong?: boolean }) {
   return (
     <div className={`min-w-0 rounded-lg px-3 py-2 ${strong ? "bg-emerald-400/10 ring-1 ring-emerald-300/30" : "bg-white/[0.04]"}`}>
-      <dt className="truncate text-xs font-semibold tracking-wide text-gray-400 uppercase">{label}</dt>
+      <dt className="truncate text-xs sm:text-sm font-semibold tracking-wide text-gray-400 uppercase">{label}</dt>
       <dd className={`truncate font-semibold tabular-nums ${strong ? "text-3xl text-emerald-300 2xl:text-4xl" : "text-2xl text-gray-100 2xl:text-3xl"}`}>
         {value}{of !== undefined && <span className="text-base font-normal text-gray-500 2xl:text-lg">/{of}</span>}
       </dd>
@@ -768,5 +774,5 @@ function RowButton({ label, pressed, onClick, children }: { label: string; press
 function CeIcon({ ce, className }: { ce: BondCe; className: string }) {
   return ce.face_url
     ? <img src={ce.face_url} alt="" loading="lazy" className={`${className} shrink-0 rounded-md bg-white/[0.04]`} />
-    : <span className={`${className} flex shrink-0 items-center justify-center rounded-md bg-white/[0.08] text-xs text-gray-300`}>{ce.name_en[0]}</span>;
+    : <span className={`${className} flex shrink-0 items-center justify-center rounded-md bg-white/[0.08] text-xs sm:text-sm text-gray-300`}>{ce.name_en[0]}</span>;
 }

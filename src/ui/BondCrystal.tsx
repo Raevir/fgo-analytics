@@ -129,7 +129,7 @@ export function BondGems({ level, progress, onPick, size = "h-5 w-5", bigSize = 
   const bigGem = <BondGem level={10} fill={pastTenReached ? 100 : 0} prismatic className={bigSize} />;
   // Where the big gem leads while picking; kept (invisible) otherwise, so the height stays.
   const caption = (
-    <span className={`min-w-12 text-center text-[10px] text-gray-400 tabular-nums ${onPick ? "" : "invisible"}`} aria-hidden={!onPick}>
+    <span className={`min-w-12 text-center text-xs sm:text-sm text-gray-400 tabular-nums ${onPick ? "" : "invisible"}`} aria-hidden={!onPick}>
       {showPastTen ? "1–10" : "11–16"}
     </span>
   );

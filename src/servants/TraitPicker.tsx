@@ -84,7 +84,7 @@ export function TraitPicker({ selected, onToggle, mode, onMode, traits, error, o
                 type="button"
                 onClick={e => { e.stopPropagation(); onToggle(id); }}
                 aria-label={`Remove ${byId.get(id)?.name ?? "trait"}`}
-                className={`flex items-center gap-1 rounded-lg px-2 py-0.5 text-sm ring-1 ${TONE[tone]}`}
+                className={`flex items-center gap-1 rounded-lg px-2 py-0.5 text-sm sm:text-base ring-1 ${TONE[tone]}`}
               >
                 {byId.get(id)?.name ?? "…"} <span aria-hidden className="opacity-70">×</span>
               </button>
@@ -113,10 +113,10 @@ export function TraitPicker({ selected, onToggle, mode, onMode, traits, error, o
               role="listbox"
               className="absolute inset-x-0 top-full z-30 mt-1 max-h-72 overflow-y-auto overscroll-contain rounded-xl border border-white/10 bg-gray-900 py-1 shadow-2xl"
             >
-              {error && <li className="px-3 py-2 text-sm text-rose-300">Couldn't load the traits: {error}</li>}
-              {!error && traits === null && <li className="px-3 py-2 text-sm text-gray-400">Loading traits…</li>}
+              {error && <li className="px-3 py-2 text-sm sm:text-base text-rose-300">Couldn't load the traits: {error}</li>}
+              {!error && traits === null && <li className="px-3 py-2 text-sm sm:text-base text-gray-400">Loading traits…</li>}
               {traits !== null && shown.length === 0 && (
-                <li className="px-3 py-2 text-sm text-gray-500">{query ? `No trait matches "${query}".` : "Every trait is chosen."}</li>
+                <li className="px-3 py-2 text-sm sm:text-base text-gray-500">{query ? `No trait matches "${query}".` : "Every trait is chosen."}</li>
               )}
               {shown.map((t, i) => (
                 <li
@@ -126,10 +126,10 @@ export function TraitPicker({ selected, onToggle, mode, onMode, traits, error, o
                   onPointerDown={e => e.preventDefault()}
                   onClick={() => pick(t)}
                   onMouseEnter={() => setHighlight(i)}
-                  className={`flex cursor-pointer items-center justify-between gap-3 px-3 py-1.5 text-sm ${i === highlight ? "bg-white/[0.08] text-white" : "text-gray-300"}`}
+                  className={`flex cursor-pointer items-center justify-between gap-3 px-3 py-1.5 text-sm sm:text-base ${i === highlight ? "bg-white/[0.08] text-white" : "text-gray-300"}`}
                 >
                   <span className="truncate">{t.name}</span>
-                  <span className="text-xs text-gray-500 tabular-nums">{t.count}</span>
+                  <span className="text-xs sm:text-sm text-gray-500 tabular-nums">{t.count}</span>
                 </li>
               ))}
             </ul>
@@ -151,7 +151,7 @@ export function ModeSwitch({ mode, onMode }: { mode: "all" | "any"; onMode: (mod
           type="button"
           aria-pressed={mode === m}
           onClick={() => onMode(m)}
-          className={`h-8 rounded-lg px-2.5 text-sm ${mode === m ? "bg-white/[0.12] text-white" : "text-gray-400 hover:text-gray-200"}`}
+          className={`h-8 rounded-lg px-2.5 text-sm sm:text-base ${mode === m ? "bg-white/[0.12] text-white" : "text-gray-400 hover:text-gray-200"}`}
         >
           {m === "all" ? "All" : "Any"}
         </button>

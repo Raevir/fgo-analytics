@@ -20,6 +20,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
 import { branchSkillIds, mapCe, mapEffects, mapServant, playable, traitName, triggeredSkillIds } from "./atlas.mjs";
+import { dictionaryFiles, loadDictionaries, nameFurigana } from "./furigana.mjs";
 
 const API = "https://api.atlasacademy.io";
 const USER_AGENT = "rae-hub-sync (personal FGO tracker)";
@@ -81,10 +82,10 @@ async function atlasJson(path, region, hash) {
 
 // ---- Images ---------------------------------------------------------------------------------------
 
-/** Sizes kept: small enough for a list of hundreds, sharp enough for a phone's screen. */
+/** Sizes kept: faces and icons small enough for a list of hundreds; portraits as the game has them (512 × 724). */
 const SHRINK = {
   face: sharp => sharp.resize(128, 128, { fit: "cover" }).webp({ quality: 82 }),
-  portrait: sharp => sharp.resize({ width: 384, withoutEnlargement: true }).webp({ quality: 78 }),
+  portrait: sharp => sharp.webp({ quality: 86 }),
   skill: sharp => sharp.resize(96, 96, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 85 }),
 };
 
@@ -225,6 +226,17 @@ for (const basic of targets) {
 // Everything to write, each row once (skills and traits are shared between servants).
 const byId = rows => [...new Map(rows.map(row => [row.id, row])).values()];
 const servants = mapped.map(m => m.servant);
+
+// Furigana per kanji for the names (furigana.mjs; the dictionaries are downloaded once, into .cache/dict/).
+const withKanji = servants.filter(s => s.ruby);
+const dict = withKanji.length ? loadDictionaries(await dictionaryFiles(new URL("dict/", cacheRoot), url => politeFetch(url, "image")), withKanji.map(s => s.name_jp)) : null;
+const toReview = [];
+for (const servant of servants) {
+  const split = servant.ruby ? nameFurigana(servant, dict) : null;
+  servant.name_furigana = split?.parts ?? null;
+  if (split?.review.length) toReview.push(`#${servant.collection_no} ${servant.name_jp}`);
+}
+if (toReview.length) console.log(`\nFurigana to review (npm run furigana-report): ${toReview.join(", ")}`);
 const skills = byId(mapped.flatMap(m => m.skills));
 const traits = byId(mapped.flatMap(m => m.traits));
 const ces = byId(mapped.flatMap(m => m.ces));

@@ -21,6 +21,25 @@ export function traitName(key) {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+/**
+ * Name readings (katakana) where Atlas's doesn't fit the name, so its furigana can't be placed: none,
+ * just part of it, or more than it (scripts/furigana.mjs). By collection number.
+ */
+export const RUBY_FIXES = {
+  37: "ショカツコウメイ・エルメロイニセイ",
+  140: "ヴラドサンセイ",
+  241: "シバイ・ライネス",
+  289: "アビゲイル・ウィリアムズ・ナツ",
+  385: "アメノマジョトネリコ",
+};
+
+/** The Japanese name's reading, for its furigana: only for a name with kanji in it. */
+function nameRuby(jp) {
+  const name = jp.originalName ?? jp.name;
+  if (!/[\u3400-\u9fff\u3005]/.test(name)) return null;
+  return RUBY_FIXES[jp.collectionNo] ?? (jp.ruby && jp.ruby !== name ? jp.ruby : null);
+}
+
 /** The English name: official if NA has it, else the community's if it differs from the JP one. */
 function english(jpEn, na) {
   if (na?.name) return { name_en: na.name, name_en_source: "official" };
@@ -78,7 +97,8 @@ export function mapServant(jp, na, namedTraits, triggered = {}) {
   const naNps = new Map((na?.noblePhantasms ?? []).map(np => [np.id, np]));
 
   const facePath = `servants/${jp.id}/face.webp`;
-  const portraitPath = `servants/${jp.id}/portrait.webp`;
+  // Full size (512 × 724): a new name, so nothing keeps showing the smaller one from its cache.
+  const portraitPath = `servants/${jp.id}/portrait-512.webp`;
   const faceUrl = lastAscension(jp.extraAssets?.faces);
   const portraitUrl = lastAscension(jp.extraAssets?.charaGraph);
 
@@ -86,6 +106,7 @@ export function mapServant(jp, na, namedTraits, triggered = {}) {
     id: jp.id,
     collection_no: jp.collectionNo,
     name_jp: jp.originalName ?? jp.name,
+    ruby: nameRuby(jp),
     ...english(jp, na),
     class_name: jp.className,
     rarity: jp.rarity,

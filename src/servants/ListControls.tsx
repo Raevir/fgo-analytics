@@ -3,7 +3,7 @@
 // in a sheet from a Filters button. Both pages use them: the servant grid, and the bond CE page
 // (where they decide who may be in the party). Each page has its own search field (SearchField):
 // it only finds, and isn't part of the filters.
-import { useCallback, useState } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import { BottomSheet, CustomSelect, PullDownPanel, type SelectOption } from "@reavir/ui";
 import type { Trait } from "../api/traits";
 import { useLang } from "../i18n/lang";
@@ -15,7 +15,7 @@ import { KIND_LABEL } from "./effects";
 const CLASS_OPTIONS: SelectOption[] = CLASSES.map(c => ({ key: c.key, name: c.name, icon: c.icon }));
 const RARITY_OPTIONS: SelectOption<number>[] = [5, 4, 3, 2, 1, 0].map(r => ({ key: r, name: `${r}★` }));
 const OWNED_OPTIONS: SelectOption<OwnedFilter>[] = [
-  { key: "all", name: "Owned and missing" },
+  { key: "all", name: "Owned or not" },
   { key: "owned", name: "Owned" },
   { key: "missing", name: "Missing" },
 ];
@@ -29,6 +29,8 @@ const SORT_OPTIONS: SelectOption<SortKey>[] = [
   { key: "class", name: "By class" },
   { key: "name", name: "By name" },
   { key: "level", name: "By level" },
+  { key: "np", name: "By NP level" },
+  { key: "bond", name: "By bond" },
 ];
 const ORDER_OPTIONS: SelectOption<"asc" | "desc">[] = [
   { key: "asc", name: "Ascending" },
@@ -56,7 +58,10 @@ export interface FilterProps {
   onWantData: () => void;
 }
 
-/** The dropdowns, in the calendar's grid: four across from 640px, two on phones. */
+/**
+ * The dropdowns in four groups (who, traits, effects, how they're listed): side by side in two
+ * columns from 768px, one under another on phones.
+ */
 export function FilterBar({ options, onChange, countLabel, traits, traitError, targets, effectIndex, effectError }: Omit<FilterProps, "onWantData">) {
   const { lang, setLang } = useLang();
   const set = (patch: Partial<ListOptions>) => onChange({ ...options, ...patch });
@@ -76,7 +81,8 @@ export function FilterBar({ options, onChange, countLabel, traits, traitError, t
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="grid w-full gap-3 md:grid-cols-2">
+        <FilterGroup title="Servants">
         <CustomSelect
           multiple
           label="Classes"
@@ -102,7 +108,9 @@ export function FilterBar({ options, onChange, countLabel, traits, traitError, t
           onChange={v => set({ owned: (v as OwnedFilter | null) ?? "all" })}
           className="col-span-1"
         />
+        </FilterGroup>
 
+        <FilterGroup title="Traits">
         <CustomSelect<number>
           multiple
           label="Traits"
@@ -119,14 +127,9 @@ export function FilterBar({ options, onChange, countLabel, traits, traitError, t
           onChange={v => set({ traitMode: (v as "all" | "any" | null) ?? "all" })}
           className="col-span-1"
         />
-        <CustomSelect<"en" | "jp">
-          label="Language"
-          options={LANG_OPTIONS}
-          value={lang}
-          onChange={v => v && setLang(v as "en" | "jp")}
-          className="col-span-1"
-        />
+        </FilterGroup>
 
+        <FilterGroup title="Effects">
         <CustomSelect<number>
           multiple
           label="Effective against"
@@ -145,7 +148,9 @@ export function FilterBar({ options, onChange, countLabel, traits, traitError, t
           onChange={v => set({ effectiveKinds: list(v) })}
           className="col-span-2"
         />
+        </FilterGroup>
 
+        <FilterGroup title="Order and language">
         <CustomSelect<SortKey>
           label="Sort"
           options={SORT_OPTIONS}
@@ -160,18 +165,36 @@ export function FilterBar({ options, onChange, countLabel, traits, traitError, t
           onChange={v => v && set({ descending: v === "desc" })}
           className="col-span-1"
         />
+        <CustomSelect<"en" | "jp">
+          label="Language"
+          options={LANG_OPTIONS}
+          value={lang}
+          onChange={v => v && setLang(v as "en" | "jp")}
+          className="col-span-1"
+        />
+        </FilterGroup>
       </div>
 
       {isFiltered(options) && (
         <button
           type="button"
           onClick={() => onChange({ ...DEFAULT_OPTIONS, search: options.search, sort: options.sort, descending: options.descending })}
-          className="h-11 rounded-lg bg-rose-500/15 px-4 text-sm font-medium text-rose-200 ring-1 ring-rose-400/40 hover:bg-rose-500/25 sm:h-9"
+          className="h-11 rounded-lg bg-rose-500/15 px-4 text-sm sm:text-base font-medium text-rose-200 ring-1 ring-rose-400/40 hover:bg-rose-500/25 sm:h-9"
         >
           Reset
         </button>
       )}
-      <span className="ml-auto text-sm text-gray-200 tabular-nums">{countLabel}</span>
+      <span className="ml-auto text-sm sm:text-base text-gray-200 tabular-nums">{countLabel}</span>
+    </div>
+  );
+}
+
+/** A titled box of filters, two dropdowns across. */
+function FilterGroup({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div role="group" aria-label={title} className="min-w-0 space-y-2 rounded-xl bg-white/[0.03] p-3 ring-1 ring-white/[0.06]">
+      <h3 className="text-xs sm:text-sm font-semibold tracking-wide text-gray-400 uppercase" aria-hidden>{title}</h3>
+      <div className="grid grid-cols-2 gap-2">{children}</div>
     </div>
   );
 }
@@ -198,7 +221,7 @@ export function PhoneFilters({ onWantData, ...props }: FilterProps) {
       <button
         type="button"
         onClick={() => { onWantData(); setOpen(true); }}
-        className={`flex h-11 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-sm
+        className={`flex h-11 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-sm sm:text-base
           ${active ? "border-amber-300/60 text-amber-100" : "border-white/10 text-gray-200"}`}
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="h-4 w-4" aria-hidden>
