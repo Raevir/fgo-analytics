@@ -27,6 +27,8 @@ import { classKey } from "../servants/classes";
 import { displayName, matchesSearch } from "../servants/filter";
 import { SearchField } from "../servants/ListControls";
 import { NumberField } from "../ui/Stepper";
+import { CeIcon } from "../ui/CeIcon";
+import { createParty, CURRENT_PARTY_KEY, emptySlots } from "../api/parties";
 import { CeEditor } from "./CeEditor";
 import { fits, isCapped, isMaxBond, MAX_BOND, STARTER_CES } from "./check";
 import type { Party, PartyServant } from "./party";
@@ -249,6 +251,20 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
   const [picked, setPicked] = useState(0);
   useEffect(() => setPicked(0), [best.parties]);
   const party = ranked[Math.min(picked, ranked.length - 1)] ?? null;
+
+  // The combination shown, as a new party on the Party tab: its servants in slots 1-5, its CEs on them in turn.
+  const toParty = async () => {
+    if (!party) return;
+    const slots = emptySlots();
+    party.servants.forEach((id, i) => { slots[i] = { servant_id: id, ce_id: party.ces[i] ?? null, support: false }; });
+    try {
+      const made = await createParty(account.supabase, `Bond +${party.score}%`, slots, 0);
+      localStorage.setItem(CURRENT_PARTY_KEY, String(made.id));
+      host.navigate("/m/fgo/party");
+    } catch (error) {
+      host.toast(`Couldn't make the party: ${(error as Error).message}`, "error");
+    }
+  };
   const top = best.parties[0] ?? null;
   const inParty = new Set(party?.servants ?? []);
 
@@ -388,10 +404,17 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
 
   const partySection = traitData && (
     <section className="space-y-2" aria-busy={best.working}>
-      <h2 className={`flex flex-wrap items-baseline gap-x-3 ${HEADING}`}>
-        Best party
-        {best.working && !best.loading && <span className="font-normal tracking-normal text-sky-300/80 normal-case">Updating…</span>}
-      </h2>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <h2 className={`flex flex-wrap items-baseline gap-x-3 ${HEADING}`}>
+          Best party
+          {best.working && !best.loading && <span className="font-normal tracking-normal text-sky-300/80 normal-case">Updating…</span>}
+        </h2>
+        {party && (
+          <button type="button" onClick={() => void toParty()} className="ml-auto h-11 rounded-xl bg-white/[0.06] px-4 text-sm text-gray-100 hover:bg-white/[0.1] sm:h-9 sm:text-base">
+            To party
+          </button>
+        )}
+      </div>
       {best.loading ? (
         <p className="text-sm text-gray-400 sm:text-base">Working out the best party…</p>
       ) : best.empty ? (
@@ -688,10 +711,10 @@ function Combinations({ parties, picked, onPick, ceById, costLimit }: {
                 ${i === picked ? "bg-sky-400/15 ring-1 ring-sky-300/50" : "hover:bg-white/[0.05]"}`}
             >
               <span className="w-6 shrink-0 text-right text-sm text-gray-400 tabular-nums sm:text-base">{ranks[i]}</span>
-              <span className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+              <span className="flex min-w-0 flex-1 flex-wrap items-center gap-1 sm:gap-1.5">
                 {held.map(ce => (
                   <span key={ce.id} title={ce.name_en} className={`rounded-md ${first.has(ce.id) ? "" : "ring-2 ring-amber-300/80"}`}>
-                    <CeIcon ce={ce} className="size-8 2xl:size-9" />
+                    <CeIcon ce={ce} className="size-8 sm:size-11 2xl:size-12" />
                   </span>
                 ))}
               </span>
@@ -771,8 +794,3 @@ function RowButton({ label, pressed, onClick, children }: { label: string; press
   );
 }
 
-function CeIcon({ ce, className }: { ce: BondCe; className: string }) {
-  return ce.face_url
-    ? <img src={ce.face_url} alt="" loading="lazy" className={`${className} shrink-0 rounded-md bg-white/[0.04]`} />
-    : <span className={`${className} flex shrink-0 items-center justify-center rounded-md bg-white/[0.08] text-xs sm:text-sm text-gray-300`}>{ce.name_en[0]}</span>;
-}

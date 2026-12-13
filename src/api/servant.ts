@@ -240,3 +240,9 @@ export async function removeOwned(supabase: SupabaseClient, servantId: number): 
 
 /** Effect text as written, with Atlas's value placeholders ("{{1:Value:m}}") as "X". */
 export const effectText = (text: string | null) => text?.replace(/\{\{[^}]*\}\}/g, "X") ?? null;
+
+/** Just my bond with a servant I own (adding a quest's bond from the Party tab). */
+export async function saveBond(supabase: SupabaseClient, servantId: number, bond: Pick<OwnedServant, "bond_level" | "bond_points_left">): Promise<void> {
+  const { error } = await supabase.from("fgo_owned_servants").update({ ...bond, updated_at: new Date().toISOString() }).eq("servant_id", servantId);
+  if (error) fail(error);
+}

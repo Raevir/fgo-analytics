@@ -13,6 +13,7 @@ import { getTraitData, type TraitData } from "./api/traits";
 import { getEffectData, type EffectData } from "./api/effects";
 import { LangProvider, useLang } from "./i18n/lang";
 import { BondPage } from "./bond/BondPage";
+import { PartyPage } from "./party/PartyPage";
 import { applyServantNames, loadTextEdits, type TextEdit } from "./api/textEdits";
 
 /** My progress on the servant with this number, from the list. */
@@ -52,22 +53,22 @@ function Notice({ title, children }: { title: string; children?: React.ReactNode
   );
 }
 
-type Page = "servants" | "bond";
+type Page = "servants" | "bond" | "party";
 
 /**
- * The module's addresses: "/" the servant list, "/bond" the bond CE check; either followed by
+ * The module's addresses: "/" the servant list, "/bond" the bond CE check, "/party" the parties; any followed by
  * "/servant/<number>" for a servant's sheet over it.
  */
 function route(path: string): { page: Page; sheet: number | null } {
-  const match = /^(\/bond)?(?:\/servant\/(\d+))?\/?$/.exec(path);
+  const match = /^(?:\/(bond|party))?(?:\/servant\/(\d+))?\/?$/.exec(path);
   if (!match) return { page: "servants", sheet: null };
-  return { page: match[1] ? "bond" : "servants", sheet: match[2] ? Number(match[2]) : null };
+  return { page: (match[1] as Page | undefined) ?? "servants", sheet: match[2] ? Number(match[2]) : null };
 }
 
-const PAGE_PATH: Record<Page, string> = { servants: "/m/fgo", bond: "/m/fgo/bond" };
+const PAGE_PATH: Record<Page, string> = { servants: "/m/fgo", bond: "/m/fgo/bond", party: "/m/fgo/party" };
 
 function Tabs({ page, onGo }: { page: Page; onGo: (page: Page) => void }) {
-  const tabs: { page: Page; label: string }[] = [{ page: "servants", label: "Servants" }, { page: "bond", label: "Bond CEs" }];
+  const tabs: { page: Page; label: string }[] = [{ page: "servants", label: "Servants" }, { page: "bond", label: "Bond CEs" }, { page: "party", label: "Party" }];
   return (
     <nav className="flex gap-1" aria-label="FGO">
       {tabs.map(t => (
@@ -279,6 +280,21 @@ function FgoScreen({ account, host, path }: ModuleProps) {
             allowedIds={allowedIds}
           />
         </>
+      )}
+
+      {state.status === "ready" && state.servants.length > 0 && page === "party" && (
+        <PartyPage
+          account={account}
+          host={host}
+          phone={phone}
+          servants={servants}
+          owned={state.owned}
+          traitData={traitData}
+          onWantTraits={wantTraits}
+          faceUrl={faceUrl}
+          onSelect={select}
+          onOwnedChange={ownedChanged}
+        />
       )}
 
       {state.status === "ready" && state.servants.length > 0 && page === "servants" && (

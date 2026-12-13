@@ -38,6 +38,8 @@ src/servants/           the servant list (icon grid, hover card, search, filters
                         filter.ts is tested) and a servant's sheet (ServantSheet.tsx)
 src/i18n/               English / Japanese (F1), furigana from src/data/furigana.json
 src/bond/               the bond CE check: my bond CEs (from Atlas by number) × my servants
+src/party/              the party manager: named parties of six, their synergies, adding a quest's
+                        bond (bondGain.ts: the formula as I set it on the page)
 src/assets/class/       class icons
 src/ui/                 the dialog for desktop, steppers, the bond gems (the bottom sheet, edit
                         button and loading line are the hub's shared @reavir/ui)
