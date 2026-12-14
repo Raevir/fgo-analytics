@@ -45,7 +45,7 @@ export const DEFAULT_OPTIONS: ListOptions = {
 export const isFiltered = (o: ListOptions) =>
   o.classes.length > 0 || o.rarities.length > 0 || o.owned !== "all" || o.traits.length > 0 || o.effective.length > 0;
 
-/** How many filters are on, for the phone's Filters button. */
+/** How many filters are on, for the phone bar's Filters. */
 export const filterCount = (o: ListOptions) =>
   o.classes.length + o.rarities.length + (o.owned !== "all" ? 1 : 0) + o.traits.length + o.effective.length;
 

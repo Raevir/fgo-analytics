@@ -4,9 +4,10 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import type { ModuleProps } from "@reavir/module-contract";
 import { artUrl, isMissingTable, listOwned, listServants, type OwnedServant, type ServantSummary } from "./api/catalog";
-import { DEFAULT_OPTIONS, displayName, listServants as arrange, matchesSearch, type ListOptions } from "./servants/filter";
+import { DEFAULT_OPTIONS, displayName, filterCount, listServants as arrange, matchesSearch, type ListOptions } from "./servants/filter";
 import { ServantGrid } from "./servants/ServantGrid";
-import { DesktopFilters, PhoneFilters, SearchCount, SearchField } from "./servants/ListControls";
+import { DesktopFilters, FilterSheet, SearchCount, SearchField } from "./servants/ListControls";
+import { PhoneNav } from "./ui/PhoneNav";
 import { ServantSheet } from "./servants/ServantSheet";
 import { useIsPhone } from "./ui/useIsPhone";
 import { getTraitData, type TraitData } from "./api/traits";
@@ -55,7 +56,7 @@ function Notice({ title, children }: { title: string; children?: React.ReactNode
   );
 }
 
-type Page = "servants" | "bond" | "party" | "updates";
+export type Page = "servants" | "bond" | "party" | "updates";
 
 /**
  * The module's addresses: "/" the servant list, "/bond" the bond CE check, "/party" the parties,
@@ -159,7 +160,12 @@ function FgoScreen({ account, host, path }: ModuleProps) {
     }
   }, [host, base]);
 
-  const goTo = useCallback((next: Page) => host.navigate(PAGE_PATH[next]), [host]);
+  // The page it's on already: back to its top.
+  const goTo = useCallback((next: Page) => {
+    if (next === page) window.scrollTo({ top: 0, behavior: "smooth" });
+    else host.navigate(PAGE_PATH[next]);
+  }, [host, page]);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const ownedChanged = useCallback((servantId: number, owned: OwnedServant | null) => {
     setState(s => {
@@ -239,7 +245,7 @@ function FgoScreen({ account, host, path }: ModuleProps) {
 
   return (
     // Up to 1440px of content on a 1440 screen; wider screens (to 2560) get up to 1920px.
-    <main className="mx-auto w-full max-w-6xl px-4 pb-[calc(var(--safe-bottom)+2rem)] min-[90rem]:max-w-[90rem] 2xl:px-8 min-[120rem]:max-w-[120rem]">
+    <main className="mx-auto w-full max-w-6xl px-4 pb-[calc(var(--bottom-nav-h,0px)+var(--safe-bottom)+2rem)] min-[90rem]:max-w-[90rem] 2xl:px-8 min-[120rem]:max-w-[120rem]">
       {state.status !== "ready" && (
         <h1 className="pt-6 text-[28px] font-semibold tracking-tight text-white sm:pt-10">FGO</h1>
       )}
@@ -259,20 +265,22 @@ function FgoScreen({ account, host, path }: ModuleProps) {
       {/* Desktop: the filters, for both pages, pulled down from the strip at the top (F2). */}
       {state.status === "ready" && state.servants.length > 0 && !phone && <DesktopFilters {...filterProps} />}
 
-      {state.status === "ready" && state.servants.length > 0 && (
-        // Desktop: below the filters' strip and its chevron.
-        <div className="flex items-center justify-between gap-3 pt-3 sm:pt-12">
-          {/* Phones have no room for a fourth tab beside Filters: a button under them instead. */}
-          <Tabs page={page} onGo={goTo} updates={page === "updates" || (!phone && updates.length > 0) ? updates.length : null} />
-          {phone && page !== "updates" && <PhoneFilters {...filterProps} />}
+      {/* Desktop: the pages as tabs, below the filters' strip and its chevron. Phones: in the bar at the bottom. */}
+      {state.status === "ready" && state.servants.length > 0 && !phone && (
+        <div className="pt-12">
+          <Tabs page={page} onGo={goTo} updates={page === "updates" || updates.length > 0 ? updates.length : null} />
         </div>
       )}
-
-      {state.status === "ready" && phone && page === "servants" && updates.length > 0 && (
-        <button type="button" onClick={() => goTo("updates")} className="mt-3 flex h-11 w-full items-center justify-between rounded-xl bg-sky-400/10 px-4 text-sm font-medium text-sky-100 ring-1 ring-sky-300/30">
-          Game updates<span className="tabular-nums">{updates.length}</span>
-        </button>
+      {phone && (
+        <PhoneNav
+          page={page}
+          onGo={goTo}
+          updates={page === "updates" || updates.length > 0 ? updates.length : null}
+          filters={filterCount(options)}
+          onFilters={() => setFiltersOpen(true)}
+        />
       )}
+      {phone && filtersOpen && <FilterSheet {...filterProps} onClose={() => setFiltersOpen(false)} />}
 
       {state.status === "ready" && state.servants.length > 0 && page === "servants" && (
         // The search, in view while scrolling (below the hub's bar on phones).

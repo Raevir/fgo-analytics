@@ -3,12 +3,12 @@
 // in a sheet from a Filters button. Both pages use them: the servant grid, and the bond CE page
 // (where they decide who may be in the party). Each page has its own search field (SearchField):
 // it only finds, and isn't part of the filters.
-import { useCallback, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { BottomSheet, CustomSelect, PullDownPanel, type SelectOption } from "@reavir/ui";
 import type { Trait } from "../api/traits";
 import { useLang } from "../i18n/lang";
 import { CLASSES } from "./classes";
-import { DEFAULT_OPTIONS, filterCount, isFiltered, type ListOptions, type OwnedFilter, type SortKey } from "./filter";
+import { DEFAULT_OPTIONS, isFiltered, type ListOptions, type OwnedFilter, type SortKey } from "./filter";
 import { DEAL_KINDS, PROTECT_KINDS, type EffectIndex, type EffectKind } from "../api/effects";
 import { KIND_LABEL } from "./effects";
 
@@ -212,29 +212,13 @@ export function DesktopFilters({ onWantData, ...props }: FilterProps) {
   );
 }
 
-/** Phones: a Filters button; the filters in a sheet. */
-export function PhoneFilters({ onWantData, ...props }: FilterProps) {
-  const [open, setOpen] = useState(false);
-  const active = filterCount(props.options);
+/** Phones: the filters in a sheet, opened from the bar at the bottom. */
+export function FilterSheet({ onClose, onWantData, ...props }: FilterProps & { onClose: () => void }) {
+  useEffect(() => { onWantData(); }, [onWantData]);
   return (
-    <>
-      <button
-        type="button"
-        onClick={() => { onWantData(); setOpen(true); }}
-        className={`flex h-11 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-sm sm:text-base
-          ${active ? "border-amber-300/60 text-amber-100" : "border-white/10 text-gray-200"}`}
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="h-4 w-4" aria-hidden>
-          <path d="M4 6h16M7 12h10M10 18h4" />
-        </svg>
-        Filters{active > 0 && <span className="tabular-nums">({active})</span>}
-      </button>
-      {open && (
-        <BottomSheet title="Filters" onClose={() => setOpen(false)} tall>
-          <FilterBar {...props} />
-        </BottomSheet>
-      )}
-    </>
+    <BottomSheet title="Filters" onClose={onClose} tall>
+      <FilterBar {...props} />
+    </BottomSheet>
   );
 }
 

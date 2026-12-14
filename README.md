@@ -120,5 +120,21 @@ values that say something else, rank-ups beside the version they follow, new ser
 never touched by a sync.
 
 It's polite to Atlas: one request at a time with a pause, responses kept in `.cache/<region>-<Atlas
-data version>/` (re-runs fetch nothing new; keep the newest folders, older ones can be deleted), and
+data version>/` (re-runs fetch nothing new; older versions are deleted after a sync), and
 the bulk export files when many servants are needed. Images already stored are skipped. Running it twice changes nothing.
+
+### Every week by itself
+
+On a Windows PC that is on now and then (needs Node 22.9 or newer, this repository inside the hub, `npm install`
+in the hub, and `modules/fgo/.env` with the secret key and `SUPABASE_URL`), once, in PowerShell:
+
+```powershell
+$repo = "C:\path\to\rae-hub"
+$action = New-ScheduledTaskAction -Execute "`"$repo\modules\fgo\scripts\weekly-sync.cmd`""
+$trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Thursday -At 9am
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 2)
+Register-ScheduledTask -TaskName "FGO weekly sync" -Action $action -Trigger $trigger -Settings $settings
+```
+
+What it did is in `.cache/sync.log`. After changes to the sync scripts, pull them there too: an old copy would
+write its older idea of the data.

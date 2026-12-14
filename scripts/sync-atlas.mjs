@@ -22,7 +22,7 @@
 // Politely: one Atlas request at a time with a pause between them, a plain User-Agent, and Atlas's
 // responses kept in .cache/ (by Atlas's data version, so a re-run fetches nothing new). Many
 // servants at once come from Atlas's bulk export files instead of one request each.
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
 import { branchSkillIds, mapCe, mapEffects, mapServant, playable, traitName, triggeredSkillIds } from "./atlas.mjs";
 import { compare, describe, KEYS, OF_SERVANT, otherData, reviewable, sketch } from "./changes.mjs";
@@ -60,12 +60,27 @@ if (only && [...only].some(Number.isNaN)) {
 
 const lastRequest = { api: 0, image: 0 };
 
-async function politeFetch(url, kind) {
+/** Waits (seconds) before asking again when Atlas can't be reached or is busy: it may run unattended. */
+const RETRY_AFTER = [5, 30, 120];
+
+async function politeFetch(url, kind, tries = 0) {
+  const again = async why => {
+    if (tries >= RETRY_AFTER.length) throw new Error(`${why}: ${url}`);
+    console.warn(`  ${why}: trying again in ${RETRY_AFTER[tries]} s`);
+    await new Promise(resolve => setTimeout(resolve, RETRY_AFTER[tries] * 1000));
+    return politeFetch(url, kind, tries + 1);
+  };
   const wait = lastRequest[kind] + PAUSE_MS[kind] - Date.now();
   if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
   lastRequest[kind] = Date.now();
-  const response = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
+  let response;
+  try {
+    response = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
+  } catch (error) {
+    return again(error.cause?.code ?? error.message);
+  }
   if (response.status === 404) return null;
+  if (response.status === 429 || response.status >= 500) return again(String(response.status));
   if (!response.ok) throw new Error(`${response.status} ${response.statusText}: ${url}`);
   return response;
 }
@@ -211,6 +226,11 @@ const saveState = async () => {
     { region: "JP", atlas_hash: jpHash, atlas_timestamp: info.JP.timestamp, synced_at },
     { region: "NA", atlas_hash: naHash, atlas_timestamp: info.NA.timestamp, synced_at },
   ]));
+  // The next run compares with this version: older ones (over 100 MB each) aren't needed any more.
+  const keep = new Set([`JP-${jpHash}`, `NA-${naHash}`]);
+  for (const name of await readdir(cacheRoot)) {
+    if (/^(JP|NA)-[0-9a-f]+$/.test(name) && !keep.has(name)) await rm(new URL(`${name}/`, cacheRoot), { recursive: true, force: true });
+  }
 };
 
 console.log(`${jpList.length} servants in JP, ${naIds.size} in NA; ${targets.length} to look at.`);
