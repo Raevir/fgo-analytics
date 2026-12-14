@@ -1,6 +1,8 @@
 // What Rae Hub shows before opening FGO (its card and navigation entry). Kept apart from the screen,
 // so the hub's start doesn't load the module's code.
 import { CONTRACT_VERSION, defineManifest } from "@reavir/module-contract";
+// The game's own app icon (fate-go.us).
+import image from "./assets/fgo.png";
 
 /** A Command Seal-like crest: outline, 24 x 24, in the colour the hub gives it. */
 function FgoIcon({ className }: { className?: string }) {
@@ -18,6 +20,7 @@ export const manifest = defineManifest({
   name: "FGO",
   description: "Servants, skills and my progress",
   icon: FgoIcon,
+  image,
   accent: "#d4a537",
   contractVersion: CONTRACT_VERSION,
 });
