@@ -97,4 +97,14 @@ describe("Noble Phantasm ranges", () => {
     ]);
     expect(result?.text).toBe("敵全体に強力な攻撃▲ (400%~600%) ＋ 自身のNPをリチャージ (20%~50%)<オーバーチャージで効果アップ>");
   });
+
+  it("puts a count that grows in the text's bracket", () => {
+    // Castoria's Around Caliburn.
+    const guard = [row("party", "Anti-Enforcement DEF", { turns: 3, times: 1, maxTimes: 5 })];
+    expect(textWithNumbers("対粛正防御状態を付与(1回・3ターン)<オーバーチャージで回数アップ>", guard)?.text)
+      .toBe("対粛正防御状態を付与(1~5回・3ターン)<オーバーチャージで回数アップ>");
+    expect(textWithNumbers("Grant Anti-Enforcement Defense (1 time, 3 turns)", guard)?.text)
+      .toBe("Grant Anti-Enforcement Defense (1~5 times, 3 turns)");
+    expect(skillText(guard)).toBe("Party: Anti-Enforcement DEF (1~5x/3T)");
+  });
 });

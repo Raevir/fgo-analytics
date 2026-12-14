@@ -318,6 +318,41 @@ describe("npValues", () => {
       "one enemy: Special attack 150%~200% (by overcharge, against Dragon)",
     ]);
   });
+
+  it("gives how many times an effect works as a range, when overcharge raises that", () => {
+    // Castoria's Around Caliburn.
+    const sv = Count => ({ Rate: 1000, Turn: 3, Count });
+    const guard = most => ({
+      funcType: "addState", funcTargetType: "ptAll", functvals: [],
+      buffs: [{ type: "specialInvincible", name: "Anti-Enforcement DEF", ckOpIndv: [] }],
+      svals: [1, 1, 1, 1, 1].map(sv), svals5: Array(5).fill(most).map(sv),
+    });
+    expect(npValues([guard(5)]).map(valueText)).toEqual(["party: Anti-Enforcement DEF (3 turns, 1~5 times by overcharge)"]);
+    expect(npValues([guard(1)]).map(valueText)).toEqual(["party: Anti-Enforcement DEF (3 turns, 1 time)"]);
+  });
+
+  it("gives a chance as a range, with what raises it, past 100% too", () => {
+    const stun = (levels, overcharged) => ({
+      funcType: "addState", funcTargetType: "enemyAll", functvals: [],
+      buffs: [{ type: "donotAct", name: "Stun", ckOpIndv: [] }],
+      svals: levels.map(Rate => ({ Rate, Turn: 1 })), svals5: [{ Rate: overcharged, Turn: 1 }],
+    });
+    const text = (levels, overcharged) => npValues([stun(levels, overcharged)]).map(valueText)[0];
+    expect(text([600, 600, 600, 600, 600], 1000)).toBe("all enemies: Stun (60%~100% chance by overcharge, 1 turn)");
+    expect(text([500, 650, 725, 763, 800], 500)).toBe("all enemies: Stun (50%~80% chance by NP level, 1 turn)");
+    expect(text([1000, 1000, 1000, 1000, 1000], 2000)).toBe("all enemies: Stun (100%~200% chance by overcharge, 1 turn)");
+    expect(text([600, 600, 600, 600, 600], 600)).toBe("all enemies: Stun (60% chance, 1 turn)");
+    expect(text([1000, 1000, 1000, 1000, 1000], 1000)).toBe("all enemies: Stun (1 turn)");
+  });
+
+  it("says once what an amount and its chance both grow with", () => {
+    const sv = (Rate, Value) => ({ Rate, Value, Turn: 3 });
+    expect(npValues([{
+      funcType: "addState", funcTargetType: "ptAll", functvals: [],
+      buffs: [{ type: "upAtk", name: "ATK Up", ckOpIndv: [] }],
+      svals: [sv(600, 200), sv(800, 400)], svals5: [sv(600, 200)],
+    }]).map(valueText)).toEqual(["party: ATK Up 20%~40% (by NP level, 60%~80% chance, 3 turns)"]);
+  });
 });
 
 describe("fillPlaceholders", () => {

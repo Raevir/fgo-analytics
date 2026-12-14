@@ -526,16 +526,30 @@ function shownFunctions(functions) {
  * @param triggered  skills that buffs trigger, by id (Atlas's `/nice/JP/skill/{id}`); a trigger
  *                   whose skill isn't given is shown without its values.
  * @returns rows: { target, label, value, unit, turns, times, chance, only, against, unknown, from,
- *          max, scales } (`max` and `scales` only for Noble Phantasms: see npValues)
+ *          max, scales } (`max`, `scales`, `maxTimes`, `maxChance` and `chanceScales` only for Noble Phantasms: see npValues)
  */
 export function skillValues(functions, triggered = {}, traitNames = {}) {
   return shownFunctions(functions).flatMap(fn => functionRows(fn, fn.svals?.at(-1) ?? {}, triggered, traitNames));
+}
+
+/** A Noble Phantasm function's chance as a range, when it grows with the NP level or overcharge. */
+function chanceRange(fn) {
+  const from = fn.svals?.[0]?.Rate;
+  // From 0: it doesn't happen at all at 100% overcharge, rather than by chance.
+  if (!(from > 0)) return {};
+  for (const [chanceScales, to] of [["np", fn.svals.at(-1).Rate], ["oc", fn.svals5?.[0]?.Rate]]) {
+    if (to > from) return { chance: from / 10, maxChance: to / 10, chanceScales };
+  }
+  return {};
 }
 
 /**
  * The values of a Noble Phantasm's functions, from NP level 1 at 100% overcharge to the most they
  * reach: `max` is the value at NP level 5 when it grows with the level (damage, mostly), else at
  * 500% overcharge when it grows with that (`scales`: "np" or "oc"; null when it's fixed).
+ * `maxTimes` is how many times it works at 500% overcharge, only when that grows (Castoria's
+ * Anti-Enforcement DEF: 1 to 5). `maxChance` is the same for its chance, with what that grows with
+ * (`chanceScales`); it can pass 100% (a Stun at 80% to 160%: the rest works against resistance).
  */
 export function npValues(functions, triggered = {}, traitNames = {}) {
   return shownFunctions(functions).flatMap(fn => {
@@ -545,7 +559,11 @@ export function npValues(functions, triggered = {}, traitNames = {}) {
       ["np", fn.svals?.at(-1)],
       ["oc", fn.svals5?.[0]],
     ].map(([scales, sv]) => [scales, sv ? functionRows(fn, sv, triggered, traitNames) : []]);
-    return first.map((row, i) => {
+    const overcharged = tops[1][1];
+    const chance = chanceRange(fn);
+    return first.map((one, i) => {
+      const times = overcharged.length === first.length ? overcharged[i].times : null;
+      const row = { ...one, ...chance, ...(one.times && times > one.times ? { maxTimes: times } : {}) };
       for (const [scales, top] of tops) {
         const value = top.length === first.length ? top[i].value : row.value;
         if (value !== row.value && row.value !== null && value !== null) return { ...row, max: value, scales };

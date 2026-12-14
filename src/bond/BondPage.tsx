@@ -6,6 +6,8 @@
 //
 // Who may be in the party: the module's filters (the panel pulled down from the top, or the phone's
 // Filters sheet: the same as the servant grid's), and the page's two hide switches under the search.
+// Which CEs may be used: all of mine but the ones switched off in the party setup; one that's off isn't
+// held by any party, nor shown by the servants.
 // The search only narrows the list (the servants in the running): it never changes the party. The
 // party is worked out in a worker, a moment after the last change (useBestParty.ts).
 //
@@ -49,7 +51,7 @@ interface BondPageProps {
   allowedIds: Set<number>;
 }
 
-/** The hide switches, remembered on the device. */
+/** The hide switches and the CEs switched off, remembered on the device. */
 const FILTER_KEY = "fgo:bond-filter";
 /** Where they were kept before: read once, for the old choice. */
 const OLD_HIDE_KEY = "fgo:bond-hide";
@@ -59,14 +61,16 @@ const SAVE_DELAY_MS = 600;
 interface BondFilter {
   hideMax: boolean;
   hideCapped: boolean;
+  /** My bond CEs (ids) not to be used for now. */
+  offCes: number[];
 }
 
-const DEFAULT_FILTER: BondFilter = { hideMax: true, hideCapped: true };
+const DEFAULT_FILTER: BondFilter = { hideMax: true, hideCapped: true, offCes: [] };
 
 function loadFilter(): BondFilter {
   try {
     const saved = JSON.parse(localStorage.getItem(FILTER_KEY) ?? "null");
-    if (saved) return { hideMax: saved.hideMax ?? true, hideCapped: saved.hideCapped ?? true };
+    if (saved) return { hideMax: saved.hideMax ?? true, hideCapped: saved.hideCapped ?? true, offCes: saved.offCes ?? [] };
     const old = JSON.parse(localStorage.getItem(OLD_HIDE_KEY) ?? "{}");
     return { ...DEFAULT_FILTER, hideMax: old.max ?? true, hideCapped: old.capped ?? true };
   } catch {
@@ -201,7 +205,10 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
   const ownedIds = useMemo(() => [...owned.keys()], [owned]);
   const ceById = useMemo(() => new Map((ces ?? []).map(c => [c.id, c])), [ces]);
 
-  // The CEs each of my servants fits: only when the traits or the CEs change, not on every tap.
+  // The ones that may be used.
+  const usableCes = useMemo(() => (ces ?? []).filter(c => !filter.offCes.includes(c.id)), [ces, filter.offCes]);
+
+  // The CEs each of my servants fits (switched off or not): only when the traits or the CEs change, not on every tap.
   const fitById = useMemo(() => {
     if (!traitData || !ces) return null;
     const map = new Map<number, Set<number>>();
@@ -212,11 +219,12 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
     return map;
   }, [traitData, ces, owned]);
 
-  // Every servant of mine with where it stands. Pinned first, then by how many CEs fit.
+  // Every servant of mine with where it stands. Pinned first, then by how many usable CEs fit.
   const allRows = useMemo((): Row[] => {
     if (!fitById) return [];
     const pinned = new Set(settings.pinned);
     const excluded = new Set(settings.excluded);
+    const usableFit = (r: Row) => usableCes.filter(ce => r.fit.has(ce.id)).length;
     const passes = (s: ServantSummary, o: OwnedServant) =>
       allowedIds.has(s.id)
       && !(filter.hideMax && isMaxBond(o))
@@ -236,14 +244,14 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
           candidate: !isExcluded && (isPinned || passes(servant, o)),
         }];
       })
-      .sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.fit.size - a.fit.size || a.servant.collection_no - b.servant.collection_no);
-  }, [fitById, owned, byId, settings.pinned, settings.excluded, filter, allowedIds]);
+      .sort((a, b) => Number(b.pinned) - Number(a.pinned) || usableFit(b) - usableFit(a) || a.servant.collection_no - b.servant.collection_no);
+  }, [fitById, owned, byId, settings.pinned, settings.excluded, filter, allowedIds, usableCes]);
 
   const rows = useMemo(() => allRows.filter(r => r.candidate), [allRows]);
 
   // The best parties from them (the ten best sets of CEs), worked out in a worker. CEs whose cost isn't known yet count as free until it is.
   const candidates = useMemo((): PartyServant[] | null => (fitById ? rows.map(r => ({ id: r.servant.id, cost: r.servant.cost, fits: r.fit, grand: r.owned.grand })) : null), [fitById, rows]);
-  const partyCes = useMemo(() => (ces ?? []).map(c => ({ id: c.id, cost: c.cost ?? 0, bonus: c.bonus, supportBonus: c.support_bonus ?? c.bonus })), [ces]);
+  const partyCes = useMemo(() => usableCes.map(c => ({ id: c.id, cost: c.cost ?? 0, bonus: c.bonus, supportBonus: c.support_bonus ?? c.bonus })), [usableCes]);
   const pinnedIn = useMemo(() => settings.pinned.filter(id => rows.some(r => r.servant.id === id)), [settings.pinned, rows]);
   const best = useBestParty(candidates, partyCes, settings.cost_limit, { pinned: pinnedIn, grandBattle: settings.grand_battle, support: false });
   // The ones that earn something, best first; one is shown (the best, or the one picked).
@@ -278,8 +286,8 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
   // The CEs worth showing in the list: not those for every servant (Chaldea Lunchtime), nor those
   // whose servants are all of one class (every row of that class has it: nothing to tell apart).
   const listedCes = useMemo(() => {
-    if (!traitData || !ces) return [];
-    return ces.filter(ce => {
+    if (!traitData) return [];
+    return usableCes.filter(ce => {
       if (ce.for_all) return false;
       const classes = new Set<string>();
       for (const s of servants) {
@@ -288,7 +296,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
       }
       return false;
     });
-  }, [traitData, ces, servants]);
+  }, [traitData, usableCes, servants]);
   const hiddenCount = allRows.length - rows.length - settings.excluded.filter(id => owned.has(id)).length;
   const excludedServants = settings.excluded.map(id => byId.get(id)).filter((s): s is ServantSummary => !!s && owned.has(s.id));
 
@@ -368,7 +376,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
     </section>
   );
 
-  // Setup: the cost limit, and who's left out.
+  // Setup: the cost limit, the CEs that may be used, and who's left out.
   const setup = (
     <section className="space-y-3 rounded-xl bg-white/[0.03] p-3 2xl:p-4" aria-label="Party setup">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
@@ -384,6 +392,24 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
         <Switch tone="sky" className="sm:text-base" checked={settings.grand_battle} onChange={grand_battle => changeSettings({ ...settings, grand_battle })}>
           Grand Battle
         </Switch>
+      </div>
+      <div className="space-y-1.5 border-t border-white/[0.06] pt-3">
+        <p className={HEADING}>
+          Allowed CEs
+          <span className="font-normal tracking-normal text-gray-500 normal-case tabular-nums"> · {usableCes.length}/{ces?.length ?? 0}</span>
+        </p>
+        <div className="flex flex-wrap gap-1.5">
+          {(ces ?? []).map(ce => (
+            <IconToggle
+              key={ce.id}
+              label={ce.name_en}
+              pressed={!filter.offCes.includes(ce.id)}
+              onChange={() => setFilter({ ...filter, offCes: toggle(filter.offCes, ce.id) })}
+            >
+              <CeIcon ce={ce} className="size-9 sm:size-8" />
+            </IconToggle>
+          ))}
+        </div>
       </div>
       <div className="space-y-1.5 border-t border-white/[0.06] pt-3">
         <p className={HEADING}>Excluded</p>
@@ -422,7 +448,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
       ) : !top ? (
         <p className="text-sm text-amber-200/80 sm:text-base">The pinned servants alone are over the cost limit (or more than five are pinned).</p>
       ) : !party ? (
-        <p className="text-sm text-gray-400 sm:text-base">No party gets a bond CE bonus with these servants and this cost limit.</p>
+        <p className="text-sm text-gray-400 sm:text-base">No party gets a bond CE bonus with these servants, CEs and cost limit.</p>
       ) : (
         <div className={`transition-opacity ${best.working ? "opacity-60" : ""}`}>
           <PartyView
@@ -435,7 +461,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
             faceUrl={faceUrl}
             lang={lang}
             onSelect={onSelect}
-            ces={ces ?? []}
+            ces={usableCes}
             listedCes={listedCes}
             costLimit={settings.cost_limit}
           />
@@ -602,7 +628,7 @@ function PartyView({ parties, picked, onPick, phone, rows, ces, listedCes, ceByI
   faceUrl: (path: string) => string;
   lang: "en" | "jp";
   onSelect: (servant: ServantSummary) => void;
-  /** All my bond CEs: for the ones for every servant, used or not. */
+  /** My bond CEs that may be used: for the ones for every servant, used or not. */
   ces: BondCe[];
   /** The CEs worth showing by a servant (as in the list). */
   listedCes: BondCe[];

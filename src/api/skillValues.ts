@@ -14,7 +14,7 @@ export interface SkillValue {
   unit: ValueUnit;
   turns: number | null;
   times: number | null;
-  /** A chance below 100%, in percent. */
+  /** A chance below 100%, in percent (or one that grows from 100%: see `maxChance`). */
   chance: number | null;
   /** Only for allies with these traits, e.g. ["Knights Of The Round"]. */
   only: string[];
@@ -30,6 +30,11 @@ export interface SkillValue {
    */
   max?: number | null;
   scales?: "np" | "oc" | null;
+  /** Noble Phantasms: how many times it works at 500% overcharge, when that grows (`times` is at 100%). */
+  maxTimes?: number;
+  /** Noble Phantasms: the chance at its most, when it grows, and with what; can pass 100%. */
+  maxChance?: number;
+  chanceScales?: "np" | "oc";
   /** For a skill that makes you pick an ally: which pick this is for ("If you choose yourself"). */
   branch?: string;
 }
@@ -47,19 +52,36 @@ export function amountText(row: Pick<SkillValue, "value" | "unit" | "max">): str
   return row.max != null && row.max !== row.value ? `${low}~${numberText(row.max, row.unit)}` : low;
 }
 
+const SCALES_TEXT = { np: "by NP level", oc: "by overcharge" };
+
 /** What a range grows with, for the list: "by NP level", "by overcharge". */
 export function scalesText(row: Pick<SkillValue, "max" | "scales">): string {
   if (row.max == null || !row.scales) return "";
-  return row.scales === "np" ? "by NP level" : "by overcharge";
+  return SCALES_TEXT[row.scales];
+}
+
+/** How many times it works: "1", a range "1~5", or "" when it isn't counted. */
+function timesText(row: Pick<SkillValue, "times" | "maxTimes">): string {
+  if (!row.times) return "";
+  return row.maxTimes ? `${row.times}~${row.maxTimes}` : String(row.times);
+}
+
+/** Its chance: "60% chance", a range "60%~100% chance", or "" when it's certain. */
+function chanceText(row: Pick<SkillValue, "chance" | "maxChance">): string {
+  if (!row.chance) return "";
+  return `${row.chance}%${row.maxChance ? `~${row.maxChance}%` : ""} chance`;
 }
 
 /** Turns, times, chance and conditions: "3 turns, only Knights Of The Round". */
 export function notesText(row: SkillValue): string {
+  const scales = scalesText(row);
+  // What the chance grows with, unless the amount's range just said the same.
+  const chanceScales = row.chanceScales ? SCALES_TEXT[row.chanceScales] : "";
   return [
-    scalesText(row),
-    row.chance && `${row.chance}% chance`,
+    scales,
+    row.chance && `${chanceText(row)}${chanceScales && chanceScales !== scales ? ` ${chanceScales}` : ""}`,
     row.turns && `${row.turns} turn${row.turns > 1 ? "s" : ""}`,
-    row.times && `${row.times} time${row.times > 1 ? "s" : ""}`,
+    row.times && `${timesText(row)} time${(row.maxTimes ?? row.times) > 1 ? "s" : ""}${row.maxTimes ? " by overcharge" : ""}`,
     row.only.length > 0 && `only ${row.only.join(", ")}`,
     row.against.length > 0 && `against ${row.against.slice(0, 3).join(", ")}${row.against.length > 3 ? "…" : ""}`,
   ].filter(Boolean).join(", ");
@@ -81,9 +103,9 @@ export function valueText(row: SkillValue): string {
 /** "(1x/3T/60% chance/20%)": times, turns, chance and amount, as appmedia writes them ("(1回/3T/確率60%)"). */
 function bracket(row: SkillValue): string {
   const parts = [
-    row.times && `${row.times}x`,
+    row.times && `${timesText(row)}x`,
     row.turns && `${row.turns}T`,
-    row.chance && `${row.chance}% chance`,
+    chanceText(row),
     amountText(row),
   ].filter(Boolean);
   return parts.length ? ` (${parts.join("/")})` : "";
@@ -94,7 +116,7 @@ function effectText(row: SkillValue): string {
   const only = row.only.length ? `[${row.only.join(", ")}] ` : "";
   const against = row.against.length ? ` vs ${row.against.slice(0, 3).join(", ")}${row.against.length > 3 ? "…" : ""}` : "";
   const inner = row.from.length
-    ? ` (${[row.times && `${row.times}x`, row.turns && `${row.turns}T`].filter(Boolean).join("/")}${row.times || row.turns ? ": " : ""}${[...new Set(row.from.map(r => effectText({ ...r, only: [] })))].join(" & ")})`
+    ? ` (${[row.times && `${timesText(row)}x`, row.turns && `${row.turns}T`].filter(Boolean).join("/")}${row.times || row.turns ? ": " : ""}${[...new Set(row.from.map(r => effectText({ ...r, only: [] })))].join(" & ")})`
     : bracket(row);
   return `${only}${row.label}${against}${inner}${row.unknown ? " (?)" : ""}`;
 }
@@ -165,8 +187,17 @@ function saysAlready(part: string, amount: string): boolean {
   return new RegExp(`(^|[^0-9.])${number.replace(".", "\\.")}(?![0-9.])`).test(part);
 }
 
+/** A count that grows, as a range in the part's bracket: "(1回・3ターン)" -> "(1~5回・3ターン)". */
+function withTimes(part: string, row: SkillValue): string {
+  if (!row.maxTimes) return part;
+  const count = new RegExp(`(?<![0-9.])${row.times}(\\s*)(回|times?)`);
+  return part.replace(DURATION, duration => duration.replace(count, (_, gap: string, unit: string) =>
+    `${timesText(row)}${gap}${unit === "time" ? "times" : unit}`));
+}
+
 /** Puts a number in a part: in its duration bracket ("(3ターン/30%)"), else after it ("(30%)"). */
-function withAmount(part: string, row: SkillValue): string {
+function withAmount(text: string, row: SkillValue): string {
+  const part = withTimes(text, row);
   const amount = partAmount(row);
   // Nothing to add when the text says it already ("スキルのチャージを1進める").
   if (!amount || saysAlready(part, amount)) return part;
