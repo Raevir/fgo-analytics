@@ -62,7 +62,7 @@ export function changedFields(original: TextFields, wanted: TextFields): TextFie
 }
 
 /** The item with my correction in it, and Atlas's text kept in `original`. */
-function withEdit<T extends TextFields & { original?: TextFields }>(item: T, edit: TextEdit | undefined): T {
+export function withEdit<T extends TextFields & { original?: TextFields }>(item: T, edit: TextEdit | undefined): T {
   if (!edit) return item;
   const original: TextFields = { name_jp: item.name_jp, name_en: item.name_en, detail_jp: item.detail_jp, detail_en: item.detail_en };
   const changed = { ...item, original };

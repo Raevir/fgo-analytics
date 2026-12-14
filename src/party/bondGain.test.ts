@@ -31,10 +31,10 @@ describe("bondGain", () => {
     expect(bondGain(1000, party[2], party, false)?.points).toBe(1040);
   });
 
-  it("counts each other bond 15 servant, not itself or the support", () => {
+  it("counts each bond 15 servant, itself too, but not the support", () => {
     const party = [member(3, { bondLevel: 15 }), member(4, { bondLevel: 16 }), member(5), member(2, { support: true, bondLevel: 15 })];
     expect(bondGain(1000, party[2], party, false)?.terms.bond15).toBe(50);
-    expect(bondGain(1000, party[0], party, false)?.terms.bond15).toBe(25);
+    expect(bondGain(1000, party[0], party, false)?.terms.bond15).toBe(50);
   });
 
   it("rounds down after each bracket, and doubles the result with a teapot", () => {
@@ -58,6 +58,7 @@ describe("applyBond", () => {
     expect(applyBond(owned(9, 100), growth, 5000)).toMatchObject({ bond_level: 10, bond_points_left: 1000, added: 100, blocked: null });
     expect(applyBond(owned(10, 1000), growth, 500)).toMatchObject({ bond_level: 10, added: 0, blocked: "lantern" });
     expect(applyBond(owned(10, 1000), growth, 500, true)).toMatchObject({ bond_level: 10, bond_points_left: 500, added: 500 });
+    expect(applyBond(owned(10, 0), growth, 400, true)).toMatchObject({ bond_level: 10, bond_points_left: 600, added: 400 });
     expect(applyBond(owned(16, 0), growth, 500)).toMatchObject({ blocked: "max" });
   });
 });

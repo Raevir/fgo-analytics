@@ -1,30 +1,26 @@
 // Adding a quest's bond to a party (the Party tab): what each servant earns, and where that takes
 // its bond:
-//   base × (1 + front line 20% + support in front 4%) × (1 + bond CEs + event + 25% per other bond 15)
+//   base × (1 + front line 20% + support in front 4%) × (1 + bond CEs + event + 25% per bond 15)
 // rounded down after each bracket, then × 2 with a teapot. There's no official formula; the grouping
 // is AppMedia's (appmedia.jp/fategrandorder/561673: its table of party totals comes out of this) and
 // gives a player's result in the game (x.com/rb2009a/status/2022834258591773023, in the tests). The
 // rounding is one player's account (x.com/Looser90060474/status/1699048514393878939); whether the
-// teapot doubles before or after it is a guess. Either way it's a point or two.
+// teapot doubles before or after it is a guess. Either way it's a point or two. The 25% is a skill
+// each servant gets at bond 15 (Guidance of the Visionary Flames), for the whole party, itself too:
+// Atlas has it aimed at `ptFull`, not `ptOtherFull`.
 import type { OwnedServant } from "../api/catalog";
 import { LOCKED_FROM, MAX_BOND, isCapped } from "../bond/check";
 import { pointsForNext } from "../servants/bond";
 
 export type BonusKey = "front" | "supportFront" | "ce" | "event" | "bond15";
 
-export const BONUS_LABEL: Record<BonusKey, string> = {
-  front: "Front line",
-  supportFront: "Support in front",
-  ce: "Bond CEs",
-  event: "Event",
-  bond15: "Bond 15s",
-};
-export const BONUS_KEYS = Object.keys(BONUS_LABEL) as BonusKey[];
-
 /** In percent. */
 const FRONT = 20;
 const SUPPORT_IN_FRONT = 4;
 const EACH_BOND_15 = 25;
+
+/** The sum, as the window shows it. */
+export const FORMULA = `quest bond × (1 + front ${FRONT}% + support in front ${SUPPORT_IN_FRONT}%) × (1 + ${EACH_BOND_15}% per bond 15 + event + bond CEs) × 2 with a teapot`;
 
 /** One of the party's servants, as the sum needs it. */
 export interface GainMember {
@@ -52,7 +48,7 @@ const more = (points: number, percent: number) => Math.floor(points * (100 + per
 /** What one of the party's servants earns from a quest's `base` bond; null for the support. */
 export function bondGain(base: number, member: GainMember, party: GainMember[], teapot: boolean): Gain | null {
   if (member.support) return null;
-  const bond15s = party.filter(p => !p.support && p.servantId !== member.servantId && p.bondLevel >= 15).length;
+  const bond15s = party.filter(p => !p.support && p.bondLevel >= 15).length;
   const terms: Record<BonusKey, number> = {
     front: member.slot < 3 ? FRONT : 0,
     supportFront: party.some(p => p.support && p.slot < 3) ? SUPPORT_IN_FRONT : 0,
@@ -85,9 +81,11 @@ export function applyBond(o: OwnedServant, growth: number[], points: number, lan
   const unchanged = { bond_level: o.bond_level, bond_points_left: o.bond_points_left, added: 0, levels: 0 };
   if (o.bond_level >= MAX_BOND) return { ...unchanged, blocked: "max" };
   if (growth.length < MAX_BOND) return { ...unchanged, blocked: "no data" };
-  if (isCapped(o, growth) && !lanternUsed) return { ...unchanged, blocked: "lantern" };
+  const capped = isCapped(o, growth);
+  if (capped && !lanternUsed) return { ...unchanged, blocked: "lantern" };
   let level = o.bond_level;
-  let left = o.bond_points_left;
+  // Waiting for a Lantern, all of the level's points are still to go (also when entered as 0).
+  let left = capped ? pointsForNext(growth, level) ?? 0 : o.bond_points_left;
   let rest = points;
   while (rest > 0) {
     if (rest < left) { left -= rest; rest = 0; break; }

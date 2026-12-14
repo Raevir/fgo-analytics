@@ -13,6 +13,9 @@ interface StepperProps {
   hint?: string;
 }
 
+/** How long after a change a `live` field settles. */
+const LIVE_MS = 150;
+
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 
 /** "1090000" as "1 090 000": a space every three digits. */
@@ -20,9 +23,10 @@ const grouped = (digits: string) => digits.replace(/\B(?=(\d{3})+(?!\d))/g, " ")
 
 /**
  * A typed number without buttons, for big numbers (bond points), in groups of three digits while
- * typing too. Settled when the field is left; `disabled` keeps it in place (showing "–").
+ * typing too. Settled when the field is left, or with `live` a moment after each change; `disabled`
+ * keeps it in place (showing "–").
  */
-export function NumberField({ label, hint, value, min, max, onChange, disabled = false }: Omit<StepperProps, "format"> & { disabled?: boolean }) {
+export function NumberField({ label, hint, value, min, max, onChange, disabled = false, live = false }: Omit<StepperProps, "format"> & { disabled?: boolean; live?: boolean }) {
   const [draft, setDraft] = useState<string | null>(null);
   useEffect(() => setDraft(null), [value]);
   const commit = () => {
@@ -31,6 +35,13 @@ export function NumberField({ label, hint, value, min, max, onChange, disabled =
     setDraft(null);
     if (Number.isFinite(n) && clamp(n, min, max) !== value) onChange(clamp(n, min, max));
   };
+  const settle = useRef(commit);
+  settle.current = commit;
+  useEffect(() => {
+    if (!live || !draft) return; // emptied: not a number yet
+    const timer = setTimeout(() => settle.current(), LIVE_MS);
+    return () => clearTimeout(timer);
+  }, [live, draft]);
   // The spaces move as digits come and go: the caret stays after the same digit.
   const input = useRef<HTMLInputElement>(null);
   const caretDigits = useRef<number | null>(null);

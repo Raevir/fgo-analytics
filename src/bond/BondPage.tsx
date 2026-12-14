@@ -260,11 +260,13 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
   useEffect(() => setPicked(0), [best.parties]);
   const party = ranked[Math.min(picked, ranked.length - 1)] ?? null;
 
-  // The combination shown, as a new party on the Party tab: its servants in slots 1-5, its CEs on them in turn.
+  // The combination shown, as a new party on the Party tab: its servants in my five slots, its CEs on them in turn.
   const toParty = async () => {
     if (!party) return;
     const slots = emptySlots();
-    party.servants.forEach((id, i) => { slots[i] = { servant_id: id, ce_id: party.ces[i] ?? null, support: false }; });
+    // Around the support's place.
+    const places = slots.flatMap((s, i) => (s?.support ? [] : [i]));
+    party.servants.forEach((id, i) => { slots[places[i]] = { servant_id: id, ce_id: party.ces[i] ?? null, support: false }; });
     try {
       const made = await createParty(account.supabase, `Bond +${party.score}%`, slots, 0);
       localStorage.setItem(CURRENT_PARTY_KEY, String(made.id));

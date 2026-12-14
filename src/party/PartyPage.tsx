@@ -1,18 +1,19 @@
 // The party manager (/m/fgo/party): my named parties of six, the front line first, one slot of
-// which may hold a friend's support (any servant: no cost, no bond). Each slot shows the servant's
+// which is the friend's support's (any servant, or none picked: no cost, no bond; where it stands and
+// its CE count for the others' bond either way). Each slot shows the servant's
 // portrait with its level, NP, bond and cost, and the bond CE it holds. Portraits and CEs are
 // dragged from slot to slot (mouse, or a long press on touch); a tap on a portrait changes it.
 //
 // Two things to do with a party: see the buffs its members give it (PartyBuffs.tsx), and add a
-// quest's bond to it (bondGain.ts). A best party from the Bond CEs tab comes here
+// quest's bond to it (AddBond.tsx). A best party from the Bond CEs tab comes here
 // with its "To party" button.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Account, HostServices } from "@reavir/module-contract";
-import { BottomSheet, CustomSelect, EditButton, Switch } from "@reavir/ui";
+import { BottomSheet, CustomSelect, EditButton } from "@reavir/ui";
 import type { OwnedServant, ServantSummary } from "../api/catalog";
 import { listBondCes, loadBondSettings, type BondCe } from "../api/bondCes";
 import {
-  createParty, CURRENT_PARTY_KEY, deleteParty, emptySlots, listParties, updateParty,
+  createParty, CURRENT_PARTY_KEY, deleteParty, emptySlots, listParties, updateParty, withSupport,
   type SavedParty, type Slots,
 } from "../api/parties";
 import { loadServant, saveBond, type ServantDetail } from "../api/servant";
@@ -27,8 +28,9 @@ import { ServantGrid } from "../servants/ServantGrid";
 import { BondGem } from "../ui/BondCrystal";
 import { CeIcon } from "../ui/CeIcon";
 import { Dialog } from "../ui/Dialog";
-import { NumberField } from "../ui/Stepper";
-import { applyBond, bondGain, BONUS_KEYS, BONUS_LABEL, type BondResult, type Gain, type GainMember } from "./bondGain";
+import { AddBond } from "./AddBond";
+import type { BondResult } from "./bondGain";
+import type { CeShare, Member } from "./member";
 import { PartyBuffs } from "./PartyBuffs";
 import { useDrag } from "./useDrag";
 
@@ -45,21 +47,9 @@ interface PartyPageProps {
   onOwnedChange: (servantId: number, owned: OwnedServant | null) => void;
 }
 
-/** A filled slot, with what it holds. */
-interface Member {
-  slot: number;
-  servant: ServantSummary;
-  owned: OwnedServant | undefined;
-  ce: BondCe | null;
-  support: boolean;
-}
-
 type DragItem = { kind: "servant" | "ce"; slot: number };
 
 const HEADING = "text-xs font-semibold tracking-wide text-gray-400 uppercase sm:text-sm";
-/** Remembered on the device between quests: the quest's base bond, and my event bonus per servant. */
-const BASE_KEY = "fgo:bond-base";
-const EVENT_KEY = "fgo:bond-event";
 
 const portraitOf = (s: ServantSummary, faceUrl: (path: string) => string) =>
   s.portrait_path ? faceUrl(s.portrait_path) : s.face_path ? faceUrl(s.face_path) : null;
@@ -100,7 +90,7 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
   const byId = useMemo(() => new Map(servants.map(s => [s.id, s])), [servants]);
   const ceById = useMemo(() => new Map(ces.map(c => [c.id, c])), [ces]);
   const members = useMemo((): (Member | null)[] => (party?.slots ?? emptySlots()).map((slot, i) => {
-    const servant = slot && byId.get(slot.servant_id);
+    const servant = slot?.servant_id != null && byId.get(slot.servant_id);
     if (!slot || !servant) return null;
     return { slot: i, servant, owned: owned.get(servant.id), ce: slot.ce_id != null ? ceById.get(slot.ce_id) ?? null : null, support: slot.support };
   }), [party, byId, owned, ceById]);
@@ -108,14 +98,24 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
 
   // What the party costs: my servants and their CEs (a support's costs nothing).
   const cost = filled.reduce((n, m) => n + (m.support ? 0 : m.servant.cost + (m.ce?.cost ?? 0)), 0);
-  /** The bond the party's CEs give a member, in percent: each CE it fits; the support's at its support rate. */
-  const ceFor = useCallback((m: Member) => {
+  const supportAt = party?.slots.findIndex(s => s?.support) ?? -1;
+  // The CEs the party holds, the support's too (with or without a servant), each once.
+  const held = useMemo(() => {
+    const map = new Map<number, { ce: BondCe; percent: number }>();
+    for (const slot of party?.slots ?? []) {
+      const ce = slot?.ce_id != null && ceById.get(slot.ce_id);
+      if (!slot || !ce) continue;
+      const percent = slot.support ? ce.support_bonus ?? ce.bonus : ce.bonus;
+      map.set(ce.id, { ce, percent: (map.get(ce.id)?.percent ?? 0) + percent });
+    }
+    return [...map.values()].sort((a, b) => a.ce.position - b.ce.position);
+  }, [party, ceById]);
+  /** The bond each of them gives a member, in percent. */
+  const cesFor = useCallback((m: Member): CeShare[] => {
     const traits = traitData?.byServant.get(m.servant.id);
-    return filled.reduce((n, holder) => {
-      if (!holder.ce || !fits(traits, holder.ce.conditions, holder.ce.for_all)) return n;
-      return n + (holder.support ? holder.ce.support_bonus ?? holder.ce.bonus : holder.ce.bonus);
-    }, 0);
-  }, [filled, traitData]);
+    return held.map(({ ce, percent }) => ({ ce, percent: fits(traits, ce.conditions, ce.for_all) ? percent : 0 }));
+  }, [held, traitData]);
+  const ceFor = (m: Member) => cesFor(m).reduce((n, c) => n + c.percent, 0);
 
   // Each member in full, for the buffs (loaded once each).
   useEffect(() => {
@@ -194,17 +194,16 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
   }, [party, setSlots]);
   const { dragging, bind } = useDrag<DragItem>(onDrop);
 
-  const pick = (slot: number, servant: ServantSummary, support: boolean) => {
+  const pick = (slot: number, servant: ServantSummary) => {
     if (!party) return;
-    // One support: picking another one here empties the old one's slot.
-    const slots = party.slots.map((s, i) => (support && s?.support && i !== slot ? null : s));
-    slots[slot] = { servant_id: servant.id, ce_id: party.slots[slot]?.ce_id ?? null, support };
-    setSlots(slots);
+    const had = party.slots[slot];
+    setSlots(party.slots.map((s, i) => (i === slot ? { servant_id: servant.id, ce_id: had?.ce_id ?? null, support: !!had?.support } : s)));
     setPicking(null);
   };
   const clear = (slot: number) => {
     if (!party) return;
-    setSlots(party.slots.map((s, i) => (i === slot ? null : s)));
+    // The support's place stays, without a servant; a party of six of mine gets one where there's room now.
+    setSlots(withSupport(party.slots.map((s, i) => (i !== slot ? s : s?.support ? { ...s, servant_id: null } : null))));
     setPicking(null);
   };
   const setCe = (slot: number, ceId: number | null) => {
@@ -241,11 +240,14 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
 
   const options = parties.map(p => ({ key: p.id, name: p.name }));
   const takenIds = new Set(filled.filter(m => !m.support).map(m => m.servant.id));
+  const ceOf = (i: number) => { const id = party?.slots[i]?.ce_id; return id != null ? ceById.get(id) ?? null : null; };
   const slotCard = (i: number) => (
     <SlotCard
       key={i}
       index={i}
       member={members[i]}
+      support={i === supportAt}
+      ce={ceOf(i)}
       over={dragging?.over === `slot-${i}` && dragging.item.slot !== i}
       lifted={dragging?.item.slot === i ? dragging.item.kind : null}
       bind={bind}
@@ -333,9 +335,12 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
 
       {/* What's being dragged, under the finger or pointer. */}
       {dragging && party && (() => {
-        const m = members[dragging.item.slot];
-        if (!m) return null;
-        const src = dragging.item.kind === "servant" ? portraitOf(m.servant, faceUrl) : m.ce?.face_url;
+        const { slot, kind } = dragging.item;
+        const m = members[slot];
+        const src = kind === "ce" ? ceOf(slot)?.face_url : m && portraitOf(m.servant, faceUrl);
+        if (kind === "servant" && !m) {
+          return <span style={{ left: dragging.x, top: dragging.y }} className="pointer-events-none fixed z-300 -translate-x-1/2 -translate-y-1/2 rounded-lg bg-sky-500/90 px-3 py-2 text-sm font-semibold text-white shadow-2xl sm:text-base">Support</span>;
+        }
         return src ? (
           <img
             src={src}
@@ -350,25 +355,27 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
         <ServantPicker
           phone={phone}
           slot={picking}
+          support={picking === supportAt}
           current={members[picking]}
           servants={servants}
           owned={owned}
           taken={takenIds}
           faceUrl={faceUrl}
           lang={lang}
-          onPick={(s, support) => pick(picking, s, support)}
+          onPick={s => pick(picking, s)}
           onClear={() => clear(picking)}
           onClose={() => setPicking(null)}
         />
       )}
-      {cePicking !== null && members[cePicking] && (
-        <CePicker phone={phone} ces={ces} current={members[cePicking]!.ce?.id ?? null} onPick={id => setCe(cePicking, id)} onClose={() => setCePicking(null)} />
+      {cePicking !== null && party?.slots[cePicking] && (
+        <CePicker phone={phone} ces={ces} current={ceOf(cePicking)?.id ?? null} onPick={id => setCe(cePicking, id)} onClose={() => setCePicking(null)} />
       )}
       {adding && (
         <AddBond
           phone={phone}
           members={filled}
-          ceFor={ceFor}
+          supportSlot={supportAt < 0 ? null : supportAt}
+          cesFor={cesFor}
           faceUrl={faceUrl}
           lang={lang}
           onApply={applyGains}
@@ -381,9 +388,12 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
 
 // ---- A slot -------------------------------------------------------------------------------------
 
-function SlotCard({ index, member, over, lifted, bind, cePercent, faceUrl, lang, onPick, onCe, onOpen }: {
+function SlotCard({ index, member, support, ce, over, lifted, bind, cePercent, faceUrl, lang, onPick, onCe, onOpen }: {
   index: number;
   member: Member | null;
+  /** The support's place. */
+  support: boolean;
+  ce: BondCe | null;
   /** Something dragged is over it. */
   over: boolean;
   /** What of it is being dragged. */
@@ -397,16 +407,40 @@ function SlotCard({ index, member, over, lifted, bind, cePercent, faceUrl, lang,
   onOpen: (servant: ServantSummary) => void;
 }) {
   const frame = `flex min-w-0 flex-col overflow-hidden rounded-xl bg-white/[0.03] ring-1 transition-shadow ${over ? "ring-2 ring-sky-300" : "ring-white/[0.08]"}`;
+  const badge = support && <span className="absolute bottom-1 left-1 rounded-md bg-sky-500/90 px-1.5 text-xs font-semibold text-white sm:text-sm">Support</span>;
+  const ceButton = ce ? (
+    <button
+      type="button"
+      {...bind({ kind: "ce", slot: index })}
+      onClick={onCe}
+      title={ce.name_en}
+      aria-label={`CE: ${ce.name_en}`}
+      className={`touch-manipulation rounded-md select-none ${lifted === "ce" ? "opacity-40" : ""}`}
+    >
+      <CeIcon ce={ce} className="size-10 sm:size-12" />
+    </button>
+  ) : (
+    <button type="button" onClick={onCe} aria-label="CE" className="flex size-10 items-center justify-center rounded-md border border-dashed border-white/20 text-lg text-gray-500 hover:border-white/40 hover:text-gray-300 sm:size-12">
+      +
+    </button>
+  );
   if (!member) {
     return (
       <div data-drop={`slot-${index}`} className={frame}>
-        <button type="button" onClick={onPick} aria-label={`Slot ${index + 1}`} className="flex aspect-[512/724] w-full items-center justify-center text-4xl text-gray-600 hover:bg-white/[0.04] hover:text-gray-300">
-          +
+        <button
+          type="button"
+          {...(support ? bind({ kind: "servant", slot: index }) : {})}
+          onClick={onPick}
+          aria-label={support ? "Support" : `Slot ${index + 1}`}
+          className={`relative flex aspect-[512/724] w-full touch-manipulation items-center justify-center text-4xl text-gray-600 select-none hover:bg-white/[0.04] hover:text-gray-300 ${support ? "bg-sky-400/[0.06]" : ""} ${lifted === "servant" ? "opacity-40" : ""}`}
+        >
+          +{badge}
         </button>
+        {support && <div className="mt-auto p-2 sm:p-3">{ceButton}</div>}
       </div>
     );
   }
-  const { servant, owned: mine, ce, support } = member;
+  const { servant, owned: mine } = member;
   const cls = classInfo(servant.class_name);
   const name = displayName(servant, lang);
   const portrait = portraitOf(servant, faceUrl);
@@ -422,7 +456,7 @@ function SlotCard({ index, member, over, lifted, bind, cePercent, faceUrl, lang,
       >
         {portrait && <img src={portrait} alt="" draggable={false} className="size-full object-cover object-top" />}
         <img src={mine?.grand ? cls.grandIcon : cls.icon} alt="" draggable={false} className="absolute top-1 left-1 size-7 drop-shadow sm:size-10" />
-        {support && <span className="absolute bottom-1 left-1 rounded-md bg-sky-500/90 px-1.5 text-xs font-semibold text-white sm:text-sm">Support</span>}
+        {badge}
       </button>
       <div className="flex min-w-0 flex-1 flex-col gap-1 p-2 sm:p-3">
         <button type="button" onClick={() => onOpen(servant)} className="truncate text-left text-sm font-medium text-white hover:underline sm:text-base">{name}</button>
@@ -438,22 +472,7 @@ function SlotCard({ index, member, over, lifted, bind, cePercent, faceUrl, lang,
         )}
         <p className="text-xs text-gray-500 tabular-nums sm:text-sm">Cost {support ? 0 : servant.cost + (ce?.cost ?? 0)}</p>
         <div className="mt-auto flex items-center gap-2 pt-1">
-          {ce ? (
-            <button
-              type="button"
-              {...bind({ kind: "ce", slot: index })}
-              onClick={onCe}
-              title={ce.name_en}
-              aria-label={`CE: ${ce.name_en}`}
-              className={`touch-manipulation rounded-md select-none ${lifted === "ce" ? "opacity-40" : ""}`}
-            >
-              <CeIcon ce={ce} className="size-10 sm:size-12" />
-            </button>
-          ) : (
-            <button type="button" onClick={onCe} aria-label="CE" className="flex size-10 items-center justify-center rounded-md border border-dashed border-white/20 text-lg text-gray-500 hover:border-white/40 hover:text-gray-300 sm:size-12">
-              +
-            </button>
-          )}
+          {ceButton}
           {cePercent > 0 && <span className="truncate text-xs font-semibold text-emerald-300 tabular-nums sm:text-sm">+{cePercent}%</span>}
         </div>
       </div>
@@ -463,9 +482,11 @@ function SlotCard({ index, member, over, lifted, bind, cePercent, faceUrl, lang,
 
 // ---- Pickers ------------------------------------------------------------------------------------
 
-function ServantPicker({ phone, slot, current, servants, owned, taken, faceUrl, lang, onPick, onClear, onClose }: {
+function ServantPicker({ phone, slot, support, current, servants, owned, taken, faceUrl, lang, onPick, onClear, onClose }: {
   phone: boolean;
   slot: number;
+  /** For the support's place: any servant, not only mine. */
+  support: boolean;
   current: Member | null;
   servants: ServantSummary[];
   owned: Map<number, OwnedServant>;
@@ -473,28 +494,26 @@ function ServantPicker({ phone, slot, current, servants, owned, taken, faceUrl, 
   taken: Set<number>;
   faceUrl: (path: string) => string;
   lang: Lang;
-  onPick: (servant: ServantSummary, support: boolean) => void;
+  onPick: (servant: ServantSummary) => void;
   onClear: () => void;
   onClose: () => void;
 }) {
   const [search, setSearch] = useState("");
-  const [support, setSupport] = useState(current?.support ?? false);
   const list = useMemo(
     () => servants.filter(s => (support || owned.has(s.id)) && (support || !taken.has(s.id) || s.id === current?.servant.id) && matchesSearch(s, search)),
     [servants, owned, taken, support, search, current],
   );
-  const title = `${slot < 3 ? "Front" : "Back"} ${(slot % 3) + 1}`;
+  const title = support ? "Support" : `${slot < 3 ? "Front" : "Back"} ${(slot % 3) + 1}`;
   const body = (
     <div className={`space-y-3 ${phone ? "" : "p-6"}`}>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="min-w-0 flex-1 basis-64"><SearchField value={search} onChange={setSearch} label="Find a servant" /></div>
-        <Switch tone="sky" checked={support} onChange={setSupport}>Support</Switch>
         {current && (
           <button type="button" onClick={onClear} className="h-11 rounded-xl px-3 text-sm text-rose-300 hover:bg-rose-500/10 sm:h-10 sm:text-base">Empty the slot</button>
         )}
       </div>
       {list.length > 0
-        ? <ServantGrid servants={list} owned={owned} dimMissing={false} faceUrl={faceUrl} onSelect={s => onPick(s, support)} lang={lang} />
+        ? <ServantGrid servants={list} owned={owned} dimMissing={false} faceUrl={faceUrl} onSelect={onPick} lang={lang} />
         : <p className="py-6 text-center text-sm text-gray-400 sm:text-base">No servants match.</p>}
     </div>
   );
@@ -534,133 +553,4 @@ function CePicker({ phone, ces, current, onPick, onClose }: {
   return phone
     ? <BottomSheet title="Bond CE" onClose={onClose}>{body}</BottomSheet>
     : <Dialog title="Bond CE" onClose={onClose}>{body}</Dialog>;
-}
-
-// ---- Adding a quest's bond ----------------------------------------------------------------------
-
-function readJson<T>(key: string, fallback: T): T {
-  try { return (JSON.parse(localStorage.getItem(key) ?? "null") as T) ?? fallback; } catch { return fallback; }
-}
-
-function AddBond({ phone, members, ceFor, faceUrl, lang, onApply, onClose }: {
-  phone: boolean;
-  members: Member[];
-  ceFor: (m: Member) => number;
-  faceUrl: (path: string) => string;
-  lang: Lang;
-  onApply: (changes: { servantId: number; before: OwnedServant; after: BondResult }[]) => void;
-  onClose: () => void;
-}) {
-  const [base, setBase] = useState(() => readJson<number>(BASE_KEY, 0));
-  const [teapot, setTeapot] = useState(false);
-  const [events, setEvents] = useState<Record<number, number>>(() => readJson(EVENT_KEY, {}));
-  const [lantern, setLantern] = useState<Set<number>>(new Set());
-
-  const party: GainMember[] = members.map(m => ({
-    slot: m.slot, servantId: m.servant.id, support: m.support, bondLevel: m.owned?.bond_level ?? 0, ce: m.support ? 0 : ceFor(m), event: events[m.servant.id] ?? 0,
-  }));
-  const rows = members.filter(m => !m.support && m.owned).map(m => {
-    const gain = bondGain(base, party.find(p => p.servantId === m.servant.id)!, party, teapot)!;
-    const result = applyBond(m.owned!, m.servant.bond_growth, gain.points, lantern.has(m.servant.id));
-    return { m, gain, result };
-  });
-
-  const apply = () => {
-    localStorage.setItem(BASE_KEY, JSON.stringify(base));
-    localStorage.setItem(EVENT_KEY, JSON.stringify(events));
-    onApply(rows.map(r => ({ servantId: r.m.servant.id, before: r.m.owned!, after: r.result })));
-  };
-
-  const body = (
-    <div className={`space-y-5 ${phone ? "" : "p-6"}`}>
-      <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
-        <NumberField label="Quest bond" value={base} min={0} max={99999} onChange={setBase} />
-        <Switch checked={teapot} onChange={setTeapot}>Teapot ×2</Switch>
-      </div>
-
-      <ul className="divide-y divide-white/[0.06]">
-        {rows.map(({ m, gain, result }) => (
-          <GainRow
-            key={m.servant.id}
-            member={m}
-            gain={gain}
-            result={result}
-            event={events[m.servant.id] ?? 0}
-            onEvent={v => setEvents(e => ({ ...e, [m.servant.id]: v }))}
-            lanternUsed={lantern.has(m.servant.id)}
-            onLantern={on => setLantern(s => { const next = new Set(s); if (on) next.add(m.servant.id); else next.delete(m.servant.id); return next; })}
-            faceUrl={faceUrl}
-            lang={lang}
-          />
-        ))}
-      </ul>
-
-      <div className="flex flex-wrap items-center justify-end gap-2 border-t border-white/[0.06] pt-4">
-        <button type="button" onClick={onClose} className="h-10 rounded-xl px-4 text-sm text-gray-300 hover:bg-white/[0.06] sm:text-base">Cancel</button>
-        <button
-          type="button"
-          onClick={apply}
-          disabled={base <= 0 || !rows.some(r => r.result.added > 0)}
-          className="h-10 rounded-xl bg-amber-400/20 px-5 text-sm font-semibold text-amber-100 ring-1 ring-amber-300/60 hover:bg-amber-400/30 disabled:opacity-40 sm:text-base"
-        >
-          Add
-        </button>
-      </div>
-    </div>
-  );
-  return phone
-    ? <BottomSheet title="Add bond" onClose={onClose}>{body}</BottomSheet>
-    : <Dialog title="Add bond" onClose={onClose} wide>{body}</Dialog>;
-}
-
-function GainRow({ member, gain, result, event, onEvent, lanternUsed, onLantern, faceUrl, lang }: {
-  member: Member;
-  gain: Gain;
-  result: BondResult;
-  event: number;
-  onEvent: (value: number) => void;
-  lanternUsed: boolean;
-  onLantern: (on: boolean) => void;
-  faceUrl: (path: string) => string;
-  lang: Lang;
-}) {
-  const { servant, owned: o } = member;
-  const before = o!;
-  const counted = BONUS_KEYS.filter(k => gain.terms[k]).map(k => `${BONUS_LABEL[k]} ${gain.terms[k]}%`);
-  const blockedByLantern = result.blocked === "lantern" || (lanternUsed && before.bond_level >= 10);
-  return (
-    // Phones: wrapped; from 640px, columns that line up from row to row (the Lantern's kept free).
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5 sm:grid sm:grid-cols-[minmax(0,1fr)_auto_12rem_10.5rem]">
-      <span className="flex min-w-0 flex-1 basis-56 items-center gap-3">
-        {servant.face_path && <img src={faceUrl(servant.face_path)} alt="" className="size-11 shrink-0 rounded-lg sm:size-12" />}
-        <span className="min-w-0">
-          <span className="block truncate text-sm text-gray-100 sm:text-base">{displayName(servant, lang)}</span>
-          <span className="block truncate text-xs text-gray-500 sm:text-sm">{member.slot < 3 ? "Front" : "Back"}{counted.length ? ` · ${counted.join(" · ")}` : ""}</span>
-        </span>
-      </span>
-      <label className="flex items-center gap-2 text-sm text-gray-400 sm:text-base">
-        Event
-        <input
-          inputMode="numeric"
-          value={event}
-          onChange={e => onEvent(Number(e.target.value.replace(/[^\d.]/g, "")) || 0)}
-          className="h-9 w-16 rounded-xl bg-white/[0.04] px-2 text-right text-base font-semibold text-white tabular-nums focus:ring-1 focus:ring-amber-300/60 focus:outline-none sm:text-sm"
-        />
-        %
-      </label>
-      <span className="w-48 text-right tabular-nums sm:w-auto">
-        <span className="block text-sm font-semibold text-emerald-300 sm:text-base">+{result.added.toLocaleString()}
-          {/* On the same line: one more would move the rows below while a number is typed. */}
-          {result.added < gain.points && !result.blocked && <span className="text-xs font-normal text-gray-500 sm:text-sm"> of {gain.points.toLocaleString()}</span>}
-        </span>
-        <span className="block text-xs text-gray-400 sm:text-sm">
-          {result.blocked === "max" ? "Bond 16"
-            : result.blocked === "lantern" ? "Needs a Lantern"
-            : result.blocked === "no data" ? "No bond data"
-            : `Bond ${before.bond_level}${result.levels ? ` → ${result.bond_level}` : ""} · ${result.bond_points_left.toLocaleString()} to go`}
-        </span>
-      </span>
-      {blockedByLantern ? <Switch checked={lanternUsed} onChange={onLantern} className="w-full sm:w-auto sm:justify-self-end">Lantern used</Switch> : <span className="hidden sm:block" />}
-    </li>
-  );
 }

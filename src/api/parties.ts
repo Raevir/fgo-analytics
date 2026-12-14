@@ -3,10 +3,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 /** One of a party's six slots: the front line is 0-2, the back 3-5. */
 export interface PartySlot {
-  servant_id: number;
+  /** Null only in the support's place: no servant picked for it. */
+  servant_id: number | null;
   /** One of my bond CEs (fgo_bond_ces.id), or none. */
   ce_id: number | null;
-  /** A friend's support: any servant, no cost, no bond. One per party. */
+  /** The friend's support: any servant, no cost, no bond. One place per party, with a servant or not. */
   support: boolean;
 }
 
@@ -20,19 +21,29 @@ export interface SavedParty {
 }
 
 export const SLOT_COUNT = 6;
-export const emptySlots = (): Slots => Array.from({ length: SLOT_COUNT }, () => null);
+/** Where the support's place goes in a party without one: the first of these that's free. */
+const SUPPORT_PLACES = [2, 1, 0, 5, 4, 3];
+
+/** The slots with a place for the support, if there's room for one (not with six servants of mine). */
+export function withSupport(slots: Slots): Slots {
+  if (slots.some(s => s?.support)) return slots;
+  const place = SUPPORT_PLACES.find(i => !slots[i]);
+  return slots.map((s, i) => (i === place ? { servant_id: null, ce_id: null, support: true } : s));
+}
+
+export const emptySlots = (): Slots => withSupport(Array.from({ length: SLOT_COUNT }, () => null));
 
 function fail(error: { message: string; code?: string }): never {
   throw Object.assign(new Error(error.message), { code: error.code });
 }
 
-/** Six slots, whatever was saved: missing ones empty, extra ones dropped. */
-const sixSlots = (slots: unknown): Slots => {
+/** Six slots, whatever was saved: missing ones empty, extra ones dropped, a place for the support. */
+export const sixSlots = (slots: unknown): Slots => {
   const list = Array.isArray(slots) ? slots : [];
-  return Array.from({ length: SLOT_COUNT }, (_, i) => {
+  return withSupport(Array.from({ length: SLOT_COUNT }, (_, i) => {
     const s = list[i] as PartySlot | null | undefined;
-    return s && Number.isInteger(s.servant_id) ? { servant_id: s.servant_id, ce_id: s.ce_id ?? null, support: !!s.support } : null;
-  });
+    return s && (s.support || Number.isInteger(s.servant_id)) ? { servant_id: s.servant_id ?? null, ce_id: s.ce_id ?? null, support: !!s.support } : null;
+  }));
 };
 
 export async function listParties(supabase: SupabaseClient): Promise<SavedParty[]> {

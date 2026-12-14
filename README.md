@@ -38,7 +38,7 @@ src/servants/           the servant list (icon grid, hover card, search, filters
                         filter.ts is tested) and a servant's sheet (ServantSheet.tsx)
 src/i18n/               English / Japanese (F1), furigana from src/data/furigana.json
 src/bond/               the bond CE check: my bond CEs (from Atlas by number) × my servants
-src/party/              the party manager: named parties of six, the buffs in them, adding a quest's
+src/party/              the party manager: named parties of six (one place the support's), the buffs in them, adding a quest's
                         bond (bondGain.ts: the formula and its sources)
 src/assets/class/       class icons
 src/ui/                 the dialog for desktop, steppers, the bond gems (the bottom sheet, edit
@@ -48,6 +48,8 @@ src/data/skillTextPlacement.json  where a skill's numbers go in its text, for sk
 scripts/sync-atlas.mjs  brings the game data in from Atlas Academy (run by hand)
 scripts/atlas.mjs       how Atlas's data maps onto the tables, values included (tested:
                         scripts/atlas.test.mjs)
+scripts/changes.mjs     what a sync has to write, and what of it is worth looking over (tested:
+                        scripts/changes.test.mjs)
 scripts/furigana.mjs    servant names' furigana split per kanji, by the EDRDG's dictionaries
                         (tested: scripts/furigana.test.mjs); my corrections in NAME_FURIGANA_FIXES
 scripts/furigana-report.mjs  every name's furigana on one page, the ones to check first:
@@ -100,17 +102,23 @@ game data, which signed-in users can only read); the project's URL comes from th
 Then, in `modules/fgo`:
 
 ```bash
-npm run sync dry-run            # what would change; needs no keys
-npm run sync                    # new servants, and ones newly released in NA
-npm run sync only=2,487         # these again (numbers from the game's list)
-npm run sync all                # everything again, e.g. after an update changed old servants
+npm run sync                    # what changed since the last one: new servants, rank-ups, English releases, fixes
+npm run sync dry-run            # what that would change, nothing written
+npm run sync only=2,487         # only these (numbers from the game's list), compared again
+npm run sync all                # every servant compared with the database, e.g. after atlas.mjs changed
 ```
 
 Options have no dashes: in PowerShell, `npm run sync -- --only=2,487` loses its `--`, and npm
 takes `--only` as one of its own settings.
 
-Run it when the game adds servants, and `all` after a game update changed old ones (a new
-rank-up, a fix). It's polite to Atlas: one request at a time with a pause, responses kept in
-`.cache/<region>-<Atlas data version>/` (re-runs fetch nothing new; folders of older versions can
-be deleted), and the bulk export files when many servants are needed. A servant's rows are replaced
-with what Atlas has now; images already stored are skipped. Running it twice changes nothing.
+Run it after a game update. It compares Atlas's new data with the version it last looked at (kept in
+`.cache/`; without it, with the database), writes only the rows that differ, and ends with a summary,
+servant by servant. With nothing new at Atlas it's done at once. What's worth looking over (texts and
+values that say something else, rank-ups beside the version they follow, new servants) is kept in
+`fgo_sync_changes` before anything is overwritten, and listed on the app's Updates page
+(`src/updates/`): keep the new text, or the old one or your own, which are saved as corrections and
+never touched by a sync.
+
+It's polite to Atlas: one request at a time with a pause, responses kept in `.cache/<region>-<Atlas
+data version>/` (re-runs fetch nothing new; keep the newest folders, older ones can be deleted), and
+the bulk export files when many servants are needed. Images already stored are skipped. Running it twice changes nothing.

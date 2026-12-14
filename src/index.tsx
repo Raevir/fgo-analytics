@@ -15,6 +15,8 @@ import { LangProvider, useLang } from "./i18n/lang";
 import { BondPage } from "./bond/BondPage";
 import { PartyPage } from "./party/PartyPage";
 import { applyServantNames, loadTextEdits, type TextEdit } from "./api/textEdits";
+import { loadUpdates, type Update } from "./api/updates";
+import { UpdatesPage } from "./updates/UpdatesPage";
 
 /** My progress on the servant with this number, from the list. */
 function ownedFor(state: { servants: ServantSummary[]; owned: Map<number, OwnedServant> }, collectionNo: number) {
@@ -53,22 +55,25 @@ function Notice({ title, children }: { title: string; children?: React.ReactNode
   );
 }
 
-type Page = "servants" | "bond" | "party";
+type Page = "servants" | "bond" | "party" | "updates";
 
 /**
- * The module's addresses: "/" the servant list, "/bond" the bond CE check, "/party" the parties; any followed by
+ * The module's addresses: "/" the servant list, "/bond" the bond CE check, "/party" the parties,
+ * "/updates" what the syncs changed; any followed by
  * "/servant/<number>" for a servant's sheet over it.
  */
 function route(path: string): { page: Page; sheet: number | null } {
-  const match = /^(?:\/(bond|party))?(?:\/servant\/(\d+))?\/?$/.exec(path);
+  const match = /^(?:\/(bond|party|updates))?(?:\/servant\/(\d+))?\/?$/.exec(path);
   if (!match) return { page: "servants", sheet: null };
   return { page: (match[1] as Page | undefined) ?? "servants", sheet: match[2] ? Number(match[2]) : null };
 }
 
-const PAGE_PATH: Record<Page, string> = { servants: "/m/fgo", bond: "/m/fgo/bond", party: "/m/fgo/party" };
+const PAGE_PATH: Record<Page, string> = { servants: "/m/fgo", bond: "/m/fgo/bond", party: "/m/fgo/party", updates: "/m/fgo/updates" };
 
-function Tabs({ page, onGo }: { page: Page; onGo: (page: Page) => void }) {
+/** `updates`: how many to look over; null leaves their tab out. */
+function Tabs({ page, onGo, updates }: { page: Page; onGo: (page: Page) => void; updates: number | null }) {
   const tabs: { page: Page; label: string }[] = [{ page: "servants", label: "Servants" }, { page: "bond", label: "Bond CEs" }, { page: "party", label: "Party" }];
+  if (updates !== null) tabs.push({ page: "updates", label: updates ? `Updates · ${updates}` : "Updates" });
   return (
     <nav className="flex gap-1" aria-label="FGO">
       {tabs.map(t => (
@@ -132,6 +137,9 @@ function FgoScreen({ account, host, path }: ModuleProps) {
   }, [account, host]);
   const servants = useMemo(() => (state.status === "ready" ? applyServantNames(state.servants, textEdits) : []), [state, textEdits]);
 
+  // What the syncs changed that I haven't looked over, loaded with the servants.
+  const [updates, setUpdates] = useState<Update[]>([]);
+
   const { page, sheet: sheetNo } = route(path);
   const base = PAGE_PATH[page];
   /** Whether the open sheet was opened from the page: closing it is then Back, not a new address. */
@@ -165,17 +173,21 @@ function FgoScreen({ account, host, path }: ModuleProps) {
 
   useEffect(() => {
     let active = true;
-    Promise.all([listServants(account.supabase), listOwned(account.supabase)])
-      .then(([servants, owned]) => active && setState({
-        status: "ready",
-        servants,
-        owned: new Map(owned.map(o => [o.servant_id, o])),
-      }))
+    const found = loadUpdates(account.supabase).catch(error => {
+      if (active) host.toast(`Couldn't load the game updates: ${error.message}`, "error");
+      return [];
+    });
+    Promise.all([listServants(account.supabase), listOwned(account.supabase), found])
+      .then(([servants, owned, updates]) => {
+        if (!active) return;
+        setUpdates(updates);
+        setState({ status: "ready", servants, owned: new Map(owned.map(o => [o.servant_id, o])) });
+      })
       .catch(error => active && setState(
         isMissingTable(error) ? { status: "no-tables" } : { status: "error", message: error.message },
       ));
     return () => { active = false; };
-  }, [account]);
+  }, [account, host]);
 
   const changeOptions = useCallback((next: ListOptions) => {
     setOptions(next);
@@ -250,9 +262,16 @@ function FgoScreen({ account, host, path }: ModuleProps) {
       {state.status === "ready" && state.servants.length > 0 && (
         // Desktop: below the filters' strip and its chevron.
         <div className="flex items-center justify-between gap-3 pt-3 sm:pt-12">
-          <Tabs page={page} onGo={goTo} />
-          {phone && <PhoneFilters {...filterProps} />}
+          {/* Phones have no room for a fourth tab beside Filters: a button under them instead. */}
+          <Tabs page={page} onGo={goTo} updates={page === "updates" || (!phone && updates.length > 0) ? updates.length : null} />
+          {phone && page !== "updates" && <PhoneFilters {...filterProps} />}
         </div>
+      )}
+
+      {state.status === "ready" && phone && page === "servants" && updates.length > 0 && (
+        <button type="button" onClick={() => goTo("updates")} className="mt-3 flex h-11 w-full items-center justify-between rounded-xl bg-sky-400/10 px-4 text-sm font-medium text-sky-100 ring-1 ring-sky-300/30">
+          Game updates<span className="tabular-nums">{updates.length}</span>
+        </button>
       )}
 
       {state.status === "ready" && state.servants.length > 0 && page === "servants" && (
@@ -280,6 +299,20 @@ function FgoScreen({ account, host, path }: ModuleProps) {
             allowedIds={allowedIds}
           />
         </>
+      )}
+
+      {state.status === "ready" && state.servants.length > 0 && page === "updates" && (
+        <UpdatesPage
+          account={account}
+          host={host}
+          updates={updates}
+          onUpdatesChange={setUpdates}
+          servants={servants}
+          textEdits={textEdits}
+          onTextEditsChange={setTextEdits}
+          faceUrl={faceUrl}
+          onSelect={select}
+        />
       )}
 
       {state.status === "ready" && state.servants.length > 0 && page === "party" && (

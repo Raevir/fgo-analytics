@@ -1,10 +1,15 @@
-// Brings the FGO game data in from Atlas Academy: run it by hand when the game adds servants.
+// Brings the FGO game data in from Atlas Academy: run it by hand after a game update.
 //
-//   npm run sync dry-run               what would change, nothing written (needs no keys)
-//   npm run sync                       servants new since the last sync, and ones now released in NA
-//   npm run sync only=2,487            just these (numbers from the game's list), fetched again
-//   npm run sync all                   every servant again (after an update changed old ones)
+//   npm run sync                       what changed since the last sync: new servants, rank-ups,
+//                                      English releases, fixes (done at once when Atlas has no new data)
+//   npm run sync dry-run               what that would change, nothing written
+//   npm run sync only=2,487            just these (numbers from the game's list), compared again
+//   npm run sync all                   every servant compared with what's stored, not only those that
+//                                      differ between Atlas's versions (after atlas.mjs changes)
 //   options: limit=N, skip-images, refresh-images (upload images again even if stored)
+//
+// Only rows that differ are written. It ends with a summary, and what's worth looking over (texts and
+// values that say something else, rank-ups) goes to fgo_sync_changes: the app's Updates page.
 //
 // Options are written without dashes: PowerShell drops the `--` of `npm run sync -- --only=...`,
 // and npm then takes `--only`, `--all` and `--dry-run` as its own settings. (`--only=2,487` still
@@ -12,7 +17,7 @@
 //
 // Writes to the hub's Supabase project with the service-role key from modules/fgo/.env
 // (.env.example); the project's URL may come from the hub's .env instead (VITE_SUPABASE_URL).
-// Tables: rae-hub supabase/migrations/*_fgo.sql. Mapping: atlas.mjs.
+// Tables: rae-hub supabase/migrations/*_fgo*.sql. Mapping: atlas.mjs. Comparing: changes.mjs.
 //
 // Politely: one Atlas request at a time with a pause between them, a plain User-Agent, and Atlas's
 // responses kept in .cache/ (by Atlas's data version, so a re-run fetches nothing new). Many
@@ -20,6 +25,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
 import { branchSkillIds, mapCe, mapEffects, mapServant, playable, traitName, triggeredSkillIds } from "./atlas.mjs";
+import { compare, describe, KEYS, OF_SERVANT, otherData, reviewable, sketch } from "./changes.mjs";
 import { dictionaryFiles, loadDictionaries, nameFurigana } from "./furigana.mjs";
 
 const API = "https://api.atlasacademy.io";
@@ -67,15 +73,18 @@ async function politeFetch(url, kind) {
 const cacheRoot = new URL("../.cache/", import.meta.url);
 
 /** JSON from Atlas, kept in .cache/<region>-<data version>/ so it's fetched once per version. */
+const cacheFile = (path, region, hash) => new URL(`${region}-${hash}/${path.replace(/[^a-z0-9._-]+/gi, "_")}.json`, cacheRoot);
+/** What's kept of a data version, without asking Atlas (which only has the newest); null if it isn't. */
+async function cachedJson(path, region, hash) {
+  try { return JSON.parse(await readFile(cacheFile(path, region, hash), "utf8")); } catch { return null; }
+}
 async function atlasJson(path, region, hash) {
-  const dir = new URL(`${region}-${hash}/`, cacheRoot);
-  const file = new URL(path.replace(/[^a-z0-9._-]+/gi, "_") + ".json", dir);
-  try {
-    return JSON.parse(await readFile(file, "utf8"));
-  } catch { /* not kept yet */ }
+  const kept = await cachedJson(path, region, hash);
+  if (kept) return kept;
   const response = await politeFetch(`${API}${path}`, "api");
   const data = response ? await response.json() : null;
-  await mkdir(dir, { recursive: true });
+  const file = cacheFile(path, region, hash);
+  await mkdir(new URL(".", file), { recursive: true });
   await writeFile(file, JSON.stringify(data));
   return data;
 }
@@ -100,7 +109,7 @@ async function storedImages(supabase, folder) {
 }
 
 /** Each servant's folder, a few at a time: hundreds at once exhaust Storage's connections (429). */
-async function storedServantImages() {
+async function storedServantImages(servants) {
   const names = [];
   for (let i = 0; i < servants.length; i += 8) {
     const sets = await Promise.all(servants.slice(i, i + 8).map(s => storedImages(supabase, `servants/${s.id}`)));
@@ -113,15 +122,15 @@ async function storedServantImages() {
 
 const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-if (!dryRun && (!url || !key)) {
+if (!url || !key) {
   console.error(
     !key
-      ? "Set SUPABASE_SERVICE_ROLE_KEY (the project's secret key) in modules/fgo/.env (see .env.example), or use dry-run."
+      ? "Set SUPABASE_SERVICE_ROLE_KEY (the project's secret key) in modules/fgo/.env (see .env.example)."
       : "Set SUPABASE_URL in modules/fgo/.env, or VITE_SUPABASE_URL in the hub's .env.",
   );
   process.exit(1);
 }
-const supabase = url && key ? createClient(url, key, { auth: { persistSession: false } }) : null;
+const supabase = createClient(url, key, { auth: { persistSession: false } });
 
 async function check({ data, error }) {
   if (error) throw new Error(error.message);
@@ -133,38 +142,82 @@ const jpHash = info.JP.hash;
 const naHash = info.NA.hash;
 console.log(`Atlas data: JP ${jpHash}, NA ${naHash}${dryRun ? " (dry run: nothing is written)" : ""}`);
 
-const namedTraits = await atlasJson("/export/JP/nice_trait.json", "JP", jpHash);
+// Unless told which, only what Atlas has changed since the last sync that looked at everything.
+const lastSync = new Map((await check(await supabase.from("fgo_sync_state").select("region, atlas_hash, synced_at"))).map(r => [r.region, r]));
+const upToDate = lastSync.get("JP")?.atlas_hash === jpHash && lastSync.get("NA")?.atlas_hash === naHash;
+if (upToDate && !only && !args.all) {
+  console.log(`Up to date: Atlas has nothing new since ${lastSync.get("JP").synced_at.slice(0, 16).replace("T", " ")} UTC.`);
+  process.exit(0);
+}
+
+const BULK = {
+  jp: ["/export/JP/nice_servant_lang_en.json", "JP"],
+  na: ["/export/NA/nice_servant.json", "NA"],
+  jpCe: ["/export/JP/nice_equip_lang_en.json", "JP"],
+  naCe: ["/export/NA/nice_equip.json", "NA"],
+  traits: ["/export/JP/nice_trait.json", "JP"],
+};
+const byIdMap = list => new Map(list.map(x => [x.id, x]));
+
+const namedTraits = await atlasJson(BULK.traits[0], "JP", jpHash);
 const jpList = playable(await atlasJson("/export/JP/basic_servant_lang_en.json", "JP", jpHash));
 const naIds = new Set(playable(await atlasJson("/export/NA/basic_servant.json", "NA", naHash)).map(s => s.id));
-
-const known = new Map(
-  supabase ? (await check(await supabase.from("fgo_servants").select("id, na_released"))).map(s => [s.id, s]) : [],
-);
-
-const targets = jpList
-  .filter(s => {
-    if (only) return only.has(s.collectionNo);
-    if (args.all) return true;
-    const stored = known.get(s.id);
-    return !stored || (naIds.has(s.id) && !stored.na_released);
-  })
+const chosen = jpList
+  .filter(s => !only || only.has(s.collectionNo))
   .sort((a, b) => a.collectionNo - b.collectionNo)
   .slice(0, limit);
-
-console.log(`${jpList.length} servants in JP, ${naIds.size} in NA, ${known.size} stored; syncing ${targets.length}.`);
-if (!targets.length) process.exit(0);
 
 // The servants' full data: bulk files for many, one request each for a few.
 let jpById = null;
 let naById = null;
 let jpCes = null;
 let naCes = null;
-if (targets.length > BULK_FROM) {
-  console.log("Many servants: using Atlas's bulk export files (large, downloaded once per data version).");
-  jpById = new Map((await atlasJson("/export/JP/nice_servant_lang_en.json", "JP", jpHash)).map(s => [s.id, s]));
-  naById = new Map((await atlasJson("/export/NA/nice_servant.json", "NA", naHash)).map(s => [s.id, s]));
-  jpCes = new Map((await atlasJson("/export/JP/nice_equip_lang_en.json", "JP", jpHash)).map(e => [e.id, e]));
-  naCes = new Map((await atlasJson("/export/NA/nice_equip.json", "NA", naHash)).map(e => [e.id, e]));
+if (chosen.length > BULK_FROM) {
+  console.log("Reading every servant (Atlas's bulk export files: large, downloaded once per data version)…");
+  jpById = byIdMap(await atlasJson(BULK.jp[0], "JP", jpHash));
+  naById = byIdMap(await atlasJson(BULK.na[0], "NA", naHash));
+  jpCes = byIdMap(await atlasJson(BULK.jpCe[0], "JP", jpHash));
+  naCes = byIdMap(await atlasJson(BULK.naCe[0], "NA", naHash));
+}
+
+/** The servants that aren't the same in the version last synced (kept in .cache/); all of them without it. */
+async function changedSince() {
+  const jpWas = lastSync.get("JP")?.atlas_hash;
+  const naWas = lastSync.get("NA")?.atlas_hash;
+  const was = {};
+  for (const [name, [path, region]] of Object.entries(BULK)) {
+    const hash = region === "JP" ? jpWas : naWas;
+    was[name] = hash ? await cachedJson(path, region, hash) : null;
+    if (!was[name]) {
+      console.log("The last synced version isn't in .cache/: comparing every servant with the database instead.");
+      return chosen;
+    }
+  }
+  const [jpOld, naOld, jpCeOld, naCeOld] = [was.jp, was.na, was.jpCe, was.naCe].map(byIdMap);
+  const of = (id, jp, na, jpCe, naCe, traits) => {
+    const servant = jp.get(id);
+    // As below: the NA side only counts for servants playable there.
+    return servant ? sketch(servant, na.get(id) ?? null, jpCe.get(servant.bondEquip) ?? null, naCe.get(servant.bondEquip) ?? null, traits) : null;
+  };
+  return chosen.filter(s => of(s.id, jpById, naById, jpCes, naCes, namedTraits) !== of(s.id, jpOld, naOld, jpCeOld, naCeOld, was.traits));
+}
+const targets = only || args.all || limit !== Infinity ? chosen : await changedSince();
+/** Everything was looked at: the next run can start from this version. */
+const full = !only && limit === Infinity;
+const saveState = async () => {
+  if (!full || dryRun) return;
+  const synced_at = new Date().toISOString();
+  await check(await supabase.from("fgo_sync_state").upsert([
+    { region: "JP", atlas_hash: jpHash, atlas_timestamp: info.JP.timestamp, synced_at },
+    { region: "NA", atlas_hash: naHash, atlas_timestamp: info.NA.timestamp, synced_at },
+  ]));
+};
+
+console.log(`${jpList.length} servants in JP, ${naIds.size} in NA; ${targets.length} to look at.`);
+if (!targets.length) {
+  await saveState();
+  console.log("None of them changed.");
+  process.exit(0);
 }
 
 /** A servant's bond CE, JP (with community English) and NA (null when not released there). */
@@ -219,8 +272,7 @@ for (const basic of targets) {
   // The traits effects aim at (Dragon, Burn...) need a name too, like the servants' own.
   rows.traits.push(...rows.effects.map(e => ({ id: e.trait_id, key: namedTraits[e.trait_id], name_en: traitName(namedTraits[e.trait_id]) })));
   mapped.push(rows);
-  const name = rows.servant.name_en ?? rows.servant.name_jp;
-  console.log(`  #${rows.servant.collection_no} ${name}${na ? "" : " (JP only)"}: ${rows.skills.length} skills, ${rows.noblePhantasms.length} NPs, ${rows.servantTraits.length} traits, ${rows.effects.length} effects`);
+  if (mapped.length % 50 === 0) console.log(`  ${mapped.length} / ${targets.length}`);
 }
 
 // Everything to write, each row once (skills and traits are shared between servants).
@@ -237,28 +289,86 @@ for (const servant of servants) {
   if (split?.review.length) toReview.push(`#${servant.collection_no} ${servant.name_jp}`);
 }
 if (toReview.length) console.log(`\nFurigana to review (npm run furigana-report): ${toReview.join(", ")}`);
-const skills = byId(mapped.flatMap(m => m.skills));
 const traits = byId(mapped.flatMap(m => m.traits));
-const ces = byId(mapped.flatMap(m => m.ces));
-const effectCount = mapped.reduce((n, m) => n + m.effects.length, 0);
-const images = [...new Map(mapped.flatMap(m => m.images).map(image => [image.path, image])).values()];
+const next = {
+  servants,
+  skills: byId(mapped.flatMap(m => m.skills)),
+  ces: byId(mapped.flatMap(m => m.ces)),
+  servantSkills: mapped.flatMap(m => m.servantSkills),
+  noblePhantasms: mapped.flatMap(m => m.noblePhantasms),
+  servantTraits: mapped.flatMap(m => m.servantTraits),
+  effects: mapped.flatMap(m => m.effects),
+};
+
+// ---- Compared with what's stored -------------------------------------------------------------------
+
+const TABLES = {
+  // In the order they're written: what others point at first.
+  ces: "fgo_ces",
+  servants: "fgo_servants",
+  skills: "fgo_skills",
+  servantSkills: "fgo_servant_skills",
+  noblePhantasms: "fgo_noble_phantasms",
+  servantTraits: "fgo_servant_traits",
+  effects: "fgo_servant_effects",
+};
+const STAMPED = new Set(["ces", "servants", "skills", "noblePhantasms"]);
+
+/** A whole table, in pages (Supabase answers at most 1,000 rows a request). */
+async function readAll(table, keys) {
+  const rows = [];
+  for (let from = 0; ; from += 1000) {
+    let query = supabase.from(table).select("*");
+    for (const k of keys) query = query.order(k);
+    const page = await check(await query.range(from, from + 999));
+    rows.push(...page);
+    if (page.length < 1000) return rows;
+  }
+}
+const stored = {};
+for (const [name, table] of Object.entries(TABLES)) stored[name] = await readAll(table, KEYS[name]);
+
+const diff = compare(stored, next);
+const changes = reviewable(stored, next, diff.write);
+const other = otherData(diff, changes);
+const touched = new Set([...changes.map(c => c.servant_id).filter(Boolean), ...other.keys(), ...diff.write.servants.map(s => s.id)]);
+
+/** What changed, servant by servant. */
+function summary() {
+  const name = id => { const s = servants.find(x => x.id === id); return `#${s.collection_no} ${s.name_en ?? s.name_jp}`; };
+  const lines = [];
+  for (const id of servants.map(s => s.id).filter(id => touched.has(id))) {
+    const own = changes.filter(c => c.servant_id === id).map(describe);
+    if (other.has(id)) own.push(`other data: ${[...other.get(id)].join(", ")}`);
+    if (own.length) lines.push(name(id), ...own.map(line => `    ${line}`));
+  }
+  const shared = changes.filter(c => c.servant_id === null);
+  if (shared.length) lines.push("Shared by several servants", ...shared.map(c => `    ${describe(c)}`));
+  const added = changes.filter(c => c.kind === "servant" && c.what === "new").length;
+  const total = `${added} new servant${added === 1 ? "" : "s"}, ${touched.size - added} changed, ${jpList.length - touched.size} the same.`;
+  return [...lines, "", total].join("\n");
+}
+const writes = Object.values(diff.write).concat(Object.values(diff.remove)).reduce((n, rows) => n + rows.length, 0);
 
 if (dryRun) {
-  console.log(`\nWould write ${servants.length} servants, ${skills.length} skills, ${traits.length} traits, ${ces.length} bond CEs, ${effectCount} effects, and check ${images.length} images.`);
+  console.log(`\n${summary()}\nWould write ${writes} rows. Nothing was written (dry run).`);
   process.exit(0);
 }
 
 // Images first, so rows never point at a file that isn't there: a failed one leaves its path empty.
-if (!args["skip-images"]) {
+// Only the changed servants', unless asked for all of them.
+const withImages = args.all || args["refresh-images"] ? mapped : mapped.filter(m => touched.has(m.servant.id));
+const images = [...new Map(withImages.flatMap(m => m.images).map(image => [image.path, image])).values()];
+const failed = new Set();
+if (!args["skip-images"] && images.length) {
   const { default: sharp } = await import("sharp");
-  const stored = args["refresh-images"] ? new Set() : new Set([
+  const have = args["refresh-images"] ? new Set() : new Set([
     ...await storedImages(supabase, "skills"),
     ...await storedImages(supabase, "ces"),
-    ...await storedServantImages(),
+    ...await storedServantImages(withImages.map(m => m.servant)),
   ]);
-  const missing = images.filter(image => !stored.has(image.path));
+  const missing = images.filter(image => !have.has(image.path));
   console.log(`\nImages: ${images.length - missing.length} stored already, ${missing.length} to upload.`);
-  const failed = new Set();
   for (const [i, image] of missing.entries()) {
     try {
       const response = await politeFetch(image.url, "image");
@@ -275,44 +385,40 @@ if (!args["skip-images"]) {
       console.warn(`  ${image.path}: ${error.message}`);
     }
   }
-  for (const servant of servants) {
-    if (failed.has(servant.face_path)) servant.face_path = null;
-    if (failed.has(servant.portrait_path)) servant.portrait_path = null;
-  }
-  for (const skill of skills) if (failed.has(skill.icon_path)) skill.icon_path = null;
-  for (const ce of ces) if (failed.has(ce.face_path)) ce.face_path = null;
+}
+const IMAGE_FIELDS = { servants: ["face_path", "portrait_path"], skills: ["icon_path"], ces: ["face_path"] };
+for (const [table, fields] of Object.entries(IMAGE_FIELDS)) {
+  for (const row of diff.write[table]) for (const f of fields) if (failed.has(row[f])) row[f] = null;
 }
 
-const ids = servants.map(s => s.id);
 const now = new Date().toISOString();
-const stamped = rows => rows.map(row => ({ ...row, synced_at: now }));
 const inBatches = async (rows, write) => {
   for (let i = 0; i < rows.length; i += 500) await check(await write(rows.slice(i, i + 500)));
 };
 
-// Traits keep a name once given (it may have been changed by hand); the rest is replaced.
-await inBatches(traits, batch => supabase.from("fgo_traits").upsert(batch, { onConflict: "id", ignoreDuplicates: true }));
-// Bond CEs before the servants that point at them.
-await inBatches(stamped(ces), batch => supabase.from("fgo_ces").upsert(batch, { onConflict: "id" }));
-await inBatches(stamped(servants), batch => supabase.from("fgo_servants").upsert(batch, { onConflict: "id" }));
-await inBatches(stamped(skills), batch => supabase.from("fgo_skills").upsert(batch, { onConflict: "id" }));
-
-// A servant's skills, NPs and traits: replaced as a whole, so ones Atlas dropped don't linger.
-for (const [table, rows] of [
-  ["fgo_servant_skills", mapped.flatMap(m => m.servantSkills)],
-  ["fgo_noble_phantasms", stamped(mapped.flatMap(m => m.noblePhantasms))],
-  ["fgo_servant_traits", mapped.flatMap(m => m.servantTraits)],
-  ["fgo_servant_effects", mapped.flatMap(m => m.effects)],
-]) {
-  for (let i = 0; i < ids.length; i += 200) {
-    await check(await supabase.from(table).delete().in("servant_id", ids.slice(i, i + 200)));
+// What to look over, before anything is overwritten: a run that stops halfway still has it.
+if (changes.length) {
+  const { error } = await supabase.from("fgo_sync_changes").upsert(changes, { onConflict: "key", ignoreDuplicates: true });
+  if (error?.code === "42P01" || error?.code === "PGRST205") {
+    console.error("The table for the app's Updates page isn't there yet: in the hub's folder, `npx supabase db push --remote`. Nothing was written.");
+    process.exit(1);
   }
-  await inBatches(rows, batch => supabase.from(table).insert(batch));
+  if (error) throw new Error(error.message);
 }
 
-await check(await supabase.from("fgo_sync_state").upsert([
-  { region: "JP", atlas_hash: jpHash, atlas_timestamp: info.JP.timestamp, synced_at: now },
-  { region: "NA", atlas_hash: naHash, atlas_timestamp: info.NA.timestamp, synced_at: now },
-]));
+// Traits keep a name once given (it may have been changed by hand); of the rest, only what differs is
+// written over what's there, and only then are the rows Atlas no longer has deleted.
+await inBatches(traits, batch => supabase.from("fgo_traits").upsert(batch, { onConflict: "id", ignoreDuplicates: true }));
+for (const [name, table] of Object.entries(TABLES)) {
+  const rows = STAMPED.has(name) ? diff.write[name].map(row => ({ ...row, synced_at: now })) : diff.write[name];
+  await inBatches(rows, batch => supabase.from(table).upsert(batch, { onConflict: KEYS[name].join() }));
+}
+for (const name of OF_SERVANT) {
+  for (const row of diff.remove[name]) {
+    await check(await supabase.from(TABLES[name]).delete().match(Object.fromEntries(KEYS[name].map(k => [k, row[k]]))));
+  }
+}
+await saveState();
 
-console.log(`\nDone: ${servants.length} servants, ${skills.length} skills, ${traits.length} traits, ${ces.length} bond CEs, ${effectCount} effects.`);
+console.log(`\n${summary()}\n${writes} rows written${changes.length ? `; ${changes.length} to look over on the app's Updates page` : ""}.`);
+if (failed.size) console.warn(`${failed.size} images failed: run \`npm run sync all\` to try them again.`);
