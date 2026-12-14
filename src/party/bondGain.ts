@@ -1,71 +1,30 @@
 // Adding a quest's bond to a party (the Party tab): what each servant earns, and where that takes
-// its bond. How the bonuses combine is mine to set on the page, not fixed here: each has a rate and
-// a group; the bonuses in a group add up, and the groups multiply:
-//   base × (1 + bond CEs) × (1 + front line + support in front + bond 15s + event) × (1 + item)
-// with the defaults below (from the GamePress bond guide, to check against the game's results).
+// its bond:
+//   base × (1 + front line 20% + support in front 4%) × (1 + bond CEs + event + 25% per other bond 15)
+// rounded down after each bracket, then × 2 with a teapot. There's no official formula; the grouping
+// is AppMedia's (appmedia.jp/fategrandorder/561673: its table of party totals comes out of this) and
+// gives a player's result in the game (x.com/rb2009a/status/2022834258591773023, in the tests). The
+// rounding is one player's account (x.com/Looser90060474/status/1699048514393878939); whether the
+// teapot doubles before or after it is a guess. Either way it's a point or two.
 import type { OwnedServant } from "../api/catalog";
 import { LOCKED_FROM, MAX_BOND, isCapped } from "../bond/check";
 import { pointsForNext } from "../servants/bond";
 
-export type BonusKey = "ce" | "front" | "supportFront" | "bond15" | "event" | "item";
-
-export interface BonusRule {
-  /** In percent. Unused for bond CEs and events: theirs come from the CEs and from me per servant. */
-  rate: number;
-  /** Bonuses in the same group add up; the groups multiply. */
-  group: number;
-}
-
-export interface BondRules {
-  bonuses: Record<BonusKey, BonusRule>;
-  rounding: "floor" | "round" | "ceil";
-}
-
-export const BONUS_KEYS: BonusKey[] = ["ce", "front", "supportFront", "bond15", "event", "item"];
+export type BonusKey = "front" | "supportFront" | "ce" | "event" | "bond15";
 
 export const BONUS_LABEL: Record<BonusKey, string> = {
-  ce: "Bond CEs",
   front: "Front line",
   supportFront: "Support in front",
-  bond15: "Each bond 15",
+  ce: "Bond CEs",
   event: "Event",
-  item: "Item",
+  bond15: "Bond 15s",
 };
+export const BONUS_KEYS = Object.keys(BONUS_LABEL) as BonusKey[];
 
-export const DEFAULT_BOND_RULES: BondRules = {
-  bonuses: {
-    ce: { rate: 0, group: 1 },
-    front: { rate: 20, group: 2 },
-    supportFront: { rate: 4, group: 2 },
-    bond15: { rate: 25, group: 2 },
-    event: { rate: 0, group: 2 },
-    item: { rate: 100, group: 3 },
-  },
-  rounding: "floor",
-};
-
-/** Saved rules (fgo_bond_settings.bond_rules) over the defaults, whatever of them was saved. */
-export function withDefaults(saved: unknown): BondRules {
-  const s = (saved ?? {}) as Partial<BondRules>;
-  const bonuses = { ...DEFAULT_BOND_RULES.bonuses };
-  for (const key of BONUS_KEYS) {
-    const rule = s.bonuses?.[key];
-    if (rule && Number.isFinite(rule.rate) && Number.isFinite(rule.group)) bonuses[key] = { rate: rule.rate, group: rule.group };
-  }
-  const rounding = s.rounding === "round" || s.rounding === "ceil" ? s.rounding : "floor";
-  return { bonuses, rounding };
-}
-
-/** The formula as the rules make it: "base × (1 + Bond CEs) × (1 + Front line + …) × (1 + Item)". */
-export function formulaText(rules: BondRules): string {
-  const groups = new Map<number, string[]>();
-  for (const key of BONUS_KEYS) {
-    const g = rules.bonuses[key].group;
-    groups.set(g, [...(groups.get(g) ?? []), BONUS_LABEL[key]]);
-  }
-  const parts = [...groups].sort(([a], [b]) => a - b).map(([, names]) => `(1 + ${names.join(" + ")})`);
-  return `base × ${parts.join(" × ")}`;
-}
+/** In percent. */
+const FRONT = 20;
+const SUPPORT_IN_FRONT = 4;
+const EACH_BOND_15 = 25;
 
 /** One of the party's servants, as the sum needs it. */
 export interface GainMember {
@@ -85,33 +44,24 @@ export interface Gain {
   points: number;
   /** Each bonus as it counted for this servant, in percent. */
   terms: Record<BonusKey, number>;
-  /** Each group's sum, in percent, by group number. */
-  groups: [number, number][];
-  multiplier: number;
 }
 
+/** `points` with `percent` more, rounded down (a hair over, so 1000 × 1.15 isn't 1149). */
+const more = (points: number, percent: number) => Math.floor(points * (100 + percent) / 100 + 1e-7);
+
 /** What one of the party's servants earns from a quest's `base` bond; null for the support. */
-export function bondGain(base: number, member: GainMember, party: GainMember[], rules: BondRules, item: boolean): Gain | null {
+export function bondGain(base: number, member: GainMember, party: GainMember[], teapot: boolean): Gain | null {
   if (member.support) return null;
-  const b = rules.bonuses;
-  const supportInFront = party.some(p => p.support && p.slot < 3);
   const bond15s = party.filter(p => !p.support && p.servantId !== member.servantId && p.bondLevel >= 15).length;
   const terms: Record<BonusKey, number> = {
+    front: member.slot < 3 ? FRONT : 0,
+    supportFront: party.some(p => p.support && p.slot < 3) ? SUPPORT_IN_FRONT : 0,
     ce: member.ce,
-    front: member.slot < 3 ? b.front.rate : 0,
-    supportFront: supportInFront ? b.supportFront.rate : 0,
-    bond15: bond15s * b.bond15.rate,
     event: member.event,
-    item: item ? b.item.rate : 0,
+    bond15: bond15s * EACH_BOND_15,
   };
-  const sums = new Map<number, number>();
-  for (const key of BONUS_KEYS) sums.set(b[key].group, (sums.get(b[key].group) ?? 0) + terms[key]);
-  const groups = [...sums].sort(([x], [y]) => x - y);
-  const multiplier = groups.reduce((m, [, percent]) => m * (1 + percent / 100), 1);
-  // A hair over, so 1000 × 1.5 isn't 1499.9999 rounded down.
-  const raw = base * multiplier + 1e-7;
-  const points = rules.rounding === "ceil" ? Math.ceil(raw - 2e-7) : rules.rounding === "round" ? Math.round(raw) : Math.floor(raw);
-  return { points, terms, groups, multiplier };
+  const placed = more(base, terms.front + terms.supportFront);
+  return { points: more(placed, terms.ce + terms.event + terms.bond15) * (teapot ? 2 : 1), terms };
 }
 
 export interface BondResult {

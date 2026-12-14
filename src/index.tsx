@@ -6,7 +6,7 @@ import type { ModuleProps } from "@reavir/module-contract";
 import { artUrl, isMissingTable, listOwned, listServants, type OwnedServant, type ServantSummary } from "./api/catalog";
 import { DEFAULT_OPTIONS, displayName, listServants as arrange, matchesSearch, type ListOptions } from "./servants/filter";
 import { ServantGrid } from "./servants/ServantGrid";
-import { DesktopFilters, PhoneFilters, SearchField } from "./servants/ListControls";
+import { DesktopFilters, PhoneFilters, SearchCount, SearchField } from "./servants/ListControls";
 import { ServantSheet } from "./servants/ServantSheet";
 import { useIsPhone } from "./ui/useIsPhone";
 import { getTraitData, type TraitData } from "./api/traits";
@@ -259,7 +259,7 @@ function FgoScreen({ account, host, path }: ModuleProps) {
         // The search, in view while scrolling (below the hub's bar on phones).
         <div className="sticky top-(--hub-top) z-10 -mx-4 flex items-center gap-3 border-b border-white/[0.06] bg-[#020618]/90 px-4 py-2 backdrop-blur sm:top-8 sm:pt-6">
           <SearchField value={options.search} onChange={search => changeOptions({ ...options, search })} />
-          <span className="shrink-0 text-sm text-gray-400 tabular-nums sm:text-base">{shown.length} shown</span>
+          <SearchCount widest={`${servants.length} shown`}>{shown.length} shown</SearchCount>
         </div>
       )}
 
@@ -300,7 +300,9 @@ function FgoScreen({ account, host, path }: ModuleProps) {
       {state.status === "ready" && state.servants.length > 0 && page === "servants" && (
         <>
           <h1 className="sr-only">FGO servants</h1>
-          <div className="pt-4">
+          {/* A screen's height at least: with few results the page would shorten, and the search jump down.
+              Nor does the browser follow (anchor the scroll to) a servant the search takes away. */}
+          <div className="min-h-dvh pt-4 [overflow-anchor:none]">
             {shown.length > 0 ? (
               <ServantGrid
                 servants={shown}

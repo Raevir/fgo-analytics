@@ -27,7 +27,7 @@ import type { TraitData } from "../api/traits";
 import { L, useLang } from "../i18n/lang";
 import { classKey } from "../servants/classes";
 import { displayName, matchesSearch } from "../servants/filter";
-import { SearchField } from "../servants/ListControls";
+import { SearchCount, SearchField } from "../servants/ListControls";
 import { NumberField } from "../ui/Stepper";
 import { CeIcon } from "../ui/CeIcon";
 import { createParty, CURRENT_PARTY_KEY, emptySlots } from "../api/parties";
@@ -470,14 +470,14 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
     </section>
   );
 
+  const running = <>{rows.length} in the running{hiddenCount > 0 && <span className="hidden sm:inline">, {hiddenCount} filtered out</span>}</>;
   const list = (
-    <section className="space-y-3" aria-label="My servants">
+    // A screen's height at least: with few results the page would shorten, and the search jump down.
+    <section className="min-h-dvh space-y-3 [overflow-anchor:none]" aria-label="My servants">
       {/* The search stays in view while scrolling, below the hub's bar on phones. */}
       <div className="sticky top-(--hub-top) z-10 -mx-4 flex items-center gap-3 border-b border-white/[0.06] bg-[#020618]/90 px-4 py-2 backdrop-blur sm:top-8 sm:pt-6 xl:mx-0 xl:rounded-b-xl xl:px-0">
         <SearchField value={search} onChange={setSearch} label="Find a servant" />
-        <span className="shrink-0 text-sm text-gray-400 tabular-nums sm:text-base">
-          {searching ? `${shownRows.length} found` : <>{rows.length} in the running{hiddenCount > 0 && <span className="hidden sm:inline">, {hiddenCount} filtered out</span>}</>}
-        </span>
+        <SearchCount widest={running}>{searching ? `${shownRows.length} found` : running}</SearchCount>
       </div>
       <div className="flex gap-2">
         <IconToggle label={`Hide bond ${MAX_BOND}`} pressed={filter.hideMax} onChange={hideMax => setFilter({ ...filter, hideMax })}>

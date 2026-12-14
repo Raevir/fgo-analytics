@@ -230,11 +230,24 @@ export function PhoneFilters({ onWantData, ...props }: FilterProps) {
         Filters{active > 0 && <span className="tabular-nums">({active})</span>}
       </button>
       {open && (
-        <BottomSheet title="Filters" onClose={() => setOpen(false)}>
+        <BottomSheet title="Filters" onClose={() => setOpen(false)} tall>
           <FilterBar {...props} />
         </BottomSheet>
       )}
     </>
+  );
+}
+
+/**
+ * The count beside a page's search. It keeps the room of its longest text (`widest`), so the search
+ * field doesn't change its width while typing.
+ */
+export function SearchCount({ widest, children }: { widest: ReactNode; children: ReactNode }) {
+  return (
+    <span className="grid shrink-0 text-right text-sm text-gray-400 tabular-nums sm:text-base">
+      <span className="invisible col-start-1 row-start-1" aria-hidden>{widest}</span>
+      <span className="col-start-1 row-start-1">{children}</span>
+    </span>
   );
 }
 

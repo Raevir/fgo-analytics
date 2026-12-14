@@ -1,34 +1,47 @@
 import { describe, expect, it } from "vitest";
 import type { OwnedServant } from "../api/catalog";
-import { applyBond, bondGain, DEFAULT_BOND_RULES, formulaText, withDefaults, type GainMember } from "./bondGain";
+import { applyBond, bondGain, type GainMember } from "./bondGain";
 
 const member = (slot: number, over: Partial<GainMember> = {}): GainMember => ({ slot, servantId: 100 + slot, support: false, bondLevel: 5, ce: 0, event: 0, ...over });
 
 describe("bondGain", () => {
-  it("multiplies the bond CEs' group by the front line's (GamePress's example)", () => {
+  it("multiplies the bond CEs by the front line (GamePress's example)", () => {
     const party = [member(0, { ce: 25 })];
-    expect(bondGain(1000, party[0], party, DEFAULT_BOND_RULES, false)?.points).toBe(1500);
+    expect(bondGain(1000, party[0], party, false)?.points).toBe(1500);
+  });
+
+  it("gives what a player got in the game: 715, front, CEs 15%, event 50%, one bond 15", () => {
+    const party = [member(0, { ce: 15, event: 50 }), member(1, { bondLevel: 15 })];
+    expect(bondGain(715, party[0], party, false)?.points).toBe(1630);
+  });
+
+  it("gives AppMedia's party totals: base 500, three in front or two and a friend, CEs 0% or 25%", () => {
+    const total = (party: GainMember[]) => party.reduce((n, m) => n + (m.support ? 0 : bondGain(500, m, party, false)!.points - 500), 0);
+    for (const friend of [5, 2]) {
+      const party = (ce: number) => [0, 1, 2, 3, 4, 5].map(slot => member(slot, { ce, support: slot === friend }));
+      expect(total(party(0))).toBe(300);
+      expect(total(party(25))).toBe(1000);
+    }
   });
 
   it("gives a support in front +4% to the others, front and back, and the support nothing", () => {
     const party = [member(0, { support: true }), member(1), member(3)];
-    expect(bondGain(1000, party[0], party, DEFAULT_BOND_RULES, false)).toBeNull();
-    expect(bondGain(1000, party[1], party, DEFAULT_BOND_RULES, false)?.points).toBe(1240);
-    expect(bondGain(1000, party[2], party, DEFAULT_BOND_RULES, false)?.points).toBe(1040);
+    expect(bondGain(1000, party[0], party, false)).toBeNull();
+    expect(bondGain(1000, party[1], party, false)?.points).toBe(1240);
+    expect(bondGain(1000, party[2], party, false)?.points).toBe(1040);
   });
 
   it("counts each other bond 15 servant, not itself or the support", () => {
-    const party = [member(3, { bondLevel: 15 }), member(4, { bondLevel: 15 }), member(5), member(2, { support: true, bondLevel: 15 })];
-    expect(bondGain(1000, party[2], party, DEFAULT_BOND_RULES, false)?.terms.bond15).toBe(50);
-    expect(bondGain(1000, party[0], party, DEFAULT_BOND_RULES, false)?.terms.bond15).toBe(25);
+    const party = [member(3, { bondLevel: 15 }), member(4, { bondLevel: 16 }), member(5), member(2, { support: true, bondLevel: 15 })];
+    expect(bondGain(1000, party[2], party, false)?.terms.bond15).toBe(50);
+    expect(bondGain(1000, party[0], party, false)?.terms.bond15).toBe(25);
   });
 
-  it("takes the groups, rates and rounding I set", () => {
-    const rules = withDefaults({ bonuses: { ce: { rate: 0, group: 2 }, item: { rate: 100, group: 2 } }, rounding: "ceil" });
-    expect(formulaText(rules)).toBe("base × (1 + Bond CEs + Front line + Support in front + Each bond 15 + Event + Item)");
-    const party = [member(3, { ce: 15, event: 10 })];
-    // 1 + 0.15 + 0.10 + 1.00
-    expect(bondGain(999, party[0], party, rules, true)?.points).toBe(2248);
+  it("rounds down after each bracket, and doubles the result with a teapot", () => {
+    const party = [member(0, { ce: 10 })];
+    // 1002 × 1.2 = 1202.4, 1202 × 1.1 = 1322.2
+    expect(bondGain(1002, party[0], party, false)?.points).toBe(1322);
+    expect(bondGain(1002, party[0], party, true)?.points).toBe(2644);
   });
 });
 

@@ -220,6 +220,6 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
   );
 
   return phone
-    ? <BottomSheet title={title} onClose={onClose}>{body}</BottomSheet>
-    : <Dialog title={title} onClose={onClose}>{body}</Dialog>;
+    ? <BottomSheet title={title} onClose={onClose} tall>{body}</BottomSheet>
+    : <Dialog title={title} onClose={onClose} tall>{body}</Dialog>;
 }

@@ -3,21 +3,19 @@
 // portrait with its level, NP, bond and cost, and the bond CE it holds. Portraits and CEs are
 // dragged from slot to slot (mouse, or a long press on touch); a tap on a portrait changes it.
 //
-// Two things to do with a party: see its synergies (what each member's skills and Noble Phantasm
-// give the others, and what each one gets: synergy.ts), and add a quest's bond to it (bondGain.ts:
-// the formula is mine to set, live, in the panel). A best party from the Bond CEs tab comes here
+// Two things to do with a party: see the buffs its members give it (PartyBuffs.tsx), and add a
+// quest's bond to it (bondGain.ts). A best party from the Bond CEs tab comes here
 // with its "To party" button.
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Account, HostServices } from "@reavir/module-contract";
 import { BottomSheet, CustomSelect, EditButton, Switch } from "@reavir/ui";
 import type { OwnedServant, ServantSummary } from "../api/catalog";
 import { listBondCes, loadBondSettings, type BondCe } from "../api/bondCes";
 import {
-  createParty, CURRENT_PARTY_KEY, deleteParty, emptySlots, listParties, loadBondRules, saveBondRules, updateParty,
+  createParty, CURRENT_PARTY_KEY, deleteParty, emptySlots, listParties, updateParty,
   type SavedParty, type Slots,
 } from "../api/parties";
 import { loadServant, saveBond, type ServantDetail } from "../api/servant";
-import { amountText, notesText, type SkillValue } from "../api/skillValues";
 import type { TraitData } from "../api/traits";
 import { fits, MAX_BOND } from "../bond/check";
 import { useLang } from "../i18n/lang";
@@ -30,11 +28,8 @@ import { BondGem } from "../ui/BondCrystal";
 import { CeIcon } from "../ui/CeIcon";
 import { Dialog } from "../ui/Dialog";
 import { NumberField } from "../ui/Stepper";
-import {
-  applyBond, bondGain, BONUS_KEYS, BONUS_LABEL, formulaText, withDefaults, DEFAULT_BOND_RULES,
-  type BondResult, type BondRules, type BonusKey, type Gain, type GainMember,
-} from "./bondGain";
-import { buffsGiven, buffsReceived, type GivenBuff, type ReceivedBuff } from "./synergy";
+import { applyBond, bondGain, BONUS_KEYS, BONUS_LABEL, type BondResult, type Gain, type GainMember } from "./bondGain";
+import { PartyBuffs } from "./PartyBuffs";
 import { useDrag } from "./useDrag";
 
 interface PartyPageProps {
@@ -62,8 +57,6 @@ interface Member {
 type DragItem = { kind: "servant" | "ce"; slot: number };
 
 const HEADING = "text-xs font-semibold tracking-wide text-gray-400 uppercase sm:text-sm";
-/** The bond rules are saved this long after the last change. */
-const SAVE_DELAY_MS = 600;
 /** Remembered on the device between quests: the quest's base bond, and my event bonus per servant. */
 const BASE_KEY = "fgo:bond-base";
 const EVENT_KEY = "fgo:bond-event";
@@ -79,24 +72,23 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
   const [currentId, setCurrentId] = useState<number | null>(() => Number(localStorage.getItem(CURRENT_PARTY_KEY)) || null);
   const [ces, setCes] = useState<BondCe[]>([]);
   const [costLimit, setCostLimit] = useState(117);
-  const [rules, setRules] = useState<BondRules>(DEFAULT_BOND_RULES);
   const [picking, setPicking] = useState<number | null>(null);
   const [cePicking, setCePicking] = useState<number | null>(null);
   const [adding, setAdding] = useState(false);
   const [renaming, setRenaming] = useState(false);
-  const [details, setDetails] = useState<Map<number, ServantDetail>>(new Map());
+  /** Each member in full; null: it couldn't be loaded. */
+  const [details, setDetails] = useState<Map<number, ServantDetail | null>>(new Map());
 
   useEffect(() => { onWantTraits(); }, [onWantTraits]);
 
   useEffect(() => {
     let active = true;
-    Promise.all([listParties(supabase), listBondCes(supabase), loadBondSettings(supabase), loadBondRules(supabase)])
-      .then(([p, c, s, r]) => {
+    Promise.all([listParties(supabase), listBondCes(supabase), loadBondSettings(supabase)])
+      .then(([p, c, s]) => {
         if (!active) return;
         setParties(p);
         setCes(c);
         setCostLimit(s.cost_limit);
-        setRules(withDefaults(r));
       })
       .catch(error => active && setLoadError(error.message));
     return () => { active = false; };
@@ -125,17 +117,21 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
     }, 0);
   }, [filled, traitData]);
 
-  // Each member in full, for the synergies (loaded once each).
+  // Each member in full, for the buffs (loaded once each).
   useEffect(() => {
     let active = true;
     for (const m of filled) {
       if (details.has(m.servant.id)) continue;
       loadServant(supabase, m.servant.collection_no)
-        .then(d => active && d && setDetails(map => new Map(map).set(d.id, d)))
-        .catch(() => { /* its synergies just don't show */ });
+        .then(d => active && setDetails(map => new Map(map).set(m.servant.id, d)))
+        .catch(error => {
+          if (!active) return;
+          setDetails(map => new Map(map).set(m.servant.id, null));
+          host.toast(`Couldn't load ${displayName(m.servant, "en")}'s buffs: ${error.message}`, "error");
+        });
     }
     return () => { active = false; };
-  }, [filled, details, supabase]);
+  }, [filled, details, supabase, host]);
 
   // ---- Changing parties ------------------------------------------------------------------------
 
@@ -218,15 +214,6 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
   };
 
   // ---- Bond ------------------------------------------------------------------------------------
-
-  // Saved when I change them (not when they're loaded).
-  const rulesChanged = useRef(false);
-  const changeRules = useCallback((next: BondRules) => { rulesChanged.current = true; setRules(next); }, []);
-  useEffect(() => {
-    if (!rulesChanged.current) return;
-    const timer = setTimeout(() => saveBondRules(supabase, account.user.id, rules).catch(error => host.toast(`Couldn't save the formula: ${error.message}`, "error")), SAVE_DELAY_MS);
-    return () => clearTimeout(timer);
-  }, [rules, supabase, account.user.id, host]);
 
   const applyGains = useCallback((changes: { servantId: number; before: OwnedServant; after: BondResult }[]) => {
     setAdding(false);
@@ -340,7 +327,7 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
             ))}
           </div>
 
-          <Synergies members={filled} details={details} lang={lang} faceUrl={faceUrl} />
+          <PartyBuffs members={filled} details={details} lang={lang} faceUrl={faceUrl} />
         </>
       )}
 
@@ -381,8 +368,6 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
         <AddBond
           phone={phone}
           members={filled}
-          rules={rules}
-          onRules={changeRules}
           ceFor={ceFor}
           faceUrl={faceUrl}
           lang={lang}
@@ -514,8 +499,8 @@ function ServantPicker({ phone, slot, current, servants, owned, taken, faceUrl, 
     </div>
   );
   return phone
-    ? <BottomSheet title={title} onClose={onClose}>{body}</BottomSheet>
-    : <Dialog title={title} onClose={onClose} wide>{body}</Dialog>;
+    ? <BottomSheet title={title} onClose={onClose} tall>{body}</BottomSheet>
+    : <Dialog title={title} onClose={onClose} wide tall>{body}</Dialog>;
 }
 
 function CePicker({ phone, ces, current, onPick, onClose }: {
@@ -557,11 +542,9 @@ function readJson<T>(key: string, fallback: T): T {
   try { return (JSON.parse(localStorage.getItem(key) ?? "null") as T) ?? fallback; } catch { return fallback; }
 }
 
-function AddBond({ phone, members, rules, onRules, ceFor, faceUrl, lang, onApply, onClose }: {
+function AddBond({ phone, members, ceFor, faceUrl, lang, onApply, onClose }: {
   phone: boolean;
   members: Member[];
-  rules: BondRules;
-  onRules: (rules: BondRules) => void;
   ceFor: (m: Member) => number;
   faceUrl: (path: string) => string;
   lang: Lang;
@@ -569,16 +552,15 @@ function AddBond({ phone, members, rules, onRules, ceFor, faceUrl, lang, onApply
   onClose: () => void;
 }) {
   const [base, setBase] = useState(() => readJson<number>(BASE_KEY, 0));
-  const [item, setItem] = useState(false);
+  const [teapot, setTeapot] = useState(false);
   const [events, setEvents] = useState<Record<number, number>>(() => readJson(EVENT_KEY, {}));
   const [lantern, setLantern] = useState<Set<number>>(new Set());
-  const [formulaOpen, setFormulaOpen] = useState(false);
 
   const party: GainMember[] = members.map(m => ({
     slot: m.slot, servantId: m.servant.id, support: m.support, bondLevel: m.owned?.bond_level ?? 0, ce: m.support ? 0 : ceFor(m), event: events[m.servant.id] ?? 0,
   }));
   const rows = members.filter(m => !m.support && m.owned).map(m => {
-    const gain = bondGain(base, party.find(p => p.servantId === m.servant.id)!, party, rules, item)!;
+    const gain = bondGain(base, party.find(p => p.servantId === m.servant.id)!, party, teapot)!;
     const result = applyBond(m.owned!, m.servant.bond_growth, gain.points, lantern.has(m.servant.id));
     return { m, gain, result };
   });
@@ -588,14 +570,12 @@ function AddBond({ phone, members, rules, onRules, ceFor, faceUrl, lang, onApply
     localStorage.setItem(EVENT_KEY, JSON.stringify(events));
     onApply(rows.map(r => ({ servantId: r.m.servant.id, before: r.m.owned!, after: r.result })));
   };
-  const setRule = (key: BonusKey, patch: Partial<BondRules["bonuses"][BonusKey]>) =>
-    onRules({ ...rules, bonuses: { ...rules.bonuses, [key]: { ...rules.bonuses[key], ...patch } } });
 
   const body = (
     <div className={`space-y-5 ${phone ? "" : "p-6"}`}>
       <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
         <NumberField label="Quest bond" value={base} min={0} max={99999} onChange={setBase} />
-        <Switch checked={item} onChange={setItem}>Item +{rules.bonuses.item.rate}%</Switch>
+        <Switch checked={teapot} onChange={setTeapot}>Teapot ×2</Switch>
       </div>
 
       <ul className="divide-y divide-white/[0.06]">
@@ -614,67 +594,6 @@ function AddBond({ phone, members, rules, onRules, ceFor, faceUrl, lang, onApply
           />
         ))}
       </ul>
-
-      {/* The formula, mine to change while looking at the results above. */}
-      <section className="rounded-xl bg-white/[0.03] p-3 sm:p-4">
-        <button type="button" aria-expanded={formulaOpen} onClick={() => setFormulaOpen(o => !o)} className="flex w-full items-center gap-2 text-left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className={`h-3.5 w-3.5 shrink-0 text-gray-400 transition-transform ${formulaOpen ? "rotate-90" : ""}`} aria-hidden>
-            <path d="m9 6 6 6-6 6" />
-          </svg>
-          <span className={HEADING}>Formula</span>
-        </button>
-        <p className="mt-2 text-sm text-gray-300 sm:text-base">{formulaText(rules)}</p>
-        {formulaOpen && (
-          <div className="mt-3 space-y-2">
-            {BONUS_KEYS.map(key => (
-              <div key={key} className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                <span className="w-36 text-sm text-gray-300 sm:text-base">{BONUS_LABEL[key]}</span>
-                {key === "ce" || key === "event" ? (
-                  <span className="w-[7.25rem] text-right text-sm text-gray-500 sm:text-base">{key === "ce" ? "the CEs'" : "per servant"}</span>
-                ) : (
-                  <input
-                    inputMode="numeric"
-                    aria-label={`${BONUS_LABEL[key]} %`}
-                    value={rules.bonuses[key].rate}
-                    onChange={e => setRule(key, { rate: Number(e.target.value.replace(/[^\d.]/g, "")) || 0 })}
-                    className="h-9 w-[7.25rem] rounded-xl bg-white/[0.04] px-3 text-right text-base font-semibold text-white tabular-nums focus:ring-1 focus:ring-amber-300/60 focus:outline-none sm:text-sm"
-                  />
-                )}
-                <span className="flex items-center gap-1" role="group" aria-label={`${BONUS_LABEL[key]}: group`}>
-                  {[1, 2, 3, 4].map(g => (
-                    <button
-                      key={g}
-                      type="button"
-                      aria-pressed={rules.bonuses[key].group === g}
-                      onClick={() => setRule(key, { group: g })}
-                      className={`size-9 rounded-lg text-sm tabular-nums sm:text-base ${rules.bonuses[key].group === g ? "bg-sky-400/25 text-sky-100 ring-1 ring-sky-300/60" : "bg-white/[0.04] text-gray-400 hover:bg-white/[0.08]"}`}
-                    >
-                      {g}
-                    </button>
-                  ))}
-                </span>
-              </div>
-            ))}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1">
-              <span className="w-36 text-sm text-gray-300 sm:text-base">Rounding</span>
-              <span className="flex items-center gap-1" role="group" aria-label="Rounding">
-                {(["floor", "round", "ceil"] as const).map(r => (
-                  <button
-                    key={r}
-                    type="button"
-                    aria-pressed={rules.rounding === r}
-                    onClick={() => onRules({ ...rules, rounding: r })}
-                    className={`h-9 rounded-lg px-3 text-sm sm:text-base ${rules.rounding === r ? "bg-sky-400/25 text-sky-100 ring-1 ring-sky-300/60" : "bg-white/[0.04] text-gray-400 hover:bg-white/[0.08]"}`}
-                  >
-                    {r === "floor" ? "Down" : r === "round" ? "Nearest" : "Up"}
-                  </button>
-                ))}
-              </span>
-              <button type="button" onClick={() => onRules(DEFAULT_BOND_RULES)} className="ml-auto h-9 rounded-lg px-3 text-sm text-gray-400 hover:bg-white/[0.06] hover:text-gray-200 sm:text-base">Defaults</button>
-            </div>
-          </div>
-        )}
-      </section>
 
       <div className="flex flex-wrap items-center justify-end gap-2 border-t border-white/[0.06] pt-4">
         <button type="button" onClick={onClose} className="h-10 rounded-xl px-4 text-sm text-gray-300 hover:bg-white/[0.06] sm:text-base">Cancel</button>
@@ -730,107 +649,18 @@ function GainRow({ member, gain, result, event, onEvent, lanternUsed, onLantern,
         %
       </label>
       <span className="w-48 text-right tabular-nums sm:w-auto">
-        <span className="block text-sm font-semibold text-emerald-300 sm:text-base">+{result.added.toLocaleString()}</span>
+        <span className="block text-sm font-semibold text-emerald-300 sm:text-base">+{result.added.toLocaleString()}
+          {/* On the same line: one more would move the rows below while a number is typed. */}
+          {result.added < gain.points && !result.blocked && <span className="text-xs font-normal text-gray-500 sm:text-sm"> of {gain.points.toLocaleString()}</span>}
+        </span>
         <span className="block text-xs text-gray-400 sm:text-sm">
           {result.blocked === "max" ? "Bond 16"
             : result.blocked === "lantern" ? "Needs a Lantern"
             : result.blocked === "no data" ? "No bond data"
             : `Bond ${before.bond_level}${result.levels ? ` → ${result.bond_level}` : ""} · ${result.bond_points_left.toLocaleString()} to go`}
         </span>
-        {result.added < gain.points && !result.blocked && <span className="block text-xs text-gray-500 sm:text-sm">of {gain.points.toLocaleString()}</span>}
       </span>
       {blockedByLantern ? <Switch checked={lanternUsed} onChange={onLantern} className="w-full sm:w-auto sm:justify-self-end">Lantern used</Switch> : <span className="hidden sm:block" />}
-    </li>
-  );
-}
-
-// ---- Synergies ----------------------------------------------------------------------------------
-
-function Synergies({ members, details, lang, faceUrl }: {
-  members: Member[];
-  details: Map<number, ServantDetail>;
-  lang: Lang;
-  faceUrl: (path: string) => string;
-}) {
-  if (!members.length) return null;
-  const given: GivenBuff[] = members.flatMap(m => {
-    const d = details.get(m.servant.id);
-    return d ? buffsGiven(d) : [];
-  });
-  const nameOf = (id: number) => {
-    const s = members.find(m => m.servant.id === id)?.servant;
-    return s ? displayName(s, lang) : "";
-  };
-  return (
-    <section className="space-y-3" aria-label="Synergies">
-      <h2 className={HEADING}>Synergies</h2>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {members.map(m => {
-          const d = details.get(m.servant.id);
-          const gives = given.filter(g => g.giver === m.servant.id);
-          const gets = d ? buffsReceived(m.servant.id, d.traits.map(t => t.name), given) : [];
-          return (
-            <article key={m.slot} className="min-w-0 space-y-3 rounded-xl bg-white/[0.03] p-3 sm:p-4">
-              <header className="flex items-center gap-3">
-                {m.servant.face_path && <img src={faceUrl(m.servant.face_path)} alt="" className="size-10 shrink-0 rounded-lg sm:size-12" />}
-                <span className="min-w-0 truncate text-sm font-medium text-white sm:text-base">{displayName(m.servant, lang)}</span>
-                {m.support && <span className="shrink-0 rounded-md bg-sky-500/20 px-1.5 text-xs text-sky-200 sm:text-sm">Support</span>}
-              </header>
-              {!d ? <p className="text-sm text-gray-500 sm:text-base">Loading…</p> : (
-                <>
-                  <BuffList title="Gives" empty="Nothing for the others">
-                    {gives.map((g, i) => <BuffLine key={i} row={g.row} who={g.row.target ?? ""} source={g.source} />)}
-                  </BuffList>
-                  <BuffList title="Gets" empty="Nothing from the others">
-                    {receivedTotals(gets).map(t => (
-                      <BuffLine key={t.key} row={t.row} who={t.givers.map(nameOf).join(", ")} chosen={t.chosen} source={null} />
-                    ))}
-                  </BuffList>
-                </>
-              )}
-            </article>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-/** What a member gets, the same buff from several added up ("ATK Up 50%" from two), one-ally ones apart. */
-function receivedTotals(gets: ReceivedBuff[]): { key: string; row: SkillValue; givers: number[]; chosen: boolean }[] {
-  const out = new Map<string, { key: string; row: SkillValue; givers: number[]; chosen: boolean }>();
-  for (const g of gets) {
-    const key = `${g.row.label}|${g.row.unit}|${g.chosen}|${g.row.only.join(",")}`;
-    const had = out.get(key);
-    if (!had) { out.set(key, { key, row: { ...g.row }, givers: [g.giver], chosen: g.chosen }); continue; }
-    if (!had.givers.includes(g.giver)) had.givers.push(g.giver);
-    // Amounts add up when both have one (and no range); turns: the shorter.
-    if (had.row.value !== null && g.row.value !== null && had.row.max == null && g.row.max == null) had.row.value += g.row.value;
-    else had.row.value = null;
-    had.row.turns = had.row.turns && g.row.turns ? Math.min(had.row.turns, g.row.turns) : had.row.turns ?? g.row.turns;
-  }
-  return [...out.values()];
-}
-
-function BuffList({ title, empty, children }: { title: string; empty: string; children: ReactNode[] }) {
-  return (
-    <div className="space-y-1">
-      <h3 className="text-xs font-semibold tracking-wide text-gray-500 uppercase sm:text-sm">{title}</h3>
-      {children.length ? <ul className="space-y-1">{children}</ul> : <p className="text-sm text-gray-500 sm:text-base">{empty}</p>}
-    </div>
-  );
-}
-
-function BuffLine({ row, who, source, chosen = false }: { row: SkillValue; who: string; source: string | null; chosen?: boolean }) {
-  const amount = amountText(row);
-  const notes = notesText(row);
-  return (
-    <li className="text-sm leading-snug sm:text-base">
-      <span className="text-gray-100">{row.label}</span>
-      {amount && <span className="font-semibold text-white"> {amount}</span>}
-      <span className="text-gray-500">
-        {" · "}{who}{chosen ? " (one ally)" : ""}{notes ? `, ${notes}` : ""}{source ? ` · ${source}` : ""}
-      </span>
     </li>
   );
 }

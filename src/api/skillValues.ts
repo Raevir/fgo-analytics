@@ -61,7 +61,7 @@ export function scalesText(row: Pick<SkillValue, "max" | "scales">): string {
 }
 
 /** How many times it works: "1", a range "1~5", or "" when it isn't counted. */
-function timesText(row: Pick<SkillValue, "times" | "maxTimes">): string {
+export function timesText(row: Pick<SkillValue, "times" | "maxTimes">): string {
   if (!row.times) return "";
   return row.maxTimes ? `${row.times}~${row.maxTimes}` : String(row.times);
 }

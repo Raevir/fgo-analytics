@@ -1,5 +1,4 @@
-// My named parties (fgo_parties: the Party tab) and the bond rules the tab adds with
-// (fgo_bond_settings.bond_rules). Row-level security keeps both to my own.
+// My named parties (fgo_parties: the Party tab). Row-level security keeps them to my own.
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /** One of a party's six slots: the front line is 0-2, the back 3-5. */
@@ -55,20 +54,6 @@ export async function updateParty(supabase: SupabaseClient, id: number, patch: P
 
 export async function deleteParty(supabase: SupabaseClient, id: number): Promise<void> {
   const { error } = await supabase.from("fgo_parties").delete().eq("id", id);
-  if (error) fail(error);
-}
-
-/** The bond rules as saved ({} when never changed); null before the column exists. */
-export async function loadBondRules(supabase: SupabaseClient): Promise<unknown> {
-  const { data, error } = await supabase.from("fgo_bond_settings").select("bond_rules").maybeSingle();
-  if (error) return null;
-  return (data as { bond_rules: unknown } | null)?.bond_rules ?? {};
-}
-
-export async function saveBondRules(supabase: SupabaseClient, userId: string, rules: unknown): Promise<void> {
-  const { error } = await supabase
-    .from("fgo_bond_settings")
-    .upsert({ user_id: userId, bond_rules: rules, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
   if (error) fail(error);
 }
 
