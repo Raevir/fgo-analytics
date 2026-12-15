@@ -4,6 +4,10 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const ART_BUCKET = "fgo-art";
 
+/** Temporary: server images are disabled; their ThumbHashes are shown instead. */
+export const HIDE_FGO_IMAGES = true;
+const TRANSPARENT_IMAGE = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
+
 /** A servant as the list shows it. */
 export interface ServantSummary {
   id: number;
@@ -39,7 +43,13 @@ export interface OwnedServant {
 
 /** The address of a file in the public `fgo-art` bucket (kept on the device by the hub's service worker). */
 export function artUrl(supabase: SupabaseClient, path: string): string {
+  if (HIDE_FGO_IMAGES) return TRANSPARENT_IMAGE;
   return supabase.storage.from(ART_BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+/** Temporary: direct Atlas CE faces are disabled too. */
+export function ceFaceUrl(url: string | null): string | null {
+  return url && HIDE_FGO_IMAGES ? TRANSPARENT_IMAGE : url;
 }
 
 /** Postgres's "no such table": the FGO migration hasn't been applied to this project. */

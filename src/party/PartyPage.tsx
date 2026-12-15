@@ -11,7 +11,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Account, HostServices } from "@reavir/module-contract";
 import { BottomSheet, CustomSelect, EditButton, ThumbHashImage } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
-import type { OwnedServant, ServantSummary } from "../api/catalog";
+import { ceFaceUrl, type OwnedServant, type ServantSummary } from "../api/catalog";
 import { listBondCes, loadBondSettings, type BondCe } from "../api/bondCes";
 import {
   createParty, CURRENT_PARTY_KEY, deleteParty, emptySlots, listParties, updateParty, withSupport,
@@ -344,14 +344,13 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
         const { slot, kind } = dragging.item;
         const m = members[slot];
         const ce = kind === "ce" ? ceOf(slot) : null;
-        const image = ce ? { src: ce.face_url, placeholderUrl: thumbHashUrl(ce.face_thumbhash) } : m && portraitOf(m.servant, faceUrl);
+        const src = ce ? ceFaceUrl(ce.face_url) : m && portraitOf(m.servant, faceUrl)?.src;
         if (kind === "servant" && !m) {
           return <span style={{ left: dragging.x, top: dragging.y }} className="pointer-events-none fixed z-300 -translate-x-1/2 -translate-y-1/2 rounded-lg bg-sky-500/90 px-3 py-2 text-sm font-semibold text-white shadow-2xl sm:text-base">Support</span>;
         }
-        return image?.src ? (
-          <ThumbHashImage
-            src={image.src}
-            placeholderUrl={image.placeholderUrl}
+        return src ? (
+          <img
+            src={src}
             alt=""
             style={{ left: dragging.x, top: dragging.y }}
             className={`pointer-events-none fixed z-300 -translate-x-1/2 -translate-y-1/2 rounded-lg opacity-90 shadow-2xl ring-2 ring-sky-300 ${dragging.item.kind === "servant" ? "w-20 sm:w-28" : "size-12 sm:size-14"}`}
@@ -416,6 +415,11 @@ function SlotCard({ index, member, support, ce, over, lifted, bind, cePercent, f
 }) {
   const frame = `flex min-w-0 flex-col overflow-hidden rounded-xl bg-white/[0.03] ring-1 transition-shadow ${over ? "ring-2 ring-sky-300" : "ring-white/[0.08]"}`;
   const badge = support && <span className="absolute bottom-1 left-1 rounded-md bg-sky-500/90 px-1.5 text-xs font-semibold text-white sm:text-sm">Support</span>;
+  const displayCe = ce ? {
+    ...ce,
+    face_url: ceFaceUrl(ce.face_url),
+    portrait_url: ceFaceUrl(ce.portrait_url),
+  } : null;
   const ceButton = ce ? (
     <button
       type="button"
@@ -423,9 +427,9 @@ function SlotCard({ index, member, support, ce, over, lifted, bind, cePercent, f
       onClick={onCe}
       title={ce.name_en}
       aria-label={`CE: ${ce.name_en}`}
-      className={`relative w-full touch-manipulation overflow-hidden rounded-md select-none ${lifted === "ce" ? "opacity-40" : ""}`}
+      className={`relative w-full touch-manipulation overflow-hidden rounded-t-none rounded-b-xl select-none ${lifted === "ce" ? "opacity-40" : ""}`}
     >
-      <CePortrait ce={ce} className="aspect-[512/160] w-full" />
+      <CePortrait ce={displayCe ?? ce} className="aspect-[512/160] w-full rounded-t-none rounded-b-xl" />
       {cePercent > 0 && <span className="absolute right-1 bottom-1 rounded-md bg-black/75 px-1.5 text-xs font-semibold text-emerald-300 tabular-nums sm:text-sm">+{cePercent}%</span>}
     </button>
   ) : (
@@ -467,6 +471,7 @@ function SlotCard({ index, member, support, ce, over, lifted, bind, cePercent, f
         <img src={mine?.grand ? cls.grandIcon : cls.icon} alt="" draggable={false} className="absolute top-1 left-1 size-7 drop-shadow sm:size-10" />
         {badge}
       </button>
+      {ceButton}
       <div className="flex min-w-0 flex-1 flex-col gap-1 p-2 sm:p-3">
         <button type="button" onClick={() => onOpen(servant)} className="truncate text-left text-sm font-medium text-white hover:underline sm:text-base">{name}</button>
         {mine && (
@@ -480,9 +485,6 @@ function SlotCard({ index, member, support, ce, over, lifted, bind, cePercent, f
           </p>
         )}
         <p className="text-xs text-gray-500 tabular-nums sm:text-sm">Cost {support ? 0 : servant.cost + (ce?.cost ?? 0)}</p>
-        <div className="mt-auto flex items-center gap-2 pt-1">
-          {ceButton}
-        </div>
       </div>
     </div>
   );

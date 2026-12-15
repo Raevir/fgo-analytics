@@ -15,7 +15,7 @@
 // in view, the list on the right.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Account, HostServices } from "@reavir/module-contract";
-import { IconToggle, Switch, ThumbHashImage } from "@reavir/ui";
+import { EditButton, IconToggle, Switch, ThumbHashImage } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
 import lantern from "../assets/items/lantern.png";
 import { BondGem } from "../ui/BondCrystal";
@@ -25,7 +25,7 @@ import {
   type BondCe, type BondCeDraft, type BondSettings,
 } from "../api/bondCes";
 import type { TraitData } from "../api/traits";
-import { L, useLang } from "../i18n/lang";
+import { useLang } from "../i18n/lang";
 import { classKey } from "../servants/classes";
 import { displayName, matchesSearch } from "../servants/filter";
 import { SearchCount, SearchField } from "../servants/ListControls";
@@ -311,20 +311,6 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
 
   const cesSection = (
     <section className="space-y-2">
-      {/* Collapsed until wanted. */}
-      <h2>
-        <button
-          type="button"
-          aria-expanded={cesOpen}
-          onClick={() => setCesOpen(o => !o)}
-          className={`flex min-h-11 items-center gap-1.5 hover:text-gray-200 sm:min-h-8 ${HEADING}`}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className={`h-3.5 w-3.5 transition-transform ${cesOpen ? "rotate-90" : ""}`} aria-hidden>
-            <path d="m9 6 6 6-6 6" />
-          </svg>
-          My bond CEs{ces && ces.length > 0 && <span className="font-normal tracking-normal text-gray-500 normal-case tabular-nums"> · {ces.length}</span>}
-        </button>
-      </h2>
       {loadError && (
         <p className="text-sm sm:text-base text-rose-300">
           Couldn't load your bond CEs: {loadError}
@@ -342,44 +328,6 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
               Add a CE
             </button>
           </div>
-        </div>
-      )}
-      {/* Phones: the CEs' art only, in equal squares (names as tooltips). */}
-      {ces !== null && ces.length > 0 && cesOpen && phone && (
-        <div className="flex flex-wrap gap-2">
-          {ces.map(ce => (
-            <button key={ce.id} type="button" onClick={() => setEditing(ce)} title={ce.name_en} aria-label={`Change ${ce.name_en}`} className="rounded-lg">
-              <CeIcon ce={ce} className="h-12 w-12" />
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={() => setEditing("new")}
-            aria-label="Add a CE"
-            className="flex h-12 w-12 items-center justify-center rounded-lg border border-dashed border-amber-300/40 text-xl text-amber-200 hover:bg-white/[0.06]"
-          >
-            +
-          </button>
-        </div>
-      )}
-      {ces !== null && ces.length > 0 && cesOpen && !phone && (
-        <div className="flex flex-wrap gap-2">
-          {ces.map(ce => (
-            <button
-              key={ce.id}
-              type="button"
-              onClick={() => setEditing(ce)}
-              title={`Change ${ce.name_en}`}
-              className="flex items-center gap-2 rounded-xl bg-white/[0.04] py-1 pr-3 pl-1 text-left text-sm sm:text-base text-gray-200 hover:bg-white/[0.08]"
-            >
-              <CeIcon ce={ce} className="h-8 w-8" />
-              <span className="max-w-40 truncate"><L en={ce.name_en} jp={ce.name_jp} /></span>
-              {ce.cost !== null && <span className="text-xs sm:text-sm text-gray-500 tabular-nums">{ce.cost}</span>}
-            </button>
-          ))}
-          <button type="button" onClick={() => setEditing("new")} className="h-10 rounded-xl px-3 text-sm sm:text-base text-amber-200 hover:bg-white/[0.06]">
-            + Add a CE
-          </button>
         </div>
       )}
     </section>
@@ -403,22 +351,45 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
         </Switch>
       </div>
       <div className="space-y-1.5 border-t border-white/[0.06] pt-3">
-        <p className={HEADING}>
-          Allowed CEs
+        <button
+          type="button"
+          aria-expanded={cesOpen}
+          onClick={() => setCesOpen(open => !open)}
+          className={`flex min-h-11 items-center gap-1.5 hover:text-gray-200 sm:min-h-8 ${HEADING}`}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className={`h-3.5 w-3.5 transition-transform ${cesOpen ? "rotate-90" : ""}`} aria-hidden>
+            <path d="m9 6 6 6-6 6" />
+          </svg>
+          My bond CEs
           <span className="font-normal tracking-normal text-gray-500 normal-case tabular-nums"> · {usableCes.length}/{ces?.length ?? 0}</span>
-        </p>
-        <div className="flex flex-wrap gap-1.5">
+        </button>
+        {cesOpen && <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4">
           {(ces ?? []).map(ce => (
-            <IconToggle
-              key={ce.id}
-              label={ce.name_en}
-              pressed={!filter.offCes.includes(ce.id)}
-              onChange={() => setFilter({ ...filter, offCes: toggle(filter.offCes, ce.id) })}
-            >
-              <CeIcon ce={ce} className="size-9 sm:size-8" />
-            </IconToggle>
+            <div key={ce.id} className="relative aspect-square w-full">
+              <button
+                type="button"
+                aria-pressed={!filter.offCes.includes(ce.id)}
+                title={`Allow ${ce.name_en}`}
+                aria-label={`Allow ${ce.name_en}`}
+                onClick={() => setFilter({ ...filter, offCes: toggle(filter.offCes, ce.id) })}
+                className={`absolute inset-0 overflow-hidden rounded-lg border border-white/20 bg-black/50 transition-colors hover:border-white/60 hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 ${filter.offCes.includes(ce.id) ? "opacity-45 grayscale" : ""}`}
+              >
+                <CeIcon ce={ce} className="size-full" />
+              </button>
+              <div className="absolute right-0 bottom-0">
+                <EditButton
+                  look="square"
+                  label={`Change ${ce.name_en}`}
+                  onClick={() => setEditing(ce)}
+                  className="h-11 w-11 sm:h-10 sm:w-10"
+                />
+              </div>
+            </div>
           ))}
-        </div>
+          <button type="button" onClick={() => setEditing("new")} className="h-11 rounded-xl px-3 text-sm text-amber-200 hover:bg-white/[0.06] sm:h-10 sm:text-base">
+            + Add a CE
+          </button>
+        </div>}
       </div>
       <div className="space-y-1.5 border-t border-white/[0.06] pt-3">
         <p className={HEADING}>Excluded</p>
@@ -534,7 +505,6 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
         <div className="space-y-5 xl:grid xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] xl:items-start xl:gap-8 xl:space-y-0 2xl:grid-cols-[minmax(0,32rem)_minmax(0,1fr)]">
           {/* Wide screens: stays in view while the list scrolls. */}
           <div className="space-y-5 xl:sticky xl:top-12 xl:max-h-[calc(100dvh-4rem)] xl:overflow-y-auto xl:overscroll-contain xl:pr-1">
-            {cesSection}
             {setup}
             {partySection}
           </div>
