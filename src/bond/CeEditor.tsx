@@ -3,12 +3,13 @@
 // sheet on phones.
 import { useMemo, useState } from "react";
 import { thumbHashUrl } from "@reavir/thumbhash";
-import { lookUpCe, type BondCe, type BondCeDraft, type ConditionGroup } from "../api/bondCes";
+import { lookUpCe, type BondCe, type BondCeDraft, type CePortraitPosition, type ConditionGroup } from "../api/bondCes";
 import type { Trait } from "../api/traits";
-import { BottomSheet, Switch, ThumbHashImage } from "@reavir/ui";
+import { BottomSheet, CustomSelect, Switch, ThumbHashImage } from "@reavir/ui";
 import { Dialog } from "../ui/Dialog";
 import { TraitPicker } from "../servants/TraitPicker";
 import { fits } from "./check";
+import { CePortrait } from "../ui/CePortrait";
 
 interface CeEditorProps {
   /** The CE to change; null to add one. */
@@ -37,6 +38,9 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
   const [nameJp, setNameJp] = useState<string | null>(ce?.name_jp ?? null);
   const [faceUrl, setFaceUrl] = useState<string | null>(ce?.face_url ?? null);
   const [faceThumbhash, setFaceThumbhash] = useState<string | null>(ce?.face_thumbhash ?? null);
+  const [portraitUrl, setPortraitUrl] = useState<string | null>(ce?.portrait_url ?? null);
+  const [portraitThumbhash, setPortraitThumbhash] = useState<string | null>(ce?.portrait_thumbhash ?? null);
+  const [portraitPosition, setPortraitPosition] = useState<CePortraitPosition>(ce?.portrait_position ?? "center");
   const [cost, setCost] = useState<number | null>(ce?.cost ?? null);
   const [bonus, setBonus] = useState(ce?.bonus ?? 20);
   /** On a support; null: the same as `bonus`. */
@@ -57,6 +61,9 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
       setNameJp(found.name_jp);
       setFaceUrl(found.face_url);
       setFaceThumbhash(found.face_thumbhash);
+      setPortraitUrl(found.portrait_url);
+      setPortraitThumbhash(found.portrait_thumbhash);
+      setPortraitPosition(found.portrait_position);
       setCost(found.cost);
       setBonus(found.bonus);
       setSupportBonus(found.support_bonus);
@@ -90,6 +97,9 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
       name_jp: nameJp,
       face_url: faceUrl,
       face_thumbhash: faceThumbhash,
+      portrait_url: portraitUrl,
+      portrait_thumbhash: portraitThumbhash,
+      portrait_position: portraitPosition,
       conditions,
       position: ce?.position ?? nextPosition,
       cost,
@@ -126,6 +136,44 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
         {lookup.status === "error" && <p className="text-sm sm:text-base text-rose-300">Couldn't reach Atlas: {lookup.message}</p>}
         {lookup.status === "found" && lookup.detail && <p className="text-sm sm:text-base text-gray-400" lang="ja">{lookup.detail}</p>}
       </section>
+
+      {portraitUrl && (
+        <section className="space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs font-semibold tracking-wide text-gray-400 uppercase sm:text-sm">Portrait</span>
+            <CustomSelect<CePortraitPosition>
+              label="Portrait crop"
+              value={portraitPosition}
+              onChange={value => typeof value === "string" && setPortraitPosition(value as CePortraitPosition)}
+              options={[
+                { key: "top", name: "Top" },
+                { key: "center", name: "Center" },
+                { key: "bottom", name: "Bottom" },
+              ]}
+              className="w-32"
+            />
+          </div>
+          <ThumbHashImage
+            src={portraitUrl}
+            placeholderUrl={thumbHashUrl(portraitThumbhash)}
+            alt=""
+            className="w-full rounded-xl bg-white/[0.04]"
+            imageClassName="max-h-64 w-full object-contain"
+            placeholderImageClassName="max-h-64 w-full object-contain"
+          />
+          <CePortrait
+            ce={{
+              face_url: faceUrl,
+              face_thumbhash: faceThumbhash,
+              portrait_url: portraitUrl,
+              portrait_thumbhash: portraitThumbhash,
+              portrait_position: portraitPosition,
+              name_en: nameEn,
+            }}
+            className="aspect-[512/160] w-full rounded-xl"
+          />
+        </section>
+      )}
 
       <section className="flex items-center gap-3">
         {faceUrl

@@ -975,10 +975,12 @@ function EffectsView({ servant, effects, bondCe }: { servant: ServantDetail; eff
 function BondCeView({ ce, art, servantName }: { ce: BondCeInfo; art: (path: string) => string; servantName: string }) {
   // Atlas writes the servant's name as a placeholder: "[servantName 103700]".
   const text = (t: string | null) => effectText(t)?.replace(/\[servantName \d+\]/g, servantName) ?? null;
+  const portrait = ce.portrait_path ? art(ce.portrait_path) : ce.face_path ? art(ce.face_path) : null;
+  const portraitThumbhash = ce.portrait_path ? ce.portrait_thumbhash : ce.face_thumbhash;
   return (
     <div className="flex gap-3">
-      {ce.face_path
-        ? <ThumbHashImage src={art(ce.face_path)} placeholderUrl={thumbHashUrl(ce.face_thumbhash)} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-lg bg-white/[0.04]" />
+      {portrait
+        ? <ThumbHashImage src={portrait} placeholderUrl={thumbHashUrl(portraitThumbhash)} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-lg bg-white/[0.04]" imageClassName="size-full object-cover" placeholderImageClassName="size-full object-cover" />
         : <div className="h-14 w-14 shrink-0 rounded-lg bg-white/[0.05]" />}
       <div className="min-w-0 space-y-0.5">
         <p className="text-sm sm:text-base font-medium text-white"><L en={ce.name_en} jp={ce.name_jp} /> <span className="text-xs sm:text-sm font-normal text-gray-500">#{ce.collection_no}</span></p>

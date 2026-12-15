@@ -269,7 +269,9 @@ export function effectsOf(functions, source, sourceId, namedTraits) {
 /** A CE's row and its icon. `jp` from the JP export with community English, `na` from NA's. */
 export function mapCe(jp, na) {
   const faceUrl = jp.extraAssets?.faces?.equip ? Object.values(jp.extraAssets.faces.equip)[0] : null;
+  const portraitUrl = jp.extraAssets?.charaGraph?.equip ? Object.values(jp.extraAssets.charaGraph.equip)[0] : null;
   const facePath = `ces/${jp.id}.webp`;
+  const portraitPath = `ces/${jp.id}-portrait-512.webp`;
   return {
     ce: {
       id: jp.id,
@@ -280,8 +282,11 @@ export function mapCe(jp, na) {
       detail_en: fillPlaceholders(na?.skills?.[0]?.detail?.trim(), jp.skills?.[0]?.functions) || null,
       face_path: faceUrl ? facePath : null,
       face_thumbhash: null,
+      portrait_path: portraitUrl ? portraitPath : null,
+      portrait_thumbhash: null,
     },
     image: faceUrl ? { url: faceUrl, path: facePath, kind: "face" } : null,
+    portraitImage: portraitUrl ? { url: portraitUrl, path: portraitPath, kind: "portrait" } : null,
   };
 }
 

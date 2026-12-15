@@ -9,6 +9,8 @@ export interface ConditionGroup {
   traits: number[];
 }
 
+export type CePortraitPosition = "top" | "center" | "bottom";
+
 export interface BondCe {
   id: number;
   collection_no: number | null;
@@ -16,6 +18,9 @@ export interface BondCe {
   name_jp: string | null;
   face_url: string | null;
   face_thumbhash: string | null;
+  portrait_url: string | null;
+  portrait_thumbhash: string | null;
+  portrait_position: CePortraitPosition;
   conditions: ConditionGroup[];
   position: number;
   /** Its cost in a party (12 for 5 stars, 9 for 4...); null until looked up on Atlas. */
@@ -34,19 +39,20 @@ function fail(error: { message: string; code?: string }): never {
   throw Object.assign(new Error(error.message), { code: error.code });
 }
 
-const COLUMNS = "id, collection_no, name_en, name_jp, face_url, face_thumbhash, conditions, position, cost, bonus, support_bonus, for_all";
+const COLUMNS = "id, collection_no, name_en, name_jp, face_url, face_thumbhash, portrait_url, portrait_thumbhash, portrait_position, conditions, position, cost, bonus, support_bonus, for_all";
 
 export async function listBondCes(supabase: SupabaseClient): Promise<BondCe[]> {
   const { data, error } = await supabase.from("fgo_bond_ces").select(COLUMNS).order("position").order("id");
   if (error) fail(error);
   const ces = data as BondCe[];
   await Promise.all(ces.map(async ce => {
-    if (!ce.face_url || ce.face_thumbhash) return;
-    const face_thumbhash = await thumbHashForUrl(ce.face_url);
-    if (!face_thumbhash) return;
-    const { error } = await supabase.from("fgo_bond_ces").update({ face_thumbhash }).eq("id", ce.id);
+    const face_thumbhash = ce.face_thumbhash || (ce.face_url ? await thumbHashForUrl(ce.face_url) : null);
+    const portrait_thumbhash = ce.portrait_thumbhash || (ce.portrait_url ? await thumbHashForUrl(ce.portrait_url) : null);
+    if (!face_thumbhash && !portrait_thumbhash) return;
+    const { error } = await supabase.from("fgo_bond_ces").update({ face_thumbhash, portrait_thumbhash }).eq("id", ce.id);
     if (error) fail(error);
     ce.face_thumbhash = face_thumbhash;
+    ce.portrait_thumbhash = portrait_thumbhash;
   }));
   return ces;
 }
@@ -75,6 +81,9 @@ export interface AtlasCe {
   name_jp: string;
   face_url: string | null;
   face_thumbhash: string | null;
+  portrait_url: string | null;
+  portrait_thumbhash: string | null;
+  portrait_position: CePortraitPosition;
   /** From its bond-up effect's target traits (any of them); empty when Atlas doesn't list them. */
   conditions: ConditionGroup[];
   /** The effect as the game words it (Japanese). */
@@ -114,12 +123,20 @@ export async function lookUpCe(collectionNo: number): Promise<AtlasCe | null> {
     name: string;
     originalName: string;
     cost: number;
-    extraAssets?: { faces?: { equip?: Record<string, string> } };
+    extraAssets?: {
+      faces?: { equip?: Record<string, string> };
+      charaGraph?: { equip?: Record<string, string> };
+    };
     skills?: { detail?: string; functions: AtlasFunction[] }[];
   };
   const faces = ce.extraAssets?.faces?.equip;
   const faceUrl = faces ? (Object.values(faces)[0] ?? null) : null;
-  const face_thumbhash = faceUrl ? await thumbHashForUrl(faceUrl) : null;
+  const portraits = ce.extraAssets?.charaGraph?.equip;
+  const portraitUrl = portraits ? (Object.values(portraits)[0] ?? null) : null;
+  const [face_thumbhash, portrait_thumbhash] = await Promise.all([
+    faceUrl ? thumbHashForUrl(faceUrl) : null,
+    portraitUrl ? thumbHashForUrl(portraitUrl) : null,
+  ]);
   const bondUp = ce.skills?.flatMap(s => s.functions).find(f => f.funcType === "servantFriendshipUp");
   const traits = [...new Set(bondUp?.functvals?.map(t => t.id) ?? [])];
   // At max limit break (the last skill): the bond percent, and on a support, the percent its text
@@ -135,6 +152,9 @@ export async function lookUpCe(collectionNo: number): Promise<AtlasCe | null> {
     name_jp: ce.originalName,
     face_url: faceUrl,
     face_thumbhash,
+    portrait_url: portraitUrl,
+    portrait_thumbhash,
+    portrait_position: "center",
     conditions: traits.length > 0 ? [{ mode: "any", traits }] : [],
     detail: maxed?.detail ?? ce.skills?.[0]?.detail ?? null,
     cost: ce.cost,

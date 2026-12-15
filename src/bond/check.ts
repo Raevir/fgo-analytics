@@ -39,6 +39,10 @@ export function isCapped(o: OwnedServant, growth: number[]): boolean {
  */
 const SEVEN_KNIGHTS = [100, 101, 102, 103, 104, 105, 106];
 const face = (id: number) => `https://static.atlasacademy.io/JP/Faces/f_${id}.png`;
+const portrait = (id: number) => {
+  const ceId = id / 10;
+  return `https://static.atlasacademy.io/JP/CharaGraph/${ceId}/${ceId}a.png`;
+};
 export const STARTER_CES: BondCeDraft[] = ([
   [1949, "From NFF with Love", "ＮＦＦから愛をこめて", 94074800, [{ mode: "any", traits: [2821] }]],
   [2020, "Chaldea Morning", "カルデア・モーニング", 94077400, [{ mode: "any", traits: [2654] }]],
@@ -49,5 +53,8 @@ export const STARTER_CES: BondCeDraft[] = ([
   [2509, "Those from Chaldea", "カルデアの者", 94089900, [{ mode: "all", traits: [301] }, { mode: "any", traits: SEVEN_KNIGHTS }]],
 ] as [number, string, string, number, ConditionGroup[]][]).map(([collection_no, name_en, name_jp, faceId, conditions], position) => ({
   // Their cost is looked up on Atlas when the list loads (BondPage).
-  collection_no, name_en, name_jp, face_url: face(faceId), face_thumbhash: null, conditions, position, cost: null, bonus: 20, support_bonus: null, for_all: false,
+  collection_no, name_en, name_jp,
+  face_url: face(faceId), face_thumbhash: null,
+  portrait_url: portrait(faceId), portrait_thumbhash: null, portrait_position: "center",
+  conditions, position, cost: null, bonus: 20, support_bonus: null, for_all: false,
 }));

@@ -196,10 +196,24 @@ describe("mapEffects", () => {
 describe("mapCe", () => {
   it("takes a bond CE's names, effect and icon", () => {
     const { bondCe } = fx("Beni-Enma");
-    const { ce, image } = mapCe(bondCe, null);
-    expect(ce).toMatchObject({ id: bondCe.id, collection_no: bondCe.collectionNo, name_jp: bondCe.originalName, face_path: `ces/${bondCe.id}.webp` });
+    const withPortrait = {
+      ...bondCe,
+      extraAssets: {
+        ...bondCe.extraAssets,
+        charaGraph: { equip: { [bondCe.id]: "https://example.test/ce-portrait.png" } },
+      },
+    };
+    const { ce, image, portraitImage } = mapCe(withPortrait, null);
+    expect(ce).toMatchObject({
+      id: bondCe.id,
+      collection_no: bondCe.collectionNo,
+      name_jp: bondCe.originalName,
+      face_path: `ces/${bondCe.id}.webp`,
+      portrait_path: `ces/${bondCe.id}-portrait-512.webp`,
+    });
     expect(ce.detail_jp).toBeTruthy();
     expect(image.path).toBe(`ces/${bondCe.id}.webp`);
+    expect(portraitImage.path).toBe(`ces/${bondCe.id}-portrait-512.webp`);
   });
 });
 

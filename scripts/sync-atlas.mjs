@@ -137,7 +137,7 @@ async function storedServantImages(servants) {
 const THUMBHASH_FIELDS = {
   servants: { face_path: "face_thumbhash", portrait_path: "portrait_thumbhash" },
   skills: { icon_path: "icon_thumbhash" },
-  ces: { face_path: "face_thumbhash" },
+  ces: { face_path: "face_thumbhash", portrait_path: "portrait_thumbhash" },
 };
 
 function keyOf(table, row) {
@@ -348,6 +348,7 @@ for (const basic of targets) {
   rows.servant.bond_ce_id = bondCe?.ce.id ?? null;
   rows.ces = bondCe ? [bondCe.ce] : [];
   if (bondCe?.image) rows.images.push(bondCe.image);
+  if (bondCe?.portraitImage) rows.images.push(bondCe.portraitImage);
   rows.effects = mapEffects(jp, jpCe, namedTraits);
   // The traits effects aim at (Dragon, Burn...) need a name too, like the servants' own.
   rows.traits.push(...rows.effects.map(e => ({ id: e.trait_id, key: namedTraits[e.trait_id], name_en: traitName(namedTraits[e.trait_id]) })));

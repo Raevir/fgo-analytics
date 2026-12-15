@@ -28,6 +28,7 @@ import { SearchField } from "../servants/ListControls";
 import { ServantGrid } from "../servants/ServantGrid";
 import { BondGem } from "../ui/BondCrystal";
 import { CeIcon } from "../ui/CeIcon";
+import { CePortrait } from "../ui/CePortrait";
 import { Dialog } from "../ui/Dialog";
 import { AddBond } from "./AddBond";
 import type { BondResult } from "./bondGain";
@@ -422,9 +423,10 @@ function SlotCard({ index, member, support, ce, over, lifted, bind, cePercent, f
       onClick={onCe}
       title={ce.name_en}
       aria-label={`CE: ${ce.name_en}`}
-      className={`touch-manipulation rounded-md select-none ${lifted === "ce" ? "opacity-40" : ""}`}
+      className={`relative w-full touch-manipulation overflow-hidden rounded-md select-none ${lifted === "ce" ? "opacity-40" : ""}`}
     >
-      <CeIcon ce={ce} className="size-10 sm:size-12" />
+      <CePortrait ce={ce} className="aspect-[512/160] w-full" />
+      {cePercent > 0 && <span className="absolute right-1 bottom-1 rounded-md bg-black/75 px-1.5 text-xs font-semibold text-emerald-300 tabular-nums sm:text-sm">+{cePercent}%</span>}
     </button>
   ) : (
     <button type="button" onClick={onCe} aria-label="CE" className="flex size-10 items-center justify-center rounded-md border border-dashed border-white/20 text-lg text-gray-500 hover:border-white/40 hover:text-gray-300 sm:size-12">
@@ -480,7 +482,6 @@ function SlotCard({ index, member, support, ce, over, lifted, bind, cePercent, f
         <p className="text-xs text-gray-500 tabular-nums sm:text-sm">Cost {support ? 0 : servant.cost + (ce?.cost ?? 0)}</p>
         <div className="mt-auto flex items-center gap-2 pt-1">
           {ceButton}
-          {cePercent > 0 && <span className="truncate text-xs font-semibold text-emerald-300 tabular-nums sm:text-sm">+{cePercent}%</span>}
         </div>
       </div>
     </div>
