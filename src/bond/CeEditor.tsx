@@ -3,7 +3,8 @@
 // sheet on phones.
 import { useMemo, useState } from "react";
 import { thumbHashUrl } from "@reavir/thumbhash";
-import { lookUpCe, type BondCe, type BondCeDraft, type CePortraitPosition, type ConditionGroup } from "../api/bondCes";
+import { ceFaceUrl } from "../api/catalog";
+import { lookUpCe, type BondCe, type BondCeDraft, type CeBonusType, type CePortraitPosition, type ConditionGroup } from "../api/bondCes";
 import type { Trait } from "../api/traits";
 import { BottomSheet, CustomSelect, Switch, ThumbHashImage } from "@reavir/ui";
 import { Dialog } from "../ui/Dialog";
@@ -43,11 +44,14 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
   const [portraitPosition, setPortraitPosition] = useState<CePortraitPosition>(ce?.portrait_position ?? "center");
   const [cost, setCost] = useState<number | null>(ce?.cost ?? null);
   const [bonus, setBonus] = useState(ce?.bonus ?? 20);
+  const [bonusType, setBonusType] = useState<CeBonusType>(ce?.bonus_type ?? "percent");
   /** On a support; null: the same as `bonus`. */
   const [supportBonus, setSupportBonus] = useState<number | null>(ce?.support_bonus ?? null);
   const [forAll, setForAll] = useState(ce?.for_all ?? false);
   const [groups, setGroups] = useState<ConditionGroup[]>(ce?.conditions ?? []);
   const [lookup, setLookup] = useState<Lookup>({ status: "idle" });
+  const shownFaceUrl = ceFaceUrl(faceUrl);
+  const shownPortraitUrl = ceFaceUrl(portraitUrl);
 
   const look = async () => {
     const n = Number.parseInt(number, 10);
@@ -66,6 +70,7 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
       setPortraitPosition(found.portrait_position);
       setCost(found.cost);
       setBonus(found.bonus);
+      setBonusType(found.bonus_type);
       setSupportBonus(found.support_bonus);
       setForAll(found.for_all);
       // Atlas's conditions only where none are set yet: never over mine.
@@ -104,6 +109,7 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
       position: ce?.position ?? nextPosition,
       cost,
       bonus,
+      bonus_type: bonusType,
       support_bonus: supportBonus,
       for_all: forAll,
     }, ce?.id ?? null);
@@ -154,7 +160,7 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
             />
           </div>
           <ThumbHashImage
-            src={portraitUrl}
+            src={shownPortraitUrl ?? portraitUrl}
             placeholderUrl={thumbHashUrl(portraitThumbhash)}
             alt=""
             className="w-full rounded-xl bg-white/[0.04]"
@@ -165,7 +171,7 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
             ce={{
               face_url: faceUrl,
               face_thumbhash: faceThumbhash,
-              portrait_url: portraitUrl,
+              portrait_url: shownPortraitUrl,
               portrait_thumbhash: portraitThumbhash,
               portrait_position: portraitPosition,
               name_en: nameEn,
@@ -176,8 +182,8 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
       )}
 
       <section className="flex items-center gap-3">
-        {faceUrl
-          ? <ThumbHashImage src={faceUrl} placeholderUrl={thumbHashUrl(faceThumbhash)} alt="" className="h-14 w-14 shrink-0 rounded-lg bg-white/[0.04]" />
+        {shownFaceUrl
+          ? <ThumbHashImage src={shownFaceUrl} placeholderUrl={thumbHashUrl(faceThumbhash)} alt="" className="h-14 w-14 shrink-0 rounded-lg bg-white/[0.04]" />
           : <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-lg text-gray-400">{nameEn.trim()[0] ?? "?"}</div>}
         <div className="min-w-0 flex-1 space-y-1">
           <label className="sr-only" htmlFor="ce-name">Name</label>
@@ -188,10 +194,26 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
 
       <section className="flex flex-wrap items-end gap-x-5 gap-y-3">
         <label className="space-y-1">
-          <span className="block text-xs sm:text-sm font-semibold tracking-wide text-gray-400 uppercase">Bond</span>
+          <span className="block text-xs sm:text-sm font-semibold tracking-wide text-gray-400 uppercase">Cost</span>
+          <input
+            inputMode="numeric"
+            value={cost ?? ""}
+            onChange={e => { const v = e.target.value.replace(/\D/g, ""); setCost(v === "" ? null : Number(v)); }}
+            className="h-10 w-20 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-right text-base text-gray-100 tabular-nums sm:text-sm focus:border-amber-300/60 focus:outline-none"
+          />
+        </label>
+        <CustomSelect<CeBonusType>
+          label="Bonus type"
+          value={bonusType}
+          onChange={value => typeof value === "string" && setBonusType(value)}
+          options={[{ key: "percent", name: "Percent" }, { key: "points", name: "Points" }]}
+          className="w-32"
+        />
+        <label className="space-y-1">
+          <span className="block text-xs sm:text-sm font-semibold tracking-wide text-gray-400 uppercase">{bonusType === "percent" ? "Bond" : "Bond points"}</span>
           <span className="flex items-center gap-1.5">
             <input inputMode="numeric" value={bonus} onChange={e => setBonus(Number(e.target.value.replace(/\D/g, "")) || 0)} className="h-10 w-20 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-right text-base text-gray-100 tabular-nums sm:text-sm placeholder:text-gray-500 focus:border-amber-300/60 focus:outline-none" />
-            <span className="text-sm sm:text-base text-gray-400">%</span>
+            <span className="text-sm sm:text-base text-gray-400">{bonusType === "percent" ? "%" : "pts"}</span>
           </span>
         </label>
         <label className="space-y-1">
@@ -204,7 +226,7 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
               onChange={e => { const v = e.target.value.replace(/\D/g, ""); setSupportBonus(v === "" ? null : Number(v)); }}
               className="h-10 w-20 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-right text-base text-gray-100 tabular-nums sm:text-sm placeholder:text-gray-500 focus:border-amber-300/60 focus:outline-none"
             />
-            <span className="text-sm sm:text-base text-gray-400">%</span>
+            <span className="text-sm sm:text-base text-gray-400">{bonusType === "percent" ? "%" : "pts"}</span>
           </span>
         </label>
         <Switch checked={forAll} onChange={setForAll}>Every servant</Switch>

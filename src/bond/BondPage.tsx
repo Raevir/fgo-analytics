@@ -252,7 +252,13 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
 
   // The best parties from them (the ten best sets of CEs), worked out in a worker. CEs whose cost isn't known yet count as free until it is.
   const candidates = useMemo((): PartyServant[] | null => (fitById ? rows.map(r => ({ id: r.servant.id, cost: r.servant.cost, fits: r.fit, grand: r.owned.grand })) : null), [fitById, rows]);
-  const partyCes = useMemo(() => usableCes.map(c => ({ id: c.id, cost: c.cost ?? 0, bonus: c.bonus, supportBonus: c.support_bonus ?? c.bonus })), [usableCes]);
+  const partyCes = useMemo(() => usableCes.map(c => ({
+    id: c.id,
+    cost: c.cost ?? 0,
+    bonus: c.bonus,
+    bonusType: c.bonus_type,
+    supportBonus: c.support_bonus ?? c.bonus,
+  })), [usableCes]);
   const pinnedIn = useMemo(() => settings.pinned.filter(id => rows.some(r => r.servant.id === id)), [settings.pinned, rows]);
   const best = useBestParty(candidates, partyCes, settings.cost_limit, { pinned: pinnedIn, grandBattle: settings.grand_battle, support: false });
   // The ones that earn something, best first; one is shown (the best, or the one picked).
@@ -669,7 +675,7 @@ function PartyView({ parties, picked, onPick, phone, rows, ces, listedCes, ceByI
 
       {/* What it earns. */}
       <dl className="grid grid-cols-2 gap-2">
-        <Stat label="Bond" value={`+${party.score}%`} strong />
+        <Stat label="Bond" value={partyBondText(party, ceById)} strong />
         <Stat label="Cost" value={String(party.cost)} of={costLimit} />
       </dl>
 
@@ -702,7 +708,9 @@ function PartyView({ parties, picked, onPick, phone, rows, ces, listedCes, ceByI
                 <span className="block truncate text-sm text-gray-100 sm:text-base">{ce.name_en}</span>
                 <span className="block text-xs text-gray-400 sm:text-base">{used ? "Fits" : "Unused · fits"} {n}</span>
               </span>
-              <span className={`shrink-0 text-sm font-semibold tabular-nums sm:text-base ${total > 0 ? "text-emerald-300" : "text-gray-600"}`}>+{total}%</span>
+              <span className={`shrink-0 text-sm font-semibold tabular-nums sm:text-base ${total > 0 ? "text-emerald-300" : "text-gray-600"}`}>
+                +{total}{ce.bonus_type === "points" ? " pts" : "%"}
+              </span>
             </li>
           );
         })}
@@ -748,7 +756,7 @@ function Combinations({ parties, picked, onPick, ceById, costLimit }: {
                 ))}
               </span>
               <span className="shrink-0 text-right tabular-nums">
-                <span className="block text-sm font-semibold text-emerald-300 sm:text-base">+{p.score}%</span>
+                <span className="block text-sm font-semibold text-emerald-300 sm:text-base">{partyBondText(p, ceById)}</span>
                 <span className="block text-xs text-gray-500 sm:text-base">{p.cost}/{costLimit}</span>
               </span>
             </button>
@@ -794,6 +802,13 @@ function ceBreakdown(party: Party, members: Row[], ces: BondCe[], ceById: Map<nu
       return [{ ce, fits, used, total: used ? fits * ce.bonus : 0 }];
     })
     .sort((a, b) => b.total - a.total || b.fits - a.fits || a.ce.position - b.ce.position);
+}
+
+function partyBondText(party: Party, ceById: Map<number, BondCe>): string {
+  const hasPoints = party.ces.some(id => ceById.get(id)?.bonus_type === "points");
+  const hasPercent = party.ces.some(id => ceById.get(id)?.bonus_type !== "points");
+  if (hasPoints && hasPercent) return `+${party.score}`;
+  return hasPoints ? `+${party.score} pts` : `+${party.score}%`;
 }
 
 /** A servant's face; my Grand Servant's with a blue border (inside the face, so a pin's ring still shows around it). */

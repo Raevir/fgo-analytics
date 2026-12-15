@@ -56,5 +56,5 @@ export const STARTER_CES: BondCeDraft[] = ([
   collection_no, name_en, name_jp,
   face_url: face(faceId), face_thumbhash: null,
   portrait_url: portrait(faceId), portrait_thumbhash: null, portrait_position: "center",
-  conditions, position, cost: null, bonus: 20, support_bonus: null, for_all: false,
+  conditions, position, cost: null, bonus: 20, bonus_type: "percent", support_bonus: null, for_all: false,
 }));

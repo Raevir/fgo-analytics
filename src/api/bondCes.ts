@@ -9,6 +9,7 @@ export interface ConditionGroup {
   traits: number[];
 }
 
+export type CeBonusType = "percent" | "points";
 export type CePortraitPosition = "top" | "center" | "bottom";
 
 export interface BondCe {
@@ -25,9 +26,10 @@ export interface BondCe {
   position: number;
   /** Its cost in a party (12 for 5 stars, 9 for 4...); null until looked up on Atlas. */
   cost: number | null;
-  /** Bond percent for each party member it fits (at max limit break). */
+  /** Bond percent or fixed points for each party member it fits. */
   bonus: number;
-  /** Bond percent when a support holds it; null: the same as `bonus` (Chaldea Teatime: 15). */
+  bonus_type: CeBonusType;
+  /** The same bonus when a support holds it; null: the same as `bonus`. */
   support_bonus: number | null;
   /** For every servant, whatever its traits (Chaldea Lunchtime); its conditions are then unused. */
   for_all: boolean;
@@ -39,7 +41,7 @@ function fail(error: { message: string; code?: string }): never {
   throw Object.assign(new Error(error.message), { code: error.code });
 }
 
-const COLUMNS = "id, collection_no, name_en, name_jp, face_url, face_thumbhash, portrait_url, portrait_thumbhash, portrait_position, conditions, position, cost, bonus, support_bonus, for_all";
+const COLUMNS = "id, collection_no, name_en, name_jp, face_url, face_thumbhash, portrait_url, portrait_thumbhash, portrait_position, conditions, position, cost, bonus, bonus_type, support_bonus, for_all";
 
 export async function listBondCes(supabase: SupabaseClient): Promise<BondCe[]> {
   const { data, error } = await supabase.from("fgo_bond_ces").select(COLUMNS).order("position").order("id");
@@ -90,6 +92,7 @@ export interface AtlasCe {
   detail: string | null;
   cost: number;
   bonus: number;
+  bonus_type: CeBonusType;
   support_bonus: number | null;
   for_all: boolean;
 }
@@ -98,7 +101,7 @@ interface AtlasFunction {
   funcType: string;
   functvals?: { id: number }[];
   /** For the bond-up effect, `RateCount`: the bond percent in tenths (200 = 20%). */
-  svals?: { RateCount?: number }[];
+  svals?: { RateCount?: number; AddCount?: number }[];
 }
 
 async function thumbHashForUrl(url: string): Promise<string | null> {
@@ -142,8 +145,10 @@ export async function lookUpCe(collectionNo: number): Promise<AtlasCe | null> {
   // At max limit break (the last skill): the bond percent, and on a support, the percent its text
   // gives there ("サポート時は15%増やす"). A text naming no trait (〔…〕特性) is for everyone.
   const maxed = ce.skills?.at(-1);
-  const rate = maxed?.functions.find(f => f.funcType === "servantFriendshipUp")?.svals?.at(-1)?.RateCount;
-  const bonus = rate ? rate / 10 : 20;
+  const values = maxed?.functions.find(f => f.funcType === "servantFriendshipUp")?.svals?.at(-1);
+  const points = values?.AddCount;
+  const bonus_type: CeBonusType = points !== undefined ? "points" : "percent";
+  const bonus = points ?? (values?.RateCount ? values.RateCount / 10 : 20);
   const supportMatch = /サポート時は(\d+)%/.exec(maxed?.detail ?? "");
   const forAll = !!maxed?.detail && !/特性/.test(maxed.detail) && traits.length === 0;
   return {
@@ -159,6 +164,7 @@ export async function lookUpCe(collectionNo: number): Promise<AtlasCe | null> {
     detail: maxed?.detail ?? ce.skills?.[0]?.detail ?? null,
     cost: ce.cost,
     bonus,
+    bonus_type,
     support_bonus: supportMatch ? Number(supportMatch[1]) : null,
     for_all: forAll,
   };

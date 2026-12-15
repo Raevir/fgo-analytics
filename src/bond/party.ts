@@ -31,8 +31,10 @@ export interface PartyServant {
 export interface PartyCe {
   id: number;
   cost: number;
-  /** Bond percent for each party member it fits, held in the party. */
+  /** Bond percent or fixed points for each party member it fits, held in the party. */
   bonus: number;
+  /** Percent or fixed bond points. */
+  bonusType?: "percent" | "points";
   /** The same, held by the support instead. */
   supportBonus: number;
 }
