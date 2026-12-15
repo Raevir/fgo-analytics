@@ -104,6 +104,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
   const [filter, setFilterState] = useState(loadFilter);
   const [search, setSearch] = useState("");
   const [cesOpen, setCesOpen] = useState(false);
+  const [excludedOpen, setExcludedOpen] = useState(false);
   const [settings, setSettings] = useState<BondSettings>(DEFAULT_BOND_SETTINGS);
 
   useEffect(() => { onWantTraits(); }, [onWantTraits]);
@@ -392,18 +393,36 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
         </div>}
       </div>
       <div className="space-y-1.5 border-t border-white/[0.06] pt-3">
-        <p className={HEADING}>Excluded</p>
-        {excludedServants.length === 0 ? (
+        <button
+          type="button"
+          aria-expanded={excludedOpen}
+          onClick={() => setExcludedOpen(open => !open)}
+          className={`flex min-h-11 items-center gap-1.5 hover:text-gray-200 sm:min-h-8 ${HEADING}`}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className={`h-3.5 w-3.5 transition-transform ${excludedOpen ? "rotate-90" : ""}`} aria-hidden>
+            <path d="m9 6 6 6-6 6" />
+          </svg>
+          Excluded
+          <span className="font-normal tracking-normal text-gray-500 normal-case tabular-nums"> · {excludedServants.length}</span>
+        </button>
+        {excludedOpen && (excludedServants.length === 0 ? (
           <p className="text-xs text-gray-500 sm:text-base">None</p>
         ) : (
-          <div className="flex flex-wrap gap-1.5">
+          <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4">
             {excludedServants.map(s => (
-              <button key={s.id} type="button" onClick={() => bringBack(s.id)} title={`Bring back ${displayName(s, lang)}`} aria-label={`Bring back ${displayName(s, lang)}`} className="rounded-lg opacity-60 hover:opacity-100">
-                <Face servant={s} faceUrl={faceUrl} className="h-11 w-11" />
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => bringBack(s.id)}
+                title={`Bring back ${displayName(s, lang)}`}
+                aria-label={`Bring back ${displayName(s, lang)}`}
+                className="relative aspect-square w-full overflow-hidden rounded-lg border border-white/20 bg-black/50 opacity-60 hover:border-white/60 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+              >
+                <Face servant={s} faceUrl={faceUrl} className="size-full" />
               </button>
             ))}
           </div>
-        )}
+        ))}
       </div>
     </section>
   );
