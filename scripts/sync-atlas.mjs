@@ -24,6 +24,7 @@
 // servants at once come from Atlas's bulk export files instead of one request each.
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
+import { thumbHashFromRgba } from "@reavir/thumbhash/node";
 import { branchSkillIds, mapCe, mapEffects, mapServant, playable, traitName, triggeredSkillIds } from "./atlas.mjs";
 import { compare, describe, KEYS, OF_SERVANT, otherData, reviewable, sketch } from "./changes.mjs";
 import { dictionaryFiles, loadDictionaries, nameFurigana } from "./furigana.mjs";
@@ -131,6 +132,65 @@ async function storedServantImages(servants) {
     sets.forEach(set => names.push(...set));
   }
   return names;
+}
+
+const THUMBHASH_FIELDS = {
+  servants: { face_path: "face_thumbhash", portrait_path: "portrait_thumbhash" },
+  skills: { icon_path: "icon_thumbhash" },
+  ces: { face_path: "face_thumbhash" },
+};
+
+function keyOf(table, row) {
+  return KEYS[table].map(key => row[key]).join("/");
+}
+
+/** Keep previews already stored; only rows without one need image work. */
+function preserveStoredThumbhashes(next, stored) {
+  for (const [table, fields] of Object.entries(THUMBHASH_FIELDS)) {
+    const had = new Map(stored[table].map(row => [keyOf(table, row), row]));
+    for (const row of next[table]) {
+      const old = had.get(keyOf(table, row));
+      for (const hashField of Object.values(fields)) {
+        if (!row[hashField] && old?.[hashField]) row[hashField] = old[hashField];
+      }
+    }
+  }
+}
+
+function hashNeeded(next, images) {
+  const paths = new Set(images.map(image => image.path));
+  const needed = new Set();
+  for (const [table, fields] of Object.entries(THUMBHASH_FIELDS)) {
+    for (const row of next[table]) {
+      for (const [pathField, hashField] of Object.entries(fields)) {
+        if (row[pathField] && paths.has(row[pathField]) && !row[hashField]) needed.add(row[pathField]);
+      }
+    }
+  }
+  return needed;
+}
+
+function setThumbhash(next, path, hash) {
+  for (const [table, fields] of Object.entries(THUMBHASH_FIELDS)) {
+    for (const row of next[table]) {
+      for (const [pathField, hashField] of Object.entries(fields)) {
+        if (row[pathField] === path) row[hashField] = hash;
+      }
+    }
+  }
+}
+
+function clearImage(next, path) {
+  for (const [table, fields] of Object.entries(THUMBHASH_FIELDS)) {
+    for (const row of next[table]) {
+      for (const [pathField, hashField] of Object.entries(fields)) {
+        if (row[pathField] === path) {
+          row[pathField] = null;
+          row[hashField] = null;
+        }
+      }
+    }
+  }
 }
 
 // ---- Run ------------------------------------------------------------------------------------------
@@ -348,10 +408,69 @@ async function readAll(table, keys) {
 const stored = {};
 for (const [name, table] of Object.entries(TABLES)) stored[name] = await readAll(table, KEYS[name]);
 
-const diff = compare(stored, next);
-const changes = reviewable(stored, next, diff.write);
-const other = otherData(diff, changes);
-const touched = new Set([...changes.map(c => c.servant_id).filter(Boolean), ...other.keys(), ...diff.write.servants.map(s => s.id)]);
+preserveStoredThumbhashes(next, stored);
+
+let diff;
+let changes;
+let other;
+let touched;
+const failed = new Set();
+
+if (dryRun) {
+  diff = compare(stored, next);
+  changes = reviewable(stored, next, diff.write);
+  other = otherData(diff, changes);
+  touched = new Set([...changes.map(c => c.servant_id).filter(Boolean), ...other.keys(), ...diff.write.servants.map(s => s.id)]);
+} else {
+  // Images first, so rows never point at a file that isn't there. Existing hashes are reused;
+  // missing ones are made from the Atlas source, and failed files leave their paths empty.
+  const images = [...new Map(mapped.flatMap(m => m.images).map(image => [image.path, image])).values()];
+  if (!args["skip-images"] && images.length) {
+    const { default: sharp } = await import("sharp");
+    const have = args["refresh-images"] ? new Set() : new Set([
+      ...await storedImages(supabase, "skills"),
+      ...await storedImages(supabase, "ces"),
+      ...await storedServantImages(servants),
+    ]);
+    const uploadNeeded = new Set(images.filter(image => !have.has(image.path)).map(image => image.path));
+    const missingHashes = hashNeeded(next, images);
+    const toProcess = images.filter(image => uploadNeeded.has(image.path) || missingHashes.has(image.path));
+    console.log(`\nImages: ${images.length - uploadNeeded.size} stored already, ${uploadNeeded.size} to upload, ${missingHashes.size} ThumbHashes to create.`);
+    for (const [i, image] of toProcess.entries()) {
+      try {
+        const response = await politeFetch(image.url, "image");
+        if (!response) throw new Error("not found");
+        const bytes = Buffer.from(await response.arrayBuffer());
+        const source = sharp(bytes);
+        const webp = await SHRINK[image.kind](source.clone()).toBuffer();
+        const { data, info } = await source
+          .resize(100, 100, { fit: "inside", withoutEnlargement: true })
+          .ensureAlpha()
+          .raw()
+          .toBuffer({ resolveWithObject: true });
+        const hash = thumbHashFromRgba(info.width, info.height, data);
+        if (uploadNeeded.has(image.path)) {
+          await check(await supabase.storage.from(BUCKET).upload(image.path, webp, {
+            contentType: "image/webp",
+            cacheControl: "604800",
+            upsert: !!args["refresh-images"],
+          }));
+        }
+        setThumbhash(next, image.path, hash);
+        if ((i + 1) % 25 === 0) console.log(`  ${i + 1} / ${toProcess.length}`);
+      } catch (error) {
+        failed.add(image.path);
+        clearImage(next, image.path);
+        console.warn(`  ${image.path}: ${error.message}`);
+      }
+    }
+  }
+
+  diff = compare(stored, next);
+  changes = reviewable(stored, next, diff.write);
+  other = otherData(diff, changes);
+  touched = new Set([...changes.map(c => c.servant_id).filter(Boolean), ...other.keys(), ...diff.write.servants.map(s => s.id)]);
+}
 
 /** What changed, servant by servant. */
 function summary() {
@@ -373,42 +492,6 @@ const writes = Object.values(diff.write).concat(Object.values(diff.remove)).redu
 if (dryRun) {
   console.log(`\n${summary()}\nWould write ${writes} rows. Nothing was written (dry run).`);
   process.exit(0);
-}
-
-// Images first, so rows never point at a file that isn't there: a failed one leaves its path empty.
-// Only the changed servants', unless asked for all of them.
-const withImages = args.all || args["refresh-images"] ? mapped : mapped.filter(m => touched.has(m.servant.id));
-const images = [...new Map(withImages.flatMap(m => m.images).map(image => [image.path, image])).values()];
-const failed = new Set();
-if (!args["skip-images"] && images.length) {
-  const { default: sharp } = await import("sharp");
-  const have = args["refresh-images"] ? new Set() : new Set([
-    ...await storedImages(supabase, "skills"),
-    ...await storedImages(supabase, "ces"),
-    ...await storedServantImages(withImages.map(m => m.servant)),
-  ]);
-  const missing = images.filter(image => !have.has(image.path));
-  console.log(`\nImages: ${images.length - missing.length} stored already, ${missing.length} to upload.`);
-  for (const [i, image] of missing.entries()) {
-    try {
-      const response = await politeFetch(image.url, "image");
-      if (!response) throw new Error("not found");
-      const webp = await SHRINK[image.kind](sharp(Buffer.from(await response.arrayBuffer()))).toBuffer();
-      await check(await supabase.storage.from(BUCKET).upload(image.path, webp, {
-        contentType: "image/webp",
-        cacheControl: "604800",
-        upsert: !!args["refresh-images"],
-      }));
-      if ((i + 1) % 25 === 0) console.log(`  ${i + 1} / ${missing.length}`);
-    } catch (error) {
-      failed.add(image.path);
-      console.warn(`  ${image.path}: ${error.message}`);
-    }
-  }
-}
-const IMAGE_FIELDS = { servants: ["face_path", "portrait_path"], skills: ["icon_path"], ces: ["face_path"] };
-for (const [table, fields] of Object.entries(IMAGE_FIELDS)) {
-  for (const row of diff.write[table]) for (const f of fields) if (failed.has(row[f])) row[f] = null;
 }
 
 const now = new Date().toISOString();

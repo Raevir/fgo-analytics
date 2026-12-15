@@ -9,7 +9,8 @@
 // with its "To party" button.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Account, HostServices } from "@reavir/module-contract";
-import { BottomSheet, CustomSelect, EditButton } from "@reavir/ui";
+import { BottomSheet, CustomSelect, EditButton, ThumbHashImage } from "@reavir/ui";
+import { thumbHashUrl } from "@reavir/thumbhash";
 import type { OwnedServant, ServantSummary } from "../api/catalog";
 import { listBondCes, loadBondSettings, type BondCe } from "../api/bondCes";
 import {
@@ -52,7 +53,11 @@ type DragItem = { kind: "servant" | "ce"; slot: number };
 const HEADING = "text-xs font-semibold tracking-wide text-gray-400 uppercase sm:text-sm";
 
 const portraitOf = (s: ServantSummary, faceUrl: (path: string) => string) =>
-  s.portrait_path ? faceUrl(s.portrait_path) : s.face_path ? faceUrl(s.face_path) : null;
+  s.portrait_path
+    ? { src: faceUrl(s.portrait_path), placeholderUrl: thumbHashUrl(s.portrait_thumbhash) }
+    : s.face_path
+      ? { src: faceUrl(s.face_path), placeholderUrl: thumbHashUrl(s.face_thumbhash) }
+      : null;
 
 export function PartyPage({ account, host, phone, servants, owned, traitData, onWantTraits, faceUrl, onSelect, onOwnedChange }: PartyPageProps) {
   const { supabase } = account;
@@ -337,13 +342,15 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
       {dragging && party && (() => {
         const { slot, kind } = dragging.item;
         const m = members[slot];
-        const src = kind === "ce" ? ceOf(slot)?.face_url : m && portraitOf(m.servant, faceUrl);
+        const ce = kind === "ce" ? ceOf(slot) : null;
+        const image = ce ? { src: ce.face_url, placeholderUrl: thumbHashUrl(ce.face_thumbhash) } : m && portraitOf(m.servant, faceUrl);
         if (kind === "servant" && !m) {
           return <span style={{ left: dragging.x, top: dragging.y }} className="pointer-events-none fixed z-300 -translate-x-1/2 -translate-y-1/2 rounded-lg bg-sky-500/90 px-3 py-2 text-sm font-semibold text-white shadow-2xl sm:text-base">Support</span>;
         }
-        return src ? (
-          <img
-            src={src}
+        return image?.src ? (
+          <ThumbHashImage
+            src={image.src}
+            placeholderUrl={image.placeholderUrl}
             alt=""
             style={{ left: dragging.x, top: dragging.y }}
             className={`pointer-events-none fixed z-300 -translate-x-1/2 -translate-y-1/2 rounded-lg opacity-90 shadow-2xl ring-2 ring-sky-300 ${dragging.item.kind === "servant" ? "w-20 sm:w-28" : "size-12 sm:size-14"}`}
@@ -454,7 +461,7 @@ function SlotCard({ index, member, support, ce, over, lifted, bind, cePercent, f
         aria-label={`Change ${name}`}
         className={`relative block aspect-[512/724] w-full touch-manipulation overflow-hidden bg-white/[0.04] select-none ${lifted === "servant" ? "opacity-40" : ""}`}
       >
-        {portrait && <img src={portrait} alt="" draggable={false} className="size-full object-cover object-top" />}
+        {portrait && <ThumbHashImage src={portrait.src} placeholderUrl={portrait.placeholderUrl} alt="" draggable={false} className="size-full" imageClassName="size-full object-cover object-top" />}
         <img src={mine?.grand ? cls.grandIcon : cls.icon} alt="" draggable={false} className="absolute top-1 left-1 size-7 drop-shadow sm:size-10" />
         {badge}
       </button>

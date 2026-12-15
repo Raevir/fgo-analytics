@@ -4,6 +4,8 @@
 // face shows the servant's portrait with both names under it, as the old app did.
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { ThumbHashImage } from "@reavir/ui";
+import { thumbHashUrl } from "@reavir/thumbhash";
 import type { OwnedServant, ServantSummary } from "../api/catalog";
 import { classInfo } from "./classes";
 import { displayName, type Lang } from "./filter";
@@ -79,8 +81,9 @@ export const ServantGrid = memo(function ServantGrid({ servants, owned, dimMissi
                   ${dimMissing && !mine ? "opacity-40 grayscale" : ""}`}
               >
                 {servant.face_path ? (
-                  <img
+                  <ThumbHashImage
                     src={faceUrl(servant.face_path)}
+                    placeholderUrl={thumbHashUrl(servant.face_thumbhash)}
                     alt=""
                     loading="lazy"
                     decoding="async"
@@ -134,9 +137,9 @@ function HoverCard({ servant, rect, faceUrl }: { servant: ServantSummary; rect: 
       className="pointer-events-none fixed z-200 overflow-hidden rounded-2xl border border-white/10 bg-gray-900 shadow-2xl"
     >
       {servant.portrait_path ? (
-        <img src={faceUrl(servant.portrait_path)} alt="" className="aspect-[512/724] w-full bg-white/[0.03] object-cover" />
+        <ThumbHashImage src={faceUrl(servant.portrait_path)} placeholderUrl={thumbHashUrl(servant.portrait_thumbhash)} alt="" className="aspect-[512/724] w-full bg-white/[0.03]" />
       ) : servant.face_path ? (
-        <img src={faceUrl(servant.face_path)} alt="" className="aspect-square w-full object-cover" />
+        <ThumbHashImage src={faceUrl(servant.face_path)} placeholderUrl={thumbHashUrl(servant.face_thumbhash)} alt="" className="aspect-square w-full" />
       ) : null}
       <div className="space-y-0.5 px-3 py-2.5">
         <p className="font-semibold text-white">{servant.name_en ?? servant.name_jp}</p>

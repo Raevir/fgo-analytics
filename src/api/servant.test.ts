@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { effectText, groupSlots, npEntries, type NoblePhantasm } from "./servant";
 
 const skill = (id: number, name: string) => ({
-  id, name_jp: name, name_en: name, ruby: null, detail_jp: null, detail_en: null, cooldown: [7, 5], icon_path: null, effect_values: [],
+  id, name_jp: name, name_en: name, ruby: null, detail_jp: null, detail_en: null, cooldown: [7, 5], icon_path: null, icon_thumbhash: null, effect_values: [],
 });
 
 describe("groupSlots", () => {

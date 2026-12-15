@@ -1,5 +1,6 @@
 // My bond CEs (rae-hub: supabase/migrations/*_fgo_bond_ces.sql), and looking a CE up on Atlas.
 import { track } from "@reavir/ui";
+import { thumbHashOf } from "@reavir/thumbhash";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /** Every group must match; a group needs all, or any one, of its traits. */
@@ -14,6 +15,7 @@ export interface BondCe {
   name_en: string;
   name_jp: string | null;
   face_url: string | null;
+  face_thumbhash: string | null;
   conditions: ConditionGroup[];
   position: number;
   /** Its cost in a party (12 for 5 stars, 9 for 4...); null until looked up on Atlas. */
@@ -32,12 +34,21 @@ function fail(error: { message: string; code?: string }): never {
   throw Object.assign(new Error(error.message), { code: error.code });
 }
 
-const COLUMNS = "id, collection_no, name_en, name_jp, face_url, conditions, position, cost, bonus, support_bonus, for_all";
+const COLUMNS = "id, collection_no, name_en, name_jp, face_url, face_thumbhash, conditions, position, cost, bonus, support_bonus, for_all";
 
 export async function listBondCes(supabase: SupabaseClient): Promise<BondCe[]> {
   const { data, error } = await supabase.from("fgo_bond_ces").select(COLUMNS).order("position").order("id");
   if (error) fail(error);
-  return data as BondCe[];
+  const ces = data as BondCe[];
+  await Promise.all(ces.map(async ce => {
+    if (!ce.face_url || ce.face_thumbhash) return;
+    const face_thumbhash = await thumbHashForUrl(ce.face_url);
+    if (!face_thumbhash) return;
+    const { error } = await supabase.from("fgo_bond_ces").update({ face_thumbhash }).eq("id", ce.id);
+    if (error) fail(error);
+    ce.face_thumbhash = face_thumbhash;
+  }));
+  return ces;
 }
 
 export async function createBondCes(supabase: SupabaseClient, drafts: BondCeDraft[]): Promise<BondCe[]> {
@@ -63,6 +74,7 @@ export interface AtlasCe {
   name_en: string;
   name_jp: string;
   face_url: string | null;
+  face_thumbhash: string | null;
   /** From its bond-up effect's target traits (any of them); empty when Atlas doesn't list them. */
   conditions: ConditionGroup[];
   /** The effect as the game words it (Japanese). */
@@ -80,6 +92,17 @@ interface AtlasFunction {
   svals?: { RateCount?: number }[];
 }
 
+async function thumbHashForUrl(url: string): Promise<string | null> {
+  try {
+    const image = await track(fetch(url));
+    if (!image.ok) return null;
+    return await thumbHashOf(await image.blob());
+  } catch (error) {
+    console.warn(`Couldn't make a CE ThumbHash: ${error instanceof Error ? error.message : String(error)}`);
+    return null;
+  }
+}
+
 /** Looks a CE up by its number on Atlas Academy's API (it allows calls from any page). */
 export async function lookUpCe(collectionNo: number): Promise<AtlasCe | null> {
   // Counted for the hub's loading line, like the Supabase requests.
@@ -95,6 +118,8 @@ export async function lookUpCe(collectionNo: number): Promise<AtlasCe | null> {
     skills?: { detail?: string; functions: AtlasFunction[] }[];
   };
   const faces = ce.extraAssets?.faces?.equip;
+  const faceUrl = faces ? (Object.values(faces)[0] ?? null) : null;
+  const face_thumbhash = faceUrl ? await thumbHashForUrl(faceUrl) : null;
   const bondUp = ce.skills?.flatMap(s => s.functions).find(f => f.funcType === "servantFriendshipUp");
   const traits = [...new Set(bondUp?.functvals?.map(t => t.id) ?? [])];
   // At max limit break (the last skill): the bond percent, and on a support, the percent its text
@@ -108,7 +133,8 @@ export async function lookUpCe(collectionNo: number): Promise<AtlasCe | null> {
     collection_no: ce.collectionNo,
     name_en: ce.name,
     name_jp: ce.originalName,
-    face_url: faces ? (Object.values(faces)[0] ?? null) : null,
+    face_url: faceUrl,
+    face_thumbhash,
     conditions: traits.length > 0 ? [{ mode: "any", traits }] : [],
     detail: maxed?.detail ?? ce.skills?.[0]?.detail ?? null,
     cost: ce.cost,

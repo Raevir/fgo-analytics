@@ -105,12 +105,13 @@ export interface BondCeInfo {
   detail_jp: string | null;
   detail_en: string | null;
   face_path: string | null;
+  face_thumbhash: string | null;
 }
 
 export async function loadServantBondCe(supabase: SupabaseClient, servantId: number): Promise<BondCeInfo | null> {
   const { data, error } = await supabase
     .from("fgo_servants")
-    .select("fgo_ces(id, collection_no, name_jp, name_en, detail_jp, detail_en, face_path)")
+    .select("fgo_ces(id, collection_no, name_jp, name_en, detail_jp, detail_en, face_path, face_thumbhash)")
     .eq("id", servantId)
     .maybeSingle();
   if (error) fail(error);

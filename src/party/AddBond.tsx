@@ -2,7 +2,8 @@
 // each servant's points worked out from them and the party (bondGain.ts) as they're typed, and mine
 // to change before they're added. A dialog on desktop, a bottom sheet on phones.
 import { useState } from "react";
-import { BottomSheet, IconToggle } from "@reavir/ui";
+import { BottomSheet, IconToggle, ThumbHashImage } from "@reavir/ui";
+import { thumbHashUrl } from "@reavir/thumbhash";
 import type { OwnedServant } from "../api/catalog";
 import lantern from "../assets/items/lantern.png";
 import teapotIcon from "../assets/items/teapot.png";
@@ -148,7 +149,7 @@ function GainRow({ member, ces, gain, result, typed, onType, event, onEvent, fac
     <li className="space-y-2 py-3">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 @3xl:grid @3xl:grid-cols-[minmax(0,1fr)_auto_auto_12rem]">
         <span className="flex min-w-0 flex-1 items-center gap-3">
-          {servant.face_path && <img src={faceUrl(servant.face_path)} alt="" className="size-11 shrink-0 rounded-lg sm:size-12" />}
+          {servant.face_path && <ThumbHashImage src={faceUrl(servant.face_path)} placeholderUrl={thumbHashUrl(servant.face_thumbhash)} alt="" className="size-11 shrink-0 rounded-lg sm:size-12" />}
           <span className="truncate text-sm text-gray-100 sm:text-base">{name}</span>
         </span>
         <span className="order-1 basis-full @3xl:hidden" aria-hidden />

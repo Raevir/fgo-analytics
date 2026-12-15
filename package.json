@@ -17,6 +17,7 @@
   },
   "peerDependencies": {
     "@reavir/module-contract": "*",
+    "@reavir/thumbhash": "*",
     "@reavir/ui": "*",
     "@supabase/supabase-js": "^2.120.0",
     "react": "^19.1.0"

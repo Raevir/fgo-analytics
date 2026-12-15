@@ -3,6 +3,8 @@
 // defensive folded at first; each has three lists: for everyone, for some, for one ally. A tap on a
 // buff shows the skills it comes from.
 import { useMemo, useState } from "react";
+import { ThumbHashImage } from "@reavir/ui";
+import { thumbHashUrl } from "@reavir/thumbhash";
 import type { ServantSummary } from "../api/catalog";
 import type { ServantDetail } from "../api/servant";
 import { amountText, notesText, timesText, triggeredText } from "../api/skillValues";
@@ -101,9 +103,9 @@ function BuffRow({ buff, bySlot, lang, faceUrl }: Shared & { buff: PartyBuff }) 
   const first = given[0].row;
   const nameOf = (slot: number) => { const s = bySlot.get(slot); return s ? displayName(s, lang) : ""; };
   const face = (slot: number, size: string) => {
-    const path = bySlot.get(slot)?.face_path;
-    return path
-      ? <img src={faceUrl(path)} alt={nameOf(slot)} title={nameOf(slot)} loading="lazy" className={`${size} shrink-0 rounded-md`} />
+    const servant = bySlot.get(slot);
+    return servant?.face_path
+      ? <ThumbHashImage src={faceUrl(servant.face_path)} placeholderUrl={thumbHashUrl(servant.face_thumbhash)} alt={nameOf(slot)} title={nameOf(slot)} loading="lazy" className={`${size} shrink-0 rounded-md`} />
       : <span className={`${size} shrink-0 rounded-md bg-white/[0.06]`} />;
   };
   const givers = [...new Set(given.map(g => g.giver))];

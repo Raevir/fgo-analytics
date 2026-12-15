@@ -3,6 +3,8 @@
 // corrections (fgo_text_edits), which a sync never overwrites. Looked over, a change is no longer listed.
 import { useMemo, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import type { Account, HostServices } from "@reavir/module-contract";
+import { ThumbHashImage } from "@reavir/ui";
+import { thumbHashUrl } from "@reavir/thumbhash";
 import type { ServantSummary } from "../api/catalog";
 import { valueText } from "../api/skillValues";
 import { saveTextEdit, TEXT_FIELDS, textEditKey, withEdit, type TextEdit, type TextFields, type TextKind } from "../api/textEdits";
@@ -127,7 +129,7 @@ export function UpdatesPage({ account, host, updates, onUpdatesChange, servants,
               <div className="flex min-h-12 items-center gap-3">
                 {servant ? (
                   <button type="button" onClick={() => onSelect(servant)} className="flex min-w-0 items-center gap-3 text-left hover:underline">
-                    {servant.face_path && <img src={faceUrl(servant.face_path)} alt="" loading="lazy" className="size-11 shrink-0 rounded-lg sm:size-12" />}
+                    {servant.face_path && <ThumbHashImage src={faceUrl(servant.face_path)} placeholderUrl={thumbHashUrl(servant.face_thumbhash)} alt="" loading="lazy" className="size-11 shrink-0 rounded-lg sm:size-12" />}
                     <span className="truncate text-sm font-medium text-white sm:text-base">{displayName(servant, lang)}</span>
                   </button>
                 ) : <span className="text-sm font-medium text-white sm:text-base">Shared by several servants</span>}

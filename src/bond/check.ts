@@ -49,5 +49,5 @@ export const STARTER_CES: BondCeDraft[] = ([
   [2509, "Those from Chaldea", "カルデアの者", 94089900, [{ mode: "all", traits: [301] }, { mode: "any", traits: SEVEN_KNIGHTS }]],
 ] as [number, string, string, number, ConditionGroup[]][]).map(([collection_no, name_en, name_jp, faceId, conditions], position) => ({
   // Their cost is looked up on Atlas when the list loads (BondPage).
-  collection_no, name_en, name_jp, face_url: face(faceId), conditions, position, cost: null, bonus: 20, support_bonus: null, for_all: false,
+  collection_no, name_en, name_jp, face_url: face(faceId), face_thumbhash: null, conditions, position, cost: null, bonus: 20, support_bonus: null, for_all: false,
 }));

@@ -10,7 +10,8 @@ import {
 } from "../api/servant";
 import { amountText, notesText, triggeredText, type SkillValue } from "../api/skillValues";
 import { applyTextEdits, saveTextEdit, TEXT_FIELDS, textEditKey, type TextEdit } from "../api/textEdits";
-import { BottomSheet, EditButton, Switch } from "@reavir/ui";
+import { BottomSheet, EditButton, Switch, ThumbHashImage } from "@reavir/ui";
+import { thumbHashUrl } from "@reavir/thumbhash";
 import { Dialog } from "../ui/Dialog";
 import { NumberField, Stepper } from "../ui/Stepper";
 import { BondGems } from "../ui/BondCrystal";
@@ -340,7 +341,7 @@ type SectionId = (typeof SECTIONS)[number]["id"];
 const sectionDomId = (id: SectionId) => `fgo-sheet-${id}`;
 
 /** Phones: the portrait over everything, full width; any tap puts it away. */
-function PortraitViewer({ src, onClose }: { src: string; onClose: () => void }) {
+function PortraitViewer({ src, placeholderUrl, onClose }: { src: string; placeholderUrl: string | null; onClose: () => void }) {
   return createPortal(
     <div
       role="dialog"
@@ -348,7 +349,7 @@ function PortraitViewer({ src, onClose }: { src: string; onClose: () => void }) 
       onClick={onClose}
       className="fixed inset-0 z-300 flex items-center justify-center bg-black/90"
     >
-      <img src={src} alt="" className="max-h-full w-full object-contain" />
+      <ThumbHashImage src={src} placeholderUrl={placeholderUrl} alt="" className="max-h-full w-full" imageClassName="max-h-full w-full object-contain" />
     </div>,
     document.body,
   );
@@ -486,7 +487,7 @@ function ServantBody({ servant, phone, art, bond, progress, extras, grand, grand
         <div className="flex items-start gap-3">
           {servant.face_path && (
             <button type="button" onClick={() => setViewing(true)} aria-label="Show the portrait" className="shrink-0">
-              <img src={art(servant.face_path)} alt="" className="h-16 w-16 rounded-xl" />
+              <ThumbHashImage src={art(servant.face_path)} placeholderUrl={thumbHashUrl(servant.face_thumbhash)} alt="" className="h-16 w-16 rounded-xl" />
             </button>
           )}
           <div className="min-w-0 flex-1">{identity}</div>
@@ -494,7 +495,7 @@ function ServantBody({ servant, phone, art, bond, progress, extras, grand, grand
         {grandRow}
         {names}
         {sections}
-        {viewing && servant.portrait_path && <PortraitViewer src={art(servant.portrait_path)} onClose={() => setViewing(false)} />}
+        {viewing && servant.portrait_path && <PortraitViewer src={art(servant.portrait_path)} placeholderUrl={thumbHashUrl(servant.portrait_thumbhash)} onClose={() => setViewing(false)} />}
       </div>
     );
   }
@@ -505,7 +506,7 @@ function ServantBody({ servant, phone, art, bond, progress, extras, grand, grand
     <div className="grid grid-cols-[20rem_1fr] gap-8 px-6 py-6 min-[80rem]:grid-cols-[32rem_1fr] min-[120rem]:grid-cols-[27.8rem_1fr] min-[120rem]:gap-12 min-[120rem]:px-10">
       {/* Who, and where to go: stays in view while the sections scroll. */}
       <aside className="sticky top-6 max-h-[calc(min(92dvh,60rem)-7rem)] space-y-4 self-start overflow-y-auto min-[90rem]:max-h-[calc(92dvh-7rem)]">
-        {servant.portrait_path && <img src={art(servant.portrait_path)} alt="" className="w-full rounded-xl bg-white/[0.03]" />}
+        {servant.portrait_path && <ThumbHashImage src={art(servant.portrait_path)} placeholderUrl={thumbHashUrl(servant.portrait_thumbhash)} alt="" className="w-full rounded-xl bg-white/[0.03]" />}
         {identity}
         {grandRow}
         {names}
@@ -756,7 +757,7 @@ function SkillView({ skill, art, badge, subtitle, level, levelPicker }: {
   return (
     <div className="flex gap-3">
       {skill.icon_path
-        ? <img src={art(skill.icon_path)} alt="" loading="lazy" className="h-10 w-10 shrink-0 rounded-lg" />
+        ? <ThumbHashImage src={art(skill.icon_path)} placeholderUrl={thumbHashUrl(skill.icon_thumbhash)} alt="" loading="lazy" className="h-10 w-10 shrink-0 rounded-lg" />
         : <div className="h-10 w-10 shrink-0 rounded-lg bg-white/[0.05]" />}
       <div className="min-w-0 flex-1 space-y-0.5">
         <p className="flex flex-wrap items-baseline gap-x-2 text-sm sm:text-base">
@@ -977,7 +978,7 @@ function BondCeView({ ce, art, servantName }: { ce: BondCeInfo; art: (path: stri
   return (
     <div className="flex gap-3">
       {ce.face_path
-        ? <img src={art(ce.face_path)} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-lg bg-white/[0.04]" />
+        ? <ThumbHashImage src={art(ce.face_path)} placeholderUrl={thumbHashUrl(ce.face_thumbhash)} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-lg bg-white/[0.04]" />
         : <div className="h-14 w-14 shrink-0 rounded-lg bg-white/[0.05]" />}
       <div className="min-w-0 space-y-0.5">
         <p className="text-sm sm:text-base font-medium text-white"><L en={ce.name_en} jp={ce.name_jp} /> <span className="text-xs sm:text-sm font-normal text-gray-500">#{ce.collection_no}</span></p>

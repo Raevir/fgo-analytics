@@ -119,6 +119,8 @@ export function mapServant(jp, na, namedTraits, triggered = {}) {
     bond_growth: jp.bondGrowth ?? [],
     face_path: faceUrl ? facePath : null,
     portrait_path: portraitUrl ? portraitPath : null,
+    face_thumbhash: null,
+    portrait_thumbhash: null,
     na_released: !!na,
   };
 
@@ -142,6 +144,7 @@ export function mapServant(jp, na, namedTraits, triggered = {}) {
         detail_en: fillPlaceholders(naSkill?.detail?.trim(), skill.functions) || null,
         cooldown: kind === "passive" ? [] : (skill.coolDown ?? []),
         icon_path: iconPath,
+        icon_thumbhash: null,
         effect_values: skillWithBranchesValues(skill, triggered, namedTraits),
       });
       // Icons are shared (Charisma and its rank-up use the same one): each listed once.
@@ -276,6 +279,7 @@ export function mapCe(jp, na) {
       detail_jp: fillPlaceholders(jp.skills?.[0]?.detail, jp.skills?.[0]?.functions) || null,
       detail_en: fillPlaceholders(na?.skills?.[0]?.detail?.trim(), jp.skills?.[0]?.functions) || null,
       face_path: faceUrl ? facePath : null,
+      face_thumbhash: null,
     },
     image: faceUrl ? { url: faceUrl, path: facePath, kind: "face" } : null,
   };

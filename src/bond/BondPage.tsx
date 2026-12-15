@@ -15,7 +15,8 @@
 // in view, the list on the right.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Account, HostServices } from "@reavir/module-contract";
-import { IconToggle, Switch } from "@reavir/ui";
+import { IconToggle, Switch, ThumbHashImage } from "@reavir/ui";
+import { thumbHashUrl } from "@reavir/thumbhash";
 import lantern from "../assets/items/lantern.png";
 import { BondGem } from "../ui/BondCrystal";
 import type { OwnedServant, ServantSummary } from "../api/catalog";
@@ -799,7 +800,7 @@ function ceBreakdown(party: Party, members: Row[], ces: BondCe[], ceById: Map<nu
 function Face({ servant, faceUrl, className, grand = false }: { servant: ServantSummary; faceUrl: (path: string) => string; className: string; grand?: boolean }) {
   const border = grand ? "outline-2 -outline-offset-2 outline-sky-400" : "";
   return servant.face_path
-    ? <img src={faceUrl(servant.face_path)} alt="" loading="lazy" className={`${className} ${border} shrink-0 rounded-lg`} />
+    ? <ThumbHashImage src={faceUrl(servant.face_path)} placeholderUrl={thumbHashUrl(servant.face_thumbhash)} alt="" loading="lazy" className={`${className} ${border} shrink-0 rounded-lg`} />
     : <span className={`${className} block shrink-0 rounded-lg bg-white/[0.05]`} />;
 }
 

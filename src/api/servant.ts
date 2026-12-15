@@ -14,6 +14,7 @@ export interface Skill {
   /** At skill levels 1-10; empty for passive skills. */
   cooldown: number[];
   icon_path: string | null;
+  icon_thumbhash: string | null;
   /** What it does, with its numbers, at its highest level (empty until synced with them). */
   effect_values: SkillValue[];
   /** Atlas's text, when I've corrected it (applyTextEdits). */
@@ -116,7 +117,9 @@ export interface ServantDetail {
   /** Total bond points needed for each bond level, from level 1 (bond.ts). */
   bond_growth: number[];
   portrait_path: string | null;
+  portrait_thumbhash: string | null;
   face_path: string | null;
+  face_thumbhash: string | null;
   na_released: boolean;
   active: SkillSlot[];
   append: SkillSlot[];
@@ -155,7 +158,7 @@ export function groupSlots(rows: SkillRow[], kind: "active" | "append"): SkillSl
 export async function loadServant(supabase: SupabaseClient, collectionNo: number): Promise<ServantDetail | null> {
   const { data: servant, error } = await supabase
     .from("fgo_servants")
-    .select("id, collection_no, name_jp, name_en, class_name, rarity, attribute, gender, cards, lv_max, bond_growth, portrait_path, face_path, na_released")
+    .select("id, collection_no, name_jp, name_en, class_name, rarity, attribute, gender, cards, lv_max, bond_growth, portrait_path, portrait_thumbhash, face_path, face_thumbhash, na_released")
     .eq("collection_no", collectionNo)
     .maybeSingle();
   if (error) fail(error);
@@ -164,7 +167,7 @@ export async function loadServant(supabase: SupabaseClient, collectionNo: number
   const [skills, nps, traits, reading] = await Promise.all([
     supabase
       .from("fgo_servant_skills")
-      .select("kind, slot, priority, cond_ascension, cond_quest_id, fgo_skills(id, name_jp, name_en, ruby, detail_jp, detail_en, cooldown, icon_path, effect_values)")
+      .select("kind, slot, priority, cond_ascension, cond_quest_id, fgo_skills(id, name_jp, name_en, ruby, detail_jp, detail_en, cooldown, icon_path, icon_thumbhash, effect_values)")
       .eq("servant_id", servant.id),
     supabase
       .from("fgo_noble_phantasms")
