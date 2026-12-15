@@ -11,7 +11,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Account, HostServices } from "@reavir/module-contract";
 import { BottomSheet, CustomSelect, EditButton, ThumbHashImage } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
-import { ceFaceUrl, type OwnedServant, type ServantSummary } from "../api/catalog";
+import type { OwnedServant, ServantSummary } from "../api/catalog";
 import { listBondCes, loadBondSettings, type BondCe } from "../api/bondCes";
 import {
   createParty, CURRENT_PARTY_KEY, deleteParty, emptySlots, listParties, updateParty, withSupport,
@@ -344,7 +344,7 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
         const { slot, kind } = dragging.item;
         const m = members[slot];
         const ce = kind === "ce" ? ceOf(slot) : null;
-        const src = ce ? ceFaceUrl(ce.face_url) : m && portraitOf(m.servant, faceUrl)?.src;
+        const src = ce ? ce.face_url : m && portraitOf(m.servant, faceUrl)?.src;
         if (kind === "servant" && !m) {
           return <span style={{ left: dragging.x, top: dragging.y }} className="pointer-events-none fixed z-300 -translate-x-1/2 -translate-y-1/2 rounded-lg bg-sky-500/90 px-3 py-2 text-sm font-semibold text-white shadow-2xl sm:text-base">Support</span>;
         }
@@ -417,8 +417,8 @@ function SlotCard({ index, member, support, ce, over, lifted, bind, cePercent, f
   const badge = support && <span className="absolute bottom-1 left-1 rounded-md bg-sky-500/90 px-1.5 text-xs font-semibold text-white sm:text-sm">Support</span>;
   const displayCe = ce ? {
     ...ce,
-    face_url: ceFaceUrl(ce.face_url),
-    portrait_url: ceFaceUrl(ce.portrait_url),
+    face_url: ce.face_url,
+    portrait_url: ce.portrait_url,
   } : null;
   const ceButton = ce ? (
     <button
@@ -442,14 +442,14 @@ function SlotCard({ index, member, support, ce, over, lifted, bind, cePercent, f
       <div data-drop={`slot-${index}`} className={frame}>
         <button
           type="button"
-          {...(support ? bind({ kind: "servant", slot: index }) : {})}
-          onClick={onPick}
+          {...(support ? bind({ kind: "servant", slot: index }, onPick) : {})}
+          onClick={e => { if (e.detail === 0) onPick(); }}
           aria-label={support ? "Support" : `Slot ${index + 1}`}
           className={`relative flex aspect-[512/724] w-full touch-manipulation items-center justify-center text-4xl text-gray-600 select-none hover:bg-white/[0.04] hover:text-gray-300 ${support ? "bg-sky-400/[0.06]" : ""} ${lifted === "servant" ? "opacity-40" : ""}`}
         >
           +{badge}
         </button>
-        {support && <div className="mt-auto p-2 sm:p-3">{ceButton}</div>}
+        {support && (ce ? ceButton : <div className="mt-auto p-2 sm:p-3">{ceButton}</div>)}
       </div>
     );
   }

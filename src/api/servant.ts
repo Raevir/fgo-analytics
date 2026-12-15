@@ -155,7 +155,9 @@ export function groupSlots(rows: SkillRow[], kind: "active" | "append"): SkillSl
     .map(([slot, versions]) => ({ slot, versions: versions.sort((a, b) => a.priority - b.priority) }));
 }
 
-export async function loadServant(supabase: SupabaseClient, collectionNo: number): Promise<ServantDetail | null> {
+const servantLoads = new WeakMap<SupabaseClient, Map<number, Promise<ServantDetail | null>>>();
+
+async function loadServantData(supabase: SupabaseClient, collectionNo: number): Promise<ServantDetail | null> {
   const { data: servant, error } = await supabase
     .from("fgo_servants")
     .select("id, collection_no, name_jp, name_en, class_name, rarity, attribute, gender, cards, lv_max, bond_growth, portrait_path, portrait_thumbhash, face_path, face_thumbhash, na_released")
@@ -197,6 +199,23 @@ export async function loadServant(supabase: SupabaseClient, collectionNo: number
     noblePhantasms: nps.data,
     traits: traitRows.map(t => ({ id: t.fgo_traits.id, name: t.fgo_traits.name_en })).sort((a, b) => a.name.localeCompare(b.name)),
   };
+}
+
+/** The full servant data, shared by the Party Page and its sheet. Failed loads are retried. */
+export function loadServant(supabase: SupabaseClient, collectionNo: number): Promise<ServantDetail | null> {
+  let loads = servantLoads.get(supabase);
+  if (!loads) {
+    loads = new Map();
+    servantLoads.set(supabase, loads);
+  }
+  const cached = loads.get(collectionNo);
+  if (cached) return cached;
+  const load = loadServantData(supabase, collectionNo).catch(error => {
+    loads!.delete(collectionNo);
+    throw error;
+  });
+  loads.set(collectionNo, load);
+  return load;
 }
 
 export async function loadSkillLevels(supabase: SupabaseClient, servantId: number): Promise<SkillLevels> {

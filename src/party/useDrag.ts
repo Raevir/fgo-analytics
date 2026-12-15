@@ -18,7 +18,7 @@ export interface Dragging<T> {
 
 export function useDrag<T>(onDrop: (item: T, target: string) => void) {
   const [dragging, setDragging] = useState<Dragging<T> | null>(null);
-  const press = useRef<{ item: T; x: number; y: number; id: number; touch: boolean; timer: ReturnType<typeof setTimeout> | null } | null>(null);
+  const press = useRef<{ item: T; x: number; y: number; id: number; touch: boolean; timer: ReturnType<typeof setTimeout> | null; onTap?: () => void } | null>(null);
   const live = useRef<Dragging<T> | null>(null);
   /** A drag just ended: the click that follows isn't a tap. */
   const justDragged = useRef(false);
@@ -53,7 +53,10 @@ export function useDrag<T>(onDrop: (item: T, target: string) => void) {
       press.current = null;
       const d = live.current;
       live.current = null;
-      if (!d) return;
+      if (!d) {
+        if (e.type === "pointerup") p.onTap?.();
+        return;
+      }
       justDragged.current = true;
       setTimeout(() => { justDragged.current = false; }, 0);
       setDragging(null);
@@ -75,13 +78,13 @@ export function useDrag<T>(onDrop: (item: T, target: string) => void) {
   }, [onDrop, start]);
 
   /** Handlers for a draggable element. */
-  const bind = useCallback((item: T) => ({
+  const bind = useCallback((item: T, onTap?: () => void) => ({
     onPointerDown: (e: ReactPointerEvent) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
       const touch = e.pointerType !== "mouse";
       const { clientX: x, clientY: y, pointerId: id } = e;
       const timer = touch ? setTimeout(() => { if (press.current) start(item, press.current.x, press.current.y); }, TOUCH_HOLD_MS) : null;
-      press.current = { item, x, y, id, touch, timer };
+      press.current = { item, x, y, id, touch, timer, onTap };
     },
     // The long press mustn't open the phone's menu, nor the image drag the browser's own.
     onContextMenu: (e: { preventDefault: () => void }) => { if (live.current || press.current?.touch) e.preventDefault(); },

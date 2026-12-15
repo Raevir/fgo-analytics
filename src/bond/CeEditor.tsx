@@ -3,7 +3,6 @@
 // sheet on phones.
 import { useMemo, useState } from "react";
 import { thumbHashUrl } from "@reavir/thumbhash";
-import { ceFaceUrl } from "../api/catalog";
 import { lookUpCe, type BondCe, type BondCeDraft, type CeBonusType, type CePortraitPosition, type ConditionGroup } from "../api/bondCes";
 import type { Trait } from "../api/traits";
 import { BottomSheet, CustomSelect, Switch, ThumbHashImage } from "@reavir/ui";
@@ -50,8 +49,6 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
   const [forAll, setForAll] = useState(ce?.for_all ?? false);
   const [groups, setGroups] = useState<ConditionGroup[]>(ce?.conditions ?? []);
   const [lookup, setLookup] = useState<Lookup>({ status: "idle" });
-  const shownFaceUrl = ceFaceUrl(faceUrl);
-  const shownPortraitUrl = ceFaceUrl(portraitUrl);
 
   const look = async () => {
     const n = Number.parseInt(number, 10);
@@ -160,7 +157,7 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
             />
           </div>
           <ThumbHashImage
-            src={shownPortraitUrl ?? portraitUrl}
+            src={portraitUrl}
             placeholderUrl={thumbHashUrl(portraitThumbhash)}
             alt=""
             className="w-full rounded-xl bg-white/[0.04]"
@@ -171,7 +168,7 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
             ce={{
               face_url: faceUrl,
               face_thumbhash: faceThumbhash,
-              portrait_url: shownPortraitUrl,
+              portrait_url: portraitUrl,
               portrait_thumbhash: portraitThumbhash,
               portrait_position: portraitPosition,
               name_en: nameEn,
@@ -182,8 +179,8 @@ export function CeEditor({ ce, nextPosition, traits, traitError, byServant, owne
       )}
 
       <section className="flex items-center gap-3">
-        {shownFaceUrl
-          ? <ThumbHashImage src={shownFaceUrl} placeholderUrl={thumbHashUrl(faceThumbhash)} alt="" className="h-14 w-14 shrink-0 rounded-lg bg-white/[0.04]" />
+        {faceUrl
+          ? <ThumbHashImage src={faceUrl} placeholderUrl={thumbHashUrl(faceThumbhash)} alt="" className="h-14 w-14 shrink-0 rounded-lg bg-white/[0.04]" />
           : <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-lg text-gray-400">{nameEn.trim()[0] ?? "?"}</div>}
         <div className="min-w-0 flex-1 space-y-1">
           <label className="sr-only" htmlFor="ce-name">Name</label>
