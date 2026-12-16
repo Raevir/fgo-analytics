@@ -55,6 +55,6 @@ export const STARTER_CES: BondCeDraft[] = ([
   // Their cost is looked up on Atlas when the list loads (BondPage).
   collection_no, name_en, name_jp,
   face_url: face(faceId), face_thumbhash: null,
-  portrait_url: portrait(faceId), portrait_thumbhash: null, portrait_position: "center",
+  portrait_url: portrait(faceId), portrait_thumbhash: null, portrait_focus: null,
   conditions, position, cost: null, bonus: 20, bonus_type: "percent", support_bonus: null, for_all: false,
 }));

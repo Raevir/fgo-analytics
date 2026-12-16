@@ -2,12 +2,13 @@
 // that earn the most bond within the party's cost (party.ts; no support counted: that's picked in
 // the game), and the list of my servants still worth farming with the CEs each fits. Servants can be pinned
 // (always in the party, top of the list) or excluded (never in it, shown as faces to bring back).
-// Tap a servant for its sheet, a CE to change it.
+// Tap a servant for its sheet, a CE for its own (CeSheet.tsx).
 //
 // Who may be in the party: the module's filters (the panel pulled down from the top, or the phone's
 // Filters sheet: the same as the servant grid's), and the page's two hide switches under the search.
 // Which CEs may be used: all of mine but the ones switched off in the party setup; one that's off isn't
-// held by any party, nor shown by the servants.
+// held by any party, nor shown by the servants. A CE that adds points, not a percent, counts in the
+// search as that share of the quest bond set there (50 points of 1000: 5%).
 // The search only narrows the list (the servants in the running): it never changes the party. The
 // party is worked out in a worker, a moment after the last change (useBestParty.ts).
 //
@@ -15,13 +16,13 @@
 // in view, the list on the right.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Account, HostServices } from "@reavir/module-contract";
-import { EditButton, IconToggle, Switch, ThumbHashImage } from "@reavir/ui";
+import { IconToggle, Switch, ThumbHashImage } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
 import lantern from "../assets/items/lantern.png";
 import { BondGem } from "../ui/BondCrystal";
 import type { OwnedServant, ServantSummary } from "../api/catalog";
 import {
-  createBondCes, DEFAULT_BOND_SETTINGS, deleteBondCe, listBondCes, loadBondSettings, lookUpCe, saveBondSettings, updateBondCe,
+  createBondCes, DEFAULT_BOND_SETTINGS, deleteBondCe, listBondCes, loadBondSettings, saveBondSettings, updateBondCe,
   type BondCe, type BondCeDraft, type BondSettings,
 } from "../api/bondCes";
 import type { TraitData } from "../api/traits";
@@ -32,10 +33,11 @@ import { SearchCount, SearchField } from "../servants/ListControls";
 import { NumberField } from "../ui/Stepper";
 import { CeIcon } from "../ui/CeIcon";
 import { createParty, CURRENT_PARTY_KEY, emptySlots } from "../api/parties";
-import { CeEditor } from "./CeEditor";
+import { bonusText, CeSheet } from "./CeSheet";
 import { fits, isCapped, isMaxBond, MAX_BOND, STARTER_CES } from "./check";
-import type { Party, PartyServant } from "./party";
+import type { Party, PartyCe, PartyServant } from "./party";
 import { useBestParty } from "./useBestParty";
+import { useCompleteCes } from "./useCompleteCes";
 
 interface BondPageProps {
   account: Account;
@@ -120,22 +122,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
     return () => { active = false; };
   }, [supabase, host]);
 
-  // CEs added before costs were kept: their cost looked up on Atlas once, and saved.
-  const lookedUp = useRef(new Set<number>());
-  useEffect(() => {
-    for (const ce of ces ?? []) {
-      if (ce.cost !== null || ce.collection_no === null || lookedUp.current.has(ce.id)) continue;
-      lookedUp.current.add(ce.id);
-      lookUpCe(ce.collection_no)
-        .then(found => {
-          if (!found) return;
-          const withCost = { ...ce, cost: found.cost };
-          setCes(list => (list ?? []).map(c => (c.id === ce.id ? withCost : c)));
-          return updateBondCe(supabase, withCost);
-        })
-        .catch(() => { /* tried again next time the page opens */ });
-    }
-  }, [ces, supabase]);
+  useCompleteCes(ces, setCes, supabase);
 
   // Saving the settings: at once for a pin or exclusion, a moment after typing for the limit.
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -157,19 +144,20 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
     try { localStorage.setItem(FILTER_KEY, JSON.stringify(next)); } catch { /* not remembered */ }
   };
 
-  const save = useCallback(async (draft: BondCeDraft, id: number | null) => {
+  const save = useCallback(async (draft: BondCeDraft, id: number | null): Promise<BondCe | null> => {
     try {
       if (id === null) {
         const [made] = await createBondCes(supabase, [draft]);
         setCes(list => [...(list ?? []), made]);
-      } else {
-        const changed = { ...draft, id };
-        await updateBondCe(supabase, changed);
-        setCes(list => (list ?? []).map(c => (c.id === id ? changed : c)));
+        return made;
       }
-      setEditing(null);
+      const changed = { ...draft, id };
+      await updateBondCe(supabase, changed);
+      setCes(list => (list ?? []).map(c => (c.id === id ? changed : c)));
+      return changed;
     } catch (error) {
       host.toast(`Couldn't save ${draft.name_en}: ${error instanceof Error ? error.message : error}`, "error");
+      return null;
     }
   }, [supabase, host]);
 
@@ -253,13 +241,11 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
 
   // The best parties from them (the ten best sets of CEs), worked out in a worker. CEs whose cost isn't known yet count as free until it is.
   const candidates = useMemo((): PartyServant[] | null => (fitById ? rows.map(r => ({ id: r.servant.id, cost: r.servant.cost, fits: r.fit, grand: r.owned.grand })) : null), [fitById, rows]);
-  const partyCes = useMemo(() => usableCes.map(c => ({
-    id: c.id,
-    cost: c.cost ?? 0,
-    bonus: c.bonus,
-    bonusType: c.bonus_type,
-    supportBonus: c.support_bonus ?? c.bonus,
-  })), [usableCes]);
+  const partyCes = useMemo(() => usableCes.map((c): PartyCe => {
+    // Points as the percent of the quest's bond they come to.
+    const worth = (amount: number) => (c.bonus_type === "points" ? (amount * 100) / settings.quest_bond : amount);
+    return { id: c.id, cost: c.cost ?? 0, bonus: worth(c.bonus), supportBonus: worth(c.support_bonus ?? c.bonus) };
+  }), [usableCes, settings.quest_bond]);
   const pinnedIn = useMemo(() => settings.pinned.filter(id => rows.some(r => r.servant.id === id)), [settings.pinned, rows]);
   const best = useBestParty(candidates, partyCes, settings.cost_limit, { pinned: pinnedIn, grandBattle: settings.grand_battle, support: false });
   // The ones that earn something, best first; one is shown (the best, or the one picked).
@@ -276,7 +262,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
     const places = slots.flatMap((s, i) => (s?.support ? [] : [i]));
     party.servants.forEach((id, i) => { slots[places[i]] = { servant_id: id, ce_id: party.ces[i] ?? null, support: false }; });
     try {
-      const made = await createParty(account.supabase, `Bond +${party.score}%`, slots, 0);
+      const made = await createParty(account.supabase, `Bond ${partyBondText(party, rows, ceById)}`, slots, 0);
       localStorage.setItem(CURRENT_PARTY_KEY, String(made.id));
       host.navigate("/m/fgo/party");
     } catch (error) {
@@ -347,6 +333,15 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
             onChange={cost_limit => changeSettings({ ...settings, cost_limit }, SAVE_DELAY_MS)}
           />
         </div>
+        <div className="w-full sm:w-56">
+          <NumberField
+            label="Quest bond"
+            value={settings.quest_bond}
+            min={1}
+            max={99999}
+            onChange={quest_bond => changeSettings({ ...settings, quest_bond }, SAVE_DELAY_MS)}
+          />
+        </div>
         <Switch tone="sky" className="sm:text-base" checked={settings.grand_battle} onChange={grand_battle => changeSettings({ ...settings, grand_battle })}>
           Grand Battle
         </Switch>
@@ -364,33 +359,35 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
           My bond CEs
           <span className="font-normal tracking-normal text-gray-500 normal-case tabular-nums"> · {usableCes.length}/{ces?.length ?? 0}</span>
         </button>
-        {cesOpen && <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4">
-          {(ces ?? []).map(ce => (
-            <div key={ce.id} className="relative aspect-square w-full">
-              <button
-                type="button"
-                aria-pressed={!filter.offCes.includes(ce.id)}
-                title={`Allow ${ce.name_en}`}
-                aria-label={`Allow ${ce.name_en}`}
-                onClick={() => setFilter({ ...filter, offCes: toggle(filter.offCes, ce.id) })}
-                className={`absolute inset-0 overflow-hidden rounded-lg border border-white/20 bg-black/50 transition-colors hover:border-white/60 hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 ${filter.offCes.includes(ce.id) ? "opacity-45 grayscale" : ""}`}
-              >
-                <CeIcon ce={ce} className="size-full" />
+        {cesOpen && (
+          <ul className="divide-y divide-white/[0.05]">
+            {(ces ?? []).map(ce => {
+              const on = !filter.offCes.includes(ce.id);
+              const fitCount = fitById ? ownedIds.filter(id => fitById.get(id)?.has(ce.id)).length : null;
+              return (
+                <li key={ce.id} className="flex min-w-0 items-center gap-2 py-1">
+                  <button type="button" onClick={() => setEditing(ce)} className="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg px-1 text-left hover:bg-white/[0.04]">
+                    <CeIcon ce={ce} className={`size-10 transition-opacity ${on ? "" : "opacity-40 grayscale"}`} />
+                    <span className="min-w-0">
+                      <span className={`block truncate text-sm sm:text-base ${on ? "text-gray-100" : "text-gray-500"}`}>{ce.name_en}</span>
+                      <span className="block truncate text-xs text-gray-400 tabular-nums sm:text-sm">
+                        {bonusText(ce.bonus, ce.bonus_type)}{fitCount !== null && ` · fits ${fitCount}`}
+                      </span>
+                    </span>
+                  </button>
+                  <Switch tone="sky" checked={on} onChange={() => setFilter({ ...filter, offCes: toggle(filter.offCes, ce.id) })} className="shrink-0">
+                    <span className="sr-only">Use {ce.name_en}</span>
+                  </Switch>
+                </li>
+              );
+            })}
+            <li className="pt-1">
+              <button type="button" onClick={() => setEditing("new")} className="h-11 rounded-xl px-3 text-sm text-amber-200 hover:bg-white/[0.06] sm:h-10 sm:text-base">
+                + Add a CE
               </button>
-              <div className="absolute right-0 bottom-0">
-                <EditButton
-                  look="square"
-                  label={`Change ${ce.name_en}`}
-                  onClick={() => setEditing(ce)}
-                  className="h-11 w-11 sm:h-10 sm:w-10"
-                />
-              </div>
-            </div>
-          ))}
-          <button type="button" onClick={() => setEditing("new")} className="h-11 rounded-xl px-3 text-sm text-amber-200 hover:bg-white/[0.06] sm:h-10 sm:text-base">
-            + Add a CE
-          </button>
-        </div>}
+            </li>
+          </ul>
+        )}
       </div>
       <div className="space-y-1.5 border-t border-white/[0.06] pt-3">
         <button
@@ -534,7 +531,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
       )}
 
       {editing && (
-        <CeEditor
+        <CeSheet
           ce={editing === "new" ? null : editing}
           nextPosition={(ces ?? []).reduce((max, c) => Math.max(max, c.position + 1), 0)}
           traits={traitData?.traits ?? null}
@@ -664,12 +661,12 @@ function PartyView({ parties, picked, onPick, phone, rows, ces, listedCes, ceByI
 
       {/* What it earns. */}
       <dl className="grid grid-cols-2 gap-2">
-        <Stat label="Bond" value={partyBondText(party, ceById)} strong />
+        <Stat label="Bond" value={partyBondText(party, rows, ceById)} strong />
         <Stat label="Cost" value={String(party.cost)} of={costLimit} />
       </dl>
 
       {/* Desktop: the ranked list to pick from. */}
-      {!phone && parties.length > 1 && <Combinations parties={parties} picked={picked} onPick={onPick} ceById={ceById} costLimit={costLimit} />}
+      {!phone && parties.length > 1 && <Combinations parties={parties} picked={picked} onPick={onPick} rows={rows} ceById={ceById} costLimit={costLimit} />}
 
       <ul className="grid gap-2 @md:grid-cols-2 @3xl:grid-cols-5">
         {members.map(({ servant, pinned, fit, owned: o }) => (
@@ -698,7 +695,7 @@ function PartyView({ parties, picked, onPick, phone, rows, ces, listedCes, ceByI
                 <span className="block text-xs text-gray-400 sm:text-base">{used ? "Fits" : "Unused · fits"} {n}</span>
               </span>
               <span className={`shrink-0 text-sm font-semibold tabular-nums sm:text-base ${total > 0 ? "text-emerald-300" : "text-gray-600"}`}>
-                +{total}{ce.bonus_type === "points" ? " pts" : "%"}
+                {bonusText(total, ce.bonus_type)}
               </span>
             </li>
           );
@@ -713,10 +710,11 @@ function PartyView({ parties, picked, onPick, phone, rows, ces, listedCes, ceByI
  * bond, equal rank (1, 1, 3…); a CE the first one doesn't hold is ringed. Click a row to show that
  * party. (Phones have no list: they swipe the party card.)
  */
-function Combinations({ parties, picked, onPick, ceById, costLimit }: {
+function Combinations({ parties, picked, onPick, rows, ceById, costLimit }: {
   parties: Party[];
   picked: number;
   onPick: (index: number) => void;
+  rows: Row[];
   ceById: Map<number, BondCe>;
   costLimit: number;
 }) {
@@ -745,7 +743,7 @@ function Combinations({ parties, picked, onPick, ceById, costLimit }: {
                 ))}
               </span>
               <span className="shrink-0 text-right tabular-nums">
-                <span className="block text-sm font-semibold text-emerald-300 sm:text-base">{partyBondText(p, ceById)}</span>
+                <span className="block text-sm font-semibold text-emerald-300 sm:text-base">{partyBondText(p, rows, ceById)}</span>
                 <span className="block text-xs text-gray-500 sm:text-base">{p.cost}/{costLimit}</span>
               </span>
             </button>
@@ -775,7 +773,7 @@ interface CeShare {
   fits: number;
   /** Held by the party. */
   used: boolean;
-  /** Bond percent it adds. */
+  /** What it adds: a percent, or points (its bonus_type). */
   total: number;
 }
 
@@ -793,11 +791,20 @@ function ceBreakdown(party: Party, members: Row[], ces: BondCe[], ceById: Map<nu
     .sort((a, b) => b.total - a.total || b.fits - a.fits || a.ce.position - b.ce.position);
 }
 
-function partyBondText(party: Party, ceById: Map<number, BondCe>): string {
-  const hasPoints = party.ces.some(id => ceById.get(id)?.bonus_type === "points");
-  const hasPercent = party.ces.some(id => ceById.get(id)?.bonus_type !== "points");
-  if (hasPoints && hasPercent) return `+${party.score}`;
-  return hasPoints ? `+${party.score} pts` : `+${party.score}%`;
+/** What a party's CEs add, as it's shown: "+120%", "+50 pts", or both ("+120% +50 pts"). */
+function partyBondText(party: Party, rows: Row[], ceById: Map<number, BondCe>): string {
+  const members = party.servants.map(id => rows.find(r => r.servant.id === id)).filter((r): r is Row => !!r);
+  let percent = 0;
+  let points = 0;
+  for (const id of party.ces) {
+    const ce = ceById.get(id);
+    if (!ce) continue;
+    const total = members.filter(m => m.fit.has(id)).length * ce.bonus;
+    if (ce.bonus_type === "points") points += total;
+    else percent += total;
+  }
+  const parts = [percent > 0 || points === 0 ? bonusText(percent, "percent") : null, points > 0 ? bonusText(points, "points") : null];
+  return parts.filter(Boolean).join(" ");
 }
 
 /** A servant's face; my Grand Servant's with a blue border (inside the face, so a pin's ring still shows around it). */

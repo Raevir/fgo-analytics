@@ -10,6 +10,12 @@ describe("bondGain", () => {
     expect(bondGain(1000, party[0], party, false)?.points).toBe(1500);
   });
 
+  it("adds bond CEs' points after the percents, and doubles them with a teapot", () => {
+    const party = [member(0, { ce: 25, cePoints: 50 })];
+    expect(bondGain(1000, party[0], party, false)?.points).toBe(1550);
+    expect(bondGain(1000, party[0], party, true)?.points).toBe(3100);
+  });
+
   it("gives what a player got in the game: 715, front, CEs 15%, event 50%, one bond 15", () => {
     const party = [member(0, { ce: 15, event: 50 }), member(1, { bondLevel: 15 })];
     expect(bondGain(715, party[0], party, false)?.points).toBe(1630);

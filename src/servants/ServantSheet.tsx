@@ -15,7 +15,7 @@ import { thumbHashUrl } from "@reavir/thumbhash";
 import { Dialog } from "../ui/Dialog";
 import { NumberField, Stepper } from "../ui/Stepper";
 import { BondGems } from "../ui/BondCrystal";
-import { createPortal } from "react-dom";
+import { PortraitViewer } from "../ui/PortraitViewer";
 import { JpName, L, useLang } from "../i18n/lang";
 import { pointsForNext, totalPoints } from "./bond";
 import { MAX_BOND } from "../bond/check";
@@ -339,21 +339,6 @@ const SECTIONS = [
 ] as const;
 type SectionId = (typeof SECTIONS)[number]["id"];
 const sectionDomId = (id: SectionId) => `fgo-sheet-${id}`;
-
-/** Phones: the portrait over everything, full width; any tap puts it away. */
-function PortraitViewer({ src, placeholderUrl, onClose }: { src: string; placeholderUrl: string | null; onClose: () => void }) {
-  return createPortal(
-    <div
-      role="dialog"
-      aria-label="Portrait"
-      onClick={onClose}
-      className="fixed inset-0 z-300 flex items-center justify-center bg-black/90"
-    >
-      <ThumbHashImage src={src} placeholderUrl={placeholderUrl} alt="" className="max-h-full w-full" imageClassName="max-h-full w-full object-contain" />
-    </div>,
-    document.body,
-  );
-}
 
 function ServantBody({ servant, phone, art, bond, progress, extras, grand, grandSwitch }: {
   servant: ServantDetail;

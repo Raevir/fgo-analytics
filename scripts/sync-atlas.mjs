@@ -411,66 +411,69 @@ for (const [name, table] of Object.entries(TABLES)) stored[name] = await readAll
 
 preserveStoredThumbhashes(next, stored);
 
-let diff;
-let changes;
-let other;
-let touched;
+/** What would be written, and which servants it changes. ThumbHashes aren't reviewed changes. */
+function compareAll() {
+  const diff = compare(stored, next);
+  const changes = reviewable(stored, next, diff.write);
+  const other = otherData(diff, changes);
+  const touched = new Set([...changes.map(c => c.servant_id).filter(Boolean), ...other.keys(), ...diff.write.servants.map(s => s.id)]);
+  return { diff, changes, other, touched };
+}
+// The servants that change are known before any image work: the hashes kept above are the stored
+// ones. What's written is compared again after it (new ThumbHashes, emptied paths).
+const before = compareAll();
+const { changes, other, touched } = before;
+let { diff } = before;
 const failed = new Set();
 
-if (dryRun) {
-  diff = compare(stored, next);
-  changes = reviewable(stored, next, diff.write);
-  other = otherData(diff, changes);
-  touched = new Set([...changes.map(c => c.servant_id).filter(Boolean), ...other.keys(), ...diff.write.servants.map(s => s.id)]);
-} else {
-  // Images first, so rows never point at a file that isn't there. Existing hashes are reused;
-  // missing ones are made from the Atlas source, and failed files leave their paths empty.
-  const images = [...new Map(mapped.flatMap(m => m.images).map(image => [image.path, image])).values()];
-  if (!args["skip-images"] && images.length) {
-    const { default: sharp } = await import("sharp");
-    const have = args["refresh-images"] ? new Set() : new Set([
-      ...await storedImages(supabase, "skills"),
-      ...await storedImages(supabase, "ces"),
-      ...await storedServantImages(servants),
-    ]);
-    const uploadNeeded = new Set(images.filter(image => !have.has(image.path)).map(image => image.path));
-    const missingHashes = hashNeeded(next, images);
-    const toProcess = images.filter(image => uploadNeeded.has(image.path) || missingHashes.has(image.path));
-    console.log(`\nImages: ${images.length - uploadNeeded.size} stored already, ${uploadNeeded.size} to upload, ${missingHashes.size} ThumbHashes to create.`);
-    for (const [i, image] of toProcess.entries()) {
-      try {
-        const response = await politeFetch(image.url, "image");
-        if (!response) throw new Error("not found");
-        const bytes = Buffer.from(await response.arrayBuffer());
-        const source = sharp(bytes);
+if (!dryRun && !args["skip-images"]) {
+  // Images first, so rows never point at a file that isn't there. Uploaded: the changed servants'
+  // (all with --all or --refresh-images), when the bucket lacks them. Every image without a
+  // ThumbHash yet is read from Atlas for one, the unchanged servants' too (once: it's kept after).
+  const withImages = args.all || args["refresh-images"] ? mapped : mapped.filter(m => touched.has(m.servant.id));
+  const unique = list => [...new Map(list.flatMap(m => m.images).map(image => [image.path, image])).values()];
+  const uploadable = unique(withImages);
+  const missingHashes = hashNeeded(next, unique(mapped));
+  const { default: sharp } = await import("sharp");
+  const have = args["refresh-images"] ? new Set() : new Set([
+    ...await storedImages(supabase, "skills"),
+    ...await storedImages(supabase, "ces"),
+    ...await storedServantImages(withImages.map(m => m.servant)),
+  ]);
+  const uploadNeeded = new Set(uploadable.filter(image => !have.has(image.path)).map(image => image.path));
+  const toProcess = unique(mapped).filter(image => uploadNeeded.has(image.path) || missingHashes.has(image.path));
+  console.log(`\nImages: ${uploadable.length - uploadNeeded.size} stored already, ${uploadNeeded.size} to upload, ${missingHashes.size} ThumbHashes to create.`);
+  for (const [i, image] of toProcess.entries()) {
+    try {
+      const response = await politeFetch(image.url, "image");
+      if (!response) throw new Error("not found");
+      const source = sharp(Buffer.from(await response.arrayBuffer()));
+      if (uploadNeeded.has(image.path)) {
         const webp = await SHRINK[image.kind](source.clone()).toBuffer();
-        const { data, info } = await source
-          .resize(100, 100, { fit: "inside", withoutEnlargement: true })
-          .ensureAlpha()
-          .raw()
-          .toBuffer({ resolveWithObject: true });
-        const hash = thumbHashFromRgba(info.width, info.height, data);
-        if (uploadNeeded.has(image.path)) {
-          await check(await supabase.storage.from(BUCKET).upload(image.path, webp, {
-            contentType: "image/webp",
-            cacheControl: "604800",
-            upsert: !!args["refresh-images"],
-          }));
-        }
-        setThumbhash(next, image.path, hash);
-        if ((i + 1) % 25 === 0) console.log(`  ${i + 1} / ${toProcess.length}`);
-      } catch (error) {
+        await check(await supabase.storage.from(BUCKET).upload(image.path, webp, {
+          contentType: "image/webp",
+          cacheControl: "604800",
+          upsert: !!args["refresh-images"],
+        }));
+      }
+      const { data, info } = await source
+        .resize(100, 100, { fit: "inside", withoutEnlargement: true })
+        .ensureAlpha()
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      setThumbhash(next, image.path, thumbHashFromRgba(info.width, info.height, data));
+      if ((i + 1) % 25 === 0) console.log(`  ${i + 1} / ${toProcess.length}`);
+    } catch (error) {
+      // Only a file the bucket doesn't have leaves its path empty; one it has keeps it, without a
+      // ThumbHash until a later sync makes one.
+      if (uploadNeeded.has(image.path)) {
         failed.add(image.path);
         clearImage(next, image.path);
-        console.warn(`  ${image.path}: ${error.message}`);
       }
+      console.warn(`  ${image.path}: ${error.message}`);
     }
   }
-
-  diff = compare(stored, next);
-  changes = reviewable(stored, next, diff.write);
-  other = otherData(diff, changes);
-  touched = new Set([...changes.map(c => c.servant_id).filter(Boolean), ...other.keys(), ...diff.write.servants.map(s => s.id)]);
+  ({ diff } = compareAll());
 }
 
 /** What changed, servant by servant. */

@@ -2,16 +2,23 @@
 // another servant. With a mouse, a drag starts once the pointer moves a few pixels; on touch, after
 // holding still a moment (so a swipe still scrolls the page). Drop places are elements with
 // data-drop="<id>". A tap without a drag is left to the element's own click.
+//
+// What's dragged follows the pointer by its own style (the `ghost` element), not by rendering the
+// page again: the page renders when a drag starts and ends, and when it's over another drop place.
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 
 const MOUSE_START_PX = 5;
 const TOUCH_HOLD_MS = 280;
 const TOUCH_SLOP_PX = 10;
 
+/**
+ * For a draggable element: no text selection, no phone menu on a long press, and its images not
+ * touchable themselves (Safari would otherwise lift the image under the finger, not the element).
+ */
+export const DRAGGABLE = "touch-manipulation select-none [-webkit-touch-callout:none] [&_img]:pointer-events-none";
+
 export interface Dragging<T> {
   item: T;
-  x: number;
-  y: number;
   /** The drop place under the pointer, if any. */
   over: string | null;
 }
@@ -19,15 +26,21 @@ export interface Dragging<T> {
 export function useDrag<T>(onDrop: (item: T, target: string) => void) {
   const [dragging, setDragging] = useState<Dragging<T> | null>(null);
   const press = useRef<{ item: T; x: number; y: number; id: number; touch: boolean; timer: ReturnType<typeof setTimeout> | null; onTap?: () => void } | null>(null);
-  const live = useRef<Dragging<T> | null>(null);
+  const live = useRef<(Dragging<T> & { x: number; y: number }) | null>(null);
+  const ghostEl = useRef<HTMLElement | null>(null);
   /** A drag just ended: the click that follows isn't a tap. */
   const justDragged = useRef(false);
 
   const dropAt = (x: number, y: number) => (document.elementFromPoint(x, y)?.closest("[data-drop]") as HTMLElement | null)?.dataset.drop ?? null;
+  const place = () => {
+    const el = ghostEl.current;
+    const d = live.current;
+    if (el && d) el.style.transform = `translate3d(${d.x}px, ${d.y}px, 0) translate(-50%, -50%)`;
+  };
 
   const start = useCallback((item: T, x: number, y: number) => {
     live.current = { item, x, y, over: dropAt(x, y) };
-    setDragging(live.current);
+    setDragging({ item, over: live.current.over });
     navigator.vibrate?.(10);
   }, []);
 
@@ -35,9 +48,16 @@ export function useDrag<T>(onDrop: (item: T, target: string) => void) {
     const move = (e: PointerEvent) => {
       const p = press.current;
       if (!p || e.pointerId !== p.id) return;
-      if (live.current) {
-        live.current = { ...live.current, x: e.clientX, y: e.clientY, over: dropAt(e.clientX, e.clientY) };
-        setDragging(live.current);
+      const d = live.current;
+      if (d) {
+        d.x = e.clientX;
+        d.y = e.clientY;
+        place();
+        const over = dropAt(e.clientX, e.clientY);
+        if (over !== d.over) {
+          d.over = over;
+          setDragging({ item: d.item, over });
+        }
         return;
       }
       const moved = Math.hypot(e.clientX - p.x, e.clientY - p.y);
@@ -77,7 +97,7 @@ export function useDrag<T>(onDrop: (item: T, target: string) => void) {
     };
   }, [onDrop, start]);
 
-  /** Handlers for a draggable element. */
+  /** Handlers for a draggable element (give it the DRAGGABLE classes too). */
   const bind = useCallback((item: T, onTap?: () => void) => ({
     onPointerDown: (e: ReactPointerEvent) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -94,5 +114,11 @@ export function useDrag<T>(onDrop: (item: T, target: string) => void) {
     },
   }), [start]);
 
-  return { dragging, bind };
+  /** For the element shown under the pointer while dragging (position: fixed at the top left). */
+  const ghost = useCallback((el: HTMLElement | null) => {
+    ghostEl.current = el;
+    place();
+  }, []);
+
+  return { dragging, bind, ghost };
 }

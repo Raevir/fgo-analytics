@@ -1,6 +1,8 @@
 // Adding a quest's bond to the party: the quest's base bond, a teapot, an event bonus per servant;
 // each servant's points worked out from them and the party (bondGain.ts) as they're typed, and mine
-// to change before they're added. A dialog on desktop, a bottom sheet on phones.
+// to change before they're added. Each servant is a column where it stands in the party (the front
+// line and the back, as on the Party page; the support's and empty places left blank). A dialog on
+// desktop, a bottom sheet on phones.
 import { useState } from "react";
 import { BottomSheet, IconToggle, ThumbHashImage } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
@@ -49,7 +51,7 @@ export function AddBond({ phone, members, supportSlot, cesFor, faceUrl, lang, on
     const ces = cesFor(m);
     const gains: GainMember = {
       slot: m.slot, servantId: m.servant.id, support: false, bondLevel: m.owned!.bond_level,
-      ce: ces.reduce((n, c) => n + c.percent, 0), event: events[m.servant.id] ?? 0,
+      ce: ces.reduce((n, c) => n + c.percent, 0), cePoints: ces.reduce((n, c) => n + c.points, 0), event: events[m.servant.id] ?? 0,
     };
     return { m, ces, gains };
   });
@@ -74,7 +76,7 @@ export function AddBond({ phone, members, supportSlot, cesFor, faceUrl, lang, on
   const body = (
     <div className={`space-y-4 ${phone ? "" : "p-6"}`}>
       <div className="flex items-center gap-4">
-        <div className="min-w-0 flex-1 sm:max-w-xs">
+        <div className="min-w-0">
           <NumberField label="Quest bond" value={base} min={0} max={99999} live onChange={v => { setBase(v); setTyped({}); }} />
         </div>
         <IconToggle label="Teapot ×2" pressed={teapot} onChange={on => { setTeapot(on); setTyped({}); }}>
@@ -82,23 +84,44 @@ export function AddBond({ phone, members, supportSlot, cesFor, faceUrl, lang, on
         </IconToggle>
       </div>
 
-      <ul className="@container divide-y divide-white/[0.06]">
-        {rows.map(({ m, ces, gain, own, result }) => (
-          <GainRow
-            key={m.servant.id}
-            member={m}
-            ces={ces}
-            gain={gain}
-            result={result}
-            typed={own}
-            onType={value => type(m.servant.id, value)}
-            event={events[m.servant.id] ?? 0}
-            onEvent={v => { setEvents(e => ({ ...e, [m.servant.id]: v })); type(m.servant.id, null); }}
-            faceUrl={faceUrl}
-            lang={lang}
-          />
-        ))}
-      </ul>
+      {/* The front line and the back: side by side where there's room, as on the Party page. */}
+      <div className="@container">
+        <div className="grid gap-4 @4xl:grid-cols-2 @4xl:gap-6">
+          {[0, 3].map(start => (
+            <section key={start} aria-label={start === 0 ? "Front line" : "Back line"} className="space-y-2">
+              <h3 className="text-xs font-semibold tracking-wide text-gray-400 uppercase sm:text-sm">{start === 0 ? "Front" : "Back"}</h3>
+              <ul className="grid grid-cols-3 gap-2 sm:gap-3">
+                {[start, start + 1, start + 2].map(slot => {
+                  const row = rows.find(r => r.m.slot === slot);
+                  if (!row) {
+                    return (
+                      <li key={slot} className="flex min-h-24 items-start justify-center rounded-xl ring-1 ring-white/[0.05]">
+                        {slot === supportSlot && <span className="mt-3 rounded-md bg-sky-500/20 px-1.5 text-xs font-semibold text-sky-200 sm:text-sm">Support</span>}
+                      </li>
+                    );
+                  }
+                  const { m, ces, gain, own, result } = row;
+                  return (
+                    <GainColumn
+                      key={slot}
+                      member={m}
+                      ces={ces}
+                      gain={gain}
+                      result={result}
+                      typed={own}
+                      onType={value => type(m.servant.id, value)}
+                      event={events[m.servant.id] ?? 0}
+                      onEvent={v => { setEvents(e => ({ ...e, [m.servant.id]: v })); type(m.servant.id, null); }}
+                      faceUrl={faceUrl}
+                      lang={lang}
+                    />
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
 
       <div className="flex flex-wrap items-center justify-end gap-x-6 gap-y-3 border-t border-white/[0.06] pt-4">
         <p className="min-w-0 flex-1 basis-72 text-xs text-gray-400 sm:text-sm">{FORMULA}</p>
@@ -123,7 +146,7 @@ export function AddBond({ phone, members, supportSlot, cesFor, faceUrl, lang, on
 
 const FIELD = "h-11 rounded-xl bg-white/[0.04] px-2 text-right text-base font-semibold tabular-nums focus:ring-1 focus:ring-amber-300/60 focus:outline-none sm:h-9";
 
-function GainRow({ member, ces, gain, result, typed, onType, event, onEvent, faceUrl, lang }: {
+function GainColumn({ member, ces, gain, result, typed, onType, event, onEvent, faceUrl, lang }: {
   member: Member;
   ces: CeShare[];
   gain: Gain;
@@ -144,59 +167,57 @@ function GainRow({ member, ces, gain, result, typed, onType, event, onEvent, fac
   // Reached a level that needs a Lantern: what's left over doesn't count.
   const reachesLantern = result.levels > 0 && result.bond_level < MAX_BOND && isCapped({ ...before, ...result }, servant.bond_growth);
   return (
-    // The name, the fields and where the bond ends up (with less room: that beside the name, the fields
-    // under them), then the bonuses: every part as wide in every row, so they line up.
-    <li className="space-y-2 py-3">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 @3xl:grid @3xl:grid-cols-[minmax(0,1fr)_auto_auto_12rem]">
-        <span className="flex min-w-0 flex-1 items-center gap-3">
-          {servant.face_path && <ThumbHashImage src={faceUrl(servant.face_path)} placeholderUrl={thumbHashUrl(servant.face_thumbhash)} alt="" className="size-11 shrink-0 rounded-lg sm:size-12" />}
-          <span className="truncate text-sm text-gray-100 sm:text-base">{name}</span>
-        </span>
-        <span className="order-1 basis-full @3xl:hidden" aria-hidden />
-        <label className="order-2 flex items-center gap-1.5 text-sm text-gray-400 sm:text-base @3xl:order-none">
-          Event
-          <input inputMode="numeric" value={event} onChange={e => onEvent(Number(e.target.value.replace(/[^\d.]/g, "")) || 0)} className={`${FIELD} w-14 text-white`} />
-          %
-        </label>
-        <label className="order-3 ml-auto flex items-center gap-1 text-base font-semibold text-emerald-300 @3xl:order-none @3xl:ml-0">
-          +
-          <input
-            inputMode="numeric"
-            aria-label={`Bond for ${name}`}
-            disabled={max}
-            value={typed ?? (max || capped ? "" : String(result.added))}
-            // Waiting for a Lantern: none count, unless typed.
-            placeholder={max ? "–" : String(gain.points)}
-            onFocus={e => e.target.select()}
-            onChange={e => onType(e.target.value.replace(/\D/g, ""))}
-            // Emptied: the worked out ones again. More than counts: what does.
-            onBlur={() => { if (typed !== undefined) onType(typed === "" ? null : String(result.added)); }}
-            onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }}
-            className={`${FIELD} w-24 placeholder:text-gray-600 ${typed !== undefined ? "text-amber-200" : "text-emerald-300"}`}
-          />
-        </label>
-        <span className="flex h-11 shrink-0 items-center justify-end gap-2 text-right text-xs whitespace-nowrap text-gray-400 tabular-nums sm:h-12 sm:text-sm">
-          {max ? (
-            <span title="Bond 16"><BondGem level={11} fill={100} prismatic className="size-7" /><span className="sr-only">Bond 16</span></span>
-          ) : capped && !result.added ? (
-            <img src={lantern} alt="Needs a Lantern" title="Needs a Lantern" className="size-8" />
-          ) : result.blocked === "no data" ? "No bond data" : (
-            <>
-              <span>
-                <span className="block text-gray-200">Bond {before.bond_level}{result.levels ? ` → ${result.bond_level}` : ""}</span>
-                <span className="block">{result.bond_points_left.toLocaleString()} to go</span>
-              </span>
-              {reachesLantern && <img src={lantern} alt="Needs a Lantern" title="Needs a Lantern" className="size-8 shrink-0" />}
-            </>
-          )}
-        </span>
-      </div>
-      <div className="flex flex-wrap gap-x-1 gap-y-1.5 sm:pl-15">
+    // Top to bottom, every part as tall in every column, so they line up: the face and name, where the
+    // bond ends up, the event bonus and the points, then the bonuses (the same ones, in the same order).
+    <li className="flex min-w-0 flex-col gap-2 rounded-xl bg-white/[0.03] p-2 ring-1 ring-white/[0.06] sm:p-3">
+      {servant.face_path
+        ? <ThumbHashImage src={faceUrl(servant.face_path)} placeholderUrl={thumbHashUrl(servant.face_thumbhash)} alt="" className="block aspect-square w-full max-w-28 rounded-lg" />
+        : <span className="block aspect-square w-full max-w-28 rounded-lg bg-white/[0.05]" />}
+      <span className="truncate text-sm font-medium text-gray-100 sm:text-base">{name}</span>
+      <span className="flex h-10 min-w-0 items-center gap-1.5 text-xs whitespace-nowrap text-gray-400 tabular-nums sm:text-sm">
+        {max ? (
+          <span title="Bond 16"><BondGem level={11} fill={100} prismatic className="size-7" /><span className="sr-only">Bond 16</span></span>
+        ) : capped && !result.added ? (
+          <img src={lantern} alt="Needs a Lantern" title="Needs a Lantern" className="size-8" />
+        ) : result.blocked === "no data" ? "No bond data" : (
+          <>
+            <span className="min-w-0">
+              <span className="block truncate text-gray-200">Bond {before.bond_level}{result.levels ? ` → ${result.bond_level}` : ""}</span>
+              <span className="block truncate">{result.bond_points_left.toLocaleString()} to go</span>
+            </span>
+            {reachesLantern && <img src={lantern} alt="Needs a Lantern" title="Needs a Lantern" className="size-7 shrink-0" />}
+          </>
+        )}
+      </span>
+      <label className="flex min-w-0 items-center gap-1 text-sm text-gray-400 sm:text-base">
+        <span className="sr-only">Event</span>
+        <EventIcon />
+        <input inputMode="numeric" aria-label={`Event bonus for ${name}`} value={event} onChange={e => onEvent(Number(e.target.value.replace(/[^\d.]/g, "")) || 0)} className={`${FIELD} w-full min-w-0 text-white`} />
+        %
+      </label>
+      <label className="flex min-w-0 items-center gap-1 text-base font-semibold text-emerald-300">
+        +
+        <input
+          inputMode="numeric"
+          aria-label={`Bond for ${name}`}
+          disabled={max}
+          value={typed ?? (max || capped ? "" : String(result.added))}
+          // Waiting for a Lantern: none count, unless typed.
+          placeholder={max ? "–" : String(gain.points)}
+          onFocus={e => e.target.select()}
+          onChange={e => onType(e.target.value.replace(/\D/g, ""))}
+          // Emptied: the worked out ones again. More than counts: what does.
+          onBlur={() => { if (typed !== undefined) onType(typed === "" ? null : String(result.added)); }}
+          onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }}
+          className={`${FIELD} w-full min-w-0 placeholder:text-gray-600 ${typed !== undefined ? "text-amber-200" : "text-emerald-300"}`}
+        />
+      </label>
+      <div className="flex flex-col gap-1.5 border-t border-white/[0.06] pt-2">
         <Bonus label="Bond 15" percent={gain.terms.bond15}><Bond15Icon /></Bonus>
         <Bonus label={member.slot < 3 ? "Front" : "Back"} percent={gain.terms.front} lit><LineIcon front={member.slot < 3} /></Bonus>
         <Bonus label={gain.terms.supportFront ? "Support in front" : "Support in the back"} percent={gain.terms.supportFront}><SupportIcon /></Bonus>
         <Bonus label="Event" percent={event}><EventIcon /></Bonus>
-        {ces.map(({ ce, percent }) => <Bonus key={ce.id} label={ce.name_en} percent={percent}><CeIcon ce={ce} className="size-6 sm:size-7" /></Bonus>)}
+        {ces.map(({ ce, percent, points }) => <Bonus key={ce.id} label={ce.name_en} percent={ce.bonus_type === "points" ? points : percent} points={ce.bonus_type === "points"}><CeIcon ce={ce} className="size-6 sm:size-7" /></Bonus>)}
       </div>
     </li>
   );

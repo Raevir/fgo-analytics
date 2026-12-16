@@ -27,12 +27,13 @@ export const SupportIcon = () => (
 
 /** An icon and its percent, always as wide, so they line up from row to row; dimmed at 0 (not
  * an icon that says something then too: `lit`). */
-export function Bonus({ label, percent, lit = percent > 0, children }: { label: string; percent: number; lit?: boolean; children: ReactNode }) {
+/** A bonus in percent; `points`: in bond points instead (a bond CE's). */
+export function Bonus({ label, percent, points = false, lit = percent > 0, children }: { label: string; percent: number; points?: boolean; lit?: boolean; children: ReactNode }) {
   return (
     <span title={label} className={`flex w-[5.25rem] items-center gap-1.5 sm:w-24 ${percent ? "text-gray-200" : "text-gray-600"}`}>
       <span className={`flex ${lit ? "" : "opacity-45 grayscale"}`}>{children}</span>
       <span className="sr-only">{label}</span>
-      <span className="text-sm tabular-nums sm:text-base">+{percent}%</span>
+      <span className="text-sm tabular-nums sm:text-base">+{percent}{points ? <span className="text-xs sm:text-sm"> pts</span> : "%"}</span>
     </span>
   );
 }

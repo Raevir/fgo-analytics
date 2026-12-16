@@ -7,7 +7,8 @@
 // rounding is one player's account (x.com/Looser90060474/status/1699048514393878939); whether the
 // teapot doubles before or after it is a guess. Either way it's a point or two. The 25% is a skill
 // each servant gets at bond 15 (Guidance of the Visionary Flames), for the whole party, itself too:
-// Atlas has it aimed at `ptFull`, not `ptOtherFull`.
+// Atlas has it aimed at `ptFull`, not `ptOtherFull`. Bond CEs that add points (not a percent) add
+// them after both brackets, before the teapot: also a guess.
 import type { OwnedServant } from "../api/catalog";
 import { LOCKED_FROM, MAX_BOND, isCapped } from "../bond/check";
 import { pointsForNext } from "../servants/bond";
@@ -20,7 +21,7 @@ const SUPPORT_IN_FRONT = 4;
 const EACH_BOND_15 = 25;
 
 /** The sum, as the window shows it. */
-export const FORMULA = `quest bond × (1 + front ${FRONT}% + support in front ${SUPPORT_IN_FRONT}%) × (1 + ${EACH_BOND_15}% per bond 15 + event + bond CEs) × 2 with a teapot`;
+export const FORMULA = `(quest bond × (1 + front ${FRONT}% + support in front ${SUPPORT_IN_FRONT}%) × (1 + ${EACH_BOND_15}% per bond 15 + event + bond CEs) + bond CE points) × 2 with a teapot`;
 
 /** One of the party's servants, as the sum needs it. */
 export interface GainMember {
@@ -32,6 +33,8 @@ export interface GainMember {
   bondLevel: number;
   /** What the party's bond CEs give it, in percent (each CE it fits, the support's at its support rate). */
   ce: number;
+  /** What the party's bond CEs that add points give it (each CE it fits). */
+  cePoints?: number;
   /** My event bonus for it, in percent. */
   event: number;
 }
@@ -40,6 +43,8 @@ export interface Gain {
   points: number;
   /** Each bonus as it counted for this servant, in percent. */
   terms: Record<BonusKey, number>;
+  /** The bond CEs' points that counted. */
+  cePoints: number;
 }
 
 /** `points` with `percent` more, rounded down (a hair over, so 1000 × 1.15 isn't 1149). */
@@ -57,7 +62,8 @@ export function bondGain(base: number, member: GainMember, party: GainMember[], 
     bond15: bond15s * EACH_BOND_15,
   };
   const placed = more(base, terms.front + terms.supportFront);
-  return { points: more(placed, terms.ce + terms.event + terms.bond15) * (teapot ? 2 : 1), terms };
+  const cePoints = member.cePoints ?? 0;
+  return { points: (more(placed, terms.ce + terms.event + terms.bond15) + cePoints) * (teapot ? 2 : 1), terms, cePoints };
 }
 
 export interface BondResult {

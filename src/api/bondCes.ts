@@ -2,6 +2,7 @@
 import { track } from "@reavir/ui";
 import { thumbHashOf } from "@reavir/thumbhash";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { findPortraitFocus } from "../bond/findFace";
 
 /** Every group must match; a group needs all, or any one, of its traits. */
 export interface ConditionGroup {
@@ -10,7 +11,6 @@ export interface ConditionGroup {
 }
 
 export type CeBonusType = "percent" | "points";
-export type CePortraitPosition = "top" | "center" | "bottom";
 
 export interface BondCe {
   id: number;
@@ -21,7 +21,11 @@ export interface BondCe {
   face_thumbhash: string | null;
   portrait_url: string | null;
   portrait_thumbhash: string | null;
-  portrait_position: CePortraitPosition;
+  /**
+   * The height the Party page's strip of the portrait is centred on, 0 (top) to 1 (bottom): where
+   * the CE's icon is in it (findFace.ts), or set by hand; null until found (the middle).
+   */
+  portrait_focus: number | null;
   conditions: ConditionGroup[];
   position: number;
   /** Its cost in a party (12 for 5 stars, 9 for 4...); null until looked up on Atlas. */
@@ -41,22 +45,54 @@ function fail(error: { message: string; code?: string }): never {
   throw Object.assign(new Error(error.message), { code: error.code });
 }
 
-const COLUMNS = "id, collection_no, name_en, name_jp, face_url, face_thumbhash, portrait_url, portrait_thumbhash, portrait_position, conditions, position, cost, bonus, bonus_type, support_bonus, for_all";
+const COLUMNS = "id, collection_no, name_en, name_jp, face_url, face_thumbhash, portrait_url, portrait_thumbhash, portrait_focus, conditions, position, cost, bonus, bonus_type, support_bonus, for_all";
 
 export async function listBondCes(supabase: SupabaseClient): Promise<BondCe[]> {
   const { data, error } = await supabase.from("fgo_bond_ces").select(COLUMNS).order("position").order("id");
   if (error) fail(error);
-  const ces = data as BondCe[];
-  await Promise.all(ces.map(async ce => {
-    const face_thumbhash = ce.face_thumbhash || (ce.face_url ? await thumbHashForUrl(ce.face_url) : null);
-    const portrait_thumbhash = ce.portrait_thumbhash || (ce.portrait_url ? await thumbHashForUrl(ce.portrait_url) : null);
-    if (!face_thumbhash && !portrait_thumbhash) return;
-    const { error } = await supabase.from("fgo_bond_ces").update({ face_thumbhash, portrait_thumbhash }).eq("id", ce.id);
-    if (error) fail(error);
-    ce.face_thumbhash = face_thumbhash;
-    ce.portrait_thumbhash = portrait_thumbhash;
-  }));
-  return ces;
+  return data as BondCe[];
+}
+
+/** Atlas has more for it: its cost or its portrait (a CE saved before either was kept). */
+const wantsAtlas = (ce: BondCe) => ce.collection_no !== null && (ce.cost === null || !ce.portrait_url);
+
+/** Something missingCeFields may fill in. */
+export function lacksFields(ce: BondCe): boolean {
+  return wantsAtlas(ce)
+    || (!!ce.face_url && !ce.face_thumbhash)
+    || (!!ce.portrait_url && !ce.portrait_thumbhash)
+    || (!!ce.face_url && !!ce.portrait_url && ce.portrait_focus === null);
+}
+
+/**
+ * What a CE saved without them is missing and can be worked out now: its cost and portrait (from
+ * Atlas), its images' ThumbHashes, where its portrait is cropped. Empty when there's nothing (more)
+ * to fill in; what can't be worked out now (Atlas or an image unreachable) is left out, to try again.
+ */
+export async function missingCeFields(ce: BondCe): Promise<Partial<BondCeDraft>> {
+  const patch: Partial<BondCeDraft> = {};
+  const face_url = ce.face_url;
+  let portrait_url = ce.portrait_url;
+  const found = wantsAtlas(ce) ? await lookUpCe(ce.collection_no!) : null;
+  if (found) {
+    if (ce.cost === null) patch.cost = found.cost;
+    if (!portrait_url && found.portrait_url) portrait_url = patch.portrait_url = found.portrait_url;
+    // The lookup made the rest too, for Atlas's images: kept when they're this CE's.
+    if (found.face_url === face_url && found.portrait_url === portrait_url) {
+      if (!ce.face_thumbhash && found.face_thumbhash) patch.face_thumbhash = found.face_thumbhash;
+      if (!ce.portrait_thumbhash && found.portrait_thumbhash) patch.portrait_thumbhash = found.portrait_thumbhash;
+      if (ce.portrait_focus === null && found.portrait_focus !== null) patch.portrait_focus = found.portrait_focus;
+    }
+  }
+  const [face_thumbhash, portrait_thumbhash, portrait_focus] = await Promise.all([
+    face_url && !ce.face_thumbhash && !patch.face_thumbhash ? thumbHashForUrl(face_url) : null,
+    portrait_url && !ce.portrait_thumbhash && !patch.portrait_thumbhash ? thumbHashForUrl(portrait_url) : null,
+    face_url && portrait_url && ce.portrait_focus === null && patch.portrait_focus === undefined ? findPortraitFocus(face_url, portrait_url) : null,
+  ]);
+  if (face_thumbhash) patch.face_thumbhash = face_thumbhash;
+  if (portrait_thumbhash) patch.portrait_thumbhash = portrait_thumbhash;
+  if (portrait_focus !== null) patch.portrait_focus = portrait_focus;
+  return patch;
 }
 
 export async function createBondCes(supabase: SupabaseClient, drafts: BondCeDraft[]): Promise<BondCe[]> {
@@ -67,6 +103,12 @@ export async function createBondCes(supabase: SupabaseClient, drafts: BondCeDraf
 
 export async function updateBondCe(supabase: SupabaseClient, ce: BondCe): Promise<void> {
   const { id, ...fields } = ce;
+  const { error } = await supabase.from("fgo_bond_ces").update(fields).eq("id", id);
+  if (error) fail(error);
+}
+
+/** Only these of its fields (what was filled in: missingCeFields), the rest as they are. */
+export async function updateBondCeFields(supabase: SupabaseClient, id: number, fields: Partial<BondCeDraft>): Promise<void> {
   const { error } = await supabase.from("fgo_bond_ces").update(fields).eq("id", id);
   if (error) fail(error);
 }
@@ -85,7 +127,7 @@ export interface AtlasCe {
   face_thumbhash: string | null;
   portrait_url: string | null;
   portrait_thumbhash: string | null;
-  portrait_position: CePortraitPosition;
+  portrait_focus: number | null;
   /** From its bond-up effect's target traits (any of them); empty when Atlas doesn't list them. */
   conditions: ConditionGroup[];
   /** The effect as the game words it (Japanese). */
@@ -136,9 +178,10 @@ export async function lookUpCe(collectionNo: number): Promise<AtlasCe | null> {
   const faceUrl = faces ? (Object.values(faces)[0] ?? null) : null;
   const portraits = ce.extraAssets?.charaGraph?.equip;
   const portraitUrl = portraits ? (Object.values(portraits)[0] ?? null) : null;
-  const [face_thumbhash, portrait_thumbhash] = await Promise.all([
+  const [face_thumbhash, portrait_thumbhash, portrait_focus] = await Promise.all([
     faceUrl ? thumbHashForUrl(faceUrl) : null,
     portraitUrl ? thumbHashForUrl(portraitUrl) : null,
+    faceUrl && portraitUrl ? findPortraitFocus(faceUrl, portraitUrl) : null,
   ]);
   const bondUp = ce.skills?.flatMap(s => s.functions).find(f => f.funcType === "servantFriendshipUp");
   const traits = [...new Set(bondUp?.functvals?.map(t => t.id) ?? [])];
@@ -159,7 +202,7 @@ export async function lookUpCe(collectionNo: number): Promise<AtlasCe | null> {
     face_thumbhash,
     portrait_url: portraitUrl,
     portrait_thumbhash,
-    portrait_position: "center",
+    portrait_focus,
     conditions: traits.length > 0 ? [{ mode: "any", traits }] : [],
     detail: maxed?.detail ?? ce.skills?.[0]?.detail ?? null,
     cost: ce.cost,
@@ -173,6 +216,8 @@ export async function lookUpCe(collectionNo: number): Promise<AtlasCe | null> {
 /** My settings for finding the bond CE party (fgo_bond_settings). */
 export interface BondSettings {
   cost_limit: number;
+  /** A quest's bond: what a CE's points are worth in percent, to weigh them against percent CEs. */
+  quest_bond: number;
   /** Servants always in the party (fgo_servants ids). */
   pinned: number[];
   /** Servants never in it. */
@@ -181,10 +226,10 @@ export interface BondSettings {
   grand_battle: boolean;
 }
 
-export const DEFAULT_BOND_SETTINGS: BondSettings = { cost_limit: 117, pinned: [], excluded: [], grand_battle: false };
+export const DEFAULT_BOND_SETTINGS: BondSettings = { cost_limit: 117, quest_bond: 1000, pinned: [], excluded: [], grand_battle: false };
 
 export async function loadBondSettings(supabase: SupabaseClient): Promise<BondSettings> {
-  const { data, error } = await supabase.from("fgo_bond_settings").select("cost_limit, pinned, excluded, grand_battle").maybeSingle();
+  const { data, error } = await supabase.from("fgo_bond_settings").select("cost_limit, quest_bond, pinned, excluded, grand_battle").maybeSingle();
   if (error) fail(error);
   return (data as BondSettings | null) ?? DEFAULT_BOND_SETTINGS;
 }

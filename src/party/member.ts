@@ -10,8 +10,9 @@ export interface Member {
   support: boolean;
 }
 
-/** One of the party's bond CEs, and the bond percent it gives a member (0: it doesn't fit). */
+/** One of the party's bond CEs, and what it gives a member (0: it doesn't fit): a percent, or points. */
 export interface CeShare {
   ce: BondCe;
   percent: number;
+  points: number;
 }

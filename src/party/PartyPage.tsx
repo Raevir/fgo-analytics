@@ -20,6 +20,7 @@ import {
 import { loadServant, saveBond, type ServantDetail } from "../api/servant";
 import type { TraitData } from "../api/traits";
 import { fits, MAX_BOND } from "../bond/check";
+import { useCompleteCes } from "../bond/useCompleteCes";
 import { useLang } from "../i18n/lang";
 import { pointsForNext } from "../servants/bond";
 import { classInfo } from "../servants/classes";
@@ -34,7 +35,7 @@ import { AddBond } from "./AddBond";
 import type { BondResult } from "./bondGain";
 import type { CeShare, Member } from "./member";
 import { PartyBuffs } from "./PartyBuffs";
-import { useDrag } from "./useDrag";
+import { DRAGGABLE, useDrag } from "./useDrag";
 
 interface PartyPageProps {
   account: Account;
@@ -90,6 +91,8 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
     return () => { active = false; };
   }, [supabase]);
 
+  useCompleteCes(ces, setCes, supabase);
+
   const party = parties?.find(p => p.id === currentId) ?? parties?.[0] ?? null;
   useEffect(() => { if (party) localStorage.setItem(CURRENT_PARTY_KEY, String(party.id)); }, [party]);
 
@@ -105,23 +108,27 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
   // What the party costs: my servants and their CEs (a support's costs nothing).
   const cost = filled.reduce((n, m) => n + (m.support ? 0 : m.servant.cost + (m.ce?.cost ?? 0)), 0);
   const supportAt = party?.slots.findIndex(s => s?.support) ?? -1;
-  // The CEs the party holds, the support's too (with or without a servant), each once.
+  // The CEs the party holds, the support's too (with or without a servant), each once, with what
+  // they add together (a percent, or points).
   const held = useMemo(() => {
-    const map = new Map<number, { ce: BondCe; percent: number }>();
+    const map = new Map<number, { ce: BondCe; amount: number }>();
     for (const slot of party?.slots ?? []) {
       const ce = slot?.ce_id != null && ceById.get(slot.ce_id);
       if (!slot || !ce) continue;
-      const percent = slot.support ? ce.support_bonus ?? ce.bonus : ce.bonus;
-      map.set(ce.id, { ce, percent: (map.get(ce.id)?.percent ?? 0) + percent });
+      const amount = slot.support ? ce.support_bonus ?? ce.bonus : ce.bonus;
+      map.set(ce.id, { ce, amount: (map.get(ce.id)?.amount ?? 0) + amount });
     }
     return [...map.values()].sort((a, b) => a.ce.position - b.ce.position);
   }, [party, ceById]);
-  /** The bond each of them gives a member, in percent. */
+  /** The bond each of them gives a member. */
   const cesFor = useCallback((m: Member): CeShare[] => {
     const traits = traitData?.byServant.get(m.servant.id);
-    return held.map(({ ce, percent }) => ({ ce, percent: fits(traits, ce.conditions, ce.for_all) ? percent : 0 }));
+    return held.map(({ ce, amount }) => {
+      const given = fits(traits, ce.conditions, ce.for_all) ? amount : 0;
+      return ce.bonus_type === "points" ? { ce, percent: 0, points: given } : { ce, percent: given, points: 0 };
+    });
   }, [held, traitData]);
-  const ceFor = (m: Member) => cesFor(m).reduce((n, c) => n + c.percent, 0);
+  const ceFor = (m: Member) => cesFor(m).reduce((n, c) => ({ percent: n.percent + c.percent, points: n.points + c.points }), { percent: 0, points: 0 });
 
   // Each member in full, for the buffs (loaded once each).
   useEffect(() => {
@@ -198,7 +205,7 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
     }
     setSlots(slots);
   }, [party, setSlots]);
-  const { dragging, bind } = useDrag<DragItem>(onDrop);
+  const { dragging, bind, ghost } = useDrag<DragItem>(onDrop);
 
   const pick = (slot: number, servant: ServantSummary) => {
     if (!party) return;
@@ -257,7 +264,7 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
       over={dragging?.over === `slot-${i}` && dragging.item.slot !== i}
       lifted={dragging?.item.slot === i ? dragging.item.kind : null}
       bind={bind}
-      cePercent={members[i] && !members[i]!.support ? ceFor(members[i]!) : 0}
+      ceBonus={members[i] && !members[i]!.support ? ceFor(members[i]!) : null}
       faceUrl={faceUrl}
       lang={lang}
       onPick={() => setPicking(i)}
@@ -346,14 +353,14 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
         const ce = kind === "ce" ? ceOf(slot) : null;
         const src = ce ? ce.face_url : m && portraitOf(m.servant, faceUrl)?.src;
         if (kind === "servant" && !m) {
-          return <span style={{ left: dragging.x, top: dragging.y }} className="pointer-events-none fixed z-300 -translate-x-1/2 -translate-y-1/2 rounded-lg bg-sky-500/90 px-3 py-2 text-sm font-semibold text-white shadow-2xl sm:text-base">Support</span>;
+          return <span ref={ghost} className="pointer-events-none fixed top-0 left-0 z-300 rounded-lg bg-sky-500/90 px-3 py-2 text-sm font-semibold text-white shadow-2xl will-change-transform sm:text-base">Support</span>;
         }
         return src ? (
           <img
+            ref={ghost}
             src={src}
             alt=""
-            style={{ left: dragging.x, top: dragging.y }}
-            className={`pointer-events-none fixed z-300 -translate-x-1/2 -translate-y-1/2 rounded-lg opacity-90 shadow-2xl ring-2 ring-sky-300 ${dragging.item.kind === "servant" ? "w-20 sm:w-28" : "size-12 sm:size-14"}`}
+            className={`pointer-events-none fixed top-0 left-0 z-300 rounded-lg opacity-90 shadow-2xl ring-2 ring-sky-300 will-change-transform ${dragging.item.kind === "servant" ? "w-20 sm:w-28" : "size-12 sm:size-14"}`}
           />
         ) : null;
       })()}
@@ -395,7 +402,7 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
 
 // ---- A slot -------------------------------------------------------------------------------------
 
-function SlotCard({ index, member, support, ce, over, lifted, bind, cePercent, faceUrl, lang, onPick, onCe, onOpen }: {
+function SlotCard({ index, member, support, ce, over, lifted, bind, ceBonus, faceUrl, lang, onPick, onCe, onOpen }: {
   index: number;
   member: Member | null;
   /** The support's place. */
@@ -406,7 +413,8 @@ function SlotCard({ index, member, support, ce, over, lifted, bind, cePercent, f
   /** What of it is being dragged. */
   lifted: DragItem["kind"] | null;
   bind: ReturnType<typeof useDrag<DragItem>>["bind"];
-  cePercent: number;
+  /** What the party's CEs give it (null: the support's place). */
+  ceBonus: { percent: number; points: number } | null;
   faceUrl: (path: string) => string;
   lang: Lang;
   onPick: () => void;
@@ -415,11 +423,7 @@ function SlotCard({ index, member, support, ce, over, lifted, bind, cePercent, f
 }) {
   const frame = `flex min-w-0 flex-col overflow-hidden rounded-xl bg-white/[0.03] ring-1 transition-shadow ${over ? "ring-2 ring-sky-300" : "ring-white/[0.08]"}`;
   const badge = support && <span className="absolute bottom-1 left-1 rounded-md bg-sky-500/90 px-1.5 text-xs font-semibold text-white sm:text-sm">Support</span>;
-  const displayCe = ce ? {
-    ...ce,
-    face_url: ce.face_url,
-    portrait_url: ce.portrait_url,
-  } : null;
+  const bonusText = ceBonus && [ceBonus.percent > 0 && `+${ceBonus.percent}%`, ceBonus.points > 0 && `+${ceBonus.points} pts`].filter(Boolean).join(" ");
   const ceButton = ce ? (
     <button
       type="button"
@@ -427,10 +431,10 @@ function SlotCard({ index, member, support, ce, over, lifted, bind, cePercent, f
       onClick={onCe}
       title={ce.name_en}
       aria-label={`CE: ${ce.name_en}`}
-      className={`relative w-full touch-manipulation overflow-hidden rounded-t-none rounded-b-xl select-none ${lifted === "ce" ? "opacity-40" : ""}`}
+      className={`relative block w-full overflow-hidden ${DRAGGABLE} ${lifted === "ce" ? "opacity-40" : ""}`}
     >
-      <CePortrait ce={displayCe ?? ce} className="aspect-[512/160] w-full rounded-t-none rounded-b-xl" />
-      {cePercent > 0 && <span className="absolute right-1 bottom-1 rounded-md bg-black/75 px-1.5 text-xs font-semibold text-emerald-300 tabular-nums sm:text-sm">+{cePercent}%</span>}
+      <CePortrait ce={ce} />
+      {bonusText && <span className="absolute right-1 bottom-1 rounded-md bg-black/75 px-1.5 text-xs font-semibold text-emerald-300 tabular-nums sm:text-sm">{bonusText}</span>}
     </button>
   ) : (
     <button type="button" onClick={onCe} aria-label="CE" className="flex size-10 items-center justify-center rounded-md border border-dashed border-white/20 text-lg text-gray-500 hover:border-white/40 hover:text-gray-300 sm:size-12">
@@ -445,7 +449,7 @@ function SlotCard({ index, member, support, ce, over, lifted, bind, cePercent, f
           {...(support ? bind({ kind: "servant", slot: index }, onPick) : {})}
           onClick={e => { if (e.detail === 0) onPick(); }}
           aria-label={support ? "Support" : `Slot ${index + 1}`}
-          className={`relative flex aspect-[512/724] w-full touch-manipulation items-center justify-center text-4xl text-gray-600 select-none hover:bg-white/[0.04] hover:text-gray-300 ${support ? "bg-sky-400/[0.06]" : ""} ${lifted === "servant" ? "opacity-40" : ""}`}
+          className={`relative flex aspect-[512/724] w-full items-center justify-center text-4xl text-gray-600 ${DRAGGABLE} hover:bg-white/[0.04] hover:text-gray-300 ${support ? "bg-sky-400/[0.06]" : ""} ${lifted === "servant" ? "opacity-40" : ""}`}
         >
           +{badge}
         </button>
@@ -465,7 +469,7 @@ function SlotCard({ index, member, support, ce, over, lifted, bind, cePercent, f
         {...bind({ kind: "servant", slot: index })}
         onClick={onPick}
         aria-label={`Change ${name}`}
-        className={`relative block aspect-[512/724] w-full touch-manipulation overflow-hidden bg-white/[0.04] select-none ${lifted === "servant" ? "opacity-40" : ""}`}
+        className={`relative block aspect-[512/724] w-full overflow-hidden bg-white/[0.04] ${DRAGGABLE} ${lifted === "servant" ? "opacity-40" : ""}`}
       >
         {portrait && <ThumbHashImage src={portrait.src} placeholderUrl={portrait.placeholderUrl} alt="" draggable={false} className="size-full" imageClassName="size-full object-cover object-top" />}
         <img src={mine?.grand ? cls.grandIcon : cls.icon} alt="" draggable={false} className="absolute top-1 left-1 size-7 drop-shadow sm:size-10" />
@@ -548,7 +552,7 @@ function CePicker({ phone, ces, current, onPick, onClose }: {
             <CeIcon ce={ce} className="size-11 sm:size-12" />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm text-gray-100 sm:text-base">{ce.name_en}</span>
-              <span className="block text-xs text-gray-400 tabular-nums sm:text-sm">+{ce.bonus}%{ce.for_all ? " · everyone" : ""}</span>
+              <span className="block text-xs text-gray-400 tabular-nums sm:text-sm">+{ce.bonus}{ce.bonus_type === "points" ? " pts" : "%"}{ce.for_all ? " · everyone" : ""}</span>
             </span>
           </button>
         </li>
