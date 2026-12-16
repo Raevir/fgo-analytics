@@ -3,7 +3,7 @@
 // to change before they're added. Each servant is a column where it stands in the party (the front
 // line and the back, as on the Party page; the support's and empty places left blank). A dialog on
 // desktop, a bottom sheet on phones.
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { BottomSheet, IconToggle, ThumbHashImage } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
 import type { OwnedServant } from "../api/catalog";
@@ -74,7 +74,8 @@ export function AddBond({ phone, members, supportSlot, cesFor, faceUrl, lang, on
   };
 
   const body = (
-    <div className={`space-y-4 ${phone ? "" : "p-6"}`}>
+    // Tab goes round the servants' bond and the Add button only (the rest is clicked when wanted).
+    <div className={`space-y-4 ${phone ? "" : "p-6"}`} onKeyDown={cycleTab}>
       <div className="flex items-center gap-4">
         <div className="min-w-0">
           <NumberField label="Quest bond" value={base} min={0} max={99999} live onChange={v => { setBase(v); setTyped({}); }} />
@@ -130,6 +131,7 @@ export function AddBond({ phone, members, supportSlot, cesFor, faceUrl, lang, on
           <button
             type="button"
             onClick={apply}
+            data-tab-cycle
             disabled={!rows.some(r => r.result.added > 0)}
             className="h-11 rounded-xl bg-amber-400/20 px-5 text-sm font-semibold text-amber-100 ring-1 ring-amber-300/60 hover:bg-amber-400/30 disabled:opacity-40 sm:h-10 sm:text-base"
           >
@@ -142,6 +144,17 @@ export function AddBond({ phone, members, supportSlot, cesFor, faceUrl, lang, on
   return phone
     ? <BottomSheet title="Add bond" onClose={onClose} tall>{body}</BottomSheet>
     : <Dialog title="Add bond" onClose={onClose} wide>{body}</Dialog>;
+}
+
+/** Tab and Shift+Tab: to the next or previous of the [data-tab-cycle] elements, round and round. */
+function cycleTab(e: KeyboardEvent<HTMLElement>) {
+  if (e.key !== "Tab") return;
+  const stops = [...e.currentTarget.querySelectorAll<HTMLElement>("[data-tab-cycle]")].filter(el => !(el as HTMLInputElement).disabled);
+  if (stops.length === 0) return;
+  e.preventDefault();
+  const at = stops.indexOf(document.activeElement as HTMLElement);
+  const next = at < 0 ? (e.shiftKey ? stops.length - 1 : 0) : (at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length;
+  stops[next].focus();
 }
 
 const FIELD = "h-11 rounded-xl bg-white/[0.04] px-2 text-right text-base font-semibold tabular-nums focus:ring-1 focus:ring-amber-300/60 focus:outline-none sm:h-9";
@@ -195,11 +208,15 @@ function GainColumn({ member, ces, gain, result, typed, onType, event, onEvent, 
         <input inputMode="numeric" aria-label={`Event bonus for ${name}`} value={event} onChange={e => onEvent(Number(e.target.value.replace(/[^\d.]/g, "")) || 0)} className={`${FIELD} w-full min-w-0 text-white`} />
         %
       </label>
-      <label className="flex min-w-0 items-center gap-1 text-base font-semibold text-emerald-300">
-        +
+      {/* The bond it gets: worked out (green), or what I typed (amber), e.g. from the quest's end screen. */}
+      <label className={`flex h-11 min-w-0 items-center gap-1.5 rounded-xl pl-2 ring-1 focus-within:ring-2 sm:h-10 ${typed !== undefined ? "bg-amber-400/10 text-amber-200 ring-amber-300/50" : "bg-emerald-400/10 text-emerald-300 ring-emerald-300/40"} ${max ? "opacity-40" : ""}`}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0" aria-hidden>
+          <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
         <input
           inputMode="numeric"
           aria-label={`Bond for ${name}`}
+          data-tab-cycle
           disabled={max}
           value={typed ?? (max || capped ? "" : String(result.added))}
           // Waiting for a Lantern: none count, unless typed.
@@ -209,7 +226,7 @@ function GainColumn({ member, ces, gain, result, typed, onType, event, onEvent, 
           // Emptied: the worked out ones again. More than counts: what does.
           onBlur={() => { if (typed !== undefined) onType(typed === "" ? null : String(result.added)); }}
           onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }}
-          className={`${FIELD} w-full min-w-0 placeholder:text-gray-600 ${typed !== undefined ? "text-amber-200" : "text-emerald-300"}`}
+          className="h-full w-full min-w-0 rounded-xl bg-transparent px-2 text-right text-base font-semibold tabular-nums placeholder:text-gray-600 focus:outline-none"
         />
       </label>
       <div className="flex flex-col gap-1.5 border-t border-white/[0.06] pt-2">

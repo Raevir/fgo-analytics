@@ -36,9 +36,23 @@ interface ServantGridProps {
   lang?: Lang;
   /** Desktop: the portrait card on hover. */
   hoverCards?: boolean;
+  /**
+   * Only this many tiles at first, the rest a frame later: a list of hundreds in a sheet that's just
+   * opening shows at once (its first screen), and fills in below. Unset: all at once.
+   */
+  firstTiles?: number;
 }
 
-export const ServantGrid = memo(function ServantGrid({ servants, owned, dimMissing, faceUrl, onSelect, lang = "en", hoverCards = false }: ServantGridProps) {
+export const ServantGrid = memo(function ServantGrid({ servants, owned, dimMissing, faceUrl, onSelect, lang = "en", hoverCards = false, firstTiles }: ServantGridProps) {
+  const [allShown, setAllShown] = useState(firstTiles === undefined);
+  useEffect(() => {
+    if (allShown) return;
+    // After the first paint: two frames on, so the browser has drawn the first tiles.
+    let second = 0;
+    const first = requestAnimationFrame(() => { second = requestAnimationFrame(() => setAllShown(true)); });
+    return () => { cancelAnimationFrame(first); cancelAnimationFrame(second); };
+  }, [allShown]);
+  const shown = allShown ? servants : servants.slice(0, firstTiles);
   const [hovered, setHovered] = useState<{ servant: ServantSummary; rect: DOMRect } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -61,14 +75,16 @@ export const ServantGrid = memo(function ServantGrid({ servants, owned, dimMissi
   return (
     <>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(4.25rem,1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] sm:gap-3 min-[120rem]:grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))]">
-        {servants.map(servant => {
+        {shown.map(servant => {
           const mine = owned.get(servant.id);
           const cls = classInfo(servant.class_name);
           const name = displayName(servant, lang);
           const label = `#${servant.collection_no} ${name}, ${servant.rarity}★ ${cls.name}${mine ? `, level ${mine.level}, NP ${mine.np_level}, bond ${mine.bond_level}` : ""}`;
           const Tile = onSelect ? "button" : "div";
           return (
-            <li key={servant.id}>
+            // Off screen, a tile isn't laid out nor painted until it's near (a list of hundreds opens at
+            // once); square either way, so nothing shifts when it is.
+            <li key={servant.id} className="aspect-square [content-visibility:auto]">
               <Tile
                 {...(onSelect ? { type: "button" as const, onClick: () => { leave(); onSelect(servant); } } : {})}
                 // The card says who it is on desktop; the tooltip would sit on top of it.

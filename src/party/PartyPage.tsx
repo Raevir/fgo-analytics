@@ -447,7 +447,9 @@ function SlotCard({ index, member, support, ce, over, lifted, bind, ceBonus, fac
         <button
           type="button"
           {...(support ? bind({ kind: "servant", slot: index }, onPick) : {})}
-          onClick={e => { if (e.detail === 0) onPick(); }}
+          // The support's place opens on a tap (bind's onTap) and from the keyboard here; an empty
+          // place of mine isn't draggable, so any click opens it.
+          onClick={support ? e => { if (e.detail === 0) onPick(); } : onPick}
           aria-label={support ? "Support" : `Slot ${index + 1}`}
           className={`relative flex aspect-[512/724] w-full items-center justify-center text-4xl text-gray-600 ${DRAGGABLE} hover:bg-white/[0.04] hover:text-gray-300 ${support ? "bg-sky-400/[0.06]" : ""} ${lifted === "servant" ? "opacity-40" : ""}`}
         >
@@ -527,7 +529,7 @@ function ServantPicker({ phone, slot, support, current, servants, owned, taken, 
         )}
       </div>
       {list.length > 0
-        ? <ServantGrid servants={list} owned={owned} dimMissing={false} faceUrl={faceUrl} onSelect={onPick} lang={lang} />
+        ? <ServantGrid servants={list} owned={owned} dimMissing={false} faceUrl={faceUrl} onSelect={onPick} lang={lang} firstTiles={48} />
         : <p className="py-6 text-center text-sm text-gray-400 sm:text-base">No servants match.</p>}
     </div>
   );
