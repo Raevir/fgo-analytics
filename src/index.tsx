@@ -3,13 +3,13 @@
 // with search, filters and sort (rae-hub/TODO.md, "Plan: FGO as a module", Phase 2).
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import type { ModuleProps } from "@reavir/module-contract";
+import { Tabs, useIsPhone, type TabItem } from "@reavir/ui";
 import { artUrl, isMissingTable, listOwned, listServants, type OwnedServant, type ServantSummary } from "./api/catalog";
 import { DEFAULT_OPTIONS, displayName, filterCount, listServants as arrange, matchesSearch, type ListOptions } from "./servants/filter";
 import { ServantGrid } from "./servants/ServantGrid";
 import { DesktopFilters, FilterSheet, SearchCount, SearchField } from "./servants/ListControls";
 import { PhoneNav } from "./ui/PhoneNav";
 import { ServantSheet } from "./servants/ServantSheet";
-import { useIsPhone } from "./ui/useIsPhone";
 import { getTraitData, type TraitData } from "./api/traits";
 import { getEffectData, type EffectData } from "./api/effects";
 import { LangProvider, useLang } from "./i18n/lang";
@@ -72,25 +72,10 @@ function route(path: string): { page: Page; sheet: number | null } {
 const PAGE_PATH: Record<Page, string> = { servants: "/m/fgo", bond: "/m/fgo/bond", party: "/m/fgo/party", updates: "/m/fgo/updates" };
 
 /** `updates`: how many to look over; null leaves their tab out. */
-function Tabs({ page, onGo, updates }: { page: Page; onGo: (page: Page) => void; updates: number | null }) {
-  const tabs: { page: Page; label: string }[] = [{ page: "servants", label: "Servants" }, { page: "bond", label: "Bond CEs" }, { page: "party", label: "Party" }];
-  if (updates !== null) tabs.push({ page: "updates", label: updates ? `Updates · ${updates}` : "Updates" });
-  return (
-    <nav className="flex gap-1" aria-label="FGO">
-      {tabs.map(t => (
-        <button
-          key={t.page}
-          type="button"
-          aria-current={page === t.page ? "page" : undefined}
-          onClick={() => onGo(t.page)}
-          className={`h-9 rounded-lg px-3 text-sm sm:text-base font-medium transition-colors
-            ${page === t.page ? "bg-white/[0.1] text-white" : "text-gray-400 hover:bg-white/[0.05] hover:text-gray-200"}`}
-        >
-          {t.label}
-        </button>
-      ))}
-    </nav>
-  );
+function PageTabs({ page, onGo, updates }: { page: Page; onGo: (page: Page) => void; updates: number | null }) {
+  const tabs: TabItem<Page>[] = [{ key: "servants", label: "Servants" }, { key: "bond", label: "Bond CEs" }, { key: "party", label: "Party" }];
+  if (updates !== null) tabs.push({ key: "updates", label: updates ? `Updates · ${updates}` : "Updates" });
+  return <Tabs label="FGO" items={tabs} value={page} onChange={onGo} />;
 }
 
 export default function FgoModule(props: ModuleProps) {
@@ -268,7 +253,7 @@ function FgoScreen({ account, host, path }: ModuleProps) {
       {/* Desktop: the pages as tabs, below the filters' strip and its chevron. Phones: in the bar at the bottom. */}
       {state.status === "ready" && state.servants.length > 0 && !phone && (
         <div className="pt-12">
-          <Tabs page={page} onGo={goTo} updates={page === "updates" || updates.length > 0 ? updates.length : null} />
+          <PageTabs page={page} onGo={goTo} updates={page === "updates" || updates.length > 0 ? updates.length : null} />
         </div>
       )}
       {phone && (

@@ -9,7 +9,7 @@
 // with its "To party" button.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Account, HostServices } from "@reavir/module-contract";
-import { BottomSheet, CustomSelect, EditButton, ThumbHashImage } from "@reavir/ui";
+import { BottomSheet, CustomSelect, DANGER_BUTTON, Dialog, EditButton, FIELD_HEADING, PRIMARY_BUTTON, ThumbHashImage } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
 import type { OwnedServant, ServantSummary } from "../api/catalog";
 import { listBondCes, loadBondSettings, type BondCe } from "../api/bondCes";
@@ -30,7 +30,6 @@ import { ServantGrid } from "../servants/ServantGrid";
 import { BondGem } from "../ui/BondCrystal";
 import { CeIcon } from "../ui/CeIcon";
 import { CePortrait } from "../ui/CePortrait";
-import { Dialog } from "../ui/Dialog";
 import { AddBond } from "./AddBond";
 import type { BondResult } from "./bondGain";
 import type { CeShare, Member } from "./member";
@@ -52,7 +51,6 @@ interface PartyPageProps {
 
 type DragItem = { kind: "servant" | "ce"; slot: number };
 
-const HEADING = "text-xs font-semibold tracking-wide text-gray-400 uppercase sm:text-sm";
 
 const portraitOf = (s: ServantSummary, faceUrl: (path: string) => string) =>
   s.portrait_path
@@ -320,7 +318,7 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
               type="button"
               disabled={!filled.some(m => !m.support && m.owned)}
               onClick={() => setAdding(true)}
-              className="h-11 rounded-xl bg-amber-400/20 px-4 text-sm font-semibold text-amber-100 ring-1 ring-amber-300/60 hover:bg-amber-400/30 disabled:opacity-40 sm:h-10 sm:text-base"
+              className={PRIMARY_BUTTON}
             >
               Add bond
             </button>
@@ -336,7 +334,7 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
           <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
             {[0, 3].map(start => (
               <section key={start} className="space-y-2" aria-label={start === 0 ? "Front line" : "Back line"}>
-                <h2 className={HEADING}>{start === 0 ? "Front" : "Back"}</h2>
+                <h2 className={FIELD_HEADING}>{start === 0 ? "Front" : "Back"}</h2>
                 <div className="grid grid-cols-3 gap-2 sm:gap-3">{[start, start + 1, start + 2].map(slotCard)}</div>
               </section>
             ))}
@@ -525,7 +523,7 @@ function ServantPicker({ phone, slot, support, current, servants, owned, taken, 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="min-w-0 flex-1 basis-64"><SearchField value={search} onChange={setSearch} label="Find a servant" /></div>
         {current && (
-          <button type="button" onClick={onClear} className="h-11 rounded-xl px-3 text-sm text-rose-300 hover:bg-rose-500/10 sm:h-10 sm:text-base">Empty the slot</button>
+          <button type="button" onClick={onClear} className={DANGER_BUTTON}>Empty the slot</button>
         )}
       </div>
       {list.length > 0

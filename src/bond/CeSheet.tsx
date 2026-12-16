@@ -5,13 +5,12 @@
 // traits; "Done editing" saves. A new CE opens as the form. A dialog on desktop, a bottom sheet on phones.
 import { useMemo, useState, type ReactNode } from "react";
 import { thumbHashUrl } from "@reavir/thumbhash";
-import { BottomSheet, CustomSelect, EditButton, Switch, ThumbHashImage } from "@reavir/ui";
+import { BottomSheet, CustomSelect, DANGER_BUTTON, Dialog, EditButton, FIELD, FIELD_HEADING, NUMBER_FIELD, PLAIN_BUTTON, PRIMARY_BUTTON, Switch, ThumbHashImage } from "@reavir/ui";
 import { lookUpCe, type BondCe, type BondCeDraft, type CeBonusType, type ConditionGroup } from "../api/bondCes";
 import type { Trait } from "../api/traits";
 import { TraitPicker } from "../servants/TraitPicker";
 import { CeIcon } from "../ui/CeIcon";
 import { CePortrait } from "../ui/CePortrait";
-import { Dialog } from "../ui/Dialog";
 import { PortraitViewer } from "../ui/PortraitViewer";
 import { fits } from "./check";
 import { findPortraitFocus } from "./findFace";
@@ -33,7 +32,6 @@ interface CeSheetProps {
   onClose: () => void;
 }
 
-const HEADING = "text-xs font-semibold tracking-wide text-gray-400 uppercase sm:text-sm";
 
 const EMPTY: Omit<BondCeDraft, "position"> = {
   collection_no: null, name_en: "", name_jp: null, face_url: null, face_thumbhash: null,
@@ -155,7 +153,7 @@ function Identity({ ce }: { ce: BondCeDraft }) {
 function Stat({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0 rounded-lg bg-white/[0.04] px-3 py-2">
-      <dt className={`truncate ${HEADING}`}>{label}</dt>
+      <dt className={`truncate ${FIELD_HEADING}`}>{label}</dt>
       <dd className="truncate text-xl font-semibold text-gray-100 tabular-nums sm:text-2xl">{children}</dd>
     </div>
   );
@@ -174,13 +172,13 @@ function CeView({ ce, fitting, ownedCount, traits }: { ce: BondCeDraft; fitting:
 
       {ce.portrait_url && (
         <section className="space-y-2">
-          <h3 className={HEADING}>Party page</h3>
+          <h3 className={FIELD_HEADING}>Party page</h3>
           <CePortrait ce={ce} className="rounded-xl" />
         </section>
       )}
 
       <section className="space-y-2">
-        <h3 className={HEADING}>For servants with</h3>
+        <h3 className={FIELD_HEADING}>For servants with</h3>
         {ce.for_all ? (
           <p className="text-sm text-gray-300 sm:text-base">Every servant</p>
         ) : groups.length === 0 ? (
@@ -207,8 +205,6 @@ function CeView({ ce, fitting, ownedCount, traits }: { ce: BondCeDraft; fitting:
 
 type Lookup = { status: "idle" | "loading" | "missing" } | { status: "found"; detail: string | null } | { status: "error"; message: string };
 
-const input = "h-11 sm:h-10 w-full min-w-0 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-base text-gray-100 placeholder:text-gray-500 focus:border-amber-300/60 sm:text-sm focus:outline-none";
-const numberInput = "h-11 w-20 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-right text-base text-gray-100 tabular-nums placeholder:text-gray-500 focus:border-amber-300/60 focus:outline-none sm:h-10 sm:text-sm";
 
 function CeForm({ draft, onChange, fitting, ownedCount, traits, traitError, saving, onSave, onCancel, onDelete }: {
   draft: BondCeDraft;
@@ -260,7 +256,7 @@ function CeForm({ draft, onChange, fitting, ownedCount, traits, traitError, savi
   return (
     <div className="space-y-6">
       <section className="space-y-2">
-        <label className={HEADING} htmlFor="ce-number">CE number</label>
+        <label className={FIELD_HEADING} htmlFor="ce-number">CE number</label>
         <div className="flex gap-2">
           <input
             id="ce-number"
@@ -268,7 +264,7 @@ function CeForm({ draft, onChange, fitting, ownedCount, traits, traitError, savi
             value={number}
             onChange={e => setNumber(e.target.value.replace(/\D/g, ""))}
             onKeyDown={e => { if (e.key === "Enter") void look(); }}
-            className={`${input} max-w-36`}
+            className={`${FIELD} max-w-36`}
           />
           <button
             type="button"
@@ -285,13 +281,13 @@ function CeForm({ draft, onChange, fitting, ownedCount, traits, traitError, savi
       </section>
 
       <section className="space-y-1">
-        <label className={HEADING} htmlFor="ce-name">Name</label>
-        <input id="ce-name" value={draft.name_en} onChange={e => onChange({ name_en: e.target.value })} className={input} />
+        <label className={FIELD_HEADING} htmlFor="ce-name">Name</label>
+        <input id="ce-name" value={draft.name_en} onChange={e => onChange({ name_en: e.target.value })} className={FIELD} />
       </section>
 
       {draft.portrait_url && (
         <section className="space-y-2">
-          <h3 className={HEADING}>Party page</h3>
+          <h3 className={FIELD_HEADING}>Party page</h3>
           <CePortrait ce={draft} className="rounded-xl" />
           <div className="flex items-center gap-3">
             <label className="sr-only" htmlFor="ce-crop">Crop</label>
@@ -318,16 +314,16 @@ function CeForm({ draft, onChange, fitting, ownedCount, traits, traitError, savi
 
       <section className="flex flex-wrap items-end gap-x-5 gap-y-3">
         <label className="space-y-1">
-          <span className={`block ${HEADING}`}>Cost</span>
+          <span className={`block ${FIELD_HEADING}`}>Cost</span>
           <input
             inputMode="numeric"
             value={draft.cost ?? ""}
             onChange={e => { const v = e.target.value.replace(/\D/g, ""); onChange({ cost: v === "" ? null : Number(v) }); }}
-            className={numberInput}
+            className={NUMBER_FIELD}
           />
         </label>
         <div className="space-y-1">
-          <span className={`block ${HEADING}`}>Bonus</span>
+          <span className={`block ${FIELD_HEADING}`}>Bonus</span>
           <CustomSelect<CeBonusType>
             label="Bonus"
             value={draft.bonus_type}
@@ -337,21 +333,21 @@ function CeForm({ draft, onChange, fitting, ownedCount, traits, traitError, savi
           />
         </div>
         <label className="space-y-1">
-          <span className={`block ${HEADING}`}>Bond</span>
+          <span className={`block ${FIELD_HEADING}`}>Bond</span>
           <span className="flex items-center gap-1.5">
-            <input inputMode="numeric" value={draft.bonus} onChange={e => onChange({ bonus: Number(e.target.value.replace(/\D/g, "")) || 0 })} className={numberInput} />
+            <input inputMode="numeric" value={draft.bonus} onChange={e => onChange({ bonus: Number(e.target.value.replace(/\D/g, "")) || 0 })} className={NUMBER_FIELD} />
             <span className="w-7 text-sm text-gray-400 sm:text-base">{unit}</span>
           </span>
         </label>
         <label className="space-y-1">
-          <span className={`block ${HEADING}`}>On a support</span>
+          <span className={`block ${FIELD_HEADING}`}>On a support</span>
           <span className="flex items-center gap-1.5">
             <input
               inputMode="numeric"
               value={draft.support_bonus ?? ""}
               placeholder={String(draft.bonus)}
               onChange={e => { const v = e.target.value.replace(/\D/g, ""); onChange({ support_bonus: v === "" ? null : Number(v) }); }}
-              className={numberInput}
+              className={NUMBER_FIELD}
             />
             <span className="w-7 text-sm text-gray-400 sm:text-base">{unit}</span>
           </span>
@@ -363,7 +359,7 @@ function CeForm({ draft, onChange, fitting, ownedCount, traits, traitError, savi
         <p className="text-sm text-gray-400 sm:text-base">{fitting === null ? "Counting…" : `Fits all ${fitting} of your servants.`}</p>
       ) : (
         <section className="space-y-2">
-          <h3 className={HEADING}>For servants with</h3>
+          <h3 className={FIELD_HEADING}>For servants with</h3>
           {groups.map((group, i) => (
             <div key={i}>
               {i > 0 && <p className="py-1 text-center text-xs font-semibold text-gray-500 uppercase sm:text-sm">and</p>}
@@ -400,18 +396,18 @@ function CeForm({ draft, onChange, fitting, ownedCount, traits, traitError, savi
 
       <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-4">
         {onDelete && (
-          <button type="button" onClick={onDelete} className="h-11 rounded-xl px-3 text-sm text-rose-300 hover:bg-rose-500/10 sm:h-10 sm:text-base">
+          <button type="button" onClick={onDelete} className={DANGER_BUTTON}>
             Delete
           </button>
         )}
-        <button type="button" onClick={onCancel} className="ml-auto h-11 rounded-xl px-4 text-sm text-gray-300 hover:bg-white/[0.06] sm:h-10 sm:text-base">
+        <button type="button" onClick={onCancel} className={`ml-auto ${PLAIN_BUTTON}`}>
           Cancel
         </button>
         <button
           type="button"
           onClick={onSave}
           disabled={!draft.name_en.trim() || saving}
-          className="h-11 rounded-xl bg-amber-400/20 px-5 text-sm font-semibold text-amber-100 ring-1 ring-amber-300/60 hover:bg-amber-400/30 disabled:opacity-40 sm:h-10 sm:text-base"
+          className={PRIMARY_BUTTON}
         >
           Save
         </button>

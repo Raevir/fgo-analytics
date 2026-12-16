@@ -16,7 +16,7 @@
 // in view, the list on the right.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Account, HostServices } from "@reavir/module-contract";
-import { IconToggle, Switch, ThumbHashImage } from "@reavir/ui";
+import { FIELD_HEADING, IconToggle, PRIMARY_BUTTON, Switch, ThumbHashImage } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
 import lantern from "../assets/items/lantern.png";
 import { BondGem } from "../ui/BondCrystal";
@@ -84,7 +84,6 @@ function loadFilter(): BondFilter {
 /** A pinned servant's face: a white ring with a dark gap, which shows on light and dark art alike. */
 const PINNED_RING = "ring-2 ring-white ring-offset-2 ring-offset-gray-950";
 
-const HEADING = "text-xs font-semibold tracking-wide text-gray-400 uppercase sm:text-sm";
 
 /** One of my servants on the page: the CEs it fits, and where it stands with the party. */
 interface Row {
@@ -308,7 +307,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
         <div className="space-y-3 rounded-xl bg-white/[0.03] p-4">
           <p className="text-sm sm:text-base text-gray-300">No bond CEs yet.</p>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={addStarters} className="h-11 rounded-xl bg-amber-400/20 px-4 text-sm sm:text-base font-semibold text-amber-100 ring-1 ring-amber-300/60 hover:bg-amber-400/30 sm:h-10">
+            <button type="button" onClick={addStarters} className={PRIMARY_BUTTON}>
               Add the old app's seven
             </button>
             <button type="button" onClick={() => setEditing("new")} className="h-11 rounded-xl bg-white/[0.06] px-4 text-sm sm:text-base text-gray-100 hover:bg-white/[0.1] sm:h-10">
@@ -351,7 +350,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
           type="button"
           aria-expanded={cesOpen}
           onClick={() => setCesOpen(open => !open)}
-          className={`flex min-h-11 items-center gap-1.5 hover:text-gray-200 sm:min-h-8 ${HEADING}`}
+          className={`flex min-h-11 items-center gap-1.5 hover:text-gray-200 sm:min-h-8 ${FIELD_HEADING}`}
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className={`h-3.5 w-3.5 transition-transform ${cesOpen ? "rotate-90" : ""}`} aria-hidden>
             <path d="m9 6 6 6-6 6" />
@@ -394,7 +393,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
           type="button"
           aria-expanded={excludedOpen}
           onClick={() => setExcludedOpen(open => !open)}
-          className={`flex min-h-11 items-center gap-1.5 hover:text-gray-200 sm:min-h-8 ${HEADING}`}
+          className={`flex min-h-11 items-center gap-1.5 hover:text-gray-200 sm:min-h-8 ${FIELD_HEADING}`}
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className={`h-3.5 w-3.5 transition-transform ${excludedOpen ? "rotate-90" : ""}`} aria-hidden>
             <path d="m9 6 6 6-6 6" />
@@ -427,7 +426,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
   const partySection = traitData && (
     <section className="space-y-2" aria-busy={best.working}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <h2 className={`flex flex-wrap items-baseline gap-x-3 ${HEADING}`}>
+        <h2 className={`flex flex-wrap items-baseline gap-x-3 ${FIELD_HEADING}`}>
           Best party
           {best.working && !best.loading && <span className="font-normal tracking-normal text-sky-300/80 normal-case">Updating…</span>}
         </h2>

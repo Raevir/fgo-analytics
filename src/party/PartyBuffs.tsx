@@ -3,7 +3,7 @@
 // defensive folded at first; each has three lists: for everyone, for some, for one ally. A tap on a
 // buff shows the skills it comes from.
 import { useMemo, useState } from "react";
-import { ThumbHashImage } from "@reavir/ui";
+import { FIELD_HEADING, ThumbHashImage } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
 import type { ServantSummary } from "../api/catalog";
 import type { ServantDetail } from "../api/servant";
@@ -25,7 +25,6 @@ interface PartyBuffsProps {
   faceUrl: (path: string) => string;
 }
 
-const HEADING = "text-xs font-semibold tracking-wide text-gray-400 uppercase sm:text-sm";
 const SCOPES: [PartyBuff["scope"], string][] = [["everyone", "Everyone"], ["some", "Some"], ["one", "One ally"]];
 
 export function PartyBuffs({ members, details, lang, faceUrl }: PartyBuffsProps) {
@@ -40,7 +39,7 @@ export function PartyBuffs({ members, details, lang, faceUrl }: PartyBuffsProps)
   const shared = { bySlot, lang, faceUrl };
   return (
     <section className="@container space-y-2" aria-label="Buffs">
-      <h2 className={HEADING}>Buffs</h2>
+      <h2 className={FIELD_HEADING}>Buffs</h2>
       {!loaded ? <p className="text-sm text-gray-500 sm:text-base">Loading…</p>
         : !buffs.length ? <p className="text-sm text-gray-500 sm:text-base">None</p>
         : (

@@ -3,6 +3,7 @@
 // under it with how many servants have each; arrows and Enter pick from the keyboard. For the
 // list's trait and "Effective against" filters, and a bond CE's conditions.
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { Segmented } from "@reavir/ui";
 import type { Trait } from "../api/traits";
 import { normalize } from "./filter";
 
@@ -135,27 +136,8 @@ export function TraitPicker({ selected, onToggle, mode, onMode, traits, error, o
             </ul>
           )}
         </div>
-        {mode && onMode && <ModeSwitch mode={mode} onMode={onMode} />}
+        {mode && onMode && <Segmented label="Needs" value={mode} onChange={onMode} options={[["all", "All"], ["any", "Any"]]} />}
       </div>
-    </div>
-  );
-}
-
-/** "All of them" / "Any of them". */
-export function ModeSwitch({ mode, onMode }: { mode: "all" | "any"; onMode: (mode: "all" | "any") => void }) {
-  return (
-    <div className="inline-flex shrink-0 rounded-xl bg-white/[0.04] p-1" role="group" aria-label="Needs">
-      {(["all", "any"] as const).map(m => (
-        <button
-          key={m}
-          type="button"
-          aria-pressed={mode === m}
-          onClick={() => onMode(m)}
-          className={`h-8 rounded-lg px-2.5 text-sm sm:text-base ${mode === m ? "bg-white/[0.12] text-white" : "text-gray-400 hover:text-gray-200"}`}
-        >
-          {m === "all" ? "All" : "Any"}
-        </button>
-      ))}
     </div>
   );
 }

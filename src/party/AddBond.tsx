@@ -4,7 +4,7 @@
 // line and the back, as on the Party page; the support's and empty places left blank). A dialog on
 // desktop, a bottom sheet on phones.
 import { useState, type KeyboardEvent } from "react";
-import { BottomSheet, IconToggle, ThumbHashImage } from "@reavir/ui";
+import { BottomSheet, Dialog, IconToggle, PLAIN_BUTTON, PRIMARY_BUTTON, ThumbHashImage } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
 import type { OwnedServant } from "../api/catalog";
 import lantern from "../assets/items/lantern.png";
@@ -13,7 +13,6 @@ import { isCapped, isMaxBond, MAX_BOND } from "../bond/check";
 import { displayName, type Lang } from "../servants/filter";
 import { BondGem } from "../ui/BondCrystal";
 import { CeIcon } from "../ui/CeIcon";
-import { Dialog } from "../ui/Dialog";
 import { NumberField } from "../ui/Stepper";
 import { applyBond, bondGain, FORMULA, type BondResult, type Gain, type GainMember } from "./bondGain";
 import { Bond15Icon, Bonus, EventIcon, LineIcon, SupportIcon } from "./BonusIcons";
@@ -127,13 +126,13 @@ export function AddBond({ phone, members, supportSlot, cesFor, faceUrl, lang, on
       <div className="flex flex-wrap items-center justify-end gap-x-6 gap-y-3 border-t border-white/[0.06] pt-4">
         <p className="min-w-0 flex-1 basis-72 text-xs text-gray-400 sm:text-sm">{FORMULA}</p>
         <div className="flex items-center gap-2">
-          <button type="button" onClick={onClose} className="h-11 rounded-xl px-4 text-sm text-gray-300 hover:bg-white/[0.06] sm:h-10 sm:text-base">Cancel</button>
+          <button type="button" onClick={onClose} className={PLAIN_BUTTON}>Cancel</button>
           <button
             type="button"
             onClick={apply}
             data-tab-cycle
             disabled={!rows.some(r => r.result.added > 0)}
-            className="h-11 rounded-xl bg-amber-400/20 px-5 text-sm font-semibold text-amber-100 ring-1 ring-amber-300/60 hover:bg-amber-400/30 disabled:opacity-40 sm:h-10 sm:text-base"
+            className={PRIMARY_BUTTON}
           >
             Add
           </button>

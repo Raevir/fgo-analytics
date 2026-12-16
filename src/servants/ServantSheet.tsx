@@ -10,9 +10,8 @@ import {
 } from "../api/servant";
 import { amountText, notesText, triggeredText, type SkillValue } from "../api/skillValues";
 import { applyTextEdits, saveTextEdit, TEXT_FIELDS, textEditKey, type TextEdit } from "../api/textEdits";
-import { BottomSheet, EditButton, Switch, ThumbHashImage } from "@reavir/ui";
+import { BottomSheet, Dialog, EditButton, Switch, ThumbHashImage } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
-import { Dialog } from "../ui/Dialog";
 import { NumberField, Stepper } from "../ui/Stepper";
 import { BondGems } from "../ui/BondCrystal";
 import { PortraitViewer } from "../ui/PortraitViewer";
