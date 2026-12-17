@@ -93,10 +93,6 @@ export function CeSheet({ ce, nextPosition, traits, traitError, byServant, owned
       ownedCount={ownedIds.length}
       traits={traits}
       traitError={traitError}
-      saving={saving}
-      onSave={() => void save()}
-      onCancel={cancel}
-      onDelete={saved && onDelete ? () => onDelete(saved) : undefined}
     />
   ) : (
     <CeView ce={shown} fitting={fitting} ownedCount={ownedIds.length} traits={traits} />
@@ -129,12 +125,21 @@ export function CeSheet({ ce, nextPosition, traits, traitError, byServant, owned
     </div>
   );
 
+  // The form's buttons: at the bottom of the dialog or sheet, whatever the form's height.
+  const footer = editMode ? (
+    <>
+      {saved && onDelete && <button type="button" onClick={() => onDelete(saved)} className={DANGER_BUTTON}>Delete</button>}
+      <button type="button" onClick={cancel} className={`ml-auto ${PLAIN_BUTTON}`}>Cancel</button>
+      <button type="button" onClick={() => void save()} disabled={!draft.name_en.trim() || saving} className={PRIMARY_BUTTON}>Save</button>
+    </>
+  ) : undefined;
+
   const editSwitch = (saved || !editMode) && (
     <EditButton look="square" pressed={editMode} onClick={toggleEdit} label={editMode ? "Done editing" : "Edit"} />
   );
   return phone
-    ? <BottomSheet title={title} onClose={onClose} headerAction={editSwitch || undefined} tall>{content}</BottomSheet>
-    : <Dialog title={title} onClose={onClose} headerAction={editSwitch || undefined} tall>{content}</Dialog>;
+    ? <BottomSheet title={title} onClose={onClose} headerAction={editSwitch || undefined} footer={footer} tall>{content}</BottomSheet>
+    : <Dialog title={title} onClose={onClose} headerAction={editSwitch || undefined} footer={footer} tall>{content}</Dialog>;
 }
 
 /** Its Japanese name, number and cost. */
@@ -206,17 +211,13 @@ function CeView({ ce, fitting, ownedCount, traits }: { ce: BondCeDraft; fitting:
 type Lookup = { status: "idle" | "loading" | "missing" } | { status: "found"; detail: string | null } | { status: "error"; message: string };
 
 
-function CeForm({ draft, onChange, fitting, ownedCount, traits, traitError, saving, onSave, onCancel, onDelete }: {
+function CeForm({ draft, onChange, fitting, ownedCount, traits, traitError }: {
   draft: BondCeDraft;
   onChange: (patch: Partial<BondCeDraft>) => void;
   fitting: number | null;
   ownedCount: number;
   traits: Trait[] | null;
   traitError: string | null;
-  saving: boolean;
-  onSave: () => void;
-  onCancel: () => void;
-  onDelete?: () => void;
 }) {
   const [number, setNumber] = useState(draft.collection_no ? String(draft.collection_no) : "");
   const [lookup, setLookup] = useState<Lookup>({ status: "idle" });
@@ -393,25 +394,6 @@ function CeForm({ draft, onChange, fitting, ownedCount, traits, traitError, savi
           </p>
         </section>
       )}
-
-      <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-4">
-        {onDelete && (
-          <button type="button" onClick={onDelete} className={DANGER_BUTTON}>
-            Delete
-          </button>
-        )}
-        <button type="button" onClick={onCancel} className={`ml-auto ${PLAIN_BUTTON}`}>
-          Cancel
-        </button>
-        <button
-          type="button"
-          onClick={onSave}
-          disabled={!draft.name_en.trim() || saving}
-          className={PRIMARY_BUTTON}
-        >
-          Save
-        </button>
-      </div>
     </div>
   );
 }
