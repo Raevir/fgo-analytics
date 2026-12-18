@@ -1,7 +1,7 @@
-// The servants as face icons, like the game's own list: the class in a corner, a frame in the
-// rarity's colour, and on the ones I own my level, NP level (from 2) and bond (amber when it waits for a
-// Lantern of Chaldea); the ones I don't are dimmed. On desktop, hovering a
-// face shows the servant's portrait with both names under it, as the old app did.
+// The servants as face icons, like the game's own list: the class in a corner, and on the ones I
+// own my level, NP level (from 2) and bond (amber when it waits for a Lantern of Chaldea); the ones
+// I don't are dimmed. On desktop, hovering a face shows the servant's portrait with both names
+// under it, as the old app did.
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ThumbHashImage } from "@reavir/ui";
@@ -12,10 +12,16 @@ import { displayName, type Lang } from "./filter";
 import { BondGem } from "../ui/BondCrystal";
 import { isCapped, MAX_BOND } from "../bond/check";
 
-/** The game's frames: bronze for 0-2 stars, silver for 3, gold for 4 and 5. */
-/** My Grand Servant's frame: blue, as the game's. */
-const GRAND_FRAME = "ring-sky-400";
-const FRAME = ["ring-amber-800/80", "ring-amber-800/80", "ring-amber-800/80", "ring-slate-300/70", "ring-amber-400/80", "ring-amber-400/80"];
+/**
+ * My Grand Servant's frame, as the game's (the others have none): a band of blues with a gold glint
+ * in two corners, and a blue glow inside it. Drawn inside the tile, over the face: the tile's list
+ * item clips what's painted outside it (`content-visibility`). The band is a gradient masked to the
+ * tile's edge (its padding), so it follows the rounded corners.
+ */
+const GRAND_BAND = "pointer-events-none absolute inset-0 rounded-xl p-[3px] sm:p-1 " +
+  "bg-[conic-gradient(from_45deg,#bae6fd,#0ea5e9_12%,#1d4ed8_25%,#fde68a_37%,#38bdf8_50%,#1e40af_62%,#fde68a_75%,#0284c7_87%,#bae6fd)] " +
+  "[mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]";
+const GRAND_GLOW = "pointer-events-none absolute inset-0 rounded-xl shadow-[inset_0_0_14px_3px_rgb(56_189_248/0.55)]";
 
 /** The hover card's size, and the wait before it shows (so sweeping the mouse over the grid doesn't flash cards). */
 const CARD_WIDTH = 288;
@@ -92,8 +98,8 @@ export const ServantGrid = memo(function ServantGrid({ servants, owned, dimMissi
                 aria-label={label}
                 onMouseEnter={hoverCards ? e => enter(servant, e.currentTarget) : undefined}
                 onMouseLeave={hoverCards ? leave : undefined}
-                className={`relative block aspect-square w-full overflow-hidden rounded-xl bg-white/[0.04] ring-2 ${mine?.grand ? GRAND_FRAME : FRAME[servant.rarity] ?? FRAME[0]}
-                  ${onSelect ? "cursor-pointer transition-transform hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300" : ""}
+                className={`relative isolate block aspect-square w-full overflow-hidden rounded-xl bg-white/[0.04]
+                  ${onSelect ? "group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300" : ""}
                   ${dimMissing && !mine ? "opacity-40 grayscale" : ""}`}
               >
                 {servant.face_path ? (
@@ -104,7 +110,8 @@ export const ServantGrid = memo(function ServantGrid({ servants, owned, dimMissi
                     loading="lazy"
                     decoding="async"
                     draggable={false}
-                    className="h-full w-full object-cover"
+                    // The face zooms inside its tile's rounded corners; the badges stay.
+                    className={`h-full w-full object-cover ${onSelect ? "transition-transform group-hover:scale-[1.06]" : ""}`}
                   />
                 ) : (
                   <span className="flex h-full items-center justify-center text-xs sm:text-sm text-gray-500">#{servant.collection_no}</span>
@@ -124,6 +131,12 @@ export const ServantGrid = memo(function ServantGrid({ servants, owned, dimMissi
                     <span className={`${BADGE} right-0 bottom-0 rounded-r-none rounded-b-none bg-black/75 text-amber-200`}>
                       {mine.level}
                     </span>
+                  </>
+                )}
+                {mine?.grand && (
+                  <>
+                    <span className={GRAND_GLOW} />
+                    <span className={GRAND_BAND} />
                   </>
                 )}
               </Tile>
