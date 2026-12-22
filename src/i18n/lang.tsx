@@ -1,7 +1,9 @@
 // The module's language: English (the default) or Japanese with furigana. F1 switches while the
 // module is open, as in the old app; the filters have it too (phones have no F1). Remembered
 // on the device. The furigana dictionaries load the first time Japanese is shown.
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { usePortal } from "@reavir/ui";
 import type { Lang } from "../servants/filter";
 import { buildIndex, segment, type DictEntry, type FuriganaIndex, type Segment } from "./furigana";
 
@@ -58,23 +60,63 @@ export function LangProvider({ children }: { children: ReactNode }) {
 
 export const useLang = () => useContext(Context);
 
+type Word = Extract<Segment, { base: string }>;
+
+/** A word's reading over it: 60% of the text's size, never under 11px. */
+const Reading = ({ word }: { word: Word }) => (
+  <>{word.base}<rp>(</rp><rt className="text-[max(0.6em,11px)] font-normal tracking-normal opacity-75">{word.reading}</rt><rp>)</rp></>
+);
+
 /**
- * Plain text and words with their reading over them (60% of the text's size, never under 11px),
- * and the meaning on hover where the dictionary has one. `spaced`: a hair between words.
+ * A word with its meaning: a tap (a click, or Enter on desktop) shows it in a small panel under the
+ * word, where phones can read it too; a tap elsewhere, Escape or scrolling it away closes it.
  */
-function Rubies({ parts, spaced = false }: { parts: Segment[]; spaced?: boolean }) {
+function MeaningWord({ word, spaced }: { word: Word; spaced: boolean }) {
+  const ref = useRef<HTMLElement | null>(null);
+  const { isPortalOpen, togglePortal, panelProps } = usePortal({ wrapperRef: ref });
+  const onKeyDown = (e: ReactKeyboardEvent) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    togglePortal();
+  };
   return (
     <>
-      {parts.map((p, i) => ("text" in p ? <span key={i}>{p.text}</span> : (
-        <ruby key={i} title={p.meaning} className={spaced ? "mx-px" : undefined}>
-          {p.base}<rp>(</rp><rt className="text-[max(0.6em,11px)] font-normal tracking-normal opacity-75">{p.reading}</rt><rp>)</rp>
-        </ruby>
-      )))}
+      <ruby
+        ref={ref}
+        role="button"
+        tabIndex={0}
+        aria-expanded={isPortalOpen}
+        aria-label={`${word.base}: ${word.meaning}`}
+        // Not the row or card it's in: only the word.
+        onClick={e => { e.stopPropagation(); togglePortal(); }}
+        onKeyDown={onKeyDown}
+        className={`cursor-pointer rounded-sm underline decoration-white/25 decoration-dotted underline-offset-[3px] hover:decoration-white/60 focus-visible:outline-2 focus-visible:outline-white/70 ${isPortalOpen ? "bg-white/10" : ""} ${spaced ? "mx-px" : ""}`}
+      >
+        <Reading word={word} />
+      </ruby>
+      {isPortalOpen && panelProps && createPortal(
+        <div {...panelProps} className="mt-1 max-w-xs rounded-lg bg-gray-900 px-3 py-2 shadow-xl ring-1 ring-white/10" onClick={e => e.stopPropagation()}>
+          <p lang="ja" className="text-base text-white">{word.base} <span className="text-sm text-gray-400">{word.reading}</span></p>
+          <p className="text-sm text-gray-300 sm:text-base">{word.meaning}</p>
+        </div>,
+        document.body,
+      )}
     </>
   );
 }
 
-/** Japanese text with furigana over the words the dictionary knows; the meaning on hover. */
+/** Plain text and words with their reading over them, and their meaning on a tap where the dictionary has one. `spaced`: a hair between words. */
+function Rubies({ parts, spaced = false }: { parts: Segment[]; spaced?: boolean }) {
+  return (
+    <>
+      {parts.map((p, i) => ("text" in p ? <span key={i}>{p.text}</span>
+        : p.meaning ? <MeaningWord key={i} word={p} spaced={spaced} />
+        : <ruby key={i} className={spaced ? "mx-px" : undefined}><Reading word={p} /></ruby>))}
+    </>
+  );
+}
+
+/** Japanese text with furigana over the words the dictionary knows; the meaning on a tap. */
 export function JpText({ text }: { text: string }) {
   const { furigana } = useLang();
   const parts = useMemo(() => (furigana ? segment(text, furigana) : [{ text }]), [text, furigana]);

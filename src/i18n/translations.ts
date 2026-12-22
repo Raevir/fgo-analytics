@@ -66,7 +66,7 @@ interface Row {
 }
 
 /** A row with the machine English where it has none of its own, and which fields are machine-made. */
-export function translated<T extends Row>(row: T, entry: Entry | undefined, translations: Translations): T {
+export function translated<T extends Row>(row: T, entry: Entry | undefined, translations: Translations): T & { machine?: Machine } {
   const name = machineText(row.name_jp, row.name_en, entry?.name_jp, entry?.name_en);
   const detail = machineText(row.detail_jp, row.detail_en, entry?.detail_jp, entry?.detail_en);
   const type = row.type_jp && !row.type_en ? translations.npTypes[row.type_jp] ?? null : null;
