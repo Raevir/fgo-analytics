@@ -36,7 +36,8 @@ src/api/                reading the game data and my progress through the hub's 
                         textEdits.ts my corrections to names and texts (both tested)
 src/servants/           the servant list (icon grid, hover card, search, filters, traits, sort;
                         filter.ts is tested) and a servant's sheet (ServantSheet.tsx)
-src/i18n/               English / Japanese (F1), furigana from src/data/furigana.json
+src/i18n/               English / Japanese (F1), furigana and meanings (lang.tsx), the machine
+                        English (translations.ts)
 src/bond/               the bond CE check: my bond CEs (from Atlas by number) × my servants
 src/party/              the party manager: named parties of six (one place the support's), the buffs in them, adding a quest's
                         bond (bondGain.ts: the formula and its sources)
@@ -44,6 +45,10 @@ src/assets/class/       class icons
 src/ui/                 the dialog for desktop, steppers, the bond gems (the bottom sheet, edit
                         button and loading line are the hub's shared @reavir/ui)
 src/data/furigana.json  hand-made readings and meanings for the Japanese text (744 terms)
+src/data/furigana-words.json  every word of the texts with its reading and meaning
+                        (npm run furigana-texts); furigana.json wins over it
+src/data/translations.json  the machine English for what's Japan-only, the Japanese each was
+                        made from beside it, guesses marked (tested: src/i18n/translations.test.ts)
 src/data/skillTextPlacement.json  where a skill's numbers go in its text, for skills no rule fits
 scripts/sync-atlas.mjs  brings the game data in from Atlas Academy (run by hand)
 scripts/atlas.mjs       how Atlas's data maps onto the tables, values included (tested:
@@ -54,6 +59,10 @@ scripts/furigana.mjs    servant names' furigana split per kanji, by the EDRDG's 
                         (tested: scripts/furigana.test.mjs); my corrections in NAME_FURIGANA_FIXES
 scripts/furigana-report.mjs  every name's furigana on one page, the ones to check first:
                         `npm run furigana-report` (writes .cache/furigana-report.html)
+scripts/furigana-texts.mjs  the texts' words, read and split, with their meanings:
+                        `npm run furigana-texts` (writes furigana-words.json and a report)
+scripts/untranslated.mjs  what has no English yet: `npm run untranslated`
+scripts/guesses.mjs     the machine translations that are guesses: `npm run guesses`
 scripts/preview-skills.mjs  a servant's skills and Noble Phantasms with their values, straight from
                         Atlas (nothing written): `node scripts/preview-skills.mjs <number>`
 ```
@@ -89,8 +98,9 @@ hub's Supabase project, so the app never calls Atlas itself:
   that triggers and pick-an-ally choices lead to are fetched too); "Effective against" and each
   servant's bond CE;
 - Japanese text from JP, Atlas's number placeholders filled in; English from NA (official) where
-  released, otherwise Atlas's community translations of names; JP-only effect text stays
-  Japanese (my corrections can give it English: they're mine, and a sync never touches them);
+  released, otherwise Atlas's community translations of names; what has neither gets the machine
+  English of `src/data/translations.json` (below), and my corrections come over both (they're
+  mine, and a sync never touches them);
 - faces, portraits and skill icons, shrunk to WebP and stored in the `fgo-art` bucket;
 - each Japanese name's reading (Atlas's `ruby`), split over its kanji for furigana with the
   dictionaries of the [EDRDG](https://www.edrdg.org) (JMdict, JMnedict and KANJIDIC2, under
@@ -138,3 +148,35 @@ Register-ScheduledTask -TaskName "FGO weekly sync" -Action $action -Trigger $tri
 
 What it did is in `.cache/sync.log`. After changes to the sync scripts, pull them there too: an old copy would
 write its older idea of the data.
+
+## After a game update
+
+In order, once Atlas has the update (the weekly task above does step 1 by itself):
+
+1. **Sync**: `npm run sync`. Its summary says what changed, servant by servant, and ends with the
+   names whose furigana to review.
+2. **Updates page** (`/m/fgo/updates`): look over the texts and values that say something else and
+   the rank-ups; keep the new one, the old one or your own.
+3. **Names' furigana**, after new servants or when the sync listed some: `npm run furigana-report`
+   and open `.cache/furigana-report.html`. A wrong split goes into `NAME_FURIGANA_FIXES`
+   (`scripts/furigana.mjs`), then `npm run sync only=<number>`.
+4. **Texts' furigana**, after new skills, Noble Phantasms or bond CEs: `npm run furigana-texts`,
+   then check the words its report (`.cache/furigana-texts-report.html`) puts first. A fix goes
+   into `src/data/furigana.json`, as a whole word.
+5. **Machine English** for what's Japan-only: `npm run untranslated` lists it
+   (`.cache/translate/todo.json`, with NA's official pairs beside it in `pairs.json`). Ask Claude
+   Code to translate what it lists into `src/data/translations.json`, the way the file already
+   is: NA's official wording; each text's parts (`＋`, `＆`) and duration brackets kept, so the
+   numbers go in; a CE text's `[servantName …]` kept; guesses marked with `guess` and a `note`.
+   Run `npm run untranslated` again: nothing left. A text an update changed counts as new (it
+   shows in Japanese until translated again); one NA has released needs nothing, the official
+   English comes first.
+6. **Guesses**: `npm run guesses` lists them with what to check. Fix the English if it's wrong,
+   then take out its `guess` and `note` (or its line under `guesses`).
+7. **Tests**: `npm test` (the translations' test checks the parts, brackets, servant names and
+   guesses).
+8. **Commit and push** what changed (`src/data/*.json`, `scripts/furigana.mjs`) here on `main`,
+   then the hub's pointer (rae-hub's README, "Pulling a module in from its repository"; with a
+   version bump, "The version"). The synced data is live at once (it's in Supabase); the furigana
+   and translations are part of the app, so they arrive with the hub's next deploy (Cloudflare
+   builds it on each push).
