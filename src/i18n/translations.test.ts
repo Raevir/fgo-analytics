@@ -6,8 +6,8 @@ import { translated, translateValues, type Translations } from "./translations";
 const t = data as Translations;
 const JAPANESE = /[\u3040-\u30ff\u3400-\u9fff]/;
 const parts = (text: string) => Math.ceil(text.split(PART_SEPARATOR).length / 2);
-/** Brackets with a duration or count, where the numbers go: "(3ターン)", "(3 turns)". */
-const durations = (text: string) => (text.match(/[(（][^()（）]*(?:ターン|回|turns?|times?)[^()（）]*[)）]/g) ?? []).length;
+/** Brackets with a duration or count, where the numbers go: "(3ターン)", "(1回)", "(3 turns)" (not 回復, recovery). */
+const durations = (text: string) => (text.match(/[(（][^()（）]*[)）]/g) ?? []).filter(b => /ターン|\d回|turns?|times?/.test(b)).length;
 
 describe("the machine translations (src/data/translations.json)", () => {
   const texts = [...Object.entries(t.skills), ...Object.entries(t.nps).map(([id, e]) => [`np/${id}`, e] as const)];
