@@ -23,19 +23,35 @@ describe("the machine translations (src/data/translations.json)", () => {
   });
 
   it("are English, each with the Japanese it was made from", () => {
-    const all = [...texts, ...Object.entries(t.servants)];
+    const all = [...texts, ...Object.entries(t.servants), ...Object.entries(t.ces)];
     const bad = all.filter(([, e]) =>
       (e.name_en !== undefined && (!e.name_jp || JAPANESE.test(e.name_en))) ||
       (e.detail_en !== undefined && (!e.detail_jp || JAPANESE.test(e.detail_en))));
     expect(bad.map(([id]) => id)).toEqual([]);
     expect(Object.entries({ ...t.buffs, ...t.npTypes }).filter(([, en]) => JAPANESE.test(en))).toEqual([]);
   });
+
+  it("keep a CE text's servant, which the sheet fills in", () => {
+    const servants = (text: string): string[] => text.match(/\[servantName \d+\]/g) ?? [];
+    const off = Object.entries(t.ces).filter(([, e]) => e.detail_jp && e.detail_en &&
+      !servants(e.detail_jp).every(s => servants(e.detail_en!).includes(s)));
+    expect(off.map(([id]) => id)).toEqual([]);
+  });
+
+  it("mark as guesses only what they translate", () => {
+    const entries = [...Object.entries(t.skills), ...Object.entries(t.nps), ...Object.entries(t.servants), ...Object.entries(t.ces)];
+    const off = entries.filter(([, e]) => e.guess?.some(field => !e[`${field}_en`]) || (e.note !== undefined && !e.guess?.length));
+    expect(off.map(([id]) => id)).toEqual([]);
+    expect(Object.keys(t.guesses.buffs).filter(jp => !t.buffs[jp])).toEqual([]);
+    expect(Object.keys(t.guesses.npTypes).filter(jp => !t.npTypes[jp])).toEqual([]);
+  });
 });
 
 describe("translated", () => {
   const translations: Translations = {
     skills: { 1: { name_jp: "秘剣", name_en: "Secret Sword", detail_jp: "自身の攻撃力をアップ(3ターン)", detail_en: "Increase own ATK (3 turns)" } },
-    nps: {}, servants: {}, buffs: { 月下: "Moonlight" }, npTypes: { 対人宝具: "Anti-Personnel" },
+    nps: {}, servants: {}, ces: {}, buffs: { 月下: "Moonlight" }, npTypes: { 対人宝具: "Anti-Personnel" },
+    guesses: { buffs: {}, npTypes: {} },
   };
   const skill = { name_jp: "秘剣", name_en: null, detail_jp: "自身の攻撃力をアップ(3ターン)", detail_en: null, effect_values: [] };
 

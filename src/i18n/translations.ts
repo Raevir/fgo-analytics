@@ -1,10 +1,12 @@
 // The machine translations (src/data/translations.json): English for what neither NA (official)
-// nor Atlas's community has yet: Japan-only skills' and Noble Phantasms' names and texts, servants'
-// names, buff names in the values and Noble Phantasm types. Made once outside the app, from the list
+// nor Atlas's community has yet: Japan-only skills', Noble Phantasms' and bond CEs' names and texts,
+// servants' names, buff names in the values and Noble Phantasm types. Made once outside the app, from the list
 // `npm run untranslated` writes (scripts/untranslated.mjs); the app never calls a translation
 // service. A translation is used only where the row has no English of its own, and only for the
 // Japanese it was made from (a text changed in an update shows in Japanese until translated again).
 // My corrections (fgo_text_edits) still come over it; the sheet marks what's machine-made ("MT").
+// What's a guess (wordplay, a name with no official English to follow) says so in the file, with
+// what to check: `npm run guesses` lists it (scripts/guesses.mjs).
 import type { SkillValue } from "../api/skillValues";
 
 /** Which of a row's English fields are machine translations. */
@@ -19,16 +21,24 @@ interface Entry {
   name_en?: string;
   detail_jp?: string;
   detail_en?: string;
+  /** Its fields that are guesses, to check; taken out once checked. */
+  guess?: ("name" | "detail")[];
+  /** What to check about the guess. */
+  note?: string;
 }
 
 export interface Translations {
   skills: Record<string, Entry>;
   nps: Record<string, Entry>;
   servants: Record<string, Entry>;
+  /** Bond CEs, by Atlas's id (fgo_ces.id). */
+  ces: Record<string, Entry>;
   /** Buff names as the values show them in Japanese, and their English. */
   buffs: Record<string, string>;
   /** Noble Phantasm types (対人宝具), and their English. */
   npTypes: Record<string, string>;
+  /** The buff names and types that are guesses, with what to check (empty: nothing in particular). */
+  guesses: { buffs: Record<string, string>; npTypes: Record<string, string> };
 }
 
 let loaded: Promise<Translations> | null = null;

@@ -983,13 +983,14 @@ function BondCeView({ ce, art, servantName }: { ce: BondCeInfo; art: (path: stri
   const text = (t: string | null) => effectText(t)?.replace(/\[servantName \d+\]/g, servantName) ?? null;
   const portrait = ce.portrait_path ? art(ce.portrait_path) : ce.face_path ? art(ce.face_path) : null;
   const portraitThumbhash = ce.portrait_path ? ce.portrait_thumbhash : ce.face_thumbhash;
+  const { lang } = useLang();
   return (
     <div className="flex gap-3">
       {portrait
         ? <ThumbHashImage src={portrait} placeholderUrl={thumbHashUrl(portraitThumbhash)} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-lg bg-white/[0.04]" imageClassName="size-full object-cover" placeholderImageClassName="size-full object-cover" />
         : <div className="h-14 w-14 shrink-0 rounded-lg bg-white/[0.05]" />}
       <div className="min-w-0 space-y-0.5">
-        <p className="text-sm sm:text-base font-medium text-white"><L en={ce.name_en} jp={ce.name_jp} /> <span className="text-xs sm:text-sm font-normal text-gray-500">#{ce.collection_no}</span></p>
+        <p className="text-sm sm:text-base font-medium text-white"><L en={ce.name_en} jp={ce.name_jp} /> <span className="text-xs sm:text-sm font-normal text-gray-500">#{ce.collection_no}</span>{lang === "en" && ce.machine && <> <MachineBadge /></>}</p>
         {(ce.detail_en || ce.detail_jp) && <p className="text-sm sm:text-base leading-snug text-gray-400"><L en={text(ce.detail_en)} jp={text(ce.detail_jp)} /></p>}
       </div>
     </div>

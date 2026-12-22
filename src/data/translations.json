@@ -346,7 +346,11 @@
    "name_jp": "護法の鬼・心握殺 EX",
    "name_en": "Guardian Oni: Heart-Grasping Kill EX",
    "detail_jp": "敵単体に宝具封印状態を付与(1ターン)＆クリティカル発生率をダウン(3ターン) ＋ 自身の攻撃力をアップ(3ターン)▲＆〔鬼〕特攻状態を付与(3ターン)▲＆NPを増やす▲",
-   "detail_en": "Inflict NP Seal on one enemy (1 turn) & decrease their Critical Rate (3 turns) + Increase own ATK (3 turns)▲ & grant self Special Attack against [Oni] (3 turns)▲ & charge own NP gauge▲"
+   "detail_en": "Inflict NP Seal on one enemy (1 turn) & decrease their Critical Rate (3 turns) + Increase own ATK (3 turns)▲ & grant self Special Attack against [Oni] (3 turns)▲ & charge own NP gauge▲",
+   "guess": [
+    "name"
+   ],
+   "note": "心握殺: heart-grasping kill"
   },
   "538650": {
    "detail_jp": "自身のNPを増やす＆弱体状態を解除＆HPを回復＆Artsカード性能をアップ(3ターン)▲＆毎ターンスター獲得状態を付与(3ターン)▲＆無敵状態の間、防御力を大アップ(3ターン)▲",
@@ -398,7 +402,11 @@
    "name_jp": "水天の徒 A",
    "name_en": "Follower of Suiten A",
    "detail_jp": "自身に回避状態を付与(1ターン)＆Artsカードのスター集中度をアップ(1ターン)＆NP獲得量をアップ(1ターン)＆NPを増やす▲＆宝具威力をアップ(3ターン)▲ ＋ 〔水辺〕のあるフィールドにおいてのみ、自身の宝具威力をアップ(3ターン)▲ ＋ スターを獲得▲",
-   "detail_en": "Grant self Evade (1 turn) & increase own Star Gather Rate for Arts Cards (1 turn) & increase own NP Gain (1 turn) & charge own NP gauge▲ & increase own NP Strength (3 turns)▲ + Increase own NP Strength only on a field with [Near Water] (3 turns)▲ + Gain Critical Stars▲"
+   "detail_en": "Grant self Evade (1 turn) & increase own Star Gather Rate for Arts Cards (1 turn) & increase own NP Gain (1 turn) & charge own NP gauge▲ & increase own NP Strength (3 turns)▲ + Increase own NP Strength only on a field with [Near Water] (3 turns)▲ + Gain Critical Stars▲",
+   "guess": [
+    "name"
+   ],
+   "note": "Suiten (水天, the water deity) kept as a name"
   },
   "826900": {
    "detail_jp": "自身にガッツ状態を付与(1回・5ターン)＆毎ターンNP獲得状態を付与(5ターン) ＋ 味方全体の宝具威力をアップ(3回▲・5ターン)＆〔天の力を持つ敵〕特攻状態を付与(3ターン)▲＆NPを増やす▲",
@@ -438,7 +446,11 @@
    "name_jp": "幽玄たる黒 A+",
    "name_en": "Profound Black A+",
    "detail_jp": "自身のクリティカル威力をアップ(3ターン)＆Quickカードのクリティカル威力をアップ(3ターン)＆「Quick攻撃時のダメージ前に対象の防御力をダウン(3ターン)＆呪い状態を付与(3ターン)▲する状態」を付与(3ターン) ＋ 味方全体に〔呪い〕特攻状態を付与(3ターン)▲",
-   "detail_en": "Increase own Critical Strength (3 turns) & increase own Critical Strength for Quick Cards (3 turns) & grant self \"Decrease the target's DEF (3 turns) & inflict Curse (3 turns)▲ before damage on Quick attack\" (3 turns) + Grant all allies Special Attack against [Curse] (3 turns)▲"
+   "detail_en": "Increase own Critical Strength (3 turns) & increase own Critical Strength for Quick Cards (3 turns) & grant self \"Decrease the target's DEF (3 turns) & inflict Curse (3 turns)▲ before damage on Quick attack\" (3 turns) + Grant all allies Special Attack against [Curse] (3 turns)▲",
+   "guess": [
+    "name"
+   ],
+   "note": "幽玄: profound, or mysterious"
   },
   "2133450": {
    "detail_jp": "自身のQuickカード性能をアップ(3ターン)＆Artsカード性能をアップ(3ターン)＆NPを増やす▲ ＋ 自身を除く味方全体の宝具威力をアップ(3ターン)▲＆NPを増やす▲",
@@ -1450,37 +1462,59 @@
    "name_jp": "愛されコーデ EX",
    "name_en": "Beloved Coordinate EX",
    "detail_jp": "自身の〔魅了〕状態の敵に対するクリティカル威力をアップ",
-   "detail_en": "Increase own Critical Strength against [Charmed] enemies"
+   "detail_en": "Increase own Critical Strength against [Charmed] enemies",
+   "guess": [
+    "name"
+   ],
+   "note": "コーデ (outfit coordination) as Coordinate"
   },
   "2707550": {
    "name_jp": "恋乙女の変幻無垢 A",
    "name_en": "Lovestruck Maiden's Innocent Transformation A",
    "detail_jp": "味方全体のQuickカード性能をアップ(3ターン)＆Artsカード性能をアップ(3ターン) ＋ 自身に〔魅了〕特攻状態を付与(3ターン)＆無敵状態を付与(2回・3ターン)",
-   "detail_en": "Increase all allies' Quick Card effectiveness (3 turns) & increase their Arts Card effectiveness (3 turns) + Grant self Special Attack against [Charm] (3 turns) & grant self Invincible (2 times, 3 turns)"
+   "detail_en": "Increase all allies' Quick Card effectiveness (3 turns) & increase their Arts Card effectiveness (3 turns) + Grant self Special Attack against [Charm] (3 turns) & grant self Invincible (2 times, 3 turns)",
+   "guess": [
+    "name"
+   ],
+   "note": "変幻無垢: innocent transformation"
   },
   "2708450": {
    "name_jp": "呪層・狂奔歌 B",
    "name_en": "Curse Layer: Frenzied Song B",
    "detail_jp": "敵全体に魅了状態を付与(1ターン)＆〔混乱〕状態「毎ターン低確率でスキル封印を付与する状態」を付与(3ターン) ＋ 味方全体の攻撃力をアップ(3ターン)＆クリティカル威力をアップ(3ターン) ＋ スターを大量獲得",
-   "detail_en": "Inflict Charm on all enemies (1 turn) & inflict [Confusion], \"a low chance of Skill Seal each turn\" (3 turns) + Increase all allies' ATK (3 turns) & increase their Critical Strength (3 turns) + Gain many Critical Stars"
+   "detail_en": "Inflict Charm on all enemies (1 turn) & inflict [Confusion], \"a low chance of Skill Seal each turn\" (3 turns) + Increase all allies' ATK (3 turns) & increase their Critical Strength (3 turns) + Gain many Critical Stars",
+   "guess": [
+    "name"
+   ],
+   "note": "呪層 as Curse Layer"
   },
   "2709650": {
    "name_jp": "都市抱擁・無限恋 EX",
    "name_en": "City Embrace: Endless Love EX",
    "detail_jp": "味方全体に宝具使用時のチャージ段階を1段階引き上げる状態を付与(1回・3ターン)＆宝具威力をアップ(3ターン)＆HPを回復 ＋ 自身のNPを増やす ＋ 〔都市〕のフィールドにおいてのみ、自身のNPを増やす",
-   "detail_en": "Grant all allies Overcharge Up by 1 stage on NP use (1 time, 3 turns) & increase their NP Strength (3 turns) & restore their HP + Charge own NP gauge + Only on a [City] field, charge own NP gauge"
+   "detail_en": "Grant all allies Overcharge Up by 1 stage on NP use (1 time, 3 turns) & increase their NP Strength (3 turns) & restore their HP + Charge own NP gauge + Only on a [City] field, charge own NP gauge",
+   "guess": [
+    "name"
+   ]
   },
   "2710650": {
    "name_jp": "那須野に謡う EX",
    "name_en": "Singing at Nasuno EX",
    "detail_jp": "自身の防御力を大アップ▲(1ターン)＆防御力をアップ(3ターン) ＋ 味方全体の強化解除耐性をアップ(1回・3ターン)▲＆NPを増やす▲",
-   "detail_en": "Significantly increase own DEF▲ (1 turn) & increase own DEF (3 turns) + Increase all allies' Buff Removal Resistance (1 time, 3 turns)▲ & charge their NP gauge▲"
+   "detail_en": "Significantly increase own DEF▲ (1 turn) & increase own DEF (3 turns) + Increase all allies' Buff Removal Resistance (1 time, 3 turns)▲ & charge their NP gauge▲",
+   "guess": [
+    "name"
+   ],
+   "note": "Nasuno: the Nasu plain of Tamamo's legend"
   },
   "2711550": {
    "name_jp": "おかえりキャット A",
    "name_en": "Welcome Home Cat A",
    "detail_jp": "自身の攻撃力をアップ(3ターン▲)＆クリティカル威力をアップ(3ターン)▲＆「攻撃時にスターを獲得する状態」を付与(3ターン)▲＆NPを増やす▲",
-   "detail_en": "Increase own ATK (3 turns▲) & increase own Critical Strength (3 turns)▲ & grant self \"Gain Critical Stars when attacking\" (3 turns)▲ & charge own NP gauge▲"
+   "detail_en": "Increase own ATK (3 turns▲) & increase own Critical Strength (3 turns)▲ & grant self \"Gain Critical Stars when attacking\" (3 turns)▲ & charge own NP gauge▲",
+   "guess": [
+    "name"
+   ]
   },
   "2712450": {
    "name_jp": "陣地作成（邪馬台国） B",
@@ -1510,7 +1544,11 @@
    "name_jp": "ぴょんぴょんライド B",
    "name_en": "Hop-Hop Ride B",
    "detail_jp": "自身に回避状態を付与(2回・3ターン)＆毎ターンスター獲得状態を付与(3ターン) ＋ 味方全体のQuickカード性能をアップ(3ターン)＆Artsカード性能をアップ(3ターン)",
-   "detail_en": "Grant self Evade (2 times, 3 turns) & grant self Gain Critical Stars each turn (3 turns) + Increase all allies' Quick Card effectiveness (3 turns) & increase their Arts Card effectiveness (3 turns)"
+   "detail_en": "Grant self Evade (2 times, 3 turns) & grant self Gain Critical Stars each turn (3 turns) + Increase all allies' Quick Card effectiveness (3 turns) & increase their Arts Card effectiveness (3 turns)",
+   "guess": [
+    "name"
+   ],
+   "note": "ぴょんぴょん (hopping) as Hop-Hop"
   },
   "2717450": {
    "name_jp": "雑賀マリンコンバット B",
@@ -1528,25 +1566,41 @@
    "name_jp": "狂化（爆） B",
    "name_en": "Madness Enhancement (Explosive) B",
    "detail_jp": "自身のBusterカード性能を少しアップ＆クリティカル威力を少しアップ",
-   "detail_en": "Slightly increase own Buster Card effectiveness & slightly increase own Critical Strength"
+   "detail_en": "Slightly increase own Buster Card effectiveness & slightly increase own Critical Strength",
+   "guess": [
+    "name"
+   ],
+   "note": "（爆） as Explosive"
   },
   "2720650": {
    "name_jp": "古天明平蜘蛛 EX",
    "name_en": "Ko-Tenmyo Hiragumo EX",
    "detail_jp": "自身の強化解除耐性をアップ",
-   "detail_en": "Increase Buff Removal Resist for yourself"
+   "detail_en": "Increase Buff Removal Resist for yourself",
+   "guess": [
+    "name"
+   ],
+   "note": "the kettle's name, romanised"
   },
   "2721450": {
    "name_jp": "芸術審美（爆） B",
    "name_en": "Aesthetic Appreciation (Explosive) B",
    "detail_jp": "自身の宝具威力をアップ",
-   "detail_en": "Increase NP Strength for yourself"
+   "detail_en": "Increase NP Strength for yourself",
+   "guess": [
+    "name"
+   ],
+   "note": "（爆） as Explosive"
   },
   "2722450": {
    "name_jp": "爆・DAN・ジョー！ B",
    "name_en": "Baku-DAN-JO! B",
    "detail_jp": "自身のArtsカード性能をアップ(3ターン)＆Busterカード性能をアップ(3ターン)＆宝具威力をアップ(3ターン) ＋ スターを獲得",
-   "detail_en": "Increase own Arts Card effectiveness (3 turns) & increase own Buster Card effectiveness (3 turns) & increase own NP Strength (3 turns) + Gain Critical Stars"
+   "detail_en": "Increase own Arts Card effectiveness (3 turns) & increase own Buster Card effectiveness (3 turns) & increase own NP Strength (3 turns) + Gain Critical Stars",
+   "guess": [
+    "name"
+   ],
+   "note": "a pun on 弾正 (Danjō), Hisahide's title"
   },
   "2723350": {
    "name_jp": "大悪党 C",
@@ -1558,7 +1612,11 @@
    "name_jp": "真瓦津日 C",
    "name_en": "Shin Magatsuhi C",
    "detail_jp": "【サイコロを振り、出目によって効果が変化】\n自身のNPを増やす\n ＋ 出目が19の時、自身のNPをものすごく増やす＆宝具威力をアップ(1回・3ターン)\n ＋ 出目が15の時、味方全体の攻撃力をアップ(3ターン)\n ＋ 出目が12の時、味方全体に宝具使用時のチャージ段階を2段階引き上げる状態を付与(1回・3ターン)\n ＋ 出目が9の時、味方全体の宝具威力をアップ(3ターン)\n ＋ 出目が7の時、味方全体のクリティカル威力をアップ(3ターン)\n ＋ 出目が4の時、味方全体に弱体無効状態を付与(1回・3ターン)\n ＋ 出目が1の時、敵全体の攻撃力をアップ(3ターン)【デメリット】",
-   "detail_en": "[Roll a die; the effect depends on the result]\nCharge own NP gauge\n + On a 19, charge own NP gauge by a huge amount & increase own NP Strength (1 time, 3 turns)\n + On a 15, increase all allies' ATK (3 turns)\n + On a 12, grant all allies Overcharge Up by 2 stages on NP use (1 time, 3 turns)\n + On a 9, increase all allies' NP Strength (3 turns)\n + On a 7, increase all allies' Critical Strength (3 turns)\n + On a 4, grant all allies Debuff Immunity (1 time, 3 turns)\n + On a 1, increase all enemies' ATK (3 turns) [Demerit]"
+   "detail_en": "[Roll a die; the effect depends on the result]\nCharge own NP gauge\n + On a 19, charge own NP gauge by a huge amount & increase own NP Strength (1 time, 3 turns)\n + On a 15, increase all allies' ATK (3 turns)\n + On a 12, grant all allies Overcharge Up by 2 stages on NP use (1 time, 3 turns)\n + On a 9, increase all allies' NP Strength (3 turns)\n + On a 7, increase all allies' Critical Strength (3 turns)\n + On a 4, grant all allies Debuff Immunity (1 time, 3 turns)\n + On a 1, increase all enemies' ATK (3 turns) [Demerit]",
+   "guess": [
+    "name"
+   ],
+   "note": "a pun on 禍津日 (Magatsuhi)"
   },
   "2725450": {
    "name_jp": "道具作成（抹茶ラテ） B",
@@ -1582,7 +1640,11 @@
    "name_jp": "悠遠なる黒 A",
    "name_en": "Eternal Black A",
    "detail_jp": "敵全体のチャージを減らす ＋ 味方全体のNPを増やす ＋ 自身のNPを増やす＆「Buster攻撃時のダメージ前に対象に呪い状態を付与(3ターン)する状態」を付与(3ターン)＆〔呪い〕特攻状態を付与<対象の〔呪い〕状態が多いほど対象に対して特攻威力アップ(最大10個)>(3ターン)",
-   "detail_en": "Decrease all enemies' Charge + Charge all allies' NP gauge + Charge own NP gauge & grant self \"Inflict Curse (3 turns) on the target before damage on Buster attack\" (3 turns) & grant self Special Attack against [Curse] <stronger the more [Curse] the target has, up to 10> (3 turns)"
+   "detail_en": "Decrease all enemies' Charge + Charge all allies' NP gauge + Charge own NP gauge & grant self \"Inflict Curse (3 turns) on the target before damage on Buster attack\" (3 turns) & grant self Special Attack against [Curse] <stronger the more [Curse] the target has, up to 10> (3 turns)",
+   "guess": [
+    "name"
+   ],
+   "note": "悠遠: eternal, or distant"
   },
   "2729450": {
    "name_jp": "Re/Q B",
@@ -1594,7 +1656,11 @@
    "name_jp": "超古代巫女伝説 EX",
    "name_en": "Legend of the Ancient Shrine Maiden EX",
    "detail_jp": "自身に弱体無効状態を付与(1回)",
-   "detail_en": "Grant self Debuff Immunity (1 time)"
+   "detail_en": "Grant self Debuff Immunity (1 time)",
+   "guess": [
+    "name"
+   ],
+   "note": "超古代: super-ancient"
   },
   "2731350": {
    "name_jp": "埴輪舞 C",
@@ -1612,7 +1678,11 @@
    "name_jp": "一蓮托生 B",
    "name_en": "Bound by Fate B",
    "detail_jp": "自身の弱体耐性を少しアップ＆スター発生率を少しアップ",
-   "detail_en": "Slightly increase own Debuff Resistance & slightly increase own Star Drop Rate"
+   "detail_en": "Slightly increase own Debuff Resistance & slightly increase own Star Drop Rate",
+   "guess": [
+    "name"
+   ],
+   "note": "an idiom: sharing one fate"
   },
   "2734550": {
    "name_jp": "和敬清寂 A",
@@ -1624,7 +1694,10 @@
    "name_jp": "歓喜たる獣狩 A+",
    "name_en": "Joyous Beast Hunt A+",
    "detail_jp": "自身に回避状態を付与(1ターン)＆攻撃力をアップ(3ターン)▲＆クリティカル威力をアップ(3ターン)＆〔地の力を持つ敵〕特攻状態を付与(3ターン)▲＆NPを増やす▲",
-   "detail_en": "Grant self Evade (1 turn) & increase own ATK (3 turns)▲ & increase own Critical Strength (3 turns) & grant self Special Attack against [Enemies with Earth Attribute] (3 turns)▲ & charge own NP gauge▲"
+   "detail_en": "Grant self Evade (1 turn) & increase own ATK (3 turns)▲ & increase own Critical Strength (3 turns) & grant self Special Attack against [Enemies with Earth Attribute] (3 turns)▲ & charge own NP gauge▲",
+   "guess": [
+    "name"
+   ]
   },
   "3001000": {
    "detail_jp": "自身のExtra Attackカードの性能を50%アップする",
@@ -1848,7 +1921,11 @@
    "name_jp": "回眸一笑・空呑海麒",
    "name_en": "A Backward Smile: Sky-Swallowing Sea Qilin",
    "detail_jp": "敵全体の〔王〕を除く対象に〔反抗禁止〕状態「攻撃時にダメージを受ける状態<精神異常扱い>」を付与(3ターン) ＋ 敵全体の攻撃強化状態を解除＆強力な〔精神異常〕特攻攻撃<オーバーチャージで特攻威力アップ>＆Arts攻撃耐性をダウン(3ターン)",
-   "detail_en": "Inflict [Defiance Forbidden], \"takes damage when attacking\" <counts as a Mental Debuff>, on all enemies except [King] (3 turns) + Remove all enemies' Offensive buffs & deal heavy Special Attack damage against [Mental Debuff] <Special Attack increases with Overcharge> & decrease their Arts Card Resistance (3 turns)"
+   "detail_en": "Inflict [Defiance Forbidden], \"takes damage when attacking\" <counts as a Mental Debuff>, on all enemies except [King] (3 turns) + Remove all enemies' Offensive buffs & deal heavy Special Attack damage against [Mental Debuff] <Special Attack increases with Overcharge> & decrease their Arts Card Resistance (3 turns)",
+   "guess": [
+    "name"
+   ],
+   "note": "回眸一笑: a glance back and a smile; 空呑海麒: a qilin of the sea that swallows the sky"
   },
   "406101": {
    "name_jp": "銃神・ヤタガラスMG-01",
@@ -1934,7 +2011,11 @@
    "name_jp": "ビッグバン・DAN・ジョー！",
    "name_en": "Big Bang DAN-JO!",
    "detail_jp": "自身の宝具威力をアップ(3ターン)<オーバーチャージで効果アップ> ＋ 敵全体の防御強化状態を解除＆強力な〔秩序〕特攻攻撃 ＋ 自身に即死効果【デメリット】",
-   "detail_en": "Increase own NP Strength (3 turns) <effect increases with Overcharge> + Remove all enemies' Defensive buffs & deal heavy Special Attack damage against [Lawful] + Instant Death on yourself [Demerit]"
+   "detail_en": "Increase own NP Strength (3 turns) <effect increases with Overcharge> + Remove all enemies' Defensive buffs & deal heavy Special Attack damage against [Lawful] + Instant Death on yourself [Demerit]",
+   "guess": [
+    "name"
+   ],
+   "note": "a pun on 弾正 (Danjō), Hisahide's title"
   },
   "800107": {
    "detail_jp": "【通常時】\n味方全体の防御力をアップ(3ターン)<オーバーチャージで効果アップ>＆被ダメージカット状態を付与(3ターン)＆弱体無効状態を付与(1回・3ターン)＆攻撃力をアップ(3ターン) ＋ フィールドに〔人類の脅威〕特性の敵がいる時、味方全体の宝具威力をアップ(3ターン) ＋ 自身に聖剣装填状態<宝具をBuster攻撃宝具に変化させる状態>を付与(3ターン)＆スキル2のスキルチャージを5進める",
@@ -2004,7 +2085,11 @@
    "name_jp": "渾然一体",
    "name_en": "Perfect Unity",
    "detail_jp": "敵単体の防御強化状態を解除＆超強力な〔人の力を持つ敵〕特攻攻撃<オーバーチャージで特攻威力アップ>＆Buster攻撃耐性をダウン(3ターン) ＋ スターを獲得",
-   "detail_en": "Remove one enemy's Defensive buffs & deal significant Special Attack damage to [Enemies with Man Attribute] <Special Attack increases with Overcharge> & decrease their Buster Card Resistance (3 turns) + Gain Critical Stars"
+   "detail_en": "Remove one enemy's Defensive buffs & deal significant Special Attack damage to [Enemies with Man Attribute] <Special Attack increases with Overcharge> & decrease their Buster Card Resistance (3 turns) + Gain Critical Stars",
+   "guess": [
+    "name"
+   ],
+   "note": "an idiom: a harmonious whole"
   },
   "2800901": {
    "detail_jp": "敵単体に超強力な〔悪〕特攻攻撃<オーバーチャージで特攻威力アップ>＆宝具封印状態を付与(1ターン) ＋ 自身のNPをリチャージする<オーバーチャージで効果アップ>＆Extra Attackカード性能をアップ(1ターン) ＋ 自身を除く味方全体の〔今を生きる人類(一部の疑似サーヴァント、デミ・サーヴァントなど)〕のNPを増やす<オーバーチャージで効果アップ>",
@@ -2030,7 +2115,11 @@
    "name_jp": "超古代巨神・埴輪ノッブ",
    "name_en": "Ancient Colossus: Haniwa Nobbu",
    "detail_jp": "敵全体に強力な〔魔性〕特攻攻撃<オーバーチャージで特攻威力アップ>＆Arts攻撃耐性をダウン(3ターン)＆Buster攻撃耐性をダウン(3ターン) ＋ 味方全体のNPを少し増やす＆宝具使用時のチャージ段階を1段階引き上げる状態を付与(1回・3ターン)＆Extra Attackカード性能をアップ(3ターン)",
-   "detail_en": "Deal heavy Special Attack damage to all [Demonic] enemies <Special Attack increases with Overcharge> & decrease their Arts Card Resistance (3 turns) & decrease their Buster Card Resistance (3 turns) + Slightly charge all allies' NP gauge & grant them Overcharge Up by 1 stage on NP use (1 time, 3 turns) & increase their Extra Attack effectiveness (3 turns)"
+   "detail_en": "Deal heavy Special Attack damage to all [Demonic] enemies <Special Attack increases with Overcharge> & decrease their Arts Card Resistance (3 turns) & decrease their Buster Card Resistance (3 turns) + Slightly charge all allies' NP gauge & grant them Overcharge Up by 1 stage on NP use (1 time, 3 turns) & increase their Extra Attack effectiveness (3 turns)",
+   "guess": [
+    "name"
+   ],
+   "note": "超古代: super-ancient"
   },
   "4000101": {
    "detail_jp": "敵全体のQuick攻撃耐性をダウン(1ターン)＆Arts攻撃耐性をダウン(1ターン)＆Buster攻撃耐性をダウン(1ターン)＆強力な〔人・星の力を持つ敵〕特攻攻撃<オーバーチャージで特攻威力アップ> ＋ 味方全体の攻撃力を少しアップ(3ターン)＆NPを少し増やす＆〔人・星の力を持つ者または今を生きる人類〕のNPを少し増やす",
@@ -2094,7 +2183,7 @@
   "威力アップ〔七騎士クラス〕": "Strength Up [Seven Knight Classes]",
   "威力アップ〔中庸〕": "Strength Up [Balanced]",
   "威力アップ〔中立〕": "Strength Up [Neutral]",
-  "威力アップ〔今を生きる人類〕": "Strength Up [Humanity of the Present]",
+  "威力アップ〔今を生きる人類〕": "Strength Up [Modern Human]",
   "威力アップ〔混乱〕": "Strength Up [Confusion]",
   "威力アップ〔獣の力〕": "Strength Up [Power of the Beast]",
   "威力アップ〔精神異常〕": "Strength Up [Mental Debuff]",
@@ -2156,5 +2245,359 @@
   "対都市宝具": "Anti-City",
   "運命宝具（過去）": "Fate (Past)",
   "？？？": "???"
+ },
+ "ces": {
+  "9308870": {
+   "detail_jp": "[servantName 2800900](プリテンダー)装備時のみ、自身の宝具威力を30%アップ＆Extra Attackカード性能を100%アップ",
+   "detail_en": "Increase NP Strength by 30% & Extra Attack Card effectiveness by 100% for yourself only if [servantName 2800900] (Pretender) is equipped with this Craft Essence"
+  },
+  "9308970": {
+   "detail_jp": "[servantName 305700](ランサー)装備時のみ、自身の宝具威力を30%アップ＆「クリティカル攻撃時のダメージ前に毒状態(500ダメージ・5ターン)を付与する状態」を付与",
+   "detail_en": "Increase NP Strength by 30% & apply a state that \"inflicts Poison (500 damage, 5 turns) before damage from Critical attacks\" for yourself only if [servantName 305700] (Lancer) is equipped with this Craft Essence"
+  },
+  "9308980": {
+   "detail_jp": "[servantName 106200](セイバー)装備時のみ、自身がフィールドにいる間、味方全体に〔蛇・竜〕特攻状態を10%付与＆クリティカル威力を20%アップ",
+   "detail_en": "Apply 10% Special Attack [Serpent/Dragon] & increase Critical Strength by 20% for all allies only if [servantName 106200] (Saber) is equipped with this Craft Essence when she is on the field"
+  },
+  "9308990": {
+   "detail_jp": "[servantName 505800](キャスター)装備時のみ、自身の宝具威力を30%アップ＆即死付与成功率を100%アップ",
+   "detail_en": "Increase NP Strength by 30% & Death Chance Rate by 100% for yourself only if [servantName 505800] (Caster) is equipped with this Craft Essence"
+  },
+  "9309010": {
+   "detail_jp": "[servantName 2801000](プリテンダー)装備時のみ、自身の宝具威力を30%アップ＆「クリティカル攻撃時に〔罪の刻印〕状態を1つ消費して自身の攻撃力を10%アップ(3ターン)する状態」を付与",
+   "detail_en": "Increase NP Strength by 30% & apply a state that \"uses 1 [Mark of Sin] to increase ATK by 10% (3 turns) on Critical attacks\" for yourself only if [servantName 2801000] (Pretender) is equipped with this Craft Essence"
+  },
+  "9309030": {
+   "detail_jp": "[servantName 901900](ルーラー)装備時のみ、自身の宝具威力を30%アップ＆与HP回復量を100%アップ",
+   "detail_en": "Increase NP Strength by 30% & Healing Given by 100% for yourself only if [servantName 901900] (Ruler) is equipped with this Craft Essence"
+  },
+  "9309040": {
+   "detail_jp": "[servantName 305800](ランサー)装備時のみ、自身がフィールドにいる間、味方全体に〔悪〕特攻状態を15%付与＆〔魔性〕特攻状態を15%付与",
+   "detail_en": "Apply 15% Special Attack [Evil] & 15% Special Attack [Demonic] for all allies only if [servantName 305800] (Lancer) is equipped with this Craft Essence when he is on the field"
+  },
+  "9309050": {
+   "detail_jp": "[servantName 800100](シールダー、シールダー・パラディーン)装備時のみ、自身の攻撃力を30%アップ＆ガッツ状態を付与(1回・HP3000回復)",
+   "detail_en": "Increase ATK by 30% & apply Guts (1 time, restore 3000 HP) for yourself only if [servantName 800100] (Shielder, Shielder Paladin) is equipped with this Craft Essence",
+   "guess": [
+    "detail"
+   ],
+   "note": "シールダー・パラディーン as Shielder Paladin"
+  },
+  "9309060": {
+   "detail_jp": "[servantName 705100](バーサーカー)装備時のみ、自身の宝具威力を30%アップ＆〔秩序〕特性に対するクリティカル威力を30%アップ＆〔善〕特性に対するクリティカル威力を30%アップ",
+   "detail_en": "Increase NP Strength by 30% & Critical Strength against [Lawful] by 30% & Critical Strength against [Good] by 30% for yourself only if [servantName 705100] (Berserker) is equipped with this Craft Essence"
+  },
+  "9309100": {
+   "detail_jp": "[servantName 2801100](プリテンダー)装備時のみ、自身の宝具威力を30%アップ＆「通常攻撃時のダメージ前にクリティカル威力を10%アップ(3ターン)＆呪い状態を付与(200ダメージ・3ターン)【デメリット】する状態」を付与",
+   "detail_en": "Increase NP Strength by 30% & apply a state that \"increases Critical Strength by 10% (3 turns) & inflicts Curse (200 damage, 3 turns) [Demerit] before damage from normal attacks\" for yourself only if [servantName 2801100] (Pretender) is equipped with this Craft Essence"
+  },
+  "9309120": {
+   "detail_jp": "[servantName 305900](ランサー)装備時のみ、自身の宝具威力を30%アップ＆「ターン終了時に自身のHPを1000回復する状態<「痛飲する者」「神々の王」の効果対象となる>」を付与(3回)",
+   "detail_en": "Increase NP Strength by 30% & apply a state that \"restores 1000 HP at the end of the turn <affected by Heavy Drinker and King of the Gods>\" (3 times) for yourself only if [servantName 305900] (Lancer) is equipped with this Craft Essence"
+  },
+  "9310440": {
+   "detail_jp": "[servantName 4000100](アンビースト)装備時のみ、自身がフィールドにいる間、味方全体の〔人・星の力を持つ者または今を生きる人類〕の攻撃力を15%アップ＆NP獲得量を15%アップ",
+   "detail_en": "Increase ATK by 15% & NP Gain by 15% for all [Human or Star Attribute, or Modern Human] allies only if [servantName 4000100] (UnBeast) is equipped with this Craft Essence when she is on the field",
+   "guess": [
+    "detail"
+   ],
+   "note": "アンビースト as UnBeast (the class's name)"
+  },
+  "9310460": {
+   "detail_jp": "[servantName 106300](セイバー)装備時のみ、自身がフィールドにいる間、味方全体のBusterカード性能を10%アップ ＋ 自身に「ターゲット集中状態中の被ダメージ時にスターを5個獲得する状態」を付与",
+   "detail_en": "Increase Buster Card effectiveness by 10% for all allies + apply a state that \"gains 5 C. Stars when taking damage while under Target Focus\" for yourself only if [servantName 106300] (Saber) is equipped with this Craft Essence when she is on the field"
+  },
+  "9310470": {
+   "detail_jp": "[servantName 405800](ライダー)装備時のみ、自身がフィールドにいる間、味方全体のBusterカード性能を10%アップ ＋ 〔混沌〕特性の味方全体の宝具威力を15%アップ",
+   "detail_en": "Increase Buster Card effectiveness by 10% for all allies + increase NP Strength by 15% for all [Chaotic] allies only if [servantName 405800] (Rider) is equipped with this Craft Essence when she is on the field"
+  },
+  "9310480": {
+   "detail_jp": "[servantName 705200](バーサーカー)装備時のみ、自身がフィールドにいる間、味方全体のQuickカード性能を10%アップ＆〔秩序〕特攻状態を10%付与",
+   "detail_en": "Increase Quick Card effectiveness by 10% & apply 10% Special Attack [Lawful] for all allies only if [servantName 705200] (Berserker) is equipped with this Craft Essence when she is on the field"
+  },
+  "9310500": {
+   "detail_jp": "[servantName 205400](アーチャー)装備時のみ、自身がフィールドにいる間、味方全体のQuickカード性能を8%アップ＆Artsカード性能を8%アップ＆毎ターンNP3%獲得状態を付与",
+   "detail_en": "Increase Quick Card effectiveness by 8% & Arts Card effectiveness by 8% & NP Gauge by 3% each turn for all allies only if [servantName 205400] (Archer) is equipped with this Craft Essence when she is on the field"
+  },
+  "9310510": {
+   "detail_jp": "[servantName 306000](ランサー)装備時のみ、自身がフィールドにいる間、味方全体のNP獲得量を10%アップ ＋ 〔イリヤ〕特性の味方全体の宝具威力を15%アップ",
+   "detail_en": "Increase NP Gain by 10% for all allies + increase NP Strength by 15% for all [Illya] allies only if [servantName 306000] (Lancer) is equipped with this Craft Essence when she is on the field"
+  },
+  "9310520": {
+   "detail_jp": "[servantName 2301100](ムーンキャンサー)装備時のみ、自身の宝具威力を30%アップ＆〔月下〕状態の時、NP獲得量を30%アップ＆〔日輪〕状態の時、スター発生率を30%アップ",
+   "detail_en": "Increase NP Strength by 30% & NP Gain by 30% while in [Moonlight] & C. Star Drop Rate by 30% while in [Sunwheel] for yourself only if [servantName 2301100] (Moon Cancer) is equipped with this Craft Essence"
+  },
+  "9310530": {
+   "detail_jp": "[servantName 1001900](アルターエゴ)装備時のみ、自身がフィールドにいる間、味方全体のArtsカード性能を10%アップ＆〔精神異常〕特攻状態を10%付与",
+   "detail_en": "Increase Arts Card effectiveness by 10% & apply 10% Special Attack [Mental Debuff] for all allies only if [servantName 1001900] (Alter Ego) is equipped with this Craft Essence when she is on the field"
+  },
+  "9310930": {
+   "detail_jp": "[servantName 405700](ライダー)装備時のみ、自身がフィールドにいる間、味方全体のArtsカード性能を10%アップ ＋ 自身を除く味方全体の動物<猛獣・魔獣型のサーヴァント・ケモノ科のサーヴァント>(一部を除く)のNP獲得量を20%アップ",
+   "detail_en": "Increase Arts Card effectiveness by 10% for all allies + increase NP Gain by 20% for all [Animal] allies except yourself <Wild Beast or Demonic Beast type Servants, Beast Servants> (with some exceptions) only if [servantName 405700] (Rider) is equipped with this Craft Essence when he is on the field",
+   "guess": [
+    "detail"
+   ],
+   "note": "猛獣・魔獣型 as Wild Beast or Demonic Beast type"
+  },
+  "9310940": {
+   "detail_jp": "[servantName 605100](アサシン)装備時のみ、自身がフィールドにいる間、味方全体に〔人の力を持つ敵〕特攻状態を15%付与＆〔神性〕特攻状態を15%付与",
+   "detail_en": "Apply 15% Special Attack against enemies with [Human Attribute] & 15% Special Attack [Divine] for all allies only if [servantName 605100] (Assassin) is equipped with this Craft Essence when she is on the field"
+  },
+  "9310950": {
+   "detail_jp": "[servantName 306100](ランサー)装備時のみ、自身がフィールドにいる間、味方全体のQuickカード性能を10%アップ＆Busterカード性能を10%アップ",
+   "detail_en": "Increase Quick Card effectiveness by 10% & Buster Card effectiveness by 10% for all allies only if [servantName 306100] (Lancer) is equipped with this Craft Essence when he is on the field"
+  },
+  "9310960": {
+   "detail_jp": "[servantName 106400](セイバー)装備時のみ、自身がフィールドにいる間、味方全体の〔新選組〕のQuickカード性能を8%アップ＆Artsカード性能を8%アップ＆Busterカード性能を8%アップ＆クリティカル威力を5%アップ",
+   "detail_en": "Increase Quick Card effectiveness by 8% & Arts Card effectiveness by 8% & Buster Card effectiveness by 8% & Critical Strength by 5% for all [Shinsengumi] allies only if [servantName 106400] (Saber) is equipped with this Craft Essence when he is on the field"
+  },
+  "9310970": {
+   "detail_jp": "[servantName 1102100](アヴェンジャー)装備時のみ、自身の宝具威力を30%アップ ＋ 自身がやられた時に敵全体の防御力を10%ダウン(3ターン)",
+   "detail_en": "Increase NP Strength by 30% for yourself + decrease DEF by 10% (3 turns) for all enemies when you are defeated only if [servantName 1102100] (Avenger) is equipped with this Craft Essence"
+  },
+  "9311140": {
+   "detail_jp": "[servantName 306200](SSR・ランサー)装備時のみ、自身がフィールドにいる間、味方全体のBusterカード性能を10%アップ＆〔竜〕特攻状態を10%付与",
+   "detail_en": "Increase Buster Card effectiveness by 10% & apply 10% Special Attack [Dragon] for all allies only if [servantName 306200] (SSR, Lancer) is equipped with this Craft Essence when she is on the field"
+  },
+  "9311150": {
+   "detail_jp": "[servantName 1102200](アヴェンジャー)装備時のみ、自身がやられた時に自身を除く味方全体のNPを30%チャージする",
+   "detail_en": "Restore NP Gauge by 30% for all allies excluding yourself when you are defeated only if [servantName 1102200] (Avenger) is equipped with this Craft Essence"
+  },
+  "9311660": {
+   "detail_jp": "[servantName 2801200](プリテンダー)装備時のみ、自身がフィールドにいる間、味方全体に〔七騎士クラス〕特攻状態を15%付与",
+   "detail_en": "Apply 15% Special Attack [Seven Knight Classes] for all allies only if [servantName 2801200] (Pretender) is equipped with this Craft Essence when he is on the field"
+  },
+  "9311680": {
+   "detail_jp": "[servantName 106500](セイバー)装備時のみ、自身がフィールドにいる間、味方全体の攻撃力を10%アップ＆〔人類の脅威〕特攻状態を15%付与",
+   "detail_en": "Increase ATK by 10% & apply 15% Special Attack [Threat to Humanity] for all allies only if [servantName 106500] (Saber) is equipped with this Craft Essence when she is on the field"
+  },
+  "9311730": {
+   "detail_jp": "[servantName 505900](キャスター)装備時のみ、自身がフィールドにいる間、味方全体のNP獲得量を10%アップ＆〔悪〕特攻状態を15%付与",
+   "detail_en": "Increase NP Gain by 10% & apply 15% Special Attack [Evil] for all allies only if [servantName 505900] (Caster) is equipped with this Craft Essence when he is on the field"
+  },
+  "9311740": {
+   "detail_jp": "[servantName 1002000](アルターエゴ)装備時のみ、自身がフィールドにいる間、味方全体に「Quick攻撃時のダメージ前に自身のクリティカル威力を10%アップ(3ターン)する状態」を付与",
+   "detail_en": "Apply a state that \"increases own Critical Strength by 10% (3 turns) before damage from Quick attacks\" for all allies only if [servantName 1002000] (Alter Ego) is equipped with this Craft Essence when she is on the field"
+  },
+  "9311750": {
+   "detail_jp": "[servantName 605200](アサシン)装備時のみ、自身がやられた時に自身を除く先頭の味方単体の攻撃力を30%アップ(3ターン)",
+   "detail_en": "Increase ATK by 30% (3 turns) for the front-most single ally, excluding yourself, when you are defeated only if [servantName 605200] (Assassin) is equipped with this Craft Essence"
+  },
+  "9311770": {
+   "name_jp": "我に来たれ、貴き君よ",
+   "name_en": "Come to Me, Noble Lord",
+   "detail_jp": "[servantName 106600](セイバー)装備時のみ、自身がフィールドにいる間、味方全体のBusterカード性能を10%アップ＆〔やけど〕特攻状態を10%付与",
+   "detail_en": "Increase Buster Card effectiveness by 10% & apply 10% Special Attack [Burn] for all allies only if [servantName 106600] (Saber) is equipped with this Craft Essence when he is on the field",
+   "guess": [
+    "name"
+   ],
+   "note": "貴き君: noble lord, or noble one"
+  },
+  "9311780": {
+   "name_jp": "アンブロシア結晶",
+   "name_en": "Ambrosia Crystal",
+   "detail_jp": "[servantName 306400](ランサー)装備時のみ、自身の宝具威力を30%アップ ＋ 自身がフィールドにいる間、味方全体に「ガッツ発動時に自身のNPを10%増やす状態」を付与",
+   "detail_en": "Increase NP Strength by 30% for yourself + apply a state that \"increases own NP Gauge by 10% when Guts is activated\" for all allies only if [servantName 306400] (Lancer) is equipped with this Craft Essence when she is on the field"
+  },
+  "9311800": {
+   "name_jp": "白紙の経典（奇の章）",
+   "name_en": "Blank Scripture (Chapter of Wonders)",
+   "detail_jp": "プレラーティ(キャスター)装備時のみ、自身がフィールドにいる間、味方全体のArtsカード性能を10%アップ ＋ 〔混沌〕特性の味方全体の宝具威力を10%アップ ＋ 〔悪〕特性の味方全体の宝具威力を10%アップ",
+   "detail_en": "Increase Arts Card effectiveness by 10% for all allies + increase NP Strength by 10% for all [Chaotic] allies + increase NP Strength by 10% for all [Evil] allies only if [servantName 505600] (Caster) is equipped with this Craft Essence when he is on the field",
+   "guess": [
+    "name"
+   ],
+   "note": "奇の章: chapter of wonders, or of the strange"
+  },
+  "9311810": {
+   "name_jp": "死因に非ず",
+   "name_en": "Not the Cause of Death",
+   "detail_jp": "[servantName 1102000](アヴェンジャー)装備時のみ、自身がフィールドにいる間、味方全体のBusterカード性能を10%アップ＆〔中立〕特攻状態を10%付与",
+   "detail_en": "Increase Buster Card effectiveness by 10% & apply 10% Special Attack [Neutral] for all allies only if [servantName 1102000] (Avenger) is equipped with this Craft Essence when he is on the field"
+  },
+  "9311820": {
+   "name_jp": "月とラブリュス",
+   "name_en": "The Moon and the Labrys",
+   "detail_jp": "[servantName 405600](ライダー)装備時のみ、自身がフィールドにいる間、味方全体のBusterカード性能を10%アップ ＋ 味方全体の〔女性〕のクリティカル威力を20%アップ",
+   "detail_en": "Increase Buster Card effectiveness by 10% for all allies + increase Critical Strength by 20% for all [Female] allies only if [servantName 405600] (Rider) is equipped with this Craft Essence when she is on the field"
+  },
+  "9311830": {
+   "name_jp": "貴方への祈り",
+   "name_en": "A Prayer for You",
+   "detail_jp": "[servantName 205500](アーチャー)装備時のみ、自身がフィールドにいる間、味方全体のArtsカード性能を10%アップ＆毎ターンNP3%獲得状態を付与",
+   "detail_en": "Increase Arts Card effectiveness by 10% & NP Gauge by 3% each turn for all allies only if [servantName 205500] (Archer) is equipped with this Craft Essence when she is on the field"
+  },
+  "9311840": {
+   "name_jp": "愛しき代償",
+   "name_en": "A Dear Price",
+   "detail_jp": "[servantName 1002200](アルターエゴ)装備時のみ、自身がフィールドにいる間、味方全体のArtsカード性能を10%アップ＆〔即死耐性ダウン〕特攻状態を10%付与",
+   "detail_en": "Increase Arts Card effectiveness by 10% & apply 10% Special Attack [Death Resistance Down] for all allies only if [servantName 1002200] (Alter Ego) is equipped with this Craft Essence when he is on the field",
+   "guess": [
+    "name"
+   ],
+   "note": "愛しき代償: beloved price, or a dear sacrifice"
+  },
+  "9311850": {
+   "name_jp": "光の園の思い出",
+   "name_en": "Memories of the Garden of Light",
+   "detail_jp": "[servantName 106700](セイバー)装備時のみ、自身がフィールドにいる間、味方全体の攻撃力を10%アップ＆クリティカル威力を15%アップ",
+   "detail_en": "Increase ATK by 10% & Critical Strength by 15% for all allies only if [servantName 106700] (Saber) is equipped with this Craft Essence when she is on the field"
+  },
+  "9311860": {
+   "name_jp": "闇の園の思い出",
+   "name_en": "Memories of the Garden of Darkness",
+   "detail_jp": "[servantName 306300](ランサー)装備時のみ、自身がフィールドにいる間、味方全体の攻撃力を10%アップ＆〔霊体(死霊またはサーヴァント)〕特攻状態を10%付与",
+   "detail_en": "Increase ATK by 10% & apply 10% Special Attack [Spirit Form (Undead or Servant)] for all allies only if [servantName 306300] (Lancer) is equipped with this Craft Essence when she is on the field"
+  },
+  "9311880": {
+   "name_jp": "鷹の巣の落日",
+   "name_en": "Sunset over the Eagle's Nest",
+   "detail_jp": "[servantName 605300](アサシン)装備時のみ、自身の宝具威力を30%アップ＆「Extra攻撃時に敵単体の即死耐性を30%ダウン(3ターン)する状態」を付与＆「クリティカル攻撃時に敵単体の即死耐性を30%ダウン(3ターン)する状態」を付与",
+   "detail_en": "Increase NP Strength by 30% & apply a state that \"decreases Death Resist by 30% (3 turns) for a single enemy on Extra attacks\" & apply a state that \"decreases Death Resist by 30% (3 turns) for a single enemy on Critical attacks\" for yourself only if [servantName 605300] (Assassin) is equipped with this Craft Essence",
+   "guess": [
+    "name"
+   ],
+   "note": "鷹の巣 (hawk's nest) as Eagle's Nest, Alamut's byname"
+  },
+  "9311900": {
+   "name_jp": "リリン＆リリスｓグッズセット",
+   "name_en": "Lilin & Liliths Goods Set",
+   "detail_jp": "[servantName 405900](ライダー)装備時のみ、自身の宝具威力を30%アップ＆〔魅了〕状態に対するクリティカル威力を30%アップ＆〔混乱〕状態に対するクリティカル威力を30%アップ",
+   "detail_en": "Increase NP Strength by 30% & Critical Strength against [Charm] by 30% & Critical Strength against [Confusion] by 30% for yourself only if [servantName 405900] (Rider) is equipped with this Craft Essence",
+   "guess": [
+    "name"
+   ],
+   "note": "リリスｓ: read as a plural, Liliths"
+  },
+  "9311910": {
+   "name_jp": "ドラゴンロッド　サマーヴァイパーＥＸ",
+   "name_en": "Dragon Rod Summer Viper EX",
+   "detail_jp": "[servantName 506000](キャスター)装備時のみ、自身がフィールドにいる間、味方全体のArtsカード性能を10%アップ＆〔毒〕特攻状態を10%付与",
+   "detail_en": "Increase Arts Card effectiveness by 10% & apply 10% Special Attack [Poison] for all allies only if [servantName 506000] (Caster) is equipped with this Craft Essence when she is on the field"
+  },
+  "9311920": {
+   "name_jp": "南海の花の衣装",
+   "name_en": "Flower of the South Seas Outfit",
+   "detail_jp": "[servantName 2801300](プリテンダー)装備時のみ、自身の宝具威力を30%アップ ＋ 自身の登場時にスターを20個獲得(1回)",
+   "detail_en": "Increase NP Strength by 30% + gain 20 C. Stars when entering the battle (1 time) for yourself only if [servantName 2801300] (Pretender) is equipped with this Craft Essence",
+   "guess": [
+    "name"
+   ],
+   "note": "南海の花の衣装: outfit of the South Seas' flower"
+  },
+  "9311930": {
+   "name_jp": "レディ・ロングアームの探偵事務所",
+   "name_en": "Lady Longarm's Detective Agency",
+   "detail_jp": "[servantName 2301200](ムーンキャンサー)装備時のみ、自身の宝具威力を30%アップ＆〔悪〕に対するクリティカル威力を30%アップ＆〔善〕に対するクリティカル威力を30%アップ",
+   "detail_en": "Increase NP Strength by 30% & Critical Strength against [Evil] by 30% & Critical Strength against [Good] by 30% for yourself only if [servantName 2301200] (Moon Cancer) is equipped with this Craft Essence"
+  },
+  "9311940": {
+   "name_jp": "ミス・トールフットの美術館",
+   "name_en": "Miss Tallfoot's Art Museum",
+   "detail_jp": "[servantName 1102300](アヴェンジャー)装備時のみ、自身の宝具威力を30%アップ＆Extra Attackカード性能を100%アップ",
+   "detail_en": "Increase NP Strength by 30% & Extra Attack Card effectiveness by 100% for yourself only if [servantName 1102300] (Avenger) is equipped with this Craft Essence",
+   "guess": [
+    "name"
+   ],
+   "note": "トールフット as Tallfoot"
+  },
+  "9311950": {
+   "name_jp": "地獄コンパクト",
+   "name_en": "Hell Compact",
+   "detail_jp": "[servantName 205600](アーチャー)装備時のみ、自身がフィールドにいる間、味方全体に〔悪〕特攻状態を15%付与＆〔人の力を持つ敵〕特攻状態を15%付与",
+   "detail_en": "Apply 15% Special Attack [Evil] & 15% Special Attack against enemies with [Human Attribute] for all allies only if [servantName 205600] (Archer) is equipped with this Craft Essence when she is on the field",
+   "guess": [
+    "name"
+   ],
+   "note": "コンパクト: a compact mirror"
+  },
+  "9311960": {
+   "name_jp": "くらくら堪能セット",
+   "name_en": "Dizzy Delight Set",
+   "detail_jp": "[servantName 705300](バーサーカー)装備時のみ、自身がフィールドにいる間、味方全体に〔悪〕特攻状態を15%付与＆〔死霊〕特攻状態を15%付与",
+   "detail_en": "Apply 15% Special Attack [Evil] & 15% Special Attack [Undead] for all allies only if [servantName 705300] (Berserker) is equipped with this Craft Essence when she is on the field",
+   "guess": [
+    "name"
+   ],
+   "note": "くらくら堪能セット: a set to enjoy being dizzy (with drink)"
+  },
+  "9312570": {
+   "name_jp": "ミッシングウィング",
+   "name_en": "Missing Wing",
+   "detail_jp": "[servantName 705400](バーサーカー)装備時のみ、自身がフィールドにいる間、味方全体のArtsカード性能を8%アップ＆Busterカード性能を8%アップ＆宝具威力を10%アップ",
+   "detail_en": "Increase Arts Card effectiveness by 8% & Buster Card effectiveness by 8% & NP Strength by 10% for all allies only if [servantName 705400] (Berserker) is equipped with this Craft Essence when she is on the field"
+  },
+  "9312620": {
+   "name_jp": "桃狐半月国傾剣",
+   "name_en": "Peach Fox Half-Moon Nation-Toppling Sword",
+   "detail_jp": "[servantName 406000](ライダー)装備時のみ、自身がフィールドにいる間、味方全体の宝具威力を10%アップ＆〔魅了〕状態特攻状態を20%付与",
+   "detail_en": "Increase NP Strength by 10% & apply 20% Special Attack [Charm] for all allies only if [servantName 406000] (Rider) is equipped with this Craft Essence when she is on the field",
+   "guess": [
+    "name"
+   ],
+   "note": "桃狐半月国傾剣: 国傾 as in 傾国, a beauty who topples nations"
+  },
+  "9312640": {
+   "name_jp": "放課後邪馬台国",
+   "name_en": "After-School Yamatai",
+   "detail_jp": "[servantName 2801400](プリテンダー)装備時のみ、自身がフィールドにいる間、味方全体のArtsカード性能を8%アップ＆Busterカード性能を8%アップ＆クリティカル威力を10%アップ",
+   "detail_en": "Increase Arts Card effectiveness by 8% & Buster Card effectiveness by 8% & Critical Strength by 10% for all allies only if [servantName 2801400] (Pretender) is equipped with this Craft Essence when they are on the field",
+   "guess": [
+    "name"
+   ],
+   "note": "放課後邪馬台国: Yamatai after school"
+  },
+  "9312650": {
+   "name_jp": "利休＆駒姫ストラップ",
+   "name_en": "Rikyu & Komahime Strap",
+   "detail_jp": "[servantName 2501700](フォーリナー)装備時のみ、自身がフィールドにいる間、味方全体のBusterカード性能を10%アップ＆〔人の力を持つ敵〕特攻状態を10%付与",
+   "detail_en": "Increase Buster Card effectiveness by 10% & apply 10% Special Attack against enemies with [Human Attribute] for all allies only if [servantName 2501700] (Foreigner) is equipped with this Craft Essence when she is on the field"
+  },
+  "9312660": {
+   "name_jp": "平蜘蛛くん",
+   "name_en": "Hiragumo-kun",
+   "detail_jp": "[servantName 705500](バーサーカー)装備時のみ、自身の宝具威力を30%アップ ＋ 自身がやられた時にスターを20個獲得",
+   "detail_en": "Increase NP Strength by 30% for yourself + gain 20 C. Stars when you are defeated only if [servantName 705500] (Berserker) is equipped with this Craft Essence",
+   "guess": [
+    "name"
+   ],
+   "note": "平蜘蛛くん: the Hiragumo tea kettle with -kun kept"
+  },
+  "9312670": {
+   "name_jp": "ツイン・ヤタガラス",
+   "name_en": "Twin Yatagarasu",
+   "detail_jp": "[servantName 406100](ライダー)装備時のみ、自身がフィールドにいる間、味方全体のQuickカード性能を10%アップ＆〔天の力を持つ敵〕特攻状態を10%付与",
+   "detail_en": "Increase Quick Card effectiveness by 10% & apply 10% Special Attack against enemies with the [Heaven] attribute for all allies only if [servantName 406100] (Rider) is equipped with this Craft Essence when she is on the field"
+  }
+ },
+ "guesses": {
+  "buffs": {
+   "Quickアップ〔夏の承認欲求〕": "承認欲求: craving for attention (approval)",
+   "冥界の花園": "",
+   "死の渇き": "",
+   "湖水の夢": "",
+   "灰桜": "灰桜: ash-grey cherry blossom",
+   "納刀体勢": "",
+   "絶対豪運宝石圏準備": "",
+   "過去改竄": "",
+   "被効果時発動": "",
+   "反抗禁止": "",
+   "呪い滲出": "",
+   "電蝕": "electrical corrosion",
+   "威力アップ〔電蝕〕": "electrical corrosion",
+   "威力アップ〔非超巨大〕": "",
+   "威力アップ〔中庸〕": "中庸: the middle way (Balanced)",
+   "威力アップ〔獣の力〕": "",
+   "巨人の庇護": "",
+   "まんぷくゲージ上限アップ": "まんぷく: full stomach"
+  },
+  "npTypes": {
+   "対人青春宝具": "",
+   "対波宝具": "",
+   "対樹宝具": "",
+   "運命宝具（過去）": "",
+   "対罪宝具": "罪: crime, or sin (Anti-Sin)",
+   "対神敵宝具": ""
+  }
  }
 }

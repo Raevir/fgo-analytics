@@ -2,6 +2,7 @@
 // the sync from Atlas's structured data): read into the browser once, when the "Effective against"
 // filter is first used. ~1,100 rows, in pages of 1,000.
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { loadTranslations, translated, type Machine } from "../i18n/translations";
 import type { Trait } from "./traits";
 
 export type EffectSource = "np" | "skill" | "passive" | "append" | "bond_ce";
@@ -108,14 +109,21 @@ export interface BondCeInfo {
   face_thumbhash: string | null;
   portrait_path: string | null;
   portrait_thumbhash: string | null;
+  /** Its English fields that are machine translations (i18n/translations.ts). */
+  machine?: Machine;
 }
 
+/** A servant's bond CE, with the machine English where Atlas has none (i18n/translations.ts). */
 export async function loadServantBondCe(supabase: SupabaseClient, servantId: number): Promise<BondCeInfo | null> {
-  const { data, error } = await supabase
-    .from("fgo_servants")
-    .select("fgo_ces(id, collection_no, name_jp, name_en, detail_jp, detail_en, face_path, face_thumbhash, portrait_path, portrait_thumbhash)")
-    .eq("id", servantId)
-    .maybeSingle();
+  const [{ data, error }, translations] = await Promise.all([
+    supabase
+      .from("fgo_servants")
+      .select("fgo_ces(id, collection_no, name_jp, name_en, detail_jp, detail_en, face_path, face_thumbhash, portrait_path, portrait_thumbhash)")
+      .eq("id", servantId)
+      .maybeSingle(),
+    loadTranslations(),
+  ]);
   if (error) fail(error);
-  return (data as unknown as { fgo_ces: BondCeInfo | null } | null)?.fgo_ces ?? null;
+  const ce = (data as unknown as { fgo_ces: BondCeInfo | null } | null)?.fgo_ces ?? null;
+  return ce && translated(ce, translations.ces[ce.id], translations);
 }
