@@ -5,6 +5,7 @@ import { effectText } from "../api/servant";
 import { textWithNumbers, type Placement, type SkillValue } from "../api/skillValues";
 import { changedFields, TEXT_FIELDS, type TextFields, type TextKind } from "../api/textEdits";
 import placements from "../data/skillTextPlacement.json";
+import type { Machine } from "../i18n/translations";
 
 /**
  * Where each effect's number goes in a skill's or Noble Phantasm's text, written by hand for those
@@ -23,6 +24,8 @@ export interface TextItem {
   detail_en: string | null;
   effect_values: SkillValue[];
   original?: TextFields;
+  /** Its English fields that are machine translations (i18n/translations.ts). */
+  machine?: Machine;
 }
 
 /** Saving my corrections to names and texts, from anywhere in the sheet. */
@@ -39,7 +42,8 @@ export const OpenFormsContext = createContext<Set<() => void> | null>(null);
 export function atlasTexts(kind: TextKind, item: TextItem): { en: string | null; jp: string | null } {
   const atlas = item.original ?? item;
   const placement = PLACEMENTS[kind === "np" ? `np/${item.id}` : String(item.id)];
-  const en = textWithNumbers(atlas.detail_en, item.effect_values, placement?.en);
+  // A machine translation keeps the Japanese text's parts, so the Japanese placement fits it too.
+  const en = textWithNumbers(atlas.detail_en, item.effect_values, placement?.en ?? (item.machine?.detail ? placement?.jp : undefined));
   const jp = textWithNumbers(atlas.detail_jp, item.effect_values, placement?.jp);
   return { en: effectText(en?.text ?? atlas.detail_en), jp: effectText(jp?.text ?? atlas.detail_jp) };
 }

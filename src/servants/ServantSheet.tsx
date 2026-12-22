@@ -9,13 +9,14 @@ import {
   type NoblePhantasm, type ServantDetail, type Skill, type SkillLevels, type SkillSlot,
 } from "../api/servant";
 import { amountText, notesText, triggeredText, type SkillValue } from "../api/skillValues";
-import { applyTextEdits, saveTextEdit, TEXT_FIELDS, textEditKey, type TextEdit } from "../api/textEdits";
+import { applyTextEdits, saveTextEdit, TEXT_FIELDS, textEditKey, type TextEdit, type TextFields } from "../api/textEdits";
 import { BottomSheet, Dialog, EditButton, Switch, ThumbHashImage } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
 import { NumberField, Stepper } from "../ui/Stepper";
 import { BondGems } from "../ui/BondCrystal";
 import { PortraitViewer } from "../ui/PortraitViewer";
 import { JpName, L, useLang } from "../i18n/lang";
+import type { Machine } from "../i18n/translations";
 import { pointsForNext, totalPoints } from "./bond";
 import { MAX_BOND } from "../bond/check";
 import { classInfo } from "./classes";
@@ -227,7 +228,12 @@ export function ServantSheet({ collectionNo, account, host, phone, owned, onOwne
   const shown = useMemo(() => (load.status === "ready" ? applyTextEdits(load.servant, textEdits) : null), [load, textEdits]);
   const title = shown ? displayName(shown, lang) : `Servant #${collectionNo}`;
   // Both names in the title bar, the chosen language's first, with furigana over the Japanese one.
-  const english = shown?.name_en ? <span key="en" className="font-semibold text-white">{shown.name_en}</span> : null;
+  const english = shown?.name_en ? (
+    <span key="en" className="flex items-baseline gap-2 font-semibold text-white">
+      {shown.name_en}
+      {shown.machine?.name && !(shown.originalNames && shown.originalNames.name_en !== shown.name_en) && <MachineBadge />}
+    </span>
+  ) : null;
   const japanese = shown && <JpName key="jp" text={shown.name_jp} parts={shown.name_furigana} className="font-medium text-gray-100" />;
   const heading = shown && (
     <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xl leading-snug sm:text-2xl min-[120rem]:text-3xl">
@@ -722,6 +728,19 @@ const EditedBadge = () => (
   <span className="rounded bg-sky-400/15 px-1.5 text-xs sm:text-sm text-sky-200">Edited</span>
 );
 
+/** Machine-translated English (i18n/translations.ts), beside the Edited one. */
+const MachineBadge = () => (
+  <span className="rounded bg-violet-400/15 px-1.5 text-xs font-normal sm:text-sm text-violet-200">MT</span>
+);
+
+/** Whether a skill or Noble Phantasm shows machine English: in English, in a field I haven't corrected. */
+function showsMachine(item: { machine?: Machine; original?: TextFields; name_en: string | null; detail_en: string | null }, lang: string): boolean {
+  const m = item.machine;
+  if (!m || lang !== "en") return false;
+  const kept = (field: "name_en" | "detail_en") => !item.original || item.original[field] === item[field];
+  return !!((m.name && kept("name_en")) || (m.detail && kept("detail_en")) || m.type);
+}
+
 function SkillView({ skill, art, badge, subtitle, level, levelPicker }: {
   skill: Skill;
   art: (path: string) => string;
@@ -733,6 +752,7 @@ function SkillView({ skill, art, badge, subtitle, level, levelPicker }: {
   levelPicker?: ReactNode;
 }) {
   const { editMode } = useContext(SheetModeContext);
+  const { lang } = useLang();
   const [editing, setEditing] = useState(false);
   // Leaving edit mode closes a correction left open.
   useEffect(() => { if (!editMode) setEditing(false); }, [editMode]);
@@ -748,6 +768,7 @@ function SkillView({ skill, art, badge, subtitle, level, levelPicker }: {
           <span className="font-medium text-white"><L en={skill.name_en} jp={skill.name_jp} /></span>
           {badge}
           {skill.original && <EditedBadge />}
+          {showsMachine(skill, lang) && <MachineBadge />}
           {cd && <span className="text-xs sm:text-sm text-gray-500">{cd}</span>}
           {!editMode && level && <span className="ml-auto self-center">{level}</span>}
         </p>
@@ -891,6 +912,7 @@ function NpView({ np, upgrade, numbered }: { np: NoblePhantasm; upgrade: number;
         {target && <span className="text-xs sm:text-sm text-gray-400">{target}</span>}
         {upgrade > 0 && <span className="rounded bg-amber-400/15 px-1.5 text-xs sm:text-sm text-amber-200">{numbered ? `Upgrade ${upgrade}` : "Upgraded"}</span>}
         {np.original && <EditedBadge />}
+        {showsMachine(np, lang) && <MachineBadge />}
       </p>
       {editing ? (
         <EditForm kind="np" item={np} onDone={() => setEditing(false)} />

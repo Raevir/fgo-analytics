@@ -3,6 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { OwnedServant } from "./catalog";
 import type { SkillValue } from "./skillValues";
 import type { TextFields } from "./textEdits";
+import { loadTranslations, translated, type Machine, type Translations } from "../i18n/translations";
 
 export interface Skill {
   id: number;
@@ -19,6 +20,8 @@ export interface Skill {
   effect_values: SkillValue[];
   /** Atlas's text, when I've corrected it (applyTextEdits). */
   original?: TextFields;
+  /** Its English fields that are machine translations (i18n/translations.ts). */
+  machine?: Machine;
 }
 
 /** One version of a skill slot: a slot can have several, its rank-ups (higher priority = later). */
@@ -54,6 +57,8 @@ export interface NoblePhantasm {
   effect_values: SkillValue[];
   /** Atlas's text, when I've corrected it (applyTextEdits). */
   original?: TextFields;
+  /** Its English fields that are machine translations (i18n/translations.ts). */
+  machine?: Machine;
 }
 
 /** A Noble Phantasm as shown: the newest version of its upgrade chain, and which upgrade it is. */
@@ -106,6 +111,8 @@ export interface ServantDetail {
   collection_no: number;
   name_jp: string;
   name_en: string | null;
+  /** Its English name is a machine translation (i18n/translations.ts). */
+  machine?: Machine;
   /** The Japanese name split for furigana per kanji: [text, reading?] covering it; null without kanji, or until synced. */
   name_furigana: [string, string?][] | null;
   class_name: string;
@@ -166,7 +173,7 @@ async function loadServantData(supabase: SupabaseClient, collectionNo: number): 
   if (error) fail(error);
   if (!servant) return null;
 
-  const [skills, nps, traits, reading] = await Promise.all([
+  const [skills, nps, traits, reading, translations] = await Promise.all([
     supabase
       .from("fgo_servant_skills")
       .select("kind, slot, priority, cond_ascension, cond_quest_id, fgo_skills(id, name_jp, name_en, ruby, detail_jp, detail_en, cooldown, icon_path, icon_thumbhash, effect_values)")
@@ -183,6 +190,7 @@ async function loadServantData(supabase: SupabaseClient, collectionNo: number): 
     // On its own, so the sheet shows the name without furigana rather than failing where the
     // column isn't there yet (migration 20261212140000_fgo_servant_name_furigana.sql).
     supabase.from("fgo_servants").select("name_furigana").eq("id", servant.id).maybeSingle(),
+    loadTranslations(),
   ]);
   if (skills.error) fail(skills.error);
   if (nps.error) fail(nps.error);
@@ -190,7 +198,7 @@ async function loadServantData(supabase: SupabaseClient, collectionNo: number): 
 
   const skillRows = skills.data as unknown as SkillRow[];
   const traitRows = traits.data as unknown as { fgo_traits: { id: number; name_en: string } }[];
-  return {
+  return withTranslations({
     ...servant,
     name_furigana: reading.error ? null : (reading.data as { name_furigana: [string, string?][] | null } | null)?.name_furigana ?? null,
     active: groupSlots(skillRows, "active"),
@@ -198,6 +206,19 @@ async function loadServantData(supabase: SupabaseClient, collectionNo: number): 
     passive: skillRows.filter(r => r.kind === "passive").sort((a, b) => a.slot - b.slot).map(r => r.fgo_skills),
     noblePhantasms: nps.data,
     traits: traitRows.map(t => ({ id: t.fgo_traits.id, name: t.fgo_traits.name_en })).sort((a, b) => a.name.localeCompare(b.name)),
+  }, translations);
+}
+
+/** The servant with the machine English where Atlas has none (i18n/translations.ts). */
+function withTranslations(servant: ServantDetail, t: Translations): ServantDetail {
+  const skill = <S extends Skill>(s: S): S => translated(s, t.skills[s.id], t);
+  const slots = (list: SkillSlot[]) => list.map(slot => ({ ...slot, versions: slot.versions.map(skill) }));
+  return {
+    ...translated(servant, t.servants[servant.id], t),
+    active: slots(servant.active),
+    append: slots(servant.append),
+    passive: servant.passive.map(skill),
+    noblePhantasms: servant.noblePhantasms.map(np => translated(np, t.nps[np.id], t)),
   };
 }
 

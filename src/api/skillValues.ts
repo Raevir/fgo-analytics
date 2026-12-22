@@ -153,7 +153,7 @@ export function skillText(values: SkillValue[]): string {
 // - otherwise the text stays as it is, with the numbers shown apart.
 
 /** ＋ ＆ + & between parts, or a new line. Kept, so the text is put back together as it was. */
-const PART_SEPARATOR = /(\s*[＋＆&+]\s*|\n+)/;
+export const PART_SEPARATOR = /(\s*[＋＆&+]\s*|\n+)/;
 /** A bracket with a duration or count: "(3ターン)", "(1回・3ターン)", "(3 turns)". */
 const DURATION = /[(（][^()（）]*(?:ターン|回|turns?|times?)[^()（）]*[)）]/g;
 /** Atlas's value placeholder in some texts (append skills): "性能を{{1:Value:m}}%アップする". */

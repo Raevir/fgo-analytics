@@ -1,6 +1,7 @@
 // The game data and my progress (rae-hub: supabase/migrations/*_fgo.sql), read through the hub's
 // Supabase client.
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { loadTranslations, translated, type Machine } from "../i18n/translations";
 
 export const ART_BUCKET = "fgo-art";
 
@@ -10,6 +11,8 @@ export interface ServantSummary {
   collection_no: number;
   name_jp: string;
   name_en: string | null;
+  /** Its English name is a machine translation (i18n/translations.ts). */
+  machine?: Machine;
   class_name: string;
   rarity: number;
   /** Its cost in a party (0 until synced with costs). */
@@ -60,13 +63,17 @@ async function readAll<T>(page: Page<T>): Promise<T[]> {
   }
 }
 
-/** Every servant, in the game's order. */
-export function listServants(supabase: SupabaseClient): Promise<ServantSummary[]> {
-  return readAll((from, to) => supabase
-    .from("fgo_servants")
-    .select("id, collection_no, name_jp, name_en, class_name, rarity, cost, face_path, face_thumbhash, portrait_path, portrait_thumbhash, na_released, bond_growth")
-    .order("collection_no")
-    .range(from, to));
+/** Every servant, in the game's order; a machine English name where Atlas has none (i18n/translations.ts). */
+export async function listServants(supabase: SupabaseClient): Promise<ServantSummary[]> {
+  const [servants, translations] = await Promise.all([
+    readAll<ServantSummary>((from, to) => supabase
+      .from("fgo_servants")
+      .select("id, collection_no, name_jp, name_en, class_name, rarity, cost, face_path, face_thumbhash, portrait_path, portrait_thumbhash, na_released, bond_growth")
+      .order("collection_no")
+      .range(from, to)),
+    loadTranslations(),
+  ]);
+  return servants.map(s => translated(s, translations.servants[s.id], translations));
 }
 
 /** The servants I own (row-level security returns only mine). */
