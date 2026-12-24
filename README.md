@@ -142,9 +142,11 @@ files (about 11 MB compressed, 110 MB on disk) and the whole game tables (about 
 
 The Updates page shows the sync's status: when the last full sync ran, Atlas's JP and NA data
 against the versions synced, Atlas's newest servant, the numbers it lists that aren't stored yet and the stored Japan-only ones
-out on NA now (`src/updates/SyncStatus.tsx`). Its **Sync** runs the sync for the numbers in its field
-(a tap on a number puts it in) in the hub's GitLab CI, without the PC (rae-hub's README, "FGO's sync
-from the app"; `scripts/sync-run.mjs`). A change's old English, where there was only the machine
+out on NA now (`src/updates/SyncStatus.tsx`). In the desktop app, each column's **Sync** runs the sync on this PC for the
+servants picked (a tap on a number puts it in), then the machine English for what it brought with
+the Claude installed here (`scripts/translate.mjs`), committed here; **Push** sends it (rae-hub's
+README, "FGO's sync from the desktop app"; `scripts/sync-run.mjs`). `npm run translate [dry-run]`
+does the translation step alone. A change's old English, where there was only the machine
 translation, is shown as that (marked MT), beside the official one.
 
 ### Every week by itself
@@ -177,7 +179,9 @@ In order, once Atlas has the update (the weekly task above does step 1 by itself
 4. **Texts' furigana**, after new skills, Noble Phantasms or bond CEs: `npm run furigana-texts`,
    then check the words its report (`.cache/furigana-texts-report.html`) puts first. A fix goes
    into `src/data/furigana.json`, as a whole word.
-5. **Machine English** for what's Japan-only: `npm run untranslated` lists it
+5. **Machine English** for what's Japan-only (a sync from the desktop app does this, and steps 4 and 8's
+   commit, by itself; Push sends it): `npm run translate` makes it with the Claude installed on this
+   PC, checked as the tests check it. By hand: `npm run untranslated` lists it
    (`.cache/translate/todo.json`, with NA's official pairs beside it in `pairs.json`). Ask Claude
    Code to translate what it lists into `src/data/translations.json`, the way the file already
    is: NA's official wording; each text's parts (`＋`, `＆`) and duration brackets kept, so the

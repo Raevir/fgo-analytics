@@ -136,7 +136,7 @@ export function UpdatesPage({ account, host, updates, onUpdatesChange, servants,
   // setEdit only uses onTextEditsChange.
   }), [supabase, user.id, host, onTextEditsChange]);
 
-  const status = <SyncStatus supabase={supabase} servants={servants} faceUrl={faceUrl} onSynced={onSynced} />;
+  const status = <SyncStatus supabase={supabase} servants={servants} faceUrl={faceUrl} onSynced={onSynced} desktop={host.desktop} />;
   if (!updates.length) {
     return (
       <div className="space-y-6 pt-4 pb-8">

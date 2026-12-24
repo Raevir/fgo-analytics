@@ -15,7 +15,9 @@
     "furigana-report": "node --env-file-if-exists=../../.env --env-file-if-exists=.env scripts/furigana-report.mjs",
     "furigana-texts": "node --env-file-if-exists=../../.env --env-file-if-exists=.env scripts/furigana-texts.mjs",
     "untranslated": "node --env-file-if-exists=../../.env --env-file-if-exists=.env scripts/untranslated.mjs",
-    "guesses": "node scripts/guesses.mjs"
+    "guesses": "node scripts/guesses.mjs",
+    "translate": "node --env-file-if-exists=../../.env --env-file-if-exists=.env scripts/translate.mjs",
+    "sync-run": "node --env-file-if-exists=../../.env --env-file-if-exists=.env scripts/sync-run.mjs"
   },
   "peerDependencies": {
     "@reavir/module-contract": "*",

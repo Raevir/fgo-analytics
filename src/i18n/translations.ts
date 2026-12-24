@@ -8,6 +8,7 @@
 // What's a guess (wordplay, a name with no official English to follow) says so in the file, with
 // what to check: `npm run guesses` lists it (scripts/guesses.mjs).
 import type { SkillValue } from "../api/skillValues";
+import type { TranslationEntry } from "./translationChecks";
 
 /** Which of a row's English fields are machine translations. */
 export interface Machine {
@@ -16,16 +17,8 @@ export interface Machine {
   type?: boolean;
 }
 
-interface Entry {
-  name_jp?: string;
-  name_en?: string;
-  detail_jp?: string;
-  detail_en?: string;
-  /** Its fields that are guesses, to check; taken out once checked. */
-  guess?: ("name" | "detail")[];
-  /** What to check about the guess. */
-  note?: string;
-}
+/** An entry: the Japanese it was made from, its English, and what's a guess (translationChecks.ts). */
+type Entry = TranslationEntry;
 
 export interface Translations {
   skills: Record<string, Entry>;

@@ -5,18 +5,21 @@
 // stored yet, NA's stored Japan-only ones out on NA now (their official English comes with a sync of
 // them). Each column picks its servants in the shared multi-pick select (those first; a tap on one of
 // the numbers puts it in too) and syncs them; Japan's with none picked syncs everything Atlas changed.
-// The sync runs in GitLab CI (api/syncStatus.ts, startSync); the last run's state is under the
+// The sync runs on this PC, in the desktop app only (`host.desktop`: src-tauri/src/fgo.rs, then
+// scripts/sync-run.mjs), and translates what it brought with the Claude installed there, committed,
+// not pushed; Push sends it. Elsewhere the card only shows. The last run's state is under the
 // columns, asked again every few seconds while it runs, and the servants and updates are read again
 // when it's done. Atlas is asked when the page opens; Check asks again. Laid out as Pulls' Characters
 // fold (modules/pulls/src/units/CatalogStatus.tsx): the buttons first, where they stay.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { DesktopServices } from "@reavir/module-contract";
 import { CustomSelect, FIELD_HEADING, PLAIN_BUTTON, PRIMARY_BUTTON, ThumbHashImage, type SelectOption } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
 import type { BasicServant } from "../api/atlas";
 import type { ServantSummary } from "../api/catalog";
 import {
-  atlasNow, isRunning, latestRun, loadSyncState, startSync,
+  atlasNow, isRunning, latestRun, loadSyncState,
   type AtlasNow, type Region, type SyncRun, type SyncState,
 } from "../api/syncStatus";
 import { useLang } from "../i18n/lang";
@@ -39,7 +42,12 @@ interface SyncStatusProps {
   faceUrl: (path: string) => string;
   /** A sync started here is done: the servants and the updates are read again. */
   onSynced: () => void;
+  /** The desktop app's commands (`host.desktop`); none elsewhere, where the card only shows. */
+  desktop?: DesktopServices;
 }
+
+/** Started on this PC: the run records itself (scripts/sync-run.mjs) a moment later. */
+const STARTED_GRACE_MS = 60_000;
 
 type Atlas = { status: "asking" } | { status: "ready"; now: AtlasNow } | { status: "error"; message: string };
 
@@ -51,7 +59,7 @@ interface Shown {
   thumbhash: string | null;
 }
 
-export function SyncStatus({ supabase, servants, faceUrl, onSynced }: SyncStatusProps) {
+export function SyncStatus({ supabase, servants, faceUrl, onSynced, desktop }: SyncStatusProps) {
   const { lang } = useLang();
   const [state, setState] = useState<SyncState[] | null>(null);
   const [atlas, setAtlas] = useState<Atlas>({ status: "asking" });
@@ -75,33 +83,71 @@ export function SyncStatus({ supabase, servants, faceUrl, onSynced }: SyncStatus
   const running = isRunning(run);
   const synced = useRef(onSynced);
   synced.current = onSynced;
+  // FGO's commits not pushed yet (the sync's translations), and pushing them.
+  const [unpushed, setUnpushed] = useState(0);
+  const [pushing, setPushing] = useState(false);
+  const [pushed, setPushed] = useState<string | null>(null);
+  const refreshUnpushed = useCallback(() => {
+    desktop?.invoke<number>("fgo_unpushed").then(setUnpushed, () => setUnpushed(0));
+  }, [desktop]);
+  useEffect(refreshUnpushed, [refreshUnpushed]);
+  // A run started here, until it has recorded itself: when, for telling it from the one before.
+  const startedAt = useRef<number | null>(null);
   useEffect(() => {
     if (!running) return;
     const timer = setInterval(() => {
       latestRun(supabase).then(next => {
+        const since = startedAt.current;
+        // Not recorded yet: the one before is still the latest.
+        if (since !== null && (!next || new Date(next.created_at).getTime() < since - 5000)) {
+          if (Date.now() - since > STARTED_GRACE_MS) {
+            startedAt.current = null;
+            setRun(next);
+            setStartError("The sync didn't start: see modules/fgo/.cache/sync-run.log");
+          }
+          return;
+        }
+        startedAt.current = null;
         setRun(next);
         if (isRunning(next)) return;
         if (next?.status === "done") synced.current();
         check(true);
+        refreshUnpushed();
       }, () => {});
     }, POLL_MS);
     return () => clearInterval(timer);
-  }, [running, supabase, check]);
+  }, [running, supabase, check, refreshUnpushed]);
 
-  /** Starts a sync of these servants (none: everything Atlas changed); false if it couldn't be. */
+  /** Starts a sync of these servants (none: everything Atlas changed) on this PC; false if it couldn't be. */
   const start = async (numbers: number[]) => {
-    if (running || starting) return false;
+    if (!desktop || running || starting) return false;
     setStarting(true);
     setStartError(null);
     let started = false;
     try {
-      setRun(await startSync(supabase, numbers));
+      await desktop.invoke("fgo_sync", { numbers });
+      startedAt.current = Date.now();
+      // Shown as queued until the run records itself.
+      setRun({ id: -1, numbers: numbers.length ? numbers : null, status: "queued", summary: null, pipeline_url: null, created_at: new Date().toISOString(), started_at: null, finished_at: null });
       started = true;
     } catch (error) {
       setStartError(error instanceof Error ? error.message : String(error));
     }
     setStarting(false);
     return started;
+  };
+
+  const push = async () => {
+    if (!desktop || pushing) return;
+    setPushing(true);
+    setPushed(null);
+    try {
+      setPushed(await desktop.invoke<string>("fgo_push"));
+    } catch (error) {
+      setPushed(`Couldn't push: ${error instanceof Error ? error.message : String(error)}`);
+    }
+    setPushing(false);
+    refreshUnpushed();
   };
 
   const stored = useMemo(() => new Map(servants.map(s => [s.collection_no, s])), [servants]);
@@ -202,7 +248,7 @@ export function SyncStatus({ supabase, servants, faceUrl, onSynced }: SyncStatus
           options={jpOptions}
           emptySyncs
           busy={running || starting}
-          onSync={start}
+          onSync={desktop ? start : undefined}
         />
         <Column
           title="NA"
@@ -214,7 +260,7 @@ export function SyncStatus({ supabase, servants, faceUrl, onSynced }: SyncStatus
           suggested={nowOnNa.map(s => s.collectionNo)}
           options={naOptions}
           busy={running || starting}
-          onSync={start}
+          onSync={desktop ? start : undefined}
         />
       </div>
 
@@ -223,6 +269,19 @@ export function SyncStatus({ supabase, servants, faceUrl, onSynced }: SyncStatus
         <span className={`shrink-0 ${FIELD_HEADING}`}>Last run</span>
         <RunLine run={run} error={startError} starting={starting} />
       </div>
+      {/* The desktop app: the sync's translations, committed on this PC, pushed from here. */}
+      {desktop && (unpushed > 0 || pushed) && (
+        <div className="flex min-w-0 items-center gap-3">
+          <p className="min-w-0 flex-1 truncate text-sm text-gray-300 sm:text-base">
+            {pushing ? "Pushing…" : unpushed > 0 ? `${unpushed} commit${unpushed === 1 ? "" : "s"} of FGO not pushed` : pushed}
+          </p>
+          {unpushed > 0 && (
+            <button type="button" onClick={() => void push()} disabled={pushing || running} className={`${PLAIN_BUTTON} ring-1 ring-white/10 disabled:opacity-40`}>
+              Push
+            </button>
+          )}
+        </div>
+      )}
     </section>
   );
 }
@@ -258,12 +317,13 @@ function Column({ title, data, atlasNewest, mineLabel, mineNewest, suggestedLabe
   options: SelectOption<number>[];
   emptySyncs?: boolean;
   busy: boolean;
-  onSync: (numbers: number[]) => Promise<boolean>;
+  /** Syncs the servants picked; none: the column only shows (outside the desktop app). */
+  onSync?: (numbers: number[]) => Promise<boolean>;
 }) {
   const [picked, setPicked] = useState<number[]>([]);
   const toggle = (n: number) => setPicked(list => (list.includes(n) ? list.filter(x => x !== n) : [...list, n]));
   const sync = async () => {
-    if (await onSync([...picked].sort((a, b) => a - b))) setPicked([]);
+    if (onSync && await onSync([...picked].sort((a, b) => a - b))) setPicked([]);
   };
   return (
     <section aria-label={title} className={`grid min-w-0 content-start gap-y-2 rounded-lg bg-black/20 p-3 @3xl:row-span-6 @3xl:grid-rows-subgrid 2xl:p-4`}>
@@ -277,6 +337,7 @@ function Column({ title, data, atlasNewest, mineLabel, mineNewest, suggestedLabe
           {suggested.length === 0 ? <span className="text-sm text-gray-400 sm:text-base">–</span> : (
             <div className="flex min-w-0 flex-wrap gap-1.5">
               {suggested.slice(0, SUGGESTED_SHOWN).map(n => {
+                if (!onSync) return <Chip key={n} tone="new">No. {n}</Chip>;
                 const on = picked.includes(n);
                 return (
                   <button
@@ -295,7 +356,7 @@ function Column({ title, data, atlasNewest, mineLabel, mineNewest, suggestedLabe
           )}
         </Row>
       </dl>
-      <div className="flex min-w-0 items-start gap-2 pt-1">
+      {onSync && <div className="flex min-w-0 items-start gap-2 pt-1">
         <CustomSelect<number>
           multiple
           label={`${title}: servants to sync`}
@@ -308,7 +369,7 @@ function Column({ title, data, atlasNewest, mineLabel, mineNewest, suggestedLabe
         <button type="button" onClick={() => void sync()} disabled={busy || (!emptySyncs && !picked.length)} className={PRIMARY_BUTTON}>
           Sync
         </button>
-      </div>
+      </div>}
     </section>
   );
 }
@@ -337,7 +398,7 @@ function RunLine({ run, error, starting }: { run: SyncRun | null; error: string 
   return (
     <div className="flex min-w-0 flex-1 items-center gap-3">
       <p className={`${line} ${run.status === "failed" ? "text-rose-300" : "text-gray-100"}`} title={run.summary ?? undefined}>
-        {when} · {which}{last && !isRunning(run) ? ` · ${last}` : ""}
+        {when} · {which}{last ? ` · ${last}` : ""}
       </p>
       {run.pipeline_url && (
         <a href={run.pipeline_url} target="_blank" rel="noreferrer" className="shrink-0 text-sm text-sky-300 hover:underline sm:text-base">Log</a>

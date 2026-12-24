@@ -1,47 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { PART_SEPARATOR } from "../api/skillValues";
 import data from "../data/translations.json";
+import { entryProblems, JAPANESE } from "./translationChecks";
 import { translated, translateValues, type Translations } from "./translations";
 
 const t = data as Translations;
-const JAPANESE = /[\u3040-\u30ff\u3400-\u9fff]/;
-const parts = (text: string) => Math.ceil(text.split(PART_SEPARATOR).length / 2);
-/** Brackets with a duration or count, where the numbers go: "(3ターン)", "(1回)", "(3 turns)" (not 回復, recovery). */
-const durations = (text: string) => (text.match(/[(（][^()（）]*[)）]/g) ?? []).filter(b => /ターン|\d回|turns?|times?/.test(b)).length;
 
 describe("the machine translations (src/data/translations.json)", () => {
-  const texts = [...Object.entries(t.skills), ...Object.entries(t.nps).map(([id, e]) => [`np/${id}`, e] as const)];
-
-  it("keep each text's parts, so its numbers go in as in the Japanese", () => {
-    const off = texts.filter(([, e]) => e.detail_jp && e.detail_en && parts(e.detail_jp) !== parts(e.detail_en)).map(([id]) => id);
+  // The rules each one keeps (translationChecks.ts), the sync's translation step's too.
+  const kinds = ["skills", "nps", "servants", "ces"] as const;
+  it("keep their Japanese's parts, durations and servants, in English, with fitting guess marks", () => {
+    const off = kinds.flatMap(kind => Object.entries(t[kind]).flatMap(([id, e]) => entryProblems(kind, e).map(p => `${kind} ${id}: ${p}`)));
     expect(off).toEqual([]);
   });
 
-  it("keep the brackets with durations and counts", () => {
-    const off = texts.filter(([, e]) => e.detail_jp && e.detail_en && durations(e.detail_jp) !== durations(e.detail_en)).map(([id]) => id);
-    expect(off).toEqual([]);
-  });
-
-  it("are English, each with the Japanese it was made from", () => {
-    const all = [...texts, ...Object.entries(t.servants), ...Object.entries(t.ces)];
-    const bad = all.filter(([, e]) =>
-      (e.name_en !== undefined && (!e.name_jp || JAPANESE.test(e.name_en))) ||
-      (e.detail_en !== undefined && (!e.detail_jp || JAPANESE.test(e.detail_en))));
-    expect(bad.map(([id]) => id)).toEqual([]);
+  it("have English buff names and Noble Phantasm types, their guesses among them", () => {
     expect(Object.entries({ ...t.buffs, ...t.npTypes }).filter(([, en]) => JAPANESE.test(en))).toEqual([]);
-  });
-
-  it("keep a CE text's servant, which the sheet fills in", () => {
-    const servants = (text: string): string[] => text.match(/\[servantName \d+\]/g) ?? [];
-    const off = Object.entries(t.ces).filter(([, e]) => e.detail_jp && e.detail_en &&
-      !servants(e.detail_jp).every(s => servants(e.detail_en!).includes(s)));
-    expect(off.map(([id]) => id)).toEqual([]);
-  });
-
-  it("mark as guesses only what they translate", () => {
-    const entries = [...Object.entries(t.skills), ...Object.entries(t.nps), ...Object.entries(t.servants), ...Object.entries(t.ces)];
-    const off = entries.filter(([, e]) => e.guess?.some(field => !e[`${field}_en`]) || (e.note !== undefined && !e.guess?.length));
-    expect(off.map(([id]) => id)).toEqual([]);
     expect(Object.keys(t.guesses.buffs).filter(jp => !t.buffs[jp])).toEqual([]);
     expect(Object.keys(t.guesses.npTypes).filter(jp => !t.npTypes[jp])).toEqual([]);
   });

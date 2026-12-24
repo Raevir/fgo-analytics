@@ -60,7 +60,7 @@ export function atlasNow(again = false): Promise<AtlasNow> {
 
 // ---- Runs started from here ------------------------------------------------------------------------
 
-/** A sync started from the Updates page (fgo_sync_runs; supabase/functions/fgo-sync starts it in GitLab CI). */
+/** A sync run on this PC from the Updates page (fgo_sync_runs, written by scripts/sync-run.mjs). */
 export interface SyncRun {
   id: number;
   /** The servants' numbers; null: everything Atlas changed since the last full sync. */
@@ -68,6 +68,7 @@ export interface SyncRun {
   status: "queued" | "running" | "done" | "failed";
   /** The sync's summary, or the end of its output where it failed. */
   summary: string | null;
+  /** Unused since the sync runs on this PC (it was GitLab's pipeline). */
   pipeline_url: string | null;
   created_at: string;
   started_at: string | null;
@@ -86,13 +87,3 @@ export async function latestRun(supabase: SupabaseClient): Promise<SyncRun | nul
   return data as SyncRun | null;
 }
 
-/** Starts a sync of these servants (none: everything new); the run as recorded. Throws the function's reason. */
-export async function startSync(supabase: SupabaseClient, numbers: number[]): Promise<SyncRun> {
-  const { data, error } = await supabase.functions.invoke<SyncRun>("fgo-sync", { body: { numbers } });
-  if (error) {
-    // The function's own words where it gave some (a run already going, a number too many).
-    const said = await (error as { context?: Response }).context?.json?.().catch(() => null) as { error?: string } | null;
-    throw new Error(said?.error ?? error.message);
-  }
-  return data!;
-}
