@@ -105,7 +105,9 @@ hub's Supabase project, so the app never calls Atlas itself:
 - each Japanese name's reading (Atlas's `ruby`), split over its kanji for furigana with the
   dictionaries of the [EDRDG](https://www.edrdg.org) (JMdict, JMnedict and KANJIDIC2, under
   [their licence](https://www.edrdg.org/edrdg/licence.html), CC BY-SA 4.0), as split by
-  [JmdictFurigana](https://github.com/Doublevil/JmdictFurigana); downloaded once into `.cache/dict/`.
+  [JmdictFurigana](https://github.com/Doublevil/JmdictFurigana); downloaded once into `.cache/dict/`
+  (about 120 MB), and only for a name that's new or changed: a stored one keeps its furigana (`all`
+  works every name out again).
 
 Set-up, once: copy `.env.example` to `.env` and fill in the project's **secret** key (it writes the
 game data, which signed-in users can only read); the project's URL comes from the hub's `.env`.
@@ -132,6 +134,18 @@ never touched by a sync.
 It's polite to Atlas: one request at a time with a pause, responses kept in `.cache/<region>-<Atlas
 data version>/` (re-runs fetch nothing new; older versions are deleted after a sync), and
 the bulk export files when many servants are needed. Images already stored are skipped. Running it twice changes nothing.
+
+What a run downloads (December 2026): `only=` one servant about 0.3 MB from Atlas and about 20 kB from
+the database (only that servant's rows, and up to two other owners of each skill that changed, to
+tell a shared skill), plus its images if it's new (1 to 1.5 MB). Above 40 servants, Atlas's bulk
+files (about 11 MB compressed, 110 MB on disk) and the whole game tables (about 5 MB).
+
+The Updates page shows the sync's status: when the last full sync ran, Atlas's JP and NA data
+against the versions synced, Atlas's newest servant, the numbers it lists that aren't stored yet and the stored Japan-only ones
+out on NA now (`src/updates/SyncStatus.tsx`). Its **Sync** runs the sync for the numbers in its field
+(a tap on a number puts it in) in the hub's GitLab CI, without the PC (rae-hub's README, "FGO's sync
+from the app"; `scripts/sync-run.mjs`). A change's old English, where there was only the machine
+translation, is shown as that (marked MT), beside the official one.
 
 ### Every week by itself
 

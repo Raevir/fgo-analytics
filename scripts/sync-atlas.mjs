@@ -25,11 +25,12 @@
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
 import { thumbHashFromRgba } from "@reavir/thumbhash/node";
+import { ATLAS_API } from "../src/api/atlas.ts";
 import { branchSkillIds, mapCe, mapEffects, mapServant, playable, traitName, triggeredSkillIds } from "./atlas.mjs";
 import { compare, describe, KEYS, OF_SERVANT, otherData, reviewable, sketch } from "./changes.mjs";
-import { dictionaryFiles, loadDictionaries, nameFurigana } from "./furigana.mjs";
+import { dictionaryFiles, loadDictionaries, NAME_FURIGANA_FIXES, nameFurigana, parseNotation } from "./furigana.mjs";
 
-const API = "https://api.atlasacademy.io";
+const API = ATLAS_API;
 const USER_AGENT = "rae-hub-sync (personal FGO tracker)";
 const BUCKET = "fgo-art";
 /** Above this many servants, the bulk export files are fewer and smaller requests than one each. */
@@ -122,6 +123,19 @@ async function storedImages(supabase, folder) {
     data.forEach(file => names.add(`${folder}/${file.name}`));
     if (data.length < 1000) return names;
   }
+}
+
+/** Which of `paths` the bucket has, each looked up by its name in its folder: for a few images. */
+async function storedOf(paths) {
+  const have = new Set();
+  for (const path of paths) {
+    const cut = path.lastIndexOf("/");
+    const name = path.slice(cut + 1);
+    const { data, error } = await supabase.storage.from(BUCKET).list(path.slice(0, cut), { search: name, limit: 100 });
+    if (error) throw error;
+    if (data.some(file => file.name === name)) have.add(path);
+  }
+  return have;
 }
 
 /** Each servant's folder, a few at a time: hundreds at once exhaust Storage's connections (429). */
@@ -360,13 +374,29 @@ for (const basic of targets) {
 const byId = rows => [...new Map(rows.map(row => [row.id, row])).values()];
 const servants = mapped.map(m => m.servant);
 
-// Furigana per kanji for the names (furigana.mjs; the dictionaries are downloaded once, into .cache/dict/).
+// Furigana per kanji for the names (furigana.mjs). The dictionaries (about 120 MB, downloaded once into
+// .cache/dict/) only for a name that needs them: a name stored as it is now keeps its furigana (but
+// with `all`, which works each one out again), and one with my correction (NAME_FURIGANA_FIXES) has it.
 const withKanji = servants.filter(s => s.ruby);
-const dict = withKanji.length ? loadDictionaries(await dictionaryFiles(new URL("dict/", cacheRoot), url => politeFetch(url, "image")), withKanji.map(s => s.name_jp)) : null;
+const storedNames = withKanji.length && !args.all
+  ? new Map((await check(await supabase.from("fgo_servants").select("id, name_jp, ruby, name_furigana").in("id", withKanji.map(s => s.id)))).map(r => [r.id, r]))
+  : new Map();
+const keptFurigana = servant => {
+  const row = storedNames.get(servant.id);
+  return row?.name_furigana && row.name_jp === servant.name_jp && row.ruby === servant.ruby ? row.name_furigana : null;
+};
+/** My correction, where it's still the name (nameFurigana uses it then, without the dictionaries). */
+const fixFits = servant => {
+  const fix = NAME_FURIGANA_FIXES[servant.collection_no];
+  return !!fix && parseNotation(fix).map(p => p[0]).join("") === servant.name_jp;
+};
+const needDict = withKanji.filter(s => !keptFurigana(s) && !fixFits(s));
+const dict = needDict.length ? loadDictionaries(await dictionaryFiles(new URL("dict/", cacheRoot), url => politeFetch(url, "image")), needDict.map(s => s.name_jp)) : null;
 const toReview = [];
 for (const servant of servants) {
-  const split = servant.ruby ? nameFurigana(servant, dict) : null;
-  servant.name_furigana = split?.parts ?? null;
+  const kept = servant.ruby ? keptFurigana(servant) : null;
+  const split = servant.ruby && !kept ? nameFurigana(servant, dict) : null;
+  servant.name_furigana = kept ?? split?.parts ?? null;
   if (split?.review.length) toReview.push(`#${servant.collection_no} ${servant.name_jp}`);
 }
 if (toReview.length) console.log(`\nFurigana to review (npm run furigana-report): ${toReview.join(", ")}`);
@@ -406,8 +436,48 @@ async function readAll(table, keys) {
     if (page.length < 1000) return rows;
   }
 }
+/** A table's rows whose `column` is one of `ids`, in groups (the ids go in the address, kept short). */
+async function readWhere(table, keys, column, ids) {
+  const rows = [];
+  const list = [...new Set(ids)];
+  for (let i = 0; i < list.length; i += 150) {
+    for (let from = 0; ; from += 1000) {
+      let query = supabase.from(table).select("*").in(column, list.slice(i, i + 150));
+      for (const k of keys) query = query.order(k);
+      const page = await check(await query.range(from, from + 999));
+      rows.push(...page);
+      if (page.length < 1000) break;
+    }
+  }
+  return rows;
+}
+
+// What's stored to compare with (compare() needs at least the rows of the servants looked at): for a
+// few servants (as `only=`), only theirs, their skills and CEs, and for each skill that changed two of
+// the servants that have it (whether it's one servant's or shared, for the Updates page: an append
+// skill is every servant's, thousands of links). For many, whole tables (4.7 MB of JSON in December
+// 2026), fewer requests than so many ids.
+const few = servants.length <= BULK_FROM;
 const stored = {};
-for (const [name, table] of Object.entries(TABLES)) stored[name] = await readAll(table, KEYS[name]);
+if (few) {
+  const servantIds = next.servants.map(row => row.id);
+  const where = (name, column, ids) => readWhere(TABLES[name], KEYS[name], column, ids);
+  stored.ces = await where("ces", "id", next.ces.map(row => row.id));
+  stored.servants = await where("servants", "id", servantIds);
+  stored.skills = await where("skills", "id", next.skills.map(row => row.id));
+  stored.servantSkills = await where("servantSkills", "servant_id", servantIds);
+  for (const name of ["noblePhantasms", "servantTraits", "effects"]) stored[name] = await where(name, "servant_id", servantIds);
+  // Other servants' links: only read to see who has a skill (rows of servants not looked at are
+  // neither written nor deleted).
+  const mine = new Set(servantIds);
+  for (const { id } of compare(stored, next).write.skills) {
+    const others = await check(await supabase.from(TABLES.servantSkills).select("servant_id, kind, skill_id, slot")
+      .eq("skill_id", id).not("servant_id", "in", `(${servantIds.join(",")})`).order("servant_id").limit(2));
+    stored.servantSkills.push(...others.filter(row => !mine.has(row.servant_id)));
+  }
+} else {
+  for (const [name, table] of Object.entries(TABLES)) stored[name] = await readAll(table, KEYS[name]);
+}
 
 preserveStoredThumbhashes(next, stored);
 
@@ -435,11 +505,14 @@ if (!dryRun && !args["skip-images"]) {
   const uploadable = unique(withImages);
   const missingHashes = hashNeeded(next, unique(mapped));
   const { default: sharp } = await import("sharp");
-  const have = args["refresh-images"] ? new Set() : new Set([
-    ...await storedImages(supabase, "skills"),
-    ...await storedImages(supabase, "ces"),
-    ...await storedServantImages(withImages.map(m => m.servant)),
-  ]);
+  const have = args["refresh-images"] ? new Set()
+    // A few servants: each of their images looked up by name, not the whole skills and CEs folders.
+    : few ? await storedOf(uploadable.map(image => image.path))
+    : new Set([
+      ...await storedImages(supabase, "skills"),
+      ...await storedImages(supabase, "ces"),
+      ...await storedServantImages(withImages.map(m => m.servant)),
+    ]);
   const uploadNeeded = new Set(uploadable.filter(image => !have.has(image.path)).map(image => image.path));
   const toProcess = unique(mapped).filter(image => uploadNeeded.has(image.path) || missingHashes.has(image.path));
   console.log(`\nImages: ${uploadable.length - uploadNeeded.size} stored already, ${uploadNeeded.size} to upload, ${missingHashes.size} ThumbHashes to create.`);
@@ -488,7 +561,7 @@ function summary() {
   const shared = changes.filter(c => c.servant_id === null);
   if (shared.length) lines.push("Shared by several servants", ...shared.map(c => `    ${describe(c)}`));
   const added = changes.filter(c => c.kind === "servant" && c.what === "new").length;
-  const total = `${added} new servant${added === 1 ? "" : "s"}, ${touched.size - added} changed, ${jpList.length - touched.size} the same.`;
+  const total = `${added} new servant${added === 1 ? "" : "s"}, ${touched.size - added} changed, ${servants.length - touched.size} the same${servants.length < jpList.length ? ` (of ${servants.length} looked at)` : ""}.`;
   return [...lines, "", total].join("\n");
 }
 const writes = Object.values(diff.write).concat(Object.values(diff.remove)).reduce((n, rows) => n + rows.length, 0);

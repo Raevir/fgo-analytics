@@ -313,10 +313,8 @@ export function mapEffects(jp, bondCe, namedTraits) {
   return [...unique.values()];
 }
 
-/** Servants that can be summoned (the game's list), from `basic_servant` exports. */
-export function playable(basicServants) {
-  return basicServants.filter(s => s.collectionNo > 0 && (s.type === "normal" || s.type === "heroine"));
-}
+/** Servants that can be summoned (the game's list): the app's rule too (src/api/atlas.ts). */
+export { playable } from "../src/api/atlas.ts";
 
 // ---- Skill values ------------------------------------------------------------------------------
 //

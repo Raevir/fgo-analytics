@@ -728,8 +728,8 @@ const EditedBadge = () => (
   <span className="rounded bg-sky-400/15 px-1.5 text-xs sm:text-sm text-sky-200">Edited</span>
 );
 
-/** Machine-translated English (i18n/translations.ts), beside the Edited one. */
-const MachineBadge = () => (
+/** Machine-translated English (i18n/translations.ts), beside the Edited one; the Updates page's too. */
+export const MachineBadge = () => (
   <span className="rounded bg-violet-400/15 px-1.5 text-xs font-normal sm:text-sm text-violet-200">MT</span>
 );
 

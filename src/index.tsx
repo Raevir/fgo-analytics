@@ -71,10 +71,12 @@ function route(path: string): { page: Page; sheet: number | null } {
 
 const PAGE_PATH: Record<Page, string> = { servants: "/m/fgo", bond: "/m/fgo/bond", party: "/m/fgo/party", updates: "/m/fgo/updates" };
 
-/** `updates`: how many to look over; null leaves their tab out. */
-function PageTabs({ page, onGo, updates }: { page: Page; onGo: (page: Page) => void; updates: number | null }) {
-  const tabs: TabItem<Page>[] = [{ key: "servants", label: "Servants" }, { key: "bond", label: "Bond CEs" }, { key: "party", label: "Party" }];
-  if (updates !== null) tabs.push({ key: "updates", label: updates ? `Updates · ${updates}` : "Updates" });
+/** `updates`: how many to look over. Their tab is always there: the sync's status is on it. */
+function PageTabs({ page, onGo, updates }: { page: Page; onGo: (page: Page) => void; updates: number }) {
+  const tabs: TabItem<Page>[] = [
+    { key: "servants", label: "Servants" }, { key: "bond", label: "Bond CEs" }, { key: "party", label: "Party" },
+    { key: "updates", label: updates ? `Updates · ${updates}` : "Updates" },
+  ];
   return <Tabs label="FGO" items={tabs} value={page} onChange={onGo} />;
 }
 
@@ -180,6 +182,17 @@ function FgoScreen({ account, host, path }: ModuleProps) {
     return () => { active = false; };
   }, [account, host]);
 
+  /** After a sync started on the Updates page: the servants and what to look over, read again. */
+  const reloadAfterSync = useCallback(() => {
+    Promise.all([listServants(account.supabase), loadUpdates(account.supabase)])
+      .then(([servants, updates]) => {
+        setUpdates(updates);
+        setState(s => (s.status === "ready" ? { ...s, servants } : s));
+        host.toast("The sync is done", "success");
+      })
+      .catch(error => host.toast(`Couldn't read the servants again: ${error.message}`, "error"));
+  }, [account, host]);
+
   const changeOptions = useCallback((next: ListOptions) => {
     setOptions(next);
     saveOptions(next);
@@ -253,14 +266,14 @@ function FgoScreen({ account, host, path }: ModuleProps) {
       {/* Desktop: the pages as tabs, below the filters' strip and its chevron. Phones: in the bar at the bottom. */}
       {state.status === "ready" && state.servants.length > 0 && !phone && (
         <div className="pt-12">
-          <PageTabs page={page} onGo={goTo} updates={page === "updates" || updates.length > 0 ? updates.length : null} />
+          <PageTabs page={page} onGo={goTo} updates={updates.length} />
         </div>
       )}
       {phone && (
         <PhoneNav
           page={page}
           onGo={goTo}
-          updates={page === "updates" || updates.length > 0 ? updates.length : null}
+          updates={updates.length}
           filters={filterCount(options)}
           onFilters={() => setFiltersOpen(true)}
         />
@@ -305,6 +318,7 @@ function FgoScreen({ account, host, path }: ModuleProps) {
           onTextEditsChange={setTextEdits}
           faceUrl={faceUrl}
           onSelect={select}
+          onSynced={reloadAfterSync}
         />
       )}
 

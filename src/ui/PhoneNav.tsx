@@ -5,8 +5,8 @@ import type { Page } from "../index";
 interface PhoneNavProps {
   page: Page;
   onGo: (page: Page) => void;
-  /** How many game updates to look over; null leaves their page out. */
-  updates: number | null;
+  /** How many game updates to look over (the page is always there: the sync's status is on it). */
+  updates: number;
   /** How many filters are set. */
   filters: number;
   onFilters: () => void;
@@ -30,7 +30,7 @@ export function PhoneNav({ page, onGo, updates, filters, onFilters }: PhoneNavPr
         to("servants", "Servants"),
         to("bond", "Bond CEs"),
         to("party", "Party"),
-        ...(updates !== null ? [to("updates", "Updates", updates)] : []),
+        to("updates", "Updates", updates),
         { label: "Filters", icon: <FilterNavIcon />, badge: filters, onClick: onFilters },
       ]}
     />

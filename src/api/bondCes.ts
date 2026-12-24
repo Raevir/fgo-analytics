@@ -3,6 +3,7 @@ import { track } from "@reavir/ui";
 import { thumbHashOf } from "@reavir/thumbhash";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { findPortraitFocus } from "../bond/findFace";
+import { ATLAS_API } from "./atlas";
 
 /** Every group must match; a group needs all, or any one, of its traits. */
 export interface ConditionGroup {
@@ -160,7 +161,7 @@ async function thumbHashForUrl(url: string): Promise<string | null> {
 /** Looks a CE up by its number on Atlas Academy's API (it allows calls from any page). */
 export async function lookUpCe(collectionNo: number): Promise<AtlasCe | null> {
   // Counted for the hub's loading line, like the Supabase requests.
-  const response = await track(fetch(`https://api.atlasacademy.io/nice/JP/equip/${collectionNo}?lang=en`));
+  const response = await track(fetch(`${ATLAS_API}/nice/JP/equip/${collectionNo}?lang=en`));
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Atlas Academy answered ${response.status}`);
   const ce = await response.json() as {

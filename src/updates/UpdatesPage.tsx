@@ -1,7 +1,7 @@
-// What the last syncs changed (/m/fgo/updates), servant by servant: each text before and now, side by side,
+// What the last syncs changed (/m/fgo/updates), under the sync's status (SyncStatus.tsx), servant by servant: each text before and now, side by side,
 // what differs marked. Keep the new one, or the old one or my own wording: those are saved as my
 // corrections (fgo_text_edits), which a sync never overwrites. Looked over, a change is no longer listed.
-import { useMemo, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { useEffect, useMemo, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import type { Account, HostServices } from "@reavir/module-contract";
 import { ThumbHashImage } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
@@ -10,9 +10,12 @@ import { valueText } from "../api/skillValues";
 import { saveTextEdit, TEXT_FIELDS, textEditKey, withEdit, type TextEdit, type TextFields, type TextKind } from "../api/textEdits";
 import { markReviewed, unmarkReviewed, type Update, type Version } from "../api/updates";
 import { useLang } from "../i18n/lang";
+import { loadTranslations, translated, type Machine, type Translations } from "../i18n/translations";
 import { displayName } from "../servants/filter";
+import { MachineBadge } from "../servants/ServantSheet";
 import { atlasTexts, EditForm, FIELD_LABEL, TextEditingContext, type TextItem } from "../servants/textForm";
 import { diffTexts, type Part } from "./diff";
+import { SyncStatus } from "./SyncStatus";
 
 const NO_FIELDS: TextFields = { name_jp: null, name_en: null, detail_jp: null, detail_en: null };
 type Field = (typeof TEXT_FIELDS)[number];
@@ -27,6 +30,8 @@ interface UpdatesPageProps {
   onTextEditsChange: Dispatch<SetStateAction<Map<string, TextEdit>>>;
   faceUrl: (path: string) => string;
   onSelect: (servant: ServantSummary) => void;
+  /** A sync started on the page is done: the servants and updates are read again. */
+  onSynced: () => void;
 }
 
 const itemOf = (u: Update, v: Version): TextItem => ({
@@ -39,18 +44,35 @@ const itemOf = (u: Update, v: Version): TextItem => ({
 });
 
 /** A version's texts as the app shows them: with the numbers in them. */
-function shownTexts(u: Update, v: Version): TextFields {
-  const item = itemOf(u, v);
+/** Where each kind's machine translations are (i18n/translations.ts). */
+const TRANSLATED = { servant: "servants", skill: "skills", np: "nps", ce: "ces" } as const satisfies Record<Update["kind"], keyof Translations>;
+
+/**
+ * A version as the sheet shows it: with the machine English where it has none of its own (so a
+ * Japan-only text that gets its official English is compared with the machine one I've been reading),
+ * which of its fields are machine-made, and its values as text.
+ */
+function shown(u: Update, v: Version, translations: Translations | null): { fields: TextFields; machine?: Machine; values: string | null } {
+  const plain = itemOf(u, v);
+  const item = translations ? translated(plain, translations[TRANSLATED[u.kind]][u.source_id], translations) : plain;
   const texts = u.kind === "ce" ? { jp: item.detail_jp, en: item.detail_en } : atlasTexts(u.kind, item);
-  return { name_jp: item.name_jp || null, name_en: item.name_en, detail_jp: texts.jp, detail_en: texts.en };
+  return {
+    fields: { name_jp: item.name_jp || null, name_en: item.name_en, detail_jp: texts.jp, detail_en: texts.en },
+    machine: item.machine,
+    values: item.effect_values.map(valueText).join("\n") || null,
+  };
 }
 
-const valuesText = (v: Version | null) => (v?.effect_values ?? []).map(valueText).join("\n") || null;
+/** Whether a field of a version is machine-made. */
+const isMachine = (machine: Machine | undefined, field: Field) => (field === "name_en" ? !!machine?.name : field === "detail_en" ? !!machine?.detail : false);
 
-export function UpdatesPage({ account, host, updates, onUpdatesChange, servants, textEdits, onTextEditsChange, faceUrl, onSelect }: UpdatesPageProps) {
+export function UpdatesPage({ account, host, updates, onUpdatesChange, servants, textEdits, onTextEditsChange, faceUrl, onSelect, onSynced }: UpdatesPageProps) {
   const { supabase, user } = account;
   const { lang } = useLang();
   const byId = useMemo(() => new Map(servants.map(s => [s.id, s])), [servants]);
+  // The machine translations, as the sheet shows them; the changes without them until they load.
+  const [translations, setTranslations] = useState<Translations | null>(null);
+  useEffect(() => { loadTranslations().then(setTranslations, () => {}); }, []);
 
   // By servant, in the order they were found; the shared ones together.
   const groups = useMemo(() => {
@@ -114,10 +136,19 @@ export function UpdatesPage({ account, host, updates, onUpdatesChange, servants,
   // setEdit only uses onTextEditsChange.
   }), [supabase, user.id, host, onTextEditsChange]);
 
-  if (!updates.length) return <p className="py-10 text-center text-sm text-gray-400 sm:text-base">Nothing new.</p>;
+  const status = <SyncStatus supabase={supabase} servants={servants} faceUrl={faceUrl} onSynced={onSynced} />;
+  if (!updates.length) {
+    return (
+      <div className="space-y-6 pt-4 pb-8">
+        {status}
+        <p className="py-6 text-center text-sm text-gray-400 sm:text-base">Nothing new.</p>
+      </div>
+    );
+  }
   return (
     <TextEditingContext.Provider value={editing}>
       <div className="space-y-6 pt-4 pb-8">
+        {status}
         <div className="flex items-center justify-between gap-3">
           <h1 className="text-base font-semibold text-white sm:text-lg">Game updates<span className="font-normal text-gray-500 tabular-nums"> · {updates.length}</span></h1>
           {groups.length > 1 && <Action onClick={() => void review(updates, `${updates.length} updates kept`)}>Keep all</Action>}
@@ -136,7 +167,7 @@ export function UpdatesPage({ account, host, updates, onUpdatesChange, servants,
                 {list.length > 1 && <span className="ml-auto shrink-0"><Action onClick={() => void review(list, `${list.length} updates kept`)}>Keep all {list.length}</Action></span>}
               </div>
               <ul className="space-y-2">
-                {list.map(u => <UpdateCard key={u.id} update={u} edit={u.kind === "ce" ? undefined : textEdits.get(textEditKey(u.kind, u.source_id))} onReview={(said, edit) => review([u], said, edit)} />)}
+                {list.map(u => <UpdateCard key={u.id} update={u} translations={translations} edit={u.kind === "ce" ? undefined : textEdits.get(textEditKey(u.kind, u.source_id))} onReview={(said, edit) => review([u], said, edit)} />)}
               </ul>
             </section>
           );
@@ -158,8 +189,9 @@ function Action({ onClick, strong = false, children }: { onClick: () => void; st
   );
 }
 
-function UpdateCard({ update: u, edit, onReview }: {
+function UpdateCard({ update: u, translations, edit, onReview }: {
   update: Update;
+  translations: Translations | null;
   /** My correction of it, shown in the app instead of either. */
   edit: TextEdit | undefined;
   onReview: (said: string, edit?: { kind: TextKind; id: number; fields: TextFields; before: TextEdit | undefined; saved?: boolean }) => void;
@@ -167,10 +199,12 @@ function UpdateCard({ update: u, edit, onReview }: {
   const [open, setOpen] = useState(false);
   /** My correction as it was when I opened the form, for Undo. */
   const [was, setWas] = useState<TextEdit | undefined>(undefined);
-  const now = shownTexts(u, u.after);
-  const old = u.before ? shownTexts(u, u.before) : NO_FIELDS;
+  const after = shown(u, u.after, translations);
+  const before = u.before ? shown(u, u.before, translations) : null;
+  const now = after.fields;
+  const old = before?.fields ?? NO_FIELDS;
   const differs = TEXT_FIELDS.filter(f => now[f] !== old[f] && (now[f] || old[f]));
-  const values = { before: valuesText(u.before), after: valuesText(u.after) };
+  const values = { before: before?.values ?? null, after: after.values };
   const name = u.after.name_en ?? u.after.name_jp ?? "";
   const kind = u.kind === "ce" ? null : u.kind;
   const mine = edit ? differs.filter(f => edit[f] !== null) : [];
@@ -190,7 +224,18 @@ function UpdateCard({ update: u, edit, onReview }: {
         {!differs.includes("name_en") && !differs.includes("name_jp") && <span className="font-medium text-gray-100"> · {name}</span>}
       </p>
       <div className="space-y-3">
-        {differs.map(f => <Compare key={f} label={FIELD_LABEL[f]} field={f} before={old[f]} after={now[f]} only={!u.before} mine={mine.includes(f) ? edit![f] : null} />)}
+        {differs.map(f => (
+          <Compare
+            key={f}
+            label={FIELD_LABEL[f]}
+            field={f}
+            before={old[f]}
+            after={now[f]}
+            machine={{ before: isMachine(before?.machine, f), after: isMachine(after.machine, f) }}
+            only={!u.before}
+            mine={mine.includes(f) ? edit![f] : null}
+          />
+        ))}
         {values.before !== values.after && <Compare label="Values" before={values.before} after={values.after} only={!u.before} mine={null} />}
       </div>
       {open && kind ? (
@@ -215,11 +260,13 @@ function UpdateCard({ update: u, edit, onReview }: {
 }
 
 /** One text before and now: side by side with the room for it, one above the other without. */
-function Compare({ label, field, before, after, only, mine }: {
+function Compare({ label, field, before, after, machine, only, mine }: {
   label: string;
   field?: Field;
   before: string | null;
   after: string | null;
+  /** Which of the two is a machine translation (marked "MT", as the sheet marks it). */
+  machine?: { before: boolean; after: boolean };
   /** Nothing to compare with: just the new one. */
   only: boolean;
   mine: string | null;
@@ -232,8 +279,8 @@ function Compare({ label, field, before, after, only, mine }: {
     <div className="space-y-1">
       <p className="text-xs text-gray-400 sm:text-sm">{label}</p>
       <div className={`grid gap-1.5 ${only ? "" : "@2xl:grid-cols-2"}`} lang={lang}>
-        {!only && <p className={`${cell} ring-1 ring-rose-400/20`}><span className="sr-only">Before: </span>{text(parts.before, "bg-rose-400/30 text-rose-50")}</p>}
-        <p className={`${cell} ring-1 ring-emerald-400/25`}><span className="sr-only">Now: </span>{text(parts.after, "bg-emerald-400/30 text-emerald-50")}</p>
+        {!only && <p className={`${cell} ring-1 ring-rose-400/20`}><span className="sr-only">Before: </span>{machine?.before && <><MachineBadge /> </>}{text(parts.before, "bg-rose-400/30 text-rose-50")}</p>}
+        <p className={`${cell} ring-1 ring-emerald-400/25`}><span className="sr-only">Now: </span>{machine?.after && <><MachineBadge /> </>}{text(parts.after, "bg-emerald-400/30 text-emerald-50")}</p>
         {mine !== null && <p className={`${cell} ring-1 ring-sky-400/40 ${only ? "" : "@2xl:col-span-2"}`}><span className="text-sky-300">Mine </span>{mine}</p>}
       </div>
     </div>
