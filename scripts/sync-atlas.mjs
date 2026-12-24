@@ -159,6 +159,24 @@ function keyOf(table, row) {
 }
 
 /** Keep previews already stored; only rows without one need image work. */
+/**
+ * A skill's official English, as stored, where none of the servants read now brings it: a sync of
+ * only Japan-only servants (a new one, `only=`) that share a skill with NA's never takes its English
+ * away. NA doesn't take a skill's English back, so a copy without it says nothing.
+ */
+function keepStoredEnglish(next, stored) {
+  const had = new Map(stored.skills.map(row => [row.id, row]));
+  for (const row of next.skills) {
+    const old = had.get(row.id);
+    if (!old) continue;
+    if (!row.detail_en && old.detail_en) row.detail_en = old.detail_en;
+    if (row.name_en_source !== "official" && old.name_en_source === "official") {
+      row.name_en = old.name_en;
+      row.name_en_source = old.name_en_source;
+    }
+  }
+}
+
 function preserveStoredThumbhashes(next, stored) {
   for (const [table, fields] of Object.entries(THUMBHASH_FIELDS)) {
     const had = new Map(stored[table].map(row => [keyOf(table, row), row]));
@@ -372,6 +390,17 @@ for (const basic of targets) {
 
 // Everything to write, each row once (skills and traits are shared between servants).
 const byId = rows => [...new Map(rows.map(row => [row.id, row])).values()];
+/** How much official English a skill's copy has: its English comes from the NA data of the servant it was read with. */
+const englishOf = row => (row.name_en_source === "official" ? 2 : 0) + (row.detail_en ? 1 : 0);
+/**
+ * Skills, each once: of the servants' copies of a shared one (a passive, an append), the one with
+ * the most English. A Japan-only servant's copy has none of NA's, though the skill has it.
+ */
+const skillsById = rows => [...rows.reduce((best, row) => {
+  const had = best.get(row.id);
+  if (!had || englishOf(row) > englishOf(had)) best.set(row.id, row);
+  return best;
+}, new Map()).values()];
 const servants = mapped.map(m => m.servant);
 
 // Furigana per kanji for the names (furigana.mjs). The dictionaries (about 120 MB, downloaded once into
@@ -403,7 +432,7 @@ if (toReview.length) console.log(`\nFurigana to review (npm run furigana-report)
 const traits = byId(mapped.flatMap(m => m.traits));
 const next = {
   servants,
-  skills: byId(mapped.flatMap(m => m.skills)),
+  skills: skillsById(mapped.flatMap(m => m.skills)),
   ces: byId(mapped.flatMap(m => m.ces)),
   servantSkills: mapped.flatMap(m => m.servantSkills),
   noblePhantasms: mapped.flatMap(m => m.noblePhantasms),
@@ -479,6 +508,7 @@ if (few) {
   for (const [name, table] of Object.entries(TABLES)) stored[name] = await readAll(table, KEYS[name]);
 }
 
+keepStoredEnglish(next, stored);
 preserveStoredThumbhashes(next, stored);
 
 /** What would be written, and which servants it changes. ThumbHashes aren't reviewed changes. */

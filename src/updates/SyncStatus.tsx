@@ -189,6 +189,7 @@ export function SyncStatus({ supabase, servants, faceUrl, onSynced }: SyncStatus
         </button>
       </div>
 
+      {/* Side by side, the columns share their rows (subgrid): each row of one beside the same row of the other. */}
       <div className="grid gap-4 @3xl:grid-cols-2">
         <Column
           title="Japan"
@@ -265,19 +266,16 @@ function Column({ title, data, atlasNewest, mineLabel, mineNewest, suggestedLabe
     if (await onSync([...picked].sort((a, b) => a - b))) setPicked([]);
   };
   return (
-    <section aria-label={title} className="min-w-0 space-y-3 rounded-lg bg-black/20 p-3 2xl:p-4">
-      <h3 className="text-sm font-semibold text-white sm:text-base">{title}</h3>
-      <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2">
-        <dt className={FIELD_HEADING}>Data</dt>
-        <dd className="min-w-0">{data}</dd>
-        <dt className={FIELD_HEADING}>Newest</dt>
-        <dd className="min-w-0">{atlasNewest}</dd>
-        <dt className={FIELD_HEADING}>{mineLabel}</dt>
-        <dd className="min-w-0">{mineNewest}</dd>
-        {suggested.length > 0 && (
-          <>
-            <dt className={FIELD_HEADING}>{suggestedLabel}</dt>
-            <dd className="flex min-w-0 flex-wrap gap-1.5">
+    <section aria-label={title} className={`grid min-w-0 content-start gap-y-2 rounded-lg bg-black/20 p-3 @3xl:row-span-6 @3xl:grid-rows-subgrid 2xl:p-4`}>
+      <h3 className="pb-1 text-sm font-semibold text-white sm:text-base">{title}</h3>
+      {/* A row each (the subgrid's), its label as wide in both columns. */}
+      <dl className="contents">
+        <Row label="Data">{data}</Row>
+        <Row label="Newest">{atlasNewest}</Row>
+        <Row label={mineLabel}>{mineNewest}</Row>
+        <Row label={suggestedLabel}>
+          {suggested.length === 0 ? <span className="text-sm text-gray-400 sm:text-base">–</span> : (
+            <div className="flex min-w-0 flex-wrap gap-1.5">
               {suggested.slice(0, SUGGESTED_SHOWN).map(n => {
                 const on = picked.includes(n);
                 return (
@@ -293,11 +291,11 @@ function Column({ title, data, atlasNewest, mineLabel, mineNewest, suggestedLabe
                 );
               })}
               {suggested.length > SUGGESTED_SHOWN && <Chip>+{suggested.length - SUGGESTED_SHOWN}</Chip>}
-            </dd>
-          </>
-        )}
+            </div>
+          )}
+        </Row>
       </dl>
-      <div className="flex min-w-0 items-start gap-2">
+      <div className="flex min-w-0 items-start gap-2 pt-1">
         <CustomSelect<number>
           multiple
           label={`${title}: servants to sync`}
@@ -312,6 +310,16 @@ function Column({ title, data, atlasNewest, mineLabel, mineNewest, suggestedLabe
         </button>
       </div>
     </section>
+  );
+}
+
+/** One row of a column: its label, as wide in both columns (the longest, "Not stored"), and its value. */
+function Row({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="grid min-w-0 grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-x-4 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
+      <dt className={FIELD_HEADING}>{label}</dt>
+      <dd className="min-w-0">{children}</dd>
+    </div>
   );
 }
 

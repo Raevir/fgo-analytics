@@ -199,12 +199,12 @@ function FilterGroup({ title, children }: { title: string; children: ReactNode }
   );
 }
 
-/** Desktop: the filters in the panel pulled down from the top. */
-export function DesktopFilters({ onWantData, ...props }: FilterProps) {
+/** Desktop: the filters in the panel pulled down from the top; `bar`: what the strip holds above them (the pages' tabs). */
+export function DesktopFilters({ onWantData, bar, ...props }: FilterProps & { bar?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const change = useCallback((next: boolean) => { if (next) onWantData(); setOpen(next); }, [onWantData]);
   return (
-    <PullDownPanel open={open} onOpenChange={change} className="top-(--hub-top) left-(--hub-left)" label="Filters">
+    <PullDownPanel open={open} onOpenChange={change} className="top-(--hub-top) left-(--hub-left)" label="Filters" bar={bar}>
       <div className="mx-auto max-w-6xl">
         <FilterBar {...props} />
       </div>

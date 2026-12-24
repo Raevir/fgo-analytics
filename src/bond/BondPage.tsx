@@ -470,7 +470,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
     // A screen's height at least: with few results the page would shorten, and the search jump down.
     <section className="min-h-dvh space-y-3 [overflow-anchor:none]" aria-label="My servants">
       {/* The search stays in view while scrolling, below the hub's bar on phones. */}
-      <div className="sticky top-(--hub-top) z-10 -mx-4 flex items-center gap-3 border-b border-white/[0.06] bg-[#020618]/90 px-4 py-2 backdrop-blur sm:top-8 sm:pt-6 xl:mx-0 xl:rounded-b-xl xl:px-0">
+      <div className="sticky top-(--hub-top) z-10 -mx-4 flex items-center gap-3 border-b border-white/[0.06] bg-[#020618]/90 px-4 py-2 backdrop-blur sm:top-(--pull-down-h) sm:pt-6 xl:mx-0 xl:rounded-b-xl xl:px-0">
         <SearchField value={search} onChange={setSearch} label="Find a servant" />
         <SearchCount widest={running}>{searching ? `${shownRows.length} found` : running}</SearchCount>
       </div>
@@ -519,7 +519,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
       {ces !== null && ces.length > 0 ? (
         <div className="space-y-5 xl:grid xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] xl:items-start xl:gap-8 xl:space-y-0 2xl:grid-cols-[minmax(0,32rem)_minmax(0,1fr)]">
           {/* Wide screens: stays in view while the list scrolls. */}
-          <div className="space-y-5 xl:sticky xl:top-12 xl:max-h-[calc(100dvh-4rem)] xl:overflow-y-auto xl:overscroll-contain xl:pr-1">
+          <div className="space-y-5 xl:sticky xl:top-[calc(var(--pull-down-h)+1rem)] xl:max-h-[calc(100dvh-var(--pull-down-h)-2rem)] xl:overflow-y-auto xl:overscroll-contain xl:pr-1">
             {setup}
             {partySection}
           </div>

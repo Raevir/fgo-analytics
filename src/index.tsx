@@ -58,6 +58,9 @@ function Notice({ title, children }: { title: string; children?: React.ReactNode
 
 export type Page = "servants" | "bond" | "party" | "updates";
 
+/** The page's width, as FGO's: up to 1440px of content on a 1440 screen, up to 1920px on wider ones (to 2560); the tabs in the strip above keep it too. */
+const PAGE_WIDTH = "mx-auto w-full max-w-6xl px-4 min-[90rem]:max-w-[90rem] 2xl:px-8 min-[120rem]:max-w-[120rem]";
+
 /**
  * The module's addresses: "/" the servant list, "/bond" the bond CE check, "/party" the parties,
  * "/updates" what the syncs changed; any followed by
@@ -242,8 +245,7 @@ function FgoScreen({ account, host, path }: ModuleProps) {
   };
 
   return (
-    // Up to 1440px of content on a 1440 screen; wider screens (to 2560) get up to 1920px.
-    <main className="mx-auto w-full max-w-6xl px-4 pb-[calc(var(--bottom-nav-h,0px)+var(--safe-bottom)+2rem)] min-[90rem]:max-w-[90rem] 2xl:px-8 min-[120rem]:max-w-[120rem]">
+    <main className={`${PAGE_WIDTH} pb-[calc(var(--bottom-nav-h,0px)+var(--safe-bottom)+2rem)]`}>
       {state.status !== "ready" && (
         <h1 className="pt-6 text-[28px] font-semibold tracking-tight text-white sm:pt-10">FGO</h1>
       )}
@@ -260,14 +262,17 @@ function FgoScreen({ account, host, path }: ModuleProps) {
         <Notice title="No servants yet" />
       )}
 
-      {/* Desktop: the filters, for both pages, pulled down from the strip at the top (F2). */}
-      {state.status === "ready" && state.servants.length > 0 && !phone && <DesktopFilters {...filterProps} />}
-
-      {/* Desktop: the pages as tabs, below the filters' strip and its chevron. Phones: in the bar at the bottom. */}
+      {/* Desktop: the pages as tabs in the strip at the top, always in view, and the filters pulled
+          down below them (F2); the page starts under the strip (--pull-down-h). Phones: the pages in
+          the bar at the bottom. */}
       {state.status === "ready" && state.servants.length > 0 && !phone && (
-        <div className="pt-12">
-          <PageTabs page={page} onGo={goTo} updates={updates.length} />
-        </div>
+        <>
+          <DesktopFilters
+            {...filterProps}
+            bar={<div className={`${PAGE_WIDTH} pt-2 pb-3`}><PageTabs page={page} onGo={goTo} updates={updates.length} /></div>}
+          />
+          <div className="h-(--pull-down-h)" aria-hidden />
+        </>
       )}
       {phone && (
         <PhoneNav
@@ -282,7 +287,7 @@ function FgoScreen({ account, host, path }: ModuleProps) {
 
       {state.status === "ready" && state.servants.length > 0 && page === "servants" && (
         // The search, in view while scrolling (below the hub's bar on phones).
-        <div className="sticky top-(--hub-top) z-10 -mx-4 flex items-center gap-3 border-b border-white/[0.06] bg-[#020618]/90 px-4 py-2 backdrop-blur sm:top-8 sm:pt-6">
+        <div className="sticky top-(--hub-top) z-10 -mx-4 flex items-center gap-3 border-b border-white/[0.06] bg-[#020618]/90 px-4 py-2 backdrop-blur sm:top-(--pull-down-h) sm:pt-6">
           <SearchField value={options.search} onChange={search => changeOptions({ ...options, search })} />
           <SearchCount widest={`${servants.length} shown`}>{shown.length} shown</SearchCount>
         </div>
