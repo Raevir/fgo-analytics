@@ -217,7 +217,10 @@ export async function lookUpCe(collectionNo: number): Promise<AtlasCe | null> {
 /** My settings for finding the bond CE party (fgo_bond_settings). */
 export interface BondSettings {
   cost_limit: number;
-  /** A quest's bond: what a CE's points are worth in percent, to weigh them against percent CEs. */
+  /**
+   * A quest's bond: what a CE's points are worth in percent, to weigh them against percent CEs, and
+   * what adding bond to a party by quests starts from (the same setting on both pages).
+   */
   quest_bond: number;
   /** Servants always in the party (fgo_servants ids). */
   pinned: number[];
@@ -233,6 +236,19 @@ export async function loadBondSettings(supabase: SupabaseClient): Promise<BondSe
   const { data, error } = await supabase.from("fgo_bond_settings").select("cost_limit, quest_bond, pinned, excluded, grand_battle").maybeSingle();
   if (error) fail(error);
   return (data as BondSettings | null) ?? DEFAULT_BOND_SETTINGS;
+}
+
+/** The settings are saved this long after the last change to a typed one. */
+export const SAVE_DELAY_MS = 600;
+/** The highest quest bond a field takes. */
+export const MAX_QUEST_BOND = 99999;
+
+/** The quest's bond alone, the other settings as they are. */
+export async function saveQuestBond(supabase: SupabaseClient, userId: string, quest_bond: number): Promise<void> {
+  const { error } = await supabase
+    .from("fgo_bond_settings")
+    .upsert({ user_id: userId, quest_bond, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+  if (error) fail(error);
 }
 
 export async function saveBondSettings(supabase: SupabaseClient, userId: string, settings: BondSettings): Promise<void> {

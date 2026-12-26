@@ -25,6 +25,28 @@ export const SupportIcon = () => (
   </svg>
 );
 
+/** My event bonus, typed, in the bonuses' list. */
+export function EventBonus({ name, value, onChange }: { name: string; value: number; onChange: (value: number) => void }) {
+  return (
+    <label title="Event" className="flex items-center gap-1.5 text-sm text-gray-200 tabular-nums sm:text-base">
+      <span className={`flex ${value > 0 ? "" : "opacity-45 grayscale"}`}><EventIcon /></span>
+      <span className="flex items-center gap-0.5">
+        +
+        <input
+          inputMode="numeric"
+          aria-label={`Event bonus for ${name}`}
+          value={value}
+          onFocus={e => e.target.select()}
+          onChange={e => onChange(Number(e.target.value.replace(/[^\d.]/g, "")) || 0)}
+          onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }}
+          className="h-11 w-12 rounded-lg bg-white/[0.06] px-1 text-center text-base font-semibold text-white focus:ring-1 focus:ring-amber-300/60 focus:outline-none sm:h-8"
+        />
+        %
+      </span>
+    </label>
+  );
+}
+
 /** An icon and its percent, always as wide, so they line up from row to row; dimmed at 0 (not
  * an icon that says something then too: `lit`). */
 /** A bonus in percent; `points`: in bond points instead (a bond CE's). */

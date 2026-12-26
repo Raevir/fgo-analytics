@@ -13,12 +13,11 @@ import { applyTextEdits, saveTextEdit, TEXT_FIELDS, textEditKey, type TextEdit, 
 import { BottomSheet, Dialog, EditButton, Switch, ThumbHashImage } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
 import { NumberField, Stepper } from "../ui/Stepper";
-import { BondGems } from "../ui/BondCrystal";
+import { BondBar, BondLevel, bondProgress, nextBond } from "../ui/BondLevel";
 import { PortraitViewer } from "../ui/PortraitViewer";
 import { JpName, L, useLang } from "../i18n/lang";
 import type { Machine } from "../i18n/translations";
 import { pointsForNext, totalPoints } from "./bond";
-import { MAX_BOND } from "../bond/check";
 import { classInfo } from "./classes";
 import { grandChange, type GrandServant } from "./grand";
 import { displayName } from "./filter";
@@ -534,31 +533,19 @@ function BondView({ servant, owned, onChange }: {
   onChange: (patch: Partial<OwnedServant>) => void;
 }) {
   const { editMode: editing } = useContext(SheetModeContext);
-  const nextFor = (level: number) => (level >= MAX_BOND ? null : pointsForNext(servant.bond_growth, level));
-  const next = nextFor(owned.bond_level);
-  const done = next === null ? null : next - owned.bond_points_left;
-  const progress = next === null ? 100 : next > 0 ? (100 * (done ?? 0)) / next : 0;
+  const next = nextBond(servant.bond_growth, owned.bond_level);
+  const progress = bondProgress(servant.bond_growth, owned.bond_level, owned.bond_points_left);
   const total = totalPoints(servant.bond_growth, owned.bond_level, next === null ? 0 : owned.bond_points_left);
   // A new level starts with all its points to go, as in the game.
-  const pick = (level: number) => onChange({ bond_level: level, bond_points_left: nextFor(level) ?? 0 });
+  const pick = (level: number) => onChange({ bond_level: level, bond_points_left: nextBond(servant.bond_growth, level) ?? 0 });
   return (
     <div className="space-y-3 rounded-xl bg-white/[0.03] p-3 sm:p-4">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         {/* "Lv. 10 / 16" and the gems, as the game shows them; in edit mode, tap a gem to set the level. */}
-        <div className="flex items-center gap-3">
-          {/* Room for two digits either way, so the gems don't move when the level does. */}
-          <p className="w-14 shrink-0 leading-none sm:w-20">
-            <span className="block text-xs font-semibold tracking-wide text-gray-500 uppercase sm:text-sm">Bond</span>
-            <span className="text-2xl font-bold text-white tabular-nums sm:text-4xl">{owned.bond_level}</span>
-            <span className="text-sm text-gray-500 tabular-nums sm:text-base">/{MAX_BOND}</span>
-          </p>
-          <BondGems level={owned.bond_level} progress={progress} onPick={editing ? pick : undefined} size="h-6 w-6 sm:h-8 sm:w-8" bigSize="h-12 w-12 sm:h-16 sm:w-16" />
-        </div>
+        <BondLevel level={owned.bond_level} progress={progress} onPick={editing ? pick : undefined} />
         <div className="min-w-40 flex-1 space-y-1">
           {/* The same lines at every level (full at the highest), so the card keeps its height. */}
-          <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06] sm:h-2">
-            <div className="h-full rounded-full bg-amber-300/80" style={{ width: `${progress}%` }} />
-          </div>
+          <BondBar progress={progress} />
           {next !== null ? (
             <p className="text-xs text-gray-400 tabular-nums sm:text-base">
               {owned.bond_points_left.toLocaleString()} to bond {owned.bond_level + 1} <span className="text-gray-600">of {next.toLocaleString()}</span>

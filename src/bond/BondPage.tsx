@@ -22,7 +22,7 @@ import lantern from "../assets/items/lantern.png";
 import { BondGem } from "../ui/BondCrystal";
 import type { OwnedServant, ServantSummary } from "../api/catalog";
 import {
-  createBondCes, DEFAULT_BOND_SETTINGS, deleteBondCe, listBondCes, loadBondSettings, saveBondSettings, updateBondCe,
+  createBondCes, DEFAULT_BOND_SETTINGS, deleteBondCe, listBondCes, loadBondSettings, MAX_QUEST_BOND, SAVE_DELAY_MS, saveBondSettings, updateBondCe,
   type BondCe, type BondCeDraft, type BondSettings,
 } from "../api/bondCes";
 import type { TraitData } from "../api/traits";
@@ -58,8 +58,6 @@ interface BondPageProps {
 const FILTER_KEY = "fgo:bond-filter";
 /** Where they were kept before: read once, for the old choice. */
 const OLD_HIDE_KEY = "fgo:bond-hide";
-/** The cost limit is saved this long after the last keystroke. */
-const SAVE_DELAY_MS = 600;
 
 interface BondFilter {
   hideMax: boolean;
@@ -337,7 +335,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
             label="Quest bond"
             value={settings.quest_bond}
             min={1}
-            max={99999}
+            max={MAX_QUEST_BOND}
             onChange={quest_bond => changeSettings({ ...settings, quest_bond }, SAVE_DELAY_MS)}
           />
         </div>

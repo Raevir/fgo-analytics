@@ -3,7 +3,7 @@
 // same colours as 1-6, a row of five and one more. The big gem lights up once past 10: at 11-16, or
 // at 10 with points toward 11 (not with all of them still to go). Reached levels are lit, the next one fills with
 // its points, the rest are dark. In edit mode the gems are buttons: tap one to set the level.
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { MAX_BOND } from "../bond/check";
 
 /** The game's gem colours for bond 1-10; 11-16 take 1-6's again. */
@@ -82,6 +82,8 @@ interface BondGemsProps {
   size?: string;
   /** The big gem's size (Tailwind classes). */
   bigSize?: string;
+  /** In a two-column grid of the parent's: the big gem its second cell, the others a row below both. */
+  column?: boolean;
 }
 
 /**
@@ -89,10 +91,13 @@ interface BondGemsProps {
  * picking, the big gem stays on the left as the switch between the two groups beside it (both five
  * wide and two rows tall, so nothing moves); a tap on it changes the view, not the level.
  */
-export function BondGems({ level, progress, onPick, size = "h-5 w-5", bigSize = "h-12 w-12" }: BondGemsProps) {
+export function BondGems({ level, progress, onPick, size = "h-5 w-5", bigSize = "h-12 w-12", column = false }: BondGemsProps) {
   // Past 10: at 11 or more, or at 10 with points toward 11.
   const pastTenReached = level > 10 || (level === 10 && progress > 0);
   const [showPastTen, setShowPastTen] = useState(pastTenReached);
+  // A level that comes from elsewhere (points typed) shows its group; one picked here moves nothing.
+  const picked = useRef<number | null>(null);
+  useEffect(() => { if (picked.current !== level) setShowPastTen(pastTenReached); }, [level, pastTenReached]);
   const fillOf = (gem: number) => (gem <= level ? 100 : gem === level + 1 ? progress : 0);
   const pastTen = Array.from({ length: MAX_BOND - 10 }, (_, i) => 11 + i);
   const gem = (n: number) => {
@@ -104,7 +109,7 @@ export function BondGems({ level, progress, onPick, size = "h-5 w-5", bigSize = 
       <button
         key={n}
         type="button"
-        onClick={() => onPick(current ? n - 1 : n)}
+        onClick={() => { picked.current = current ? n - 1 : n; onPick(picked.current); }}
         aria-label={current ? `Bond ${n}: tap for bond ${n - 1}` : `Bond ${n}`}
         aria-pressed={n <= level}
         title={current ? `Bond ${n} (tap again for ${n - 1})` : `Bond ${n}`}
@@ -147,10 +152,10 @@ export function BondGems({ level, progress, onPick, size = "h-5 w-5", bigSize = 
     <span className="flex flex-col items-center">{bigGem}{caption}</span>
   );
   return (
-    <div className="flex items-center gap-1.5">
+    <div className={column ? "contents" : "flex items-center gap-1.5"}>
       {big}
       {/* Both groups in the same box: the one not shown keeps its size. */}
-      <div className="grid">
+      <div className={`grid ${column ? "col-span-2 justify-start" : ""}`}>
         <div className={`[grid-area:1/1] ${showing ? "invisible" : ""}`} aria-hidden={showing}>{rows([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])}</div>
         <div className={`[grid-area:1/1] ${showing ? "" : "invisible"}`} aria-hidden={!showing}>{rows(pastTen)}</div>
       </div>

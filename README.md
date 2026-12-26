@@ -39,8 +39,8 @@ src/servants/           the servant list (icon grid, hover card, search, filters
 src/i18n/               English / Japanese (F1), furigana and meanings (lang.tsx), the machine
                         English (translations.ts)
 src/bond/               the bond CE check: my bond CEs (from Atlas by number) × my servants
-src/party/              the party manager: named parties of six (one place the support's), the buffs in them, adding a quest's
-                        bond (bondGain.ts: the formula and its sources)
+src/party/              the party manager: named parties of six (one place the support's), the buffs in them, adding bond by quests played or points left
+                        (bondGain.ts: the formula and its sources)
 src/assets/class/       class icons
 src/ui/                 the dialog for desktop, steppers, the bond gems (the bottom sheet, edit
                         button and loading line are the hub's shared @reavir/ui)

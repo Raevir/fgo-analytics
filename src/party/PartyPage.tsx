@@ -4,15 +4,15 @@
 // portrait with its level, NP, bond and cost, and the bond CE it holds. Portraits and CEs are
 // dragged from slot to slot (mouse, or a long press on touch); a tap on a portrait changes it.
 //
-// Two things to do with a party: see the buffs its members give it (PartyBuffs.tsx), and add a
-// quest's bond to it (AddBond.tsx). A best party from the Bond CEs tab comes here
+// Two things to do with a party: see the buffs its members give it (PartyBuffs.tsx), and add
+// bond to it, by quests played or the points left (AddBond.tsx). A best party from the Bond CEs tab comes here
 // with its "To party" button.
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Account, HostServices } from "@reavir/module-contract";
 import { BottomSheet, CustomSelect, DANGER_BUTTON, Dialog, EditButton, FIELD_HEADING, PRIMARY_BUTTON, ThumbHashImage } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
 import type { OwnedServant, ServantSummary } from "../api/catalog";
-import { listBondCes, loadBondSettings, type BondCe } from "../api/bondCes";
+import { DEFAULT_BOND_SETTINGS, listBondCes, loadBondSettings, SAVE_DELAY_MS, saveQuestBond, type BondCe } from "../api/bondCes";
 import {
   createParty, CURRENT_PARTY_KEY, deleteParty, emptySlots, listParties, updateParty, withSupport,
   type SavedParty, type Slots,
@@ -66,7 +66,8 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
   const [loadError, setLoadError] = useState<string | null>(null);
   const [currentId, setCurrentId] = useState<number | null>(() => Number(localStorage.getItem(CURRENT_PARTY_KEY)) || null);
   const [ces, setCes] = useState<BondCe[]>([]);
-  const [costLimit, setCostLimit] = useState(117);
+  const [costLimit, setCostLimit] = useState(DEFAULT_BOND_SETTINGS.cost_limit);
+  const [questBond, setQuestBond] = useState(DEFAULT_BOND_SETTINGS.quest_bond);
   const [picking, setPicking] = useState<number | null>(null);
   const [cePicking, setCePicking] = useState<number | null>(null);
   const [adding, setAdding] = useState(false);
@@ -84,6 +85,7 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
         setParties(p);
         setCes(c);
         setCostLimit(s.cost_limit);
+        setQuestBond(s.quest_bond);
       })
       .catch(error => active && setLoadError(error.message));
     return () => { active = false; };
@@ -225,24 +227,49 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
 
   // ---- Bond ------------------------------------------------------------------------------------
 
-  const applyGains = useCallback((changes: { servantId: number; before: OwnedServant; after: BondResult }[]) => {
-    setAdding(false);
-    const real = changes.filter(c => c.after.added > 0);
-    if (!real.length) return;
-    const save = (list: { servantId: number; o: OwnedServant }[]) => Promise.all(list.map(({ servantId, o }) => {
-      onOwnedChange(servantId, o);
-      return saveBond(supabase, servantId, o);
-    }));
-    save(real.map(c => ({ servantId: c.servantId, o: { ...c.before, bond_level: c.after.bond_level, bond_points_left: c.after.bond_points_left } })))
-      .then(() => host.toast(`Bond added to ${real.length} servant${real.length > 1 ? "s" : ""}`, {
-        action: {
-          label: "Undo",
-          onClick: () => void save(real.map(c => ({ servantId: c.servantId, o: c.before })))
-            .catch(error => host.toast(`Couldn't undo: ${error.message}`, "error")),
-        },
-      }))
+  /** The quest's bond, kept with my bond settings (so on every device). */
+  const questBondTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const changeQuestBond = (value: number) => {
+    setQuestBond(value);
+    if (questBondTimer.current) clearTimeout(questBondTimer.current);
+    questBondTimer.current = setTimeout(() => {
+      saveQuestBond(supabase, account.user.id, value)
+        .catch(error => host.toast(`Couldn't save the quest bond: ${error.message}`, "error"));
+    }, SAVE_DELAY_MS);
+  };
+
+  /** What the servants' bond was before each Add since the window was opened, for its Undo. */
+  const [bondSteps, setBondSteps] = useState<OwnedServant[][]>([]);
+  /** One save after the other: the same servant's may follow at once. */
+  const bondSaves = useRef(Promise.resolve());
+  const saveBonds = useCallback((list: OwnedServant[]) => {
+    for (const o of list) onOwnedChange(o.servant_id, o);
+    bondSaves.current = bondSaves.current
+      .then(async () => { await Promise.all(list.map(o => saveBond(supabase, o.servant_id, { bond_level: o.bond_level, bond_points_left: o.bond_points_left }))); })
       .catch(error => host.toast(`Couldn't save the bond: ${error.message}`, "error"));
   }, [supabase, host, onOwnedChange]);
+
+  const applyGains = (changes: { servantId: number; before: OwnedServant; after: BondResult }[]) => {
+    const real = changes.filter(c => c.after.added !== 0);
+    if (!real.length) return;
+    setBondSteps(steps => [...steps, real.map(c => c.before)]);
+    saveBonds(real.map(c => ({ ...c.before, bond_level: c.after.bond_level, bond_points_left: c.after.bond_points_left })));
+  };
+  const undoGains = () => {
+    const last = bondSteps.at(-1);
+    if (!last) return;
+    setBondSteps(bondSteps.slice(0, -1));
+    saveBonds(last);
+  };
+  /** Closed: one toast for all that was added, whose Undo takes all of it back. */
+  const closeAdding = () => {
+    setAdding(false);
+    setBondSteps([]);
+    const before = new Map<number, OwnedServant>();
+    for (const o of bondSteps.flat()) if (!before.has(o.servant_id)) before.set(o.servant_id, o);
+    if (!before.size) return;
+    host.toast(`Bond added to ${before.size} servant${before.size > 1 ? "s" : ""}`, { action: { label: "Undo", onClick: () => saveBonds([...before.values()]) } });
+  };
 
   // ---- Page ------------------------------------------------------------------------------------
 
@@ -390,8 +417,12 @@ export function PartyPage({ account, host, phone, servants, owned, traitData, on
           cesFor={cesFor}
           faceUrl={faceUrl}
           lang={lang}
+          questBond={questBond}
+          onQuestBond={changeQuestBond}
           onApply={applyGains}
-          onClose={() => setAdding(false)}
+          added={bondSteps.length}
+          onUndo={undoGains}
+          onClose={closeAdding}
         />
       )}
     </div>
