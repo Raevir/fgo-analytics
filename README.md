@@ -1,7 +1,7 @@
 # FGO
 
 My Fate/Grand Order servants and how far I've raised them, with the game's data from
-[Atlas Academy](https://atlasacademy.io). A module of [Rae Hub](https://gitlab.com/Reavir/rae-hub):
+[Atlas Academy](https://atlasacademy.io). A module of [Rae Hub](https://github.com/Raevir/rae-hub):
 it runs only inside the hub, at `/m/fgo`, signed in through the hub.
 
 Rebuilt from an older app (React + Express + SQLite, data scraped from the Fandom wiki and
