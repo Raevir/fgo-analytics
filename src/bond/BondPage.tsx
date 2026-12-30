@@ -16,7 +16,7 @@
 // in view, the list on the right.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Account, HostServices } from "@reavir/module-contract";
-import { FIELD_HEADING, IconToggle, PRIMARY_BUTTON, Switch, ThumbHashImage } from "@reavir/ui";
+import { FIELD_HEADING, IconToggle, LIT_FLOOR, PRIMARY_BUTTON, Switch, ThumbHashImage } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
 import lantern from "../assets/items/lantern.png";
 import { BondGem } from "../ui/BondCrystal";
@@ -302,7 +302,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
       )}
       {!loadError && ces === null && <p className="text-sm text-gray-400 sm:text-base">Loading…</p>}
       {ces !== null && ces.length === 0 && (
-        <div className="space-y-3 rounded-xl bg-white/[0.03] p-4">
+        <div {...LIT_FLOOR} className="space-y-3 rounded-xl bg-white/[0.03] p-4">
           <p className="text-sm sm:text-base text-gray-300">No bond CEs yet.</p>
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={addStarters} className={PRIMARY_BUTTON}>
@@ -319,7 +319,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
 
   // Setup: the cost limit, the CEs that may be used, and who's left out.
   const setup = (
-    <section className="space-y-3 rounded-xl bg-white/[0.03] p-3 2xl:p-4" aria-label="Party setup">
+    <section {...LIT_FLOOR} className="space-y-3 rounded-xl bg-white/[0.03] p-3 2xl:p-4" aria-label="Party setup">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
         <div className="w-full sm:w-56">
           <NumberField
@@ -492,7 +492,7 @@ export function BondPage({ account, host, phone, servants, owned, traitData, tra
           {searching ? "None match." : "No servants left to farm with these filters."}
         </p>
       ) : (
-        <ul className="divide-y divide-white/[0.05] rounded-xl border border-white/[0.06]">
+        <ul {...LIT_FLOOR} className="divide-y divide-white/[0.05] rounded-xl border border-white/[0.06]">
           {shownRows.map(row => (
             <ServantRow
               key={row.servant.id}
@@ -635,6 +635,7 @@ function PartyView({ parties, picked, onPick, phone, rows, ces, listedCes, ceByI
   const swipeable = phone && parties.length > 1;
   return (
     <div
+      {...LIT_FLOOR}
       className={`@container space-y-4 rounded-xl border border-sky-300/20 bg-sky-400/[0.04] p-3 2xl:p-4 ${swipeable ? "touch-pan-y select-none" : ""}`}
       onTouchStart={swipeable ? e => { swipe.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; } : undefined}
       onTouchEnd={swipeable ? e => {

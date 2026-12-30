@@ -14,7 +14,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { DesktopServices } from "@reavir/module-contract";
-import { CustomSelect, FIELD_HEADING, PLAIN_BUTTON, PRIMARY_BUTTON, ThumbHashImage, type SelectOption } from "@reavir/ui";
+import { CustomSelect, FIELD_HEADING, LIT_FLOOR, PLAIN_BUTTON, PRIMARY_BUTTON, ThumbHashImage, type SelectOption } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
 import type { BasicServant } from "../api/atlas";
 import type { ServantSummary } from "../api/catalog";
@@ -222,7 +222,7 @@ export function SyncStatus({ supabase, servants, faceUrl, onSynced, desktop }: S
   };
 
   return (
-    <section aria-label="Sync" className="@container space-y-4 rounded-xl bg-white/[0.03] p-4 ring-1 ring-white/[0.06] 2xl:p-5">
+    <section {...LIT_FLOOR} aria-label="Sync" className="@container space-y-4 rounded-xl bg-white/[0.03] p-4 ring-1 ring-white/[0.06] 2xl:p-5">
       <div className="flex min-w-0 items-center gap-3">
         <h2 className={`shrink-0 ${FIELD_HEADING}`}>Sync</h2>
         <p className="min-w-0 flex-1 truncate text-sm text-gray-400 sm:text-base">

@@ -3,7 +3,7 @@
 // defensive folded at first; each has three lists: for everyone, for some, for one ally. A tap on a
 // buff shows the skills it comes from.
 import { useMemo, useState } from "react";
-import { FIELD_HEADING, ThumbHashImage } from "@reavir/ui";
+import { FIELD_HEADING, LIT_FLOOR, ThumbHashImage } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
 import type { ServantSummary } from "../api/catalog";
 import type { ServantDetail } from "../api/servant";
@@ -84,7 +84,7 @@ function Scopes({ buffs, ...shared }: Shared & { buffs: PartyBuff[] }) {
       {SCOPES.map(([scope, title]) => {
         const list = buffs.filter(b => b.scope === scope);
         return list.length > 0 && (
-          <section key={scope} className="min-w-0 rounded-xl bg-white/[0.03] px-1 pt-3 pb-1" aria-label={title}>
+          <section key={scope} {...LIT_FLOOR} className="min-w-0 rounded-xl bg-white/[0.03] px-1 pt-3 pb-1" aria-label={title}>
             <h4 className="px-2 pb-1 text-sm font-medium text-gray-400 sm:text-base">{title}</h4>
             <ul className="divide-y divide-white/[0.05]">
               {list.map(b => <BuffRow key={b.key} buff={b} {...shared} />)}

@@ -3,7 +3,7 @@
 // corrections (fgo_text_edits), which a sync never overwrites. Looked over, a change is no longer listed.
 import { useEffect, useMemo, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import type { Account, HostServices } from "@reavir/module-contract";
-import { ThumbHashImage } from "@reavir/ui";
+import { LIT_FLOOR, ThumbHashImage } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
 import type { ServantSummary } from "../api/catalog";
 import { valueText } from "../api/skillValues";
@@ -217,7 +217,7 @@ function UpdateCard({ update: u, translations, edit, onReview }: {
   const useNew = () => save(`${name} uses the new text`, { ...editFields, ...Object.fromEntries(mine.map(f => [f, null])) });
 
   return (
-    <li className="@container space-y-3 rounded-xl bg-white/[0.03] p-3 ring-1 ring-white/[0.06] sm:p-4">
+    <li {...LIT_FLOOR} className="@container space-y-3 rounded-xl bg-white/[0.03] p-3 ring-1 ring-white/[0.06] sm:p-4">
       <p className="text-sm text-gray-400 sm:text-base">
         {[u.after.place ?? (u.what === "new" ? "New servant" : "Name"), u.after.place && (u.what === "changed" ? "Changed" : u.before ? "New version" : "New")].filter(Boolean).join(" · ")}
         {/* The name, unless it's one of the rows below. */}
