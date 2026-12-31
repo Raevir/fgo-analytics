@@ -9,7 +9,7 @@
 // with its "To party" button.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Account, HostServices } from "@reavir/module-contract";
-import { BottomSheet, CustomSelect, DANGER_BUTTON, Dialog, EditButton, FIELD_HEADING, PRIMARY_BUTTON, ThumbHashImage } from "@reavir/ui";
+import { BottomSheet, CustomSelect, DANGER_BUTTON, Dialog, DRAGGABLE, EditButton, FIELD_HEADING, PRIMARY_BUTTON, ThumbHashImage, useDrag } from "@reavir/ui";
 import { thumbHashUrl } from "@reavir/thumbhash";
 import type { OwnedServant, ServantSummary } from "../api/catalog";
 import { DEFAULT_BOND_SETTINGS, listBondCes, loadBondSettings, SAVE_DELAY_MS, saveQuestBond, type BondCe } from "../api/bondCes";
@@ -34,7 +34,6 @@ import { AddBond } from "./AddBond";
 import type { BondResult } from "./bondGain";
 import type { CeShare, Member } from "./member";
 import { PartyBuffs } from "./PartyBuffs";
-import { DRAGGABLE, useDrag } from "./useDrag";
 
 interface PartyPageProps {
   account: Account;
